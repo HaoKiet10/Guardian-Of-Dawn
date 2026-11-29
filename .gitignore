@@ -168,3 +168,6 @@ desktop.ini
 /Tools/ArtGen/backup_old_wax/
 __pycache__/
 /.serena/
+
+# Claude Code superpowers plugin working files
+.superpowers/
