@@ -48,12 +48,15 @@ public class UnitSpriteImporter : AssetPostprocessor
         { "wax_ultimate", new Vector2Int(192, 192) },
         { "vfx_pounce_target", new Vector2Int(128, 64) },
         { "squad_rank", new Vector2Int(32, 32) },
+        { "vfx_engineer_weld", new Vector2Int(64, 64) },
     };
 
     /// <summary>Sheets that are not standing units: centred pivot.</summary>
     static readonly HashSet<string> Centered = new HashSet<string>
     {
         "vfx_pounce_target", "squad_rank", "squad_warden_tar_trap",
+        // squad skill effects (Tools/ArtGen/build_squad_vfx.py)
+        "vfx_warden_hold", "vfx_hunter_execute", "vfx_engineer_build", "vfx_engineer_weld",
     };
 
     static readonly HashSet<string> Forced = new HashSet<string>();

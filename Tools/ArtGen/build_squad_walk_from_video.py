@@ -37,7 +37,7 @@ ROWS = {"s": 0, "e": 1, "n": 2}
 
 # "<soldier>_<dir>": (clip in squad_raw, 1-based frame numbers of one stride, in order)
 WALKS = {
-    "hunter_e": ("hunter_walk_right.mp4", [138, 141, 144, 147, 150, 154, 157, 160]),
+    "hunter_e": ("hunter_walk_e.mp4", [138, 141, 144, 147, 150, 154, 157, 160]),
     "hunter_s": ("hunter_walk_s.mp4", [37, 40, 43, 46, 49, 52, 55, 58]),
     "hunter_n": ("hunter_walk_n.mp4", [132, 135, 138, 141, 144, 148, 151, 154]),
     "warden_e": ("warden_walk_e.mp4", [115, 118, 121, 124, 127, 131, 134, 137]),

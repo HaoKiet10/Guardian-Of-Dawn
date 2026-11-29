@@ -169,24 +169,6 @@ Per soldier, add one line:
 - Hunter: `Rifle held at low ready across the body, leaning forward; quick, light steps.`
 - Engineer: `Wrench resting on her shoulder, backpack and folded mechanical arm bouncing slightly.`
 
-### With a Blender pose guide (recommended)
-
-`Tools/ArtGen/source/squad_pose_guides/<soldier>_walk_<s|e|n>_guide.png` shows a grey mannequin in the
-4 walk poses, from the game camera. Render them with:
-```
-E:/Blender/blender.exe -b --factory-startup -P Tools/ArtGen/blender/squad_pose_guides.py -- --soldier warden --out <frames dir>
-python Tools/ArtGen/blender/compose_pose_guides.py <frames dir> Tools/ArtGen/source/squad_pose_guides
-```
-In Flow attach **three** images: the guide for the direction, `squads_concept_final.png` and
-`style_anchor_towers.png`. Paste the shared block, the walk block, then:
-```
-POSE GUIDE: the attached grey mannequin image shows the exact 4 poses, in order, left to right. Match each
-figure's leg positions, knee bends, arm swing, body height, facing and spacing EXACTLY, and keep the feet on
-the same baseline as in the guide. The guide is only a pose reference: do not copy its grey blocky look,
-its colours or its numbers. The dark limbs are the soldier's LEFT arm and leg, the light limbs his RIGHT.
-Draw the real soldier from the concept image over these poses.
-```
-
 ### Walk from a video (image-to-video)
 
 The video keeps whatever grip the start frame shows, so the start frame must already hold the weapon the
@@ -616,13 +598,117 @@ Layout override: ONE soldier drawn THREE times in a single row, a short death in
 Same size and baseline as the walk frames. No blood, no gore.
 ```
 
+## Skill effects
+
+Four effect sheets, one per skill moment. Everything else reuses effects that already exist (muzzle flash
+`vfx_hit_flash`, hit burst `vfx_attack_impact`, acid on the target `vfx_status_solvent`, tar
+`vfx_status_tar`, step dust `vfx_step_dust`, rank badge `squad_rank`).
+
+| Sheet | Plays | Frames | Loop | Cell | Where |
+|---|---|---|---|---|---|
+| `vfx_warden_hold` | Hold: the wall takes no damage | 6 (Flow draws 4) | yes, while Hold lasts | 128×128 | over the wall, scaled to its length |
+| `vfx_hunter_execute` | Execute: the big injector hit | 6 | no | 128×128 | on the target, drawn toward +x, rotated to the hit |
+| `vfx_engineer_build` | Emergency Build: the structure snaps back | 6 | no | 128×128 | on the rebuilt structure, scaled to its size |
+| `vfx_engineer_weld` | repair: sparks at the wrench | 4 | yes, while repairing | 64×64 | at the wrench tip in the repair pose |
+
+Colours: Hold uses the visor amber `#ffc94a` (pale yellow `#fff6d8` is kept for boss warnings). Execute uses
+the solvent acid green `#a6ff4d`, which is reserved for solvent and fits the Hunter's canister. The Engineer
+uses her teal `#2fa39a`, never the healing green `#58dd7c`, so a repair can't be mistaken for wax healing.
+
+### How to generate in Flow
+
+1. Attach `Assets/Art/_ArtDirection/refs/style_anchor_towers.png` and, as a sample of the effect style,
+   `Assets/Art/VFX/Shared/vfx_attack_impact.png`.
+2. Paste the **effect shared block**, then the block for the sheet.
+3. Save it as it comes into `Assets/Art/_ArtDirection/squad_raw/<sheet name>.png`
+   (e.g. `vfx_warden_hold.png`). `python Tools/ArtGen/build_squad_vfx.py` keys out the magenta and the
+   watermark, groups the shapes into frames, scales each sheet once and writes the game sheet next to the
+   soldier's sprites (`Assets/Art/Squads/<Soldier>/vfx_<soldier>_<effect>.png`, centred pivot).
+
+### Effect shared block (paste first, every time)
+
+```
+2D game visual effect sprite sheet for a top-down tower defense game: ONE effect animation drawn as
+<N> frames in a single horizontal row, left to right in time order. Every frame sits centred in its own
+equal-width square slot, all the same scale, with clear empty space between frames; no part of one frame
+touches the next.
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240 around every shape, broad flat colour areas, crisp hard edges, light from the
+top-left. Effects are SOLID shapes: no soft glow, no blur, no bloom, no gradients, no transparency, no
+smoke haze. Brightness comes from light flat tones inside the outline, like the attached effect sample.
+
+Camera looks down from above at about 40 degrees, like the attached towers: ground shapes are flattened
+ellipses.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no shadow, nothing else in the
+image. No characters, no text, no frame numbers, no watermark.
+```
+
+### Warden – `vfx_warden_hold` (N = 4, loop)
+
+Flow tends to draw the band as blotchy patches in some frames, which reads as a glitch. The script keeps
+only the panel of the cleanest frame (`RESWEEP` in `build_squad_vfx.py`) and redraws the band itself:
+whole hexagons lit column by column, 6 frames. So what matters in the Flow image is one clean panel
+with crisp hexagon outlines.
+
+```
+Effect: WARD, a protective barrier standing over a defensive wall. A tall flat upright panel of warm
+amber light #ffc94a (light tone #ffe7a3, dark tone #c98a1e), shaped like a wide riot-shield face with
+slightly rounded top corners, made of a honeycomb of hexagon cells. Along its bottom edge a short
+yellow-and-black hazard stripe band, like the Warden's shield border. The panel is seen at the same
+3/4 angle as the towers. The 4 frames form a seamless loop: a brighter band of hexagons sweeps from left
+to right across the panel, frame 4 leads back into frame 1. Same panel size and position in every frame,
+only the bright band moves. Two or three tiny amber sparks drift up from the top edge.
+```
+
+### Hunter – `vfx_hunter_execute` (N = 6, one-shot, aimed to the right)
+
+```
+Effect: EXECUTE, an injector spike strike hitting a target on the right, the hit point at the centre of
+each frame. Acid green #a6ff4d (light tone #d4ff9a, dark tone #5fa82a).
+1) a sharp narrow white-green spike flash pointing right, thin and long;
+2) a hard star-shaped burst at the tip, 6 jagged points, white core;
+3) the burst at full size: green splash crown spraying forward to the right, chunky droplets;
+4) the crown breaks into thick drips and round bubbles, white core gone;
+5) fewer, smaller drips falling, a few bubbles rising;
+6) two or three last tiny bubbles, almost gone.
+The effect always points right; the game rotates it toward the target.
+```
+
+### Engineer – `vfx_engineer_build` (N = 6, one-shot)
+
+```
+Effect: EMERGENCY BUILD, a destroyed structure snapping back into place, centred on the ground.
+Teal #2fa39a (light tone #7fe0d4, dark tone #1c6a63) with white sparks and grey-brown dust.
+1) a flat teal square outline appears on the ground, like a blueprint frame, with crosshair lines;
+2) the blueprint frame rises into a thin teal wireframe box, bright corner sparks;
+3) a hard white-teal flash fills the box, star sparks shooting out from the corners;
+4) the flash is gone, a ring of chunky grey-brown dust puffs bursts outward along the ground ellipse,
+   teal sparks flying;
+5) the dust puffs drift outward and shrink, a few sparks falling;
+6) two or three small dust puffs and one last spark, almost gone.
+Nothing is drawn where the structure itself stands except the blueprint lines and flash: the game shows
+the building on top.
+```
+
+### Engineer – `vfx_engineer_weld` (N = 4, loop, small)
+
+```
+Effect: WELD SPARKS, a tiny welding spark burst at one point, small and simple to read at 64 pixels.
+A white-hot core point with a teal #2fa39a and pale yellow #ffe7a3 spray of short straight spark lines
+and 3-4 chunky square sparks falling down and to the sides. The 4 frames form a seamless loop of
+flickering bursts: each frame the sparks point in different directions, the core changes size slightly,
+frame 4 leads back into frame 1.
+```
+
 ## What Unity adds (no extra art needed)
 
 | Action | From | Motion |
 |---|---|---|
 | idle | idle still | slow up-down breathing bob |
-| walk | idle still | faster bob + slight forward lean + small side-to-side tilt |
+| walk | walk loop | frames played while moving + slight forward lean |
 | fire | fire still | short backward recoil each shot + muzzle flash effect |
-| skill | skill still | snap into the pose, hold it while the skill lasts, plus the skill effect |
-| repair | repair still | small rhythmic nudge + spark effect |
+| skill | skill still | snap into the pose, hold it while the skill lasts, plus its effect sheet |
+| repair | repair still | small rhythmic nudge + `vfx_engineer_weld` (not coded yet) |
 | die | idle still | tip over, flash, fade out |

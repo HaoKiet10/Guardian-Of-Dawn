@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1efb50d07c4f08b4b8132cb8365bdc32
+guid: 7f10bdd12202abd43a9a468a89d65c04
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6981791443630771907
-    second: hunter_walk_right_0
+      213: -5014763200358960595
+    second: vfx_warden_hold_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: hunter_walk_right_0
+      name: vfx_warden_hold_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3ce497da35e44e060800000000000000
-      internalID: 6981791443630771907
+      spriteID: d2237e9407bf76ab0800000000000000
+      internalID: -5014763200358960595
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hunter_walk_right_0: 6981791443630771907
+      vfx_warden_hold_0: -5014763200358960595
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
