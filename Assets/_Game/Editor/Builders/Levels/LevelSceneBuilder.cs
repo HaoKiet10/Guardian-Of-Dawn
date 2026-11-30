@@ -1,0 +1,284 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using static GuardianOfDawn.Editor.UiKit;
+
+namespace GuardianOfDawn.Editor
+{
+    // Builds the playable scene of a level from its LevelDefinition and the map folder it names:
+    // the map layers, routes, foundations and wall read from the map's layout.json, the level logic
+    // (LevelRun, MapView, PlotSelector) and the HUD. Works for any map under Assets/Art/Maps.
+    //
+    // The scene goes to Assets/Scenes/<MapFolder>/<MapFolder>.unity and is rebuilt from scratch every run,
+    // so change the layout through the map's layout.json or this builder, not by hand in the scene.
+    // The LevelDefinition asset (days, structures, wall) is only read, so numbers tuned by hand are kept.
+    //
+    // Menus: Guardian Of Dawn > Levels > ..., or right-click a LevelDefinition / map folder in the Project window.
+    public static class LevelSceneBuilder
+    {
+        private const string LevelDataFolder = "Assets/_Game/Data/Levels";
+        private static readonly Color NightTint = new Color32(0x0a, 0x12, 0x38, 0xff);
+
+        // ---------- menus ----------
+
+        [MenuItem("Guardian Of Dawn/Levels/Build Selected Level Scene")]
+        [MenuItem("Assets/Guardian Of Dawn/Build Level Scene")]
+        private static void BuildSelected()
+        {
+            Build((LevelDefinition)Selection.activeObject);
+        }
+
+        [MenuItem("Guardian Of Dawn/Levels/Build Selected Level Scene", true)]
+        [MenuItem("Assets/Guardian Of Dawn/Build Level Scene", true)]
+        private static bool CanBuildSelected() => Selection.activeObject is LevelDefinition;
+
+        [MenuItem("Guardian Of Dawn/Levels/Build All Level Scenes")]
+        public static void BuildAll()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:LevelDefinition", new[] { LevelDataFolder }))
+            {
+                Build(AssetDatabase.LoadAssetAtPath<LevelDefinition>(AssetDatabase.GUIDToAssetPath(guid)));
+            }
+        }
+
+        [MenuItem("Guardian Of Dawn/Levels/New Level From Selected Map Folder")]
+        [MenuItem("Assets/Guardian Of Dawn/New Level From This Map")]
+        private static void NewFromSelectedFolder()
+        {
+            LevelDefinition level = LevelSeeds.CreateFromMapFolder(SelectedMapFolder());
+            if (level != null) Build(level);
+        }
+
+        [MenuItem("Guardian Of Dawn/Levels/New Level From Selected Map Folder", true)]
+        [MenuItem("Assets/Guardian Of Dawn/New Level From This Map", true)]
+        private static bool CanCreateFromSelectedFolder()
+        {
+            string folder = SelectedMapFolder();
+            return folder != null && Directory.GetFiles(folder, "*_layout.json").Length == 1;
+        }
+
+        private static string SelectedMapFolder()
+        {
+            string path = Selection.activeObject != null ? AssetDatabase.GetAssetPath(Selection.activeObject) : null;
+            return !string.IsNullOrEmpty(path) && AssetDatabase.IsValidFolder(path) ? path : null;
+        }
+
+        // ---------- build ----------
+
+        public static string ScenePathFor(string mapFolder)
+        {
+            string name = Path.GetFileName(mapFolder.TrimEnd('/'));
+            return "Assets/Scenes/" + name + "/" + name + ".unity";
+        }
+
+        public static void Build(LevelDefinition level)
+        {
+            if (!EnsureTextMeshPro("LevelSceneBuilder")) return;
+            if (string.IsNullOrEmpty(level.MapFolder) || !AssetDatabase.IsValidFolder(level.MapFolder))
+            {
+                Debug.LogError("LevelSceneBuilder: set Map Folder on " + level.name + " to a folder under Assets/Art/Maps", level);
+                return;
+            }
+
+            MapLayout layout = MapLayout.Load(level.MapFolder);
+            string scenePath = ScenePathFor(level.MapFolder);
+            if (OtherSceneIsDirty(scenePath) && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                return;
+            }
+
+            string levelPath = AssetDatabase.GetAssetPath(level);
+            PrepareUi();
+            LevelArtBuilder.BuildAll();
+            LevelSeeds.RefreshBuildOptions(level);
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            // Opening a new scene unloads assets nothing refers to yet, so fetch the ones made above again.
+            level = AssetDatabase.LoadAssetAtPath<LevelDefinition>(levelPath);
+            Wax waxPrefab = LevelArtBuilder.LoadWaxPrefab();
+            PrepareUi();
+
+            Camera camera = BuildCamera(layout.Size);
+            BuildEventSystem();
+            BuildLight();
+            SpriteRenderer[] wallLayers = BuildMap(layout, out SpriteRenderer nightTint);
+            Wall wall = BuildWall(level, layout.WallCenter);
+            WaxPath[] routes = BuildRoutes(layout, wall);
+            BuildPlot[] plots = BuildPlots(layout);
+
+            var levelGo = new GameObject("Level");
+            var run = levelGo.AddComponent<LevelRun>();
+            Set(run, so =>
+            {
+                so.FindProperty("definition").objectReferenceValue = level;
+                so.FindProperty("waxPrefab").objectReferenceValue = waxPrefab;
+                so.FindProperty("wall").objectReferenceValue = wall;
+                SetArray(so.FindProperty("routes"), routes);
+                SetArray(so.FindProperty("plots"), plots);
+            });
+            var view = levelGo.AddComponent<MapView>();
+            Set(view, so =>
+            {
+                so.FindProperty("run").objectReferenceValue = run;
+                so.FindProperty("mapCamera").objectReferenceValue = camera;
+                so.FindProperty("mapSize").vector2Value = layout.Size;
+                so.FindProperty("nightTint").objectReferenceValue = nightTint;
+                SetArray(so.FindProperty("wallLayers"), wallLayers);
+            });
+            PlotSelector selector = BuildSelector(levelGo, run, camera);
+            LevelHudBuilder.Build(run, selector, level);
+
+            SaveAndReopen(scene, scenePath);
+            AddSceneToBuild(scenePath, false);
+            Debug.Log("LevelSceneBuilder: built " + scenePath);
+        }
+
+        // ---------- world ----------
+
+        private static Camera BuildCamera(Vector2 mapSize)
+        {
+            var go = new GameObject("Main Camera") { tag = "MainCamera" };
+            go.transform.position = new Vector3(mapSize.x * 0.5f, mapSize.y * 0.5f, -10f);
+            var camera = go.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = mapSize.y * 0.5f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Night;
+            go.AddComponent<AudioListener>();
+            return camera;
+        }
+
+        private static void BuildLight()
+        {
+            var go = new GameObject("Global Light 2D");
+            var light = go.AddComponent<Light2D>();
+            light.lightType = Light2D.LightType.Global;
+            light.intensity = 1f;
+        }
+
+        // The map layers all share the image frame: pivot bottom left, placed at the origin.
+        private static SpriteRenderer[] BuildMap(MapLayout layout, out SpriteRenderer nightTint)
+        {
+            var map = new GameObject("Map");
+            Layer("Background", map.transform, layout.BackgroundPath, SortOrder.Background);
+            Layer("Plots", map.transform, layout.PlotsPath, SortOrder.Plots);
+
+            var walls = new List<SpriteRenderer>();
+            for (int level = 0; File.Exists(layout.WallPath(level)); level++)
+            {
+                SpriteRenderer wall = Layer("Wall Lv" + level, map.transform, layout.WallPath(level), SortOrder.Wall);
+                wall.enabled = level == 0;
+                walls.Add(wall);
+            }
+
+            nightTint = Quad("Night Tint", map.transform, NightTint, SortOrder.NightTint);
+            nightTint.transform.position = new Vector3(layout.Size.x * 0.5f, layout.Size.y * 0.5f, 0f);
+            nightTint.transform.localScale = new Vector3(layout.Size.x + 8f, layout.Size.y + 8f, 1f);
+            return walls.ToArray();
+        }
+
+        private static SpriteRenderer Layer(string name, Transform parent, string spritePath, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            renderer.sortingOrder = order;
+            return renderer;
+        }
+
+        private static Wall BuildWall(LevelDefinition level, Vector2 position)
+        {
+            var go = new GameObject("Wall");
+            go.transform.position = position;
+            var wall = go.AddComponent<Wall>();
+            Set(wall, so => so.FindProperty("maxHp").floatValue = level.WallLevels[0].maxHp);
+            return wall;
+        }
+
+        private static WaxPath[] BuildRoutes(MapLayout layout, Wall wall)
+        {
+            var root = new GameObject("Routes");
+            var paths = new List<WaxPath>();
+            foreach (MapLayout.Route route in layout.Routes)
+            {
+                var go = new GameObject(route.Name);
+                go.transform.SetParent(root.transform, false);
+                var points = new List<Transform>();
+                foreach (Vector2 point in route.Points)
+                {
+                    var waypoint = new GameObject("Point " + points.Count);
+                    waypoint.transform.SetParent(go.transform, false);
+                    waypoint.transform.position = point;
+                    points.Add(waypoint.transform);
+                }
+                var path = go.AddComponent<WaxPath>();
+                Set(path, so =>
+                {
+                    SetArray(so.FindProperty("waypoints"), points.ToArray());
+                    so.FindProperty("wall").objectReferenceValue = wall;
+                });
+                paths.Add(path);
+            }
+            return paths.ToArray();
+        }
+
+        private static BuildPlot[] BuildPlots(MapLayout layout)
+        {
+            var root = new GameObject("Plots");
+
+            var plots = new List<BuildPlot>();
+            for (int i = 0; i < layout.Plots.Count; i++)
+            {
+                var go = new GameObject("Plot " + (i + 1));
+                go.transform.SetParent(root.transform, false);
+                go.transform.position = layout.Plots[i].Slab;
+
+                SpriteRenderer marker = Outline("Marker", go.transform, new Vector2(0.92f, 0.62f), Amber, SortOrder.GroundMarker + 1);
+                SpriteRenderer markerFill = Quad("MarkerFill", go.transform, new Color(Amber.r, Amber.g, Amber.b, 0.25f), SortOrder.GroundMarker);
+                markerFill.transform.localScale = new Vector3(0.88f, 0.58f, 1f);
+                var plot = go.AddComponent<BuildPlot>();
+                Vector2 pivot = layout.Plots[i].TowerPivot;
+                Set(plot, so =>
+                {
+                    so.FindProperty("towerPivot").vector2Value = pivot;
+                    so.FindProperty("marker").objectReferenceValue = marker;
+                    so.FindProperty("markerFill").objectReferenceValue = markerFill;
+                });
+                plots.Add(plot);
+            }
+            return plots.ToArray();
+        }
+
+        private static PlotSelector BuildSelector(GameObject levelGo, LevelRun run, Camera camera)
+        {
+            var root = new GameObject("Selection");
+            SpriteRenderer ring = Outline("Ring", root.transform, new Vector2(1.08f, 0.76f), Color.white, SortOrder.GroundMarker + 2);
+
+            var rangeGo = new GameObject("Range");
+            rangeGo.transform.SetParent(root.transform, false);
+            var range = rangeGo.AddComponent<LineRenderer>();
+            range.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            range.useWorldSpace = true;
+            range.startWidth = 0.045f;
+            range.endWidth = 0.045f;
+            range.startColor = new Color(Amber.r, Amber.g, Amber.b, 0.9f);
+            range.endColor = range.startColor;
+            range.sortingOrder = SortOrder.GroundMarker + 3;
+
+            var selector = levelGo.AddComponent<PlotSelector>();
+            Set(selector, so =>
+            {
+                so.FindProperty("run").objectReferenceValue = run;
+                so.FindProperty("mapCamera").objectReferenceValue = camera;
+                so.FindProperty("ring").objectReferenceValue = ring;
+                so.FindProperty("rangeLine").objectReferenceValue = range;
+            });
+            return selector;
+        }
+    }
+}
