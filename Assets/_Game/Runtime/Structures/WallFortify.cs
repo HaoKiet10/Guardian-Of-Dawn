@@ -14,6 +14,8 @@ namespace GuardianOfDawn
         private Structure structure;
 
         public override bool NeedsTarget => false;
+        public float HealPerSecond => this.healPerSecond;
+        public float DamageReduction => this.damageReduction;
 
         private void Awake()
         {
