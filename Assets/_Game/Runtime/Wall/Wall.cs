@@ -53,6 +53,14 @@ namespace GuardianOfDawn
             this.hp = Mathf.Min(this.maxHp, this.hp + amount);
         }
 
+        // Wall upgrade: raises the maximum and gives the wall the extra health right away.
+        public void Reinforce(float newMaxHp)
+        {
+            if (IsDestroyed || newMaxHp <= this.maxHp) return;
+            this.hp += newMaxHp - this.maxHp;
+            this.maxHp = newMaxHp;
+        }
+
         // Each source (one fortifier) sets its own share; setting again replaces it.
         public void SetDamageReduction(Object source, float reduction)
         {
