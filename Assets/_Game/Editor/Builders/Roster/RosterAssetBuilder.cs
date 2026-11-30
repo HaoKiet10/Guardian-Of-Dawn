@@ -15,12 +15,13 @@ namespace GuardianOfDawn.Editor
     // or in batch mode: -executeMethod GuardianOfDawn.Editor.RosterAssetBuilder.CreateMissing
     public static class RosterAssetBuilder
     {
-        private const string StructureFolder = "Assets/_Game/Data/Structure";
+        private const string StructureFolder = "Assets/_Game/Data/Structures";
         private const string WaxFolder = "Assets/_Game/Data/Wax";
         private const string TraitFolder = "Assets/_Game/Data/WaxTraits";
-        private const string SquadFolder = "Assets/_Game/Data/Squad";
-        private const string PrefabFolder = "Assets/_Game/Prefabs";
-        private const string SpriteSourcePrefab = "Assets/_Game/Prefabs/Machine Gun.prefab";
+        private const string SquadFolder = "Assets/_Game/Data/Squads";
+        private const string PrefabFolder = "Assets/_Game/Prefabs/Structures";
+        private const string SquadPrefabFolder = "Assets/_Game/Prefabs/Squads";
+        private const string SpriteSourcePrefab = "Assets/_Game/Prefabs/Structures/Machine Gun.prefab";
 
         [MenuItem("Guardian Of Dawn/Create Missing Roster Assets")]
         public static void CreateMissing()
@@ -30,6 +31,7 @@ namespace GuardianOfDawn.Editor
             EnsureFolder(TraitFolder);
             EnsureFolder(SquadFolder);
             EnsureFolder(PrefabFolder);
+            EnsureFolder(SquadPrefabFolder);
 
             CreateStructures();
             CreateWax();
@@ -296,7 +298,7 @@ namespace GuardianOfDawn.Editor
                 Debug.Log($"RosterAssetBuilder: created {assetPath}");
             }
 
-            string prefabPath = $"{PrefabFolder}/{fileName} Squad.prefab";
+            string prefabPath = $"{SquadPrefabFolder}/{fileName} Squad.prefab";
             if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return;
 
             var root = new GameObject($"{fileName} Squad");
