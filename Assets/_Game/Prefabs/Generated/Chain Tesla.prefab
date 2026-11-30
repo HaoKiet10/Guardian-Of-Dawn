@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5366879891268886649
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1349661518188702392, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -695189181, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
+    - target: {fileID: 1349661518188702392, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1349661518188702392, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1349661518188702392, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5478630809704773097, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_Name
+      value: Chain Tesla
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5478630809704773097, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6339514040488544180}
+  m_SourcePrefab: {fileID: 100100000, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+--- !u!1 &464712312087008656 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5478630809704773097, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+  m_PrefabInstance: {fileID: 5366879891268886649}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6339514040488544180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464712312087008656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e21b9a567074946659659deac47ae724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.TowerVisual
+  baseRenderer: {fileID: 6395121557628390081}
+  headRenderer: {fileID: 0}
+  tiers:
+  - baseIdle:
+    - {fileID: -695189181, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
+    - {fileID: 77523729, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
+    headIdle: []
+    headColumns: 1
+  - baseIdle:
+    - {fileID: 2039995276, guid: 78dcfe99d5b989542bf81e4aeaca64e2, type: 3}
+    - {fileID: 307730543, guid: 78dcfe99d5b989542bf81e4aeaca64e2, type: 3}
+    headIdle: []
+    headColumns: 1
+  - baseIdle:
+    - {fileID: 162507371, guid: 1c60b9e3536d26c4da34dabbcda9e363, type: 3}
+    - {fileID: 1079868388, guid: 1c60b9e3536d26c4da34dabbcda9e363, type: 3}
+    headIdle: []
+    headColumns: 1
+  framesPerSecond: 3
+  groundSquash: 0.72
+  drawTracer: 1
+  tracerColor: {r: 0.77, g: 0.55, b: 1, a: 1}
+  muzzleOffset: {x: 0, y: 0.463}
+--- !u!212 &6395121557628390081 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1349661518188702392, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+  m_PrefabInstance: {fileID: 5366879891268886649}
+  m_PrefabAsset: {fileID: 0}

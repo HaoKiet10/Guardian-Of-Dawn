@@ -1,0 +1,84 @@
+using System;
+using UnityEngine;
+
+namespace GuardianOfDawn
+{
+    // Everything that makes one map a level: its days of wax, the structures it allows,
+    // the starting resources and the wall's upgrade steps. All numbers are starting values for balancing.
+    [CreateAssetMenu(menuName = "Guardian Of Dawn/Level Definition")]
+    public class LevelDefinition : ScriptableObject
+    {
+        [Serializable]
+        public class WaveEntry
+        {
+            public WaxDefinition wax;
+            [Min(1)] public int count = 5;
+            // Wax in one group spawn close together.
+            [Min(1)] public int groupSize = 1;
+            // Index into the level's routes. -1 spreads the groups over every route in turn.
+            public int route;
+            [Min(0f)] public float startDelay;
+            [Min(0.1f)] public float interval = 1.5f;
+        }
+
+        [Serializable]
+        public class Day
+        {
+            // Shown on the dawn banner, e.g. the boss name. Leave empty for a normal day.
+            public string title = "";
+            // Shown the night before, so the player knows which sides to defend.
+            public string forecast = "";
+            // Multiplies the health of every wax spawned on this day.
+            [Min(0.01f)] public float healthScale = 1f;
+            public WaveEntry[] entries = new WaveEntry[0];
+        }
+
+        [Serializable]
+        public class BuildOption
+        {
+            public string label = "Structure";
+            public Structure prefab;
+            // What it does and when to build it, shown when the pointer is on its build button.
+            [TextArea(2, 5)] public string description = "";
+        }
+
+        [Serializable]
+        public class WallLevel
+        {
+            public string label = "Wall";
+            [Min(1f)] public float maxHp = 100f;
+            // Cost to reach this level from the one before. Unused on level 0.
+            [Min(0)] public int cost;
+        }
+
+        [SerializeField] private string displayName = "Level";
+        // The map folder under Assets/Art/Maps that holds the layout and the art layers of this level.
+        // Only the editor scene builder reads it.
+        [SerializeField] private string mapFolder = "";
+        [SerializeField] private GroundType ground = GroundType.Dust;
+        [SerializeField, Min(0)] private int startResources = 200;
+        // Paid at the end of every cleared day: base plus perDay for each day survived so far.
+        [SerializeField, Min(0)] private int dayClearBonus = 20;
+        [SerializeField, Min(0)] private int dayClearBonusPerDay = 5;
+        // Multiplies what every wax drops on this map, to set how fast the player's defence can grow.
+        [SerializeField, Min(0f)] private float dropScale = 1f;
+        [SerializeField, Min(0f)] private float repairCostPerHp = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float sellRefund = 0.5f;
+        [SerializeField] private Day[] days = new Day[0];
+        [SerializeField] private BuildOption[] buildOptions = new BuildOption[0];
+        [SerializeField] private WallLevel[] wallLevels = new WallLevel[0];
+
+        public string DisplayName => this.displayName;
+        public string MapFolder => this.mapFolder;
+        public GroundType Ground => this.ground;
+        public int StartResources => this.startResources;
+        public float DropScale => this.dropScale;
+        public float RepairCostPerHp => this.repairCostPerHp;
+        public float SellRefund => this.sellRefund;
+        public Day[] Days => this.days;
+        public BuildOption[] BuildOptions => this.buildOptions;
+        public WallLevel[] WallLevels => this.wallLevels;
+
+        public int ClearBonus(int day) => this.dayClearBonus + this.dayClearBonusPerDay * day;
+    }
+}
