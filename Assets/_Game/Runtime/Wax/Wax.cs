@@ -19,12 +19,13 @@ namespace GuardianOfDawn
         private Vector2 lurePoint;
         private float lureTimeLeft;
         private bool startPartway;
+        private float healthScale = 1f;
 
         public WaxDefinition Definition => definition;
         public WaxPath Path => path;
         public WaxState State => state;
         public float Hp => hp;
-        public float MaxHp => definition.MaxHp;
+        public float MaxHp => definition.MaxHp * this.healthScale;
         public float DistanceTraveled => distanceTraveled;
         public int NextWayPoint => nextWayPoint;
         // Direction of the last step; zero while standing still. FrontShell uses it to tell front from back.
@@ -62,6 +63,13 @@ namespace GuardianOfDawn
             this.path = path;
         }
 
+        // A level makes its wax tougher day by day without changing the shared wax data.
+        // Call right after Init, before the wax's first frame.
+        public void ScaleHealth(float scale)
+        {
+            this.healthScale = Mathf.Max(0.01f, scale);
+        }
+
         // Starts the wax partway along its path instead of at the first point,
         // e.g. the Sáp vụn released where a Sáp bào tử died.
         public void InitPartway(WaxDefinition definition, WaxPath path, Vector2 position, int nextWayPoint, float distanceTraveled)
@@ -88,7 +96,7 @@ namespace GuardianOfDawn
                 return;
             }
 
-            this.hp = this.definition.MaxHp;
+            this.hp = this.MaxHp;
             if (!this.startPartway)
             {
                 this.nextWayPoint = 1;
@@ -221,7 +229,7 @@ namespace GuardianOfDawn
         {
             if (this.state == WaxState.Dead || this.IsHealingBlocked) return false;
 
-            this.hp = Mathf.Min(this.definition.MaxHp, this.hp + amount);
+            this.hp = Mathf.Min(this.MaxHp, this.hp + amount);
             return true;
         }
 
