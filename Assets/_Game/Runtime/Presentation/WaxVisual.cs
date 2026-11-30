@@ -1,0 +1,247 @@
+using UnityEngine;
+
+namespace GuardianOfDawn
+{
+    // Draws a wax with its sprite sheets and effects instead of the tinted placeholder (GDD 7.8, 8.3):
+    // walking with splashes underfoot, striking the wall, flinching and shedding wax when shot, the status
+    // it suffers from, a health bar once it is hurt, and melting into a puddle when it dies.
+    // Runs after Wax so it can undo the placeholder look that Wax.Start applies.
+    [DefaultExecutionOrder(100)]
+    public class WaxVisual : MonoBehaviour
+    {
+        // Under fire a wax is hit many times a second; these keep the effects readable.
+        private const float HitEffectGap = 0.14f;
+        // A flinch plays at most this often (bosses less often), and only for a solid blow or by chance,
+        // like the map prototype: a wax under steady fire would otherwise twitch without stop.
+        private const float FlinchGap = 1.1f;
+        private const float BossFlinchGap = 2.6f;
+        private const float BigHit = 8f;
+        private const float SmallHitFlinchChance = 0.6f;
+        // How fast the remembered sideways speed follows the real one, and how much of it turns the wax round.
+        private const float HeadingSharpness = 6f;
+        private const float TurnThreshold = 0.3f;
+        // The sheets draw a wax facing down and to the left. Like the map prototype, only that row is used,
+        // mirrored when the wax heads right; the other rows turned it round every few steps on the zigzag paths.
+        private const int Row = 0;
+
+        [SerializeField] private WaxArtLibrary library;
+        [SerializeField] private SpriteRenderer art;
+        [SerializeField] private SpriteRenderer placeholder;
+        [SerializeField] private SpriteRenderer statusOver;
+        [SerializeField] private SpriteRenderer statusGround;
+        [SerializeField] private Transform healthBar;
+        [SerializeField] private Transform healthFill;
+
+        private Wax wax;
+        private WaxArtLibrary.Entry entry;
+        private bool facingRight;
+        private float walkClock;
+        private float attackClock;
+        private float flinchLeft;
+        private float sinceHitEffect = 1f;
+        private float sinceFlinch = 1f;
+        private float lastHp;
+        private int lastWalkFrame = -1;
+        private int lastAttackFrame = -1;
+        private float bodyHeight;
+        private float sideways;
+        private GroundType ground;
+
+        private void Awake()
+        {
+            this.wax = GetComponent<Wax>();
+        }
+
+        // The level sets this right after spawning the wax, so its footsteps match the map.
+        public void SetGround(GroundType value)
+        {
+            this.ground = value;
+        }
+
+        private void Start()
+        {
+            this.entry = this.library != null ? this.library.Find(this.wax.Definition) : null;
+            bool hasArt = this.entry != null && this.entry.walk.Length > 0;
+            this.art.enabled = hasArt;
+            this.placeholder.enabled = !hasArt;
+            this.statusOver.enabled = false;
+            this.statusGround.enabled = false;
+            this.healthBar.gameObject.SetActive(false);
+            if (!hasArt)
+            {
+                this.entry = null;
+                return;
+            }
+
+            // The sheets are drawn at their real size, so the placeholder's scale does not apply.
+            this.transform.localScale = Vector3.one;
+            Show(this.entry.walk, this.entry.walkColumns, 0);
+            this.bodyHeight = this.art.sprite.bounds.max.y * 0.8f;
+            this.healthBar.localPosition = new Vector3(0f, this.bodyHeight, 0f);
+            float scale = this.entry.effectScale;
+            this.statusOver.transform.localScale = new Vector3(scale, scale, 1f);
+            this.statusGround.transform.localScale = new Vector3(scale, scale, 1f);
+            this.lastHp = this.wax.Hp;
+            this.sideways = this.wax.MoveDirection.x;
+            this.facingRight = this.sideways > 0f;
+            this.wax.Died += OnDied;
+        }
+
+        private void LateUpdate()
+        {
+            if (this.entry == null) return;
+
+            float delta = Time.deltaTime;
+            this.sinceHitEffect += delta;
+            this.sinceFlinch += delta;
+            int order = SortOrder.ForY(this.transform.position.y);
+            this.art.sortingOrder = order;
+
+            float lost = this.lastHp - this.wax.Hp;
+            if (lost > 0.001f) OnHit(order, lost);
+            this.lastHp = this.wax.Hp;
+
+            // A netted or frozen wax can neither walk nor strike, so its animation stops with it.
+            float pace = Mathf.Min(1f, this.wax.SpeedMultiplier);
+            if (this.wax.State == WaxState.AttackingTheWall)
+            {
+                Attack(delta * pace, order);
+            }
+            else
+            {
+                Walk(delta * this.wax.SpeedMultiplier, order);
+            }
+
+            if (this.flinchLeft > 0f && this.entry.hit.Length > 0)
+            {
+                this.flinchLeft -= delta;
+                float played = this.entry.hitColumns / this.entry.hitFps - this.flinchLeft;
+                Show(this.entry.hit, this.entry.hitColumns, Mathf.Clamp(Mathf.FloorToInt(played * this.entry.hitFps), 0, this.entry.hitColumns - 1));
+            }
+
+            ShowStatus(order);
+
+            float health = Mathf.Clamp01(this.wax.Hp / this.wax.MaxHp);
+            bool hurt = health < 1f;
+            if (this.healthBar.gameObject.activeSelf != hurt) this.healthBar.gameObject.SetActive(hurt);
+            if (hurt) this.healthFill.localScale = new Vector3(health, 1f, 1f);
+        }
+
+        private void Walk(float delta, int order)
+        {
+            Vector2 direction = this.wax.MoveDirection;
+            if (direction.sqrMagnitude > 0.01f)
+            {
+                // Turn round only once the wax has clearly been going the other way for a moment,
+                // so a short up-and-down stretch of path does not flip it.
+                this.sideways = Mathf.Lerp(this.sideways, direction.x, 1f - Mathf.Exp(-HeadingSharpness * Time.deltaTime));
+                if (Mathf.Abs(this.sideways) > TurnThreshold) this.facingRight = this.sideways > 0f;
+                this.walkClock += delta;
+            }
+
+            int frame = Mathf.FloorToInt(this.walkClock * this.entry.walkFps) % this.entry.walkColumns;
+            Show(this.entry.walk, this.entry.walkColumns, frame);
+
+            // A foot lands at the start and the middle of the walk cycle.
+            if (frame != this.lastWalkFrame && (frame == 0 || frame == this.entry.walkColumns / 2))
+            {
+                WaxArtLibrary.Effect step = this.library.Step(this.ground);
+                OneShotSprite.Play(step.frames, step.fps, this.transform.position, false, order - 1, this.entry.effectScale * 0.8f);
+            }
+            this.lastWalkFrame = frame;
+        }
+
+        private void Attack(float delta, int order)
+        {
+            if (this.entry.attack.Length == 0)
+            {
+                Show(this.entry.walk, this.entry.walkColumns, 0);
+                return;
+            }
+
+            this.attackClock += delta;
+            // One swing, then a short pause with the arm back, so the blows read one by one.
+            int cycle = this.entry.attackColumns + 3;
+            int frame = Mathf.FloorToInt(this.attackClock * this.entry.attackFps) % cycle;
+            Show(this.entry.attack, this.entry.attackColumns, Mathf.Min(frame, this.entry.attackColumns - 1));
+
+            if (frame != this.lastAttackFrame && frame == this.entry.attackImpactFrame)
+            {
+                Vector2 facing = this.facingRight ? Vector2.right : Vector2.left;
+                float scale = this.entry.effectScale;
+                Vector3 body = this.transform.position + new Vector3(0f, this.bodyHeight * 0.45f, 0f);
+                WaxArtLibrary.Effect swing = this.entry.clawAttack ? this.library.attackSlash : this.library.attackSwipe;
+                // The swing sheets are drawn striking east, so they are mirrored for a wax facing left.
+                OneShotSprite.Play(swing.frames, swing.fps, body + (Vector3)(facing * 0.35f * scale), !this.facingRight, order + 2, scale);
+                WaxArtLibrary.Effect impact = this.library.attackImpact;
+                OneShotSprite.Play(impact.frames, impact.fps, body + (Vector3)(facing * 0.75f * scale), false, order + 3, scale);
+            }
+            this.lastAttackFrame = frame;
+        }
+
+        private void OnHit(int order, float damage)
+        {
+            if (this.sinceHitEffect >= HitEffectGap)
+            {
+                this.sinceHitEffect = 0f;
+                float scale = this.entry.effectScale;
+                Vector3 point = this.transform.position + new Vector3(Random.Range(-0.12f, 0.12f) * scale, this.bodyHeight * Random.Range(0.35f, 0.6f), 0f);
+                WaxArtLibrary.Effect splash = this.library.hitSplash;
+                OneShotSprite.Play(splash.frames, splash.fps, point, false, order + 2, scale * 0.8f);
+                WaxArtLibrary.Effect flash = this.library.hitFlash;
+                OneShotSprite.Play(flash.frames, flash.fps, point, false, order + 3, scale);
+            }
+            float gap = this.entry.effectScale >= 1.5f ? BossFlinchGap : FlinchGap;
+            bool solid = damage >= BigHit || Random.value < SmallHitFlinchChance;
+            if (this.sinceFlinch >= gap && solid && this.wax.State == WaxState.Walking)
+            {
+                this.sinceFlinch = 0f;
+                this.flinchLeft = this.entry.hitColumns / this.entry.hitFps;
+            }
+        }
+
+        // One loop over the body (the worst status wins) and one on the ground for being slowed.
+        private void ShowStatus(int order)
+        {
+            WaxArtLibrary.Effect over = null;
+            if (this.wax.HasEffect<Burning>()) over = this.library.burning;
+            else if (this.wax.HasEffect<Frozen>()) over = this.library.frozen;
+            else if (this.wax.HasEffect<Netted>()) over = this.library.netted;
+            else if (this.wax.HasEffect<Solvent>()) over = this.library.solvent;
+            Loop(this.statusOver, over, order + 1);
+            Loop(this.statusGround, this.wax.HasEffect<Slowed>() ? this.library.slowed : null, order - 1);
+        }
+
+        private static void Loop(SpriteRenderer target, WaxArtLibrary.Effect effect, int order)
+        {
+            bool show = effect != null && effect.frames.Length > 0;
+            target.enabled = show;
+            if (!show) return;
+            target.sprite = effect.frames[Mathf.FloorToInt(Time.time * effect.fps) % effect.frames.Length];
+            target.sortingOrder = order;
+        }
+
+        private void Show(Sprite[] sheet, int columns, int frame)
+        {
+            this.art.sprite = sheet[Row * columns + frame % columns];
+            this.art.flipX = this.facingRight;
+        }
+
+        private void OnDied(Wax dead)
+        {
+            int order = this.art.sortingOrder;
+            float scale = this.entry.effectScale;
+            Vector3 position = this.transform.position;
+
+            WaxArtLibrary.Effect melt = this.library.deathMelt;
+            OneShotSprite.Play(melt.frames, melt.fps, position, false, order - 1, scale);
+            WaxArtLibrary.Effect drop = this.library.dropResource;
+            OneShotSprite.Play(drop.frames, drop.fps, position + new Vector3(0f, this.bodyHeight * 0.5f, 0f), false, order + 4);
+
+            if (this.entry.die.Length == 0) return;
+            var frames = new Sprite[this.entry.dieColumns];
+            System.Array.Copy(this.entry.die, Row * this.entry.dieColumns, frames, 0, frames.Length);
+            OneShotSprite.Play(frames, this.entry.dieFps, position, this.facingRight, order);
+        }
+    }
+}
