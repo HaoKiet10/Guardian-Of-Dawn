@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3685518172390945547
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1811965511802796995, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_Name
+      value: Mortar
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417623406357596992, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3334498531651438390, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1345881779, guid: 754b041d27f6fb3459a90739a3ae8875, type: 3}
+    - target: {fileID: 3334498531651438390, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3334498531651438390, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3334498531651438390, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1811965511802796995, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3286200478167685666}
+  m_SourcePrefab: {fileID: 100100000, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+--- !u!212 &2117558236365108285 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3334498531651438390, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+  m_PrefabInstance: {fileID: 3685518172390945547}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3026685341229140168 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1811965511802796995, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+  m_PrefabInstance: {fileID: 3685518172390945547}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3286200478167685666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3026685341229140168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e21b9a567074946659659deac47ae724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.TowerVisual
+  baseRenderer: {fileID: 2117558236365108285}
+  headRenderer: {fileID: 0}
+  tiers:
+  - baseIdle:
+    - {fileID: -1345881779, guid: 754b041d27f6fb3459a90739a3ae8875, type: 3}
+    - {fileID: 1584716643, guid: 754b041d27f6fb3459a90739a3ae8875, type: 3}
+    headIdle: []
+    headColumns: 1
+  - baseIdle:
+    - {fileID: 451109742, guid: fceeff2848c327f478ed16249a593cbf, type: 3}
+    - {fileID: 1052307671, guid: fceeff2848c327f478ed16249a593cbf, type: 3}
+    headIdle: []
+    headColumns: 1
+  - baseIdle:
+    - {fileID: -365653663, guid: 7dd9a700b8a3d9147bdbc3c0e76a510c, type: 3}
+    - {fileID: -1484737575, guid: 7dd9a700b8a3d9147bdbc3c0e76a510c, type: 3}
+    headIdle: []
+    headColumns: 1
+  framesPerSecond: 3
+  groundSquash: 0.72
+  drawTracer: 1
+  tracerColor: {r: 0.9, g: 0.6, b: 0.3, a: 1}
+  muzzleOffset: {x: 0.073, y: 0.362}
