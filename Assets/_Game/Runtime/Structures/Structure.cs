@@ -18,6 +18,8 @@ namespace GuardianOfDawn
         public bool IsActive => this.state == StructureState.Active && enabled;
         public event System.Action<Structure> Shattered;
         public event System.Action<Structure> Upgraded;
+        // Raised every time the structure fires. Target is null for auras that need none.
+        public event System.Action<Structure, Wax> Acted;
 
         // Current tier (0 = just built). Actions read their stats from here, not from the definition,
         // so every number follows the tier.
@@ -73,10 +75,12 @@ namespace GuardianOfDawn
                 Wax target = TargetSelector.ClosestToWall(this.transform.position, this.Range);
                 if (target == null) return;
                 this.action.Act(this, target);
+                Acted?.Invoke(this, target);
             }
             else
             {
                 this.action.Act(this, null);
+                Acted?.Invoke(this, null);
             }
             this.cooldown = this.TBA;
         }
