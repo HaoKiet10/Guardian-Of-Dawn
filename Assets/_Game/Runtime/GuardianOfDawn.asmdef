@@ -1,7 +1,11 @@
 {
     "name": "GuardianOfDawn",
     "rootNamespace": "GuardianOfDawn",
-    "references": [],
+    "references": [
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
