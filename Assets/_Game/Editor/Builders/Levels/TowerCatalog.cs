@@ -42,6 +42,15 @@ namespace GuardianOfDawn.Editor
                 description = "Tia điện nảy qua tối đa 4 con đứng gần nhau, yếu dần sau mỗi lần nảy. Mạnh với bầy đông đi sát nhau. Yếu khi quái đi lẻ từng con." },
             new Tower { code = "net", prefab = "Net Launcher", label = "Tháp phóng lưới", artFolder = "NetLauncher", artPrefix = "tower_net_launcher", hasHead = true, headOffset = new Vector2(0f, 0.146f), tracer = true, tracerColor = new Color(0.73f, 0.87f, 0.23f), muzzle = new Vector2(0f, 0.28f),
                 description = "Không gây sát thương. Bắn lưới trói một con đứng yên 2 giây; trùm chỉ bị chậm lại. Đặt trước các tháp gây sát thương để giữ Sáp hổ lại trong vùng hỏa lực." },
+            // Unlocked from map 3 on (GDD 4.9 research). The cryo tower and heat decoy do not turn, so they have no head.
+            new Tower { code = "cryo", prefab = "CryoAura", label = "Tháp làm lạnh", artFolder = "CryoTower", artPrefix = "tower_cryo_tower",
+                description = "Không gây sát thương. Thổi khí lạnh làm chậm một nửa mọi Dị Thể Sáp trong vùng. Đặt ở khúc cua hoặc trước vùng hỏa lực để quái đứng lâu hơn dưới làn đạn. Mạnh với Sáp hổ." },
+            new Tower { code = "solvent", prefab = "Solvent Sprayer", label = "Tháp phun dung môi", artFolder = "SolventSprayer", artPrefix = "tower_solvent_sprayer", hasHead = true, headOffset = new Vector2(0f, 0.146f), tracer = true, tracerColor = new Color(0.65f, 1f, 0.3f), muzzle = new Vector2(0f, 0.27f),
+                description = "Phun vũng dung môi lên lối đi: quái đi qua mất máu dần, không hồi máu được và bị làm tan giáp. Khắc chế Dị Thể Sáp hồi phục và Sáp bào tử. Yếu với Sáp hổ vì chúng đi qua vũng quá nhanh." },
+            new Tower { code = "decoy", prefab = "Heat Decoy", label = "Mồi nhiệt", artFolder = "HeatDecoy", artPrefix = "tower_heat_decoy",
+                description = "Không gây sát thương. Tỏa hơi ấm giả kéo quái trong vùng rời đường đi về phía mồi vài giây, rồi phải nguội lại. Đặt cạnh các tháp mạnh để kéo quái vào vùng hỏa lực và giữ chúng xa tường." },
+            new Tower { code = "pierce", prefab = "Piercing Cannon", label = "Pháo xuyên giáp", artFolder = "PiercingCannon", artPrefix = "tower_piercing_cannon", hasHead = true, headOffset = new Vector2(0f, 0.152f), tracer = true, tracerColor = new Color(0.39f, 0.95f, 1f), muzzle = new Vector2(0f, 0.3f),
+                description = "Bắn rất xa và chậm, viên đạn xuyên thẳng hàng trúng mọi con trên đường bay, gây thêm sát thương theo % máu tối đa. Khắc chế quái máu trâu, Sáp vỏ cua và trùm. Yếu với bầy quái nhỏ." },
         };
 
         // Wax data asset -> art folder and file prefix under Assets/Art/Wax.

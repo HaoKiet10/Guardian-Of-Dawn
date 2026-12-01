@@ -133,9 +133,14 @@ namespace GuardianOfDawn.Editor
             for (int i = 0; i < level.BuildOptions.Length; i++)
             {
                 LevelDefinition.BuildOption option = level.BuildOptions[i];
-                string text = option.label.ToUpperInvariant() + "\n<size=26>" + option.prefab.Definition.BuildCost + "</size>";
+                string text = option.label.ToUpperInvariant() + "\n<size=135%>" + option.prefab.Definition.BuildCost + "</size>";
                 UnityEngine.UI.Button button = HudButton("Build " + option.prefab.name, buildPanel, text, 19f, out TMP_Text buildLabel, out CanvasGroup group);
                 buildLabel.lineSpacing = -12f;
+                // Maps from 3 on offer up to ten structures, so long names shrink to fit their button.
+                buildLabel.enableAutoSizing = true;
+                buildLabel.fontSizeMin = 12f;
+                buildLabel.fontSizeMax = 19f;
+                buildLabel.characterSpacing = 1f;
                 RectTransform labelRect = buildLabel.rectTransform;
                 labelRect.anchorMin = Vector2.zero;
                 labelRect.anchorMax = new Vector2(1f, 0f);

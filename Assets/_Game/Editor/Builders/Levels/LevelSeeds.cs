@@ -30,6 +30,12 @@ namespace GuardianOfDawn.Editor
             { 1, "Sap Vun" }, { 2, "Shell Wax" }, { 3, "Spore Wax" }, { 4, "Mirror Wax" }, { 5, "Rally Wax" },
         };
 
+        // Boss names per map (GDD 5.3), shown on the last day's dawn banner.
+        private static readonly Dictionary<int, string> BossNames = new Dictionary<int, string>
+        {
+            { 1, "Sáp Nguyên Thủy" }, { 2, "Hổ Sáp Đầu Đàn" }, { 3, "Cây Sáp Mẹ" }, { 4, "Lăng Kính Sống" }, { 5, "Khối Sáp Vạn Người" },
+        };
+
         // Footsteps per map folder (Assets/Art/VFX/README.md); anything else walks on dust.
         private static readonly Dictionary<string, GroundType> Grounds = new Dictionary<string, GroundType>
         {
@@ -144,7 +150,7 @@ namespace GuardianOfDawn.Editor
                 if (boss != null && d == dayCount)
                 {
                     waves.Add((boss, 1, 1, 0, 16f, 1f));
-                    title = "TRÙM · " + boss.DisplayName;
+                    title = "TRÙM · " + (BossNames.TryGetValue(layout.Id, out string bossName) ? bossName : boss.DisplayName);
                 }
 
                 SerializedProperty day = days.GetArrayElementAtIndex(d - 1);

@@ -21,7 +21,9 @@ namespace GuardianOfDawn.Editor
     public static class LevelSceneBuilder
     {
         private const string LevelDataFolder = "Assets/_Game/Data/Levels";
-        private static readonly Color NightTint = new Color32(0x0a, 0x12, 0x38, 0xff);
+        // Half strength, the night look MapView starts the level with. At full strength the tint would hide
+        // the whole map in the Scene view, where MapView does not run.
+        private static readonly Color NightTint = new Color32(0x0a, 0x12, 0x38, 0x80);
 
         // ---------- menus ----------
 
