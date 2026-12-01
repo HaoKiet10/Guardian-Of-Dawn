@@ -12,6 +12,9 @@ namespace GuardianOfDawn
 
         private readonly Dictionary<Object, float> damageReductions = new Dictionary<Object, float>();
 
+        // Structures such as the fortifier only repair the wall while this is on. A level turns it off
+        // at night (GDD 3.2: structures fight during the day) so repairs at night are paid for.
+        public bool StructureRepairAllowed { get; set; } = true;
         public float Hp => hp;
         public float MaxHp => maxHp;
         public bool IsDestroyed => this.Hp <= 0f ? true : false;

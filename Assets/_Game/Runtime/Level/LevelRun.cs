@@ -76,6 +76,7 @@ namespace GuardianOfDawn
         private void Start()
         {
             this.wall.Reinforce(this.definition.WallLevels[0].maxHp);
+            this.wall.StructureRepairAllowed = false;
             this.wall.Destroyed += OnWallDestroyed;
         }
 
@@ -167,11 +168,9 @@ namespace GuardianOfDawn
         {
             this.Phase = phase;
             // Structures fight during the day only (GDD 3.2). At night a fortifier would otherwise
-            // heal the wall for free and make repairs pointless.
-            foreach (BuildPlot plot in this.plots)
-            {
-                if (plot.Occupant != null) plot.Occupant.enabled = phase == LevelPhase.Day;
-            }
+            // heal the wall for free and make repairs pointless. The structures themselves stay enabled,
+            // so they can still be upgraded and sold at night.
+            this.wall.StructureRepairAllowed = phase == LevelPhase.Day;
             if (this.IsOver)
             {
                 this.speed = 1f;
@@ -192,7 +191,6 @@ namespace GuardianOfDawn
             this.Resources -= cost;
             Structure structure = Instantiate(option.prefab, plot.TowerPivot, Quaternion.identity);
             plot.Place(structure, option.label, cost);
-            structure.enabled = this.Phase == LevelPhase.Day;
             return true;
         }
 
