@@ -773,7 +773,8 @@
   "cryo",
   "solvent",
   "decoy",
-  "pierce"
+  "pierce",
+  "sunrod"
  ],
  "enemyTiers": [
   1,

@@ -12,7 +12,7 @@ Bản mẫu chạy được: `Docs/Final Project/Guardian of Dawn - Map Prototyp
 - 3 hướng tấn công. Quái xuất hiện ở mép bản đồ, đi theo `routes` trong layout.json tới tường. Độ dài từng lối (ô lưới): 30, 25, 25
 - Bậc quái: 1 – Sáp tiêu chuẩn, 2 – Sáp hổ, 3 – Sáp hồi phục, 4 – Sáp thấu kính. Bậc mới: Bậc 4 – Sáp thấu kính, biến thể: Sáp gương
 - Trùm ngày cuối: Lăng Kính Sống. Bão mặt trời: 15% mỗi ngày
-- Tháp dùng được: Súng máy, Súng phun lửa, Súng cối, Tháp gia cố, Tháp điện chuỗi, Tháp phóng lưới, Tháp làm lạnh, Tháp phun dung môi, Mồi nhiệt, Pháo xuyên giáp
+- Tháp dùng được: Súng máy, Súng phun lửa, Súng cối, Tháp gia cố, Tháp điện chuỗi, Tháp phóng lưới, Tháp làm lạnh, Tháp phun dung môi, Mồi nhiệt, Pháo xuyên giáp, Cột thu sáng
 - Nền móng dựng sẵn: 11 nền (`towerPlots`), mỗi nền 1 ô xây sát đường. Chỉ xây tháp trên nền móng (đề xuất, khác đặt tự do ở GDD 4.5). `order` là độ ưu tiên: bản mẫu đặt 3/5/7/9 tháp lên các nền đầu tiên theo cấp tường
 
 Ý đồ bố cục:
