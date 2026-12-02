@@ -74,12 +74,37 @@ namespace GuardianOfDawn.UI
         [SerializeField] private CanvasGroup fade;
         [SerializeField, Min(0f)] private float fadeSeconds = 0.3f;
 
+        [Header("Build bar pages (optional): one page of structures between ‹ and › arrows")]
+        [SerializeField] private UnityEngine.UI.Button buildPrevButton;
+        [SerializeField] private CanvasGroup buildPrevGroup;
+        [SerializeField] private UnityEngine.UI.Button buildNextButton;
+        [SerializeField] private CanvasGroup buildNextGroup;
+        [SerializeField, Min(1)] private int buildPerPage = 6;
+
+        [Header("Map extras (optional): samples, research, boss health")]
+        [SerializeField] private TMP_Text samplesLabel;
+        [SerializeField] private UnityEngine.UI.Button researchButton;
+        [SerializeField] private TMP_Text researchLabel;
+        [SerializeField] private CanvasGroup researchGroup;
+        [SerializeField] private GameObject researchPanel;
+        [SerializeField] private UnityEngine.UI.Button researchCloseButton;
+        [SerializeField] private UnityEngine.UI.Button[] researchNodeButtons = new UnityEngine.UI.Button[0];
+        [SerializeField] private TMP_Text[] researchNodeLabels = new TMP_Text[0];
+        [SerializeField] private CanvasGroup[] researchNodeGroups = new CanvasGroup[0];
+        [SerializeField] private TMP_Text[] researchNodeBodies = new TMP_Text[0];
+        [SerializeField] private GameObject bossBar;
+        [SerializeField] private RectTransform bossFill;
+        [SerializeField] private TMP_Text bossLabel;
+
         [Header("Colors")]
         [SerializeField] private Color wallHealthy = new Color32(0xf2, 0xa3, 0x3a, 0xff);
         [SerializeField] private Color wallDanger = new Color32(0xff, 0x4a, 0x2e, 0xff);
 
         private bool leaving;
         private bool warnedUndefended;
+        private int buildPage;
+        private TMP_Text[] buildLabels = new TMP_Text[0];
+        private string[] buildTexts = new string[0];
         private int hintIndex = -1;
         private Coroutine bannerRoutine;
         private int shownResources = -1;
@@ -89,12 +114,28 @@ namespace GuardianOfDawn.UI
 
         private void Awake()
         {
+            this.buildLabels = new TMP_Text[this.buildButtons.Length];
+            this.buildTexts = new string[this.buildButtons.Length];
             for (int i = 0; i < this.buildButtons.Length; i++)
             {
                 int index = i;
                 this.buildButtons[i].onClick.AddListener(() => Build(index));
+                this.buildLabels[i] = this.buildButtons[i].GetComponentInChildren<TMP_Text>(true);
+                this.buildTexts[i] = this.buildLabels[i] != null ? this.buildLabels[i].text : "";
             }
-            this.upgradeButton.onClick.AddListener(() => this.run.Upgrade(this.selector.Selected));
+            if (this.buildPrevButton != null) this.buildPrevButton.onClick.AddListener(() => TurnBuildPage(-1));
+            if (this.buildNextButton != null) this.buildNextButton.onClick.AddListener(() => TurnBuildPage(1));
+            // On rubble the same button rebuilds it (GDD 4.4).
+            this.upgradeButton.onClick.AddListener(UpgradeOrRebuild);
+            if (this.researchButton != null) this.researchButton.onClick.AddListener(() => SetActive(this.researchPanel, !this.researchPanel.activeSelf));
+            if (this.researchCloseButton != null) this.researchCloseButton.onClick.AddListener(() => SetActive(this.researchPanel, false));
+            for (int i = 0; i < this.researchNodeButtons.Length; i++)
+            {
+                int index = i;
+                this.researchNodeButtons[i].onClick.AddListener(() => Research(index));
+            }
+            if (this.researchPanel != null) this.researchPanel.SetActive(false);
+            if (this.bossBar != null) this.bossBar.SetActive(false);
             this.sellButton.onClick.AddListener(Sell);
             this.repairButton.onClick.AddListener(() => this.run.RepairWall());
             this.wallUpgradeButton.onClick.AddListener(() => this.run.UpgradeWall());
@@ -115,11 +156,13 @@ namespace GuardianOfDawn.UI
         private void OnEnable()
         {
             this.run.PhaseChanged += OnPhaseChanged;
+            if (this.run.Storm != null) this.run.Storm.Marked += OnStormMarked;
         }
 
         private void OnDisable()
         {
             this.run.PhaseChanged -= OnPhaseChanged;
+            if (this.run.Storm != null) this.run.Storm.Marked -= OnStormMarked;
         }
 
         private IEnumerator Start()
@@ -151,6 +194,7 @@ namespace GuardianOfDawn.UI
 
             RefreshTopBar();
             RefreshBottom();
+            RefreshExtras();
         }
 
         // ---------- top bar ----------
@@ -203,7 +247,13 @@ namespace GuardianOfDawn.UI
 
             SetActive(this.dawnButton.gameObject, night);
             SetActive(this.forecastLabel.gameObject, night);
-            if (night) this.forecastLabel.text = this.run.Definition.Days[this.run.Day - 1].forecast;
+            if (night)
+            {
+                string forecast = this.run.Definition.Days[this.run.Day - 1].forecast;
+                // GDD 5.3: the night before the boss warns that it is coming.
+                if (this.run.Day == this.run.DayCount) forecast += "\n<color=#ff8a6a>TRÙM xuất hiện vào ngày mai</color>";
+                this.forecastLabel.text = forecast;
+            }
             SetActive(this.wallPanel, night);
             SetActive(this.speedButton.gameObject, day);
             SetActive(this.buildPanel, night && onEmpty);
@@ -220,10 +270,18 @@ namespace GuardianOfDawn.UI
             if (night && onEmpty)
             {
                 LevelDefinition.BuildOption[] options = this.run.Definition.BuildOptions;
+                RefreshBuildPage();
                 for (int i = 0; i < this.buildButtons.Length; i++)
                 {
                     bool affordable = i < options.Length && this.run.CanAfford(options[i].prefab.Definition.BuildCost);
-                    SetUsable(this.buildButtons[i], this.buildGroups[i], affordable);
+                    // Too expensive: still clearly visible so the player can tell what it is, price in red.
+                    this.buildButtons[i].interactable = affordable;
+                    this.buildGroups[i].alpha = affordable ? 1f : 0.7f;
+                    if (this.buildLabels[i] != null)
+                    {
+                        string text = affordable ? this.buildTexts[i] : this.buildTexts[i].Replace("<size=135%>", "<size=135%><color=#ff6a4a>");
+                        if (this.buildLabels[i].text != text) this.buildLabels[i].text = text;
+                    }
                 }
             }
 
@@ -233,10 +291,25 @@ namespace GuardianOfDawn.UI
                 this.towerNameLabel.text = plot.Label.ToUpperInvariant() + "  ·  CẤP " + structure.Tier + " / " + structure.Definition.MaxTier;
                 this.towerStatsLabel.text = Describe(structure);
 
-                bool canUpgrade = structure.CanUpgrade;
-                this.upgradeLabel.text = canUpgrade ? "NÂNG CẤP  ·  " + structure.NextUpgradeCost : "CẤP TỐI ĐA";
-                SetUsable(this.upgradeButton, this.upgradeGroup, night && canUpgrade && this.run.CanAfford(structure.NextUpgradeCost));
-                this.sellLabel.text = "DỠ BỎ  ·  +" + this.run.SellValue(plot);
+                if (structure.State == StructureState.Rubble)
+                {
+                    int rebuild = this.run.RebuildCost(plot);
+                    this.towerStatsLabel.text = "<color=#ff8a6a>Đổ nát vì ánh sáng</color> · xây lại về cấp 0";
+                    this.upgradeLabel.text = "XÂY LẠI  ·  " + rebuild;
+                    SetUsable(this.upgradeButton, this.upgradeGroup, night && this.run.CanAfford(rebuild));
+                    this.sellLabel.text = "DỌN ĐỔ NÁT";
+                }
+                else
+                {
+                    if (structure.State == StructureState.Overheated)
+                    {
+                        this.towerStatsLabel.text = "<color=#ffb060>Quá nhiệt · nghỉ tới đêm, giữ nguyên cấp</color>";
+                    }
+                    bool canUpgrade = structure.CanUpgrade;
+                    this.upgradeLabel.text = canUpgrade ? "NÂNG CẤP  ·  " + structure.NextUpgradeCost : "CẤP TỐI ĐA";
+                    SetUsable(this.upgradeButton, this.upgradeGroup, night && canUpgrade && this.run.CanAfford(structure.NextUpgradeCost));
+                    this.sellLabel.text = "DỠ BỎ  ·  +" + this.run.SellValue(plot);
+                }
                 SetUsable(this.sellButton, this.sellGroup, night);
             }
 
@@ -311,6 +384,111 @@ namespace GuardianOfDawn.UI
             if (this.run.Sell(this.selector.Selected)) this.selector.Select(null);
         }
 
+        // Shows one page of build buttons; the arrows move between pages and hide when everything fits.
+        private void RefreshBuildPage()
+        {
+            int count = this.buildButtons.Length;
+            int perPage = Mathf.Max(1, this.buildPerPage);
+            int pages = Mathf.Max(1, Mathf.CeilToInt(count / (float)perPage));
+            this.buildPage = Mathf.Clamp(this.buildPage, 0, pages - 1);
+            for (int i = 0; i < count; i++)
+            {
+                SetActive(this.buildButtons[i].gameObject, i / perPage == this.buildPage);
+            }
+            if (this.buildPrevButton == null || this.buildNextButton == null) return;
+
+            bool paged = pages > 1;
+            SetActive(this.buildPrevButton.gameObject, paged);
+            SetActive(this.buildNextButton.gameObject, paged);
+            if (!paged) return;
+            SetUsable(this.buildPrevButton, this.buildPrevGroup, this.buildPage > 0);
+            SetUsable(this.buildNextButton, this.buildNextGroup, this.buildPage < pages - 1);
+        }
+
+        private void TurnBuildPage(int step)
+        {
+            this.buildPage += step;
+            this.hintIndex = -1;
+            RefreshBuildPage();
+        }
+
+        private void UpgradeOrRebuild()
+        {
+            BuildPlot plot = this.selector.Selected;
+            if (plot == null || plot.Occupant == null) return;
+            if (plot.Occupant.State == StructureState.Rubble) this.run.Rebuild(plot);
+            else this.run.Upgrade(plot);
+        }
+
+        // ---------- map extras: samples, research, boss ----------
+
+        private void RefreshExtras()
+        {
+            ResearchNode[] nodes = this.run.Definition.ResearchNodes ?? new ResearchNode[0];
+            bool hasResearch = nodes.Length > 0 && this.researchButton != null;
+            bool night = this.run.Phase == LevelPhase.Night;
+
+            if (this.samplesLabel != null)
+            {
+                SetActive(this.samplesLabel.gameObject, hasResearch);
+                if (hasResearch)
+                {
+                    int tier = nodes[0].SampleTier;
+                    this.samplesLabel.text = "MẪU VẬT M" + tier + "  " + this.run.Samples(tier);
+                }
+            }
+            if (this.researchButton != null)
+            {
+                SetActive(this.researchButton.gameObject, hasResearch && night);
+                if (!night && this.researchPanel.activeSelf) this.researchPanel.SetActive(false);
+                this.researchLabel.text = this.run.CanResearchTonight ? "NGHIÊN CỨU" : "ĐÃ NGHIÊN CỨU ĐÊM NAY";
+                SetUsable(this.researchButton, this.researchGroup, true);
+            }
+            if (this.researchPanel != null && this.researchPanel.activeSelf)
+            {
+                for (int i = 0; i < this.researchNodeButtons.Length && i < nodes.Length; i++)
+                {
+                    ResearchNode node = nodes[i];
+                    bool done = this.run.Research.Has(node.Id);
+                    this.researchNodeLabels[i].text = done
+                        ? node.DisplayName.ToUpperInvariant() + "  ·  XONG"
+                        : node.DisplayName.ToUpperInvariant() + "  ·  " + node.SampleCost + " M" + node.SampleTier;
+                    SetUsable(this.researchNodeButtons[i], this.researchNodeGroups[i], !done && this.run.CanResearch(node));
+                }
+            }
+
+            if (this.bossBar != null)
+            {
+                Wax boss = null;
+                foreach (Wax wax in WaxRegistry.Waxes)
+                {
+                    if (wax != null && wax.State != WaxState.Dead && wax.Definition != null && wax.Definition.IsBoss) boss = wax;
+                }
+                SetActive(this.bossBar, boss != null);
+                if (boss != null)
+                {
+                    this.bossFill.anchorMax = new Vector2(Mathf.Clamp01(boss.Hp / boss.MaxHp), 1f);
+                    // GDD 5.3, "Mở lõi": tell the player when the core takes double damage.
+                    this.bossLabel.text = boss.Definition.DisplayName.ToUpperInvariant()
+                        + (boss.IsChannelingLight ? "  <color=#ffe070>· LÕI ĐANG MỞ: DỒN SÁT THƯƠNG</color>" : "");
+                }
+            }
+        }
+
+        private void Research(int index)
+        {
+            ResearchNode[] nodes = this.run.Definition.ResearchNodes;
+            if (nodes == null || index >= nodes.Length) return;
+            if (this.run.TryResearch(nodes[index])) ShowBanner("NGHIÊN CỨU XONG", nodes[index].DisplayName);
+        }
+
+        private void OnStormMarked(System.Collections.Generic.IReadOnlyList<Structure> targets)
+        {
+            if (targets.Count == 0) return;
+            ShowBanner("BÃO MẶT TRỜI", "Tia sáng đánh xuống công trình có vòng đỏ sau "
+                + Mathf.RoundToInt(this.run.Definition.StormWarningSeconds) + " giây · Cột thu sáng hút được tia");
+        }
+
         private static void SetUsable(UnityEngine.UI.Button button, CanvasGroup group, bool usable)
         {
             button.interactable = usable;
@@ -331,16 +509,21 @@ namespace GuardianOfDawn.UI
             {
                 case LevelPhase.Day:
                     string title = this.run.Definition.Days[this.run.Day - 1].title;
-                    ShowBanner("BÌNH MINH", string.IsNullOrEmpty(title)
+                    string subtitle = string.IsNullOrEmpty(title)
                         ? "Ngày " + this.run.Day + " / " + this.run.DayCount + " · Dị Thể Sáp đang tới"
-                        : title);
+                        : title;
+                    // GDD 4.4: the dawn siren warns of today's storm (which structures is not known yet).
+                    if (this.run.StormToday) subtitle += " · Cảnh báo: bão mặt trời hôm nay";
+                    ShowBanner("BÌNH MINH", subtitle);
                     break;
                 case LevelPhase.Night:
                     this.run.SetSpeed(1f);
                     ShowBanner("ĐÊM XUỐNG", "Đã giữ được ngày " + (this.run.Day - 1) + " · Thưởng " + this.run.Definition.ClearBonus(this.run.Day - 1) + " tài nguyên");
                     break;
                 case LevelPhase.Won:
-                    ShowEnd("BÌNH MINH ĐÃ QUA", this.run.Definition.DisplayName + " đứng vững sau " + this.run.DayCount + " ngày.\nĐã hạ " + this.run.Kills + " Dị Thể Sáp.");
+                    string reward = this.run.Definition.Reward;
+                    ShowEnd("BÌNH MINH ĐÃ QUA", this.run.Definition.DisplayName + " đứng vững sau " + this.run.DayCount + " ngày.\nĐã hạ " + this.run.Kills + " Dị Thể Sáp."
+                        + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward));
                     break;
                 case LevelPhase.Lost:
                     ShowEnd("DAWNHOLD ĐÃ THẤT THỦ", "Tường thành sụp đổ ở ngày " + this.run.Day + " / " + this.run.DayCount + ".\nĐã hạ " + this.run.Kills + " Dị Thể Sáp.");

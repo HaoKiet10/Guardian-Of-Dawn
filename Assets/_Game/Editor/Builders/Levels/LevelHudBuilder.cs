@@ -121,7 +121,28 @@ namespace GuardianOfDawn.Editor
 
             RectTransform buildPanel = Child("BuildPanel", root);
             Place(buildPanel, bottomCenter, bottomCenter, new Vector2(0f, 44f), new Vector2(1154f, 150f));
-            var row = buildPanel.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+            // A dark plate behind the row, so the buttons read against any part of the map.
+            RectTransform buildPlate = Child("Plate", buildPanel);
+            Stretch(buildPlate);
+            buildPlate.offsetMin = new Vector2(-14f, -14f);
+            buildPlate.offsetMax = new Vector2(14f, 14f);
+            Color plateFill = Night;
+            plateFill.a = 0.85f;
+            NewImage(buildPlate, frameFill, plateFill, true);
+
+            // One page of structures at a time between ‹ and › arrows (LevelHud pages them), so each button is
+            // wide enough for a large picture of the tower and its full name.
+            const float arrowWidth = 56f;
+            UnityEngine.UI.Button buildPrev = HudButton("PrevButton", buildPanel, "‹", 44f, out _, out CanvasGroup buildPrevGroup);
+            Place((RectTransform)buildPrev.transform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(arrowWidth, 150f));
+            UnityEngine.UI.Button buildNext = HudButton("NextButton", buildPanel, "›", 44f, out _, out CanvasGroup buildNextGroup);
+            Place((RectTransform)buildNext.transform, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(arrowWidth, 150f));
+
+            RectTransform buildRow = Child("Row", buildPanel);
+            Stretch(buildRow);
+            buildRow.offsetMin = new Vector2(arrowWidth + 10f, 0f);
+            buildRow.offsetMax = new Vector2(-arrowWidth - 10f, 0f);
+            var row = buildRow.gameObject.AddComponent<UnityEngine.UI.HorizontalLayoutGroup>();
             row.spacing = 10f;
             row.childControlWidth = true;
             row.childControlHeight = true;
@@ -134,12 +155,12 @@ namespace GuardianOfDawn.Editor
             {
                 LevelDefinition.BuildOption option = level.BuildOptions[i];
                 string text = option.label.ToUpperInvariant() + "\n<size=135%>" + option.prefab.Definition.BuildCost + "</size>";
-                UnityEngine.UI.Button button = HudButton("Build " + option.prefab.name, buildPanel, text, 19f, out TMP_Text buildLabel, out CanvasGroup group);
+                UnityEngine.UI.Button button = HudButton("Build " + option.prefab.name, buildRow, text, 19f, out TMP_Text buildLabel, out CanvasGroup group);
                 buildLabel.lineSpacing = -12f;
-                // Maps from 3 on offer up to ten structures, so long names shrink to fit their button.
+                // Long names shrink to fit their button.
                 buildLabel.enableAutoSizing = true;
-                buildLabel.fontSizeMin = 12f;
-                buildLabel.fontSizeMax = 19f;
+                buildLabel.fontSizeMin = 14f;
+                buildLabel.fontSizeMax = 20f;
                 buildLabel.characterSpacing = 1f;
                 RectTransform labelRect = buildLabel.rectTransform;
                 labelRect.anchorMin = Vector2.zero;
@@ -239,9 +260,76 @@ namespace GuardianOfDawn.Editor
             fadeGroup.blocksRaycasts = false;
             fadeGroup.interactable = false;
 
+            // ----- map extras: samples, research, boss health (only shown when the level uses them) -----
+            TMP_Text samples = NewText("Samples", root, "", bodyFont, 20f, quiet);
+            samples.characterSpacing = 3f;
+            Place(samples.rectTransform, topLeft, topLeft, new Vector2(60f, -108f), new Vector2(420f, 26f));
+
+            UnityEngine.UI.Button research = HudButton("ResearchButton", root, "NGHIÊN CỨU", 22f, out TMP_Text researchLabel, out CanvasGroup researchGroup);
+            Place((RectTransform)research.transform, bottomLeft, bottomLeft, new Vector2(60f, 184f), new Vector2(280f, 56f));
+
+            ResearchNode[] nodes = level.ResearchNodes ?? new ResearchNode[0];
+            RectTransform researchPanel = Overlay("ResearchPanel", root, new Vector2(1000f, 200f + 130f * nodes.Length), out RectTransform researchBox);
+            TMP_Text researchTitle = NewText("Title", researchBox, "NGHIÊN CỨU", titleFont, 60f, Amber);
+            researchTitle.alignment = TextAlignmentOptions.Center;
+            Place(researchTitle.rectTransform, topCenter, new Vector2(0.5f, 1f), new Vector2(0f, -28f), new Vector2(900f, 70f));
+            TMP_Text researchNote = NewText("Note", researchBox, "Một nút mỗi đêm · trả bằng mẫu vật thu được khi hạ Dị Thể Sáp", bodyFont, 22f, quiet);
+            researchNote.alignment = TextAlignmentOptions.Center;
+            Place(researchNote.rectTransform, topCenter, new Vector2(0.5f, 1f), new Vector2(0f, -96f), new Vector2(900f, 28f));
+            var nodeButtons = new List<UnityEngine.UI.Button>();
+            var nodeLabels = new List<TMP_Text>();
+            var nodeGroups = new List<CanvasGroup>();
+            var nodeBodies = new List<TMP_Text>();
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                float y = -140f - 130f * i;
+                UnityEngine.UI.Button nodeButton = HudButton("Node " + nodes[i].Id, researchBox, nodes[i].DisplayName, 22f, out TMP_Text nodeLabel, out CanvasGroup nodeGroup);
+                Place((RectTransform)nodeButton.transform, topLeft, topLeft, new Vector2(40f, y), new Vector2(380f, 64f));
+                TMP_Text body = NewText("Effect", researchBox, nodes[i].Effect, bodyFont, 22f, TextLight);
+                body.textWrappingMode = TextWrappingModes.Normal;
+                body.alignment = TextAlignmentOptions.TopLeft;
+                Place(body.rectTransform, topLeft, topLeft, new Vector2(440f, y), new Vector2(520f, 110f));
+                nodeButtons.Add(nodeButton);
+                nodeLabels.Add(nodeLabel);
+                nodeGroups.Add(nodeGroup);
+                nodeBodies.Add(body);
+            }
+            UnityEngine.UI.Button researchClose = HudButton("CloseButton", researchBox, "ĐÓNG", 24f, out _, out _);
+            Place((RectTransform)researchClose.transform, bottomCenter, bottomCenter, new Vector2(0f, 28f), new Vector2(280f, 60f));
+
+            RectTransform bossBar = Child("BossBar", root);
+            Place(bossBar, topCenter, new Vector2(0.5f, 1f), new Vector2(0f, -160f), new Vector2(640f, 56f));
+            TMP_Text bossLabel = NewText("Name", bossBar, "", labelFont, 22f, TextLight);
+            bossLabel.alignment = TextAlignmentOptions.Center;
+            bossLabel.characterSpacing = 4f;
+            Place(bossLabel.rectTransform, topCenter, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(640f, 28f));
+            RectTransform bossBack = Child("Back", bossBar);
+            Place(bossBack, topCenter, new Vector2(0.5f, 1f), new Vector2(0f, -32f), new Vector2(640f, 16f));
+            NewImage(bossBack, null, barBack, false);
+            RectTransform bossFill = Child("Fill", bossBack);
+            Stretch(bossFill);
+            NewImage(bossFill, null, new Color32(0xd9, 0x5a, 0xe6, 0xff), false);
+
             var hud = canvasGo.AddComponent<LevelHud>();
             Set(hud, so =>
             {
+                so.FindProperty("buildPrevButton").objectReferenceValue = buildPrev;
+                so.FindProperty("buildPrevGroup").objectReferenceValue = buildPrevGroup;
+                so.FindProperty("buildNextButton").objectReferenceValue = buildNext;
+                so.FindProperty("buildNextGroup").objectReferenceValue = buildNextGroup;
+                so.FindProperty("samplesLabel").objectReferenceValue = samples;
+                so.FindProperty("researchButton").objectReferenceValue = research;
+                so.FindProperty("researchLabel").objectReferenceValue = researchLabel;
+                so.FindProperty("researchGroup").objectReferenceValue = researchGroup;
+                so.FindProperty("researchPanel").objectReferenceValue = researchPanel.gameObject;
+                so.FindProperty("researchCloseButton").objectReferenceValue = researchClose;
+                SetArray(so.FindProperty("researchNodeButtons"), nodeButtons.ToArray());
+                SetArray(so.FindProperty("researchNodeLabels"), nodeLabels.ToArray());
+                SetArray(so.FindProperty("researchNodeGroups"), nodeGroups.ToArray());
+                SetArray(so.FindProperty("researchNodeBodies"), nodeBodies.ToArray());
+                so.FindProperty("bossBar").objectReferenceValue = bossBar.gameObject;
+                so.FindProperty("bossFill").objectReferenceValue = bossFill;
+                so.FindProperty("bossLabel").objectReferenceValue = bossLabel;
                 so.FindProperty("run").objectReferenceValue = run;
                 so.FindProperty("selector").objectReferenceValue = selector;
                 so.FindProperty("resourcesLabel").objectReferenceValue = resources;
@@ -308,6 +396,8 @@ namespace GuardianOfDawn.Editor
             towerPanel.gameObject.SetActive(false);
             pausePanel.gameObject.SetActive(false);
             endPanel.gameObject.SetActive(false);
+            researchPanel.gameObject.SetActive(false);
+            bossBar.gameObject.SetActive(false);
         }
 
         // A menu-style button with a centred label that the HUD can dim when it can't be used.
@@ -333,12 +423,25 @@ namespace GuardianOfDawn.Editor
 
         // The tower's tier 0 art on its build button: the base, and the turning head on top facing the camera.
         // Both sheets use 128 px cells, so the head sits at the base pivot (37.5% up) plus the README offset.
+        // The art fills only about 62% x 70% of its cell, so the cell is drawn larger than the button and a mask
+        // trims the empty margin: the tower itself fills the icon area and reads at a glance.
         private static void TowerIcon(Transform button, TowerCatalog.Tower tower)
         {
-            const float size = 104f;
+            const float size = 134f;
+            // Middle of the drawn tower, as a share of the cell height from the bottom (measured on the t0 art).
+            const float artCentre = 0.45f;
             string sheet = TowerCatalog.TowerArt + "/" + tower.artFolder + "/" + tower.artPrefix + "_t0_";
-            RectTransform icon = Child("Icon", button);
-            Place(icon, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 4f), new Vector2(size, size));
+
+            RectTransform frame = Child("IconFrame", button);
+            frame.anchorMin = new Vector2(0f, 1f);
+            frame.anchorMax = new Vector2(1f, 1f);
+            frame.pivot = new Vector2(0.5f, 1f);
+            frame.anchoredPosition = new Vector2(0f, -4f);
+            frame.sizeDelta = new Vector2(-8f, 94f);
+            frame.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+
+            RectTransform icon = Child("Icon", frame);
+            Place(icon, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, (0.5f - artCentre) * size), new Vector2(size, size));
             NewImage(icon, LevelArtBuilder.Sheet(sheet + "base_idle.png", out _)[0], Color.white, false).preserveAspect = true;
             if (!tower.hasHead) return;
 
