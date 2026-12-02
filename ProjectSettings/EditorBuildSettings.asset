@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WhitePlains/WhitePlains.unity
     guid: 369e77a94cea89944bfa7292a109d49b
+  - enabled: 1
+    path: Assets/Scenes/Observatory/Observatory.unity
+    guid: f23ca1464863da340b3de1c7fd009f49
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
