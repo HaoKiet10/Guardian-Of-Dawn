@@ -18,6 +18,8 @@ MonoBehaviour:
   wallDamagePerSecond: 0.3
   resourceDrop: 1
   isLarge: 0
+  isBoss: 0
+  sampleTier: 1
   scale: 0.5
   tint: {r: 1, g: 0.5, b: 0.75, a: 1}
   traits: []
