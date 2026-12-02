@@ -24,6 +24,9 @@ namespace GuardianOfDawn
 
         public virtual void OnUpdate(float deltaTime) { }
 
+        // Runs after a hit changed HP (bosses use it for skills at HP thresholds).
+        public virtual void OnHpChanged(float oldHp, float newHp) { }
+
         // Runs once when the wax dies, before it is removed from the scene.
         public virtual void OnDeath() { }
     }

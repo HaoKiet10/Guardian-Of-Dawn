@@ -11,6 +11,10 @@ namespace GuardianOfDawn {
         [SerializeField, Min(0f)] private float wallDamagePerSecond = 1f;
         [SerializeField, Min(1)] private int resourceDrop = 5;
         [SerializeField] private bool isLarge = false;
+        // Dị Thể Sáp nguồn: gets its own health bar on the HUD (GDD 5.3).
+        [SerializeField] private bool isBoss = false;
+        // Research sample (M1-M5) dropped on death; 0 = none. GDD 4.8: each wax type drops its own sample.
+        [SerializeField, Range(0, 5)] private int sampleTier = 0;
 
         [Header("Placeholder look")]
         [SerializeField, Min(0.1f)] private float scale = 1f;
@@ -25,6 +29,8 @@ namespace GuardianOfDawn {
         public float WallDamagePerSecond => wallDamagePerSecond;
         public int ResourceDrop => resourceDrop;
         public bool IsLarge => isLarge;
+        public bool IsBoss => isBoss;
+        public int SampleTier => sampleTier;
         public float Scale => scale;
         public Color Tint => tint;
         public IReadOnlyList<WaxTrait> Traits => traits;

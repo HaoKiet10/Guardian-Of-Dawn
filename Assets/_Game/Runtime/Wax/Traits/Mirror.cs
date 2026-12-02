@@ -23,6 +23,8 @@ namespace GuardianOfDawn
             public override Hit ModifyHit(Hit hit)
             {
                 if (hit.damageType != DamageType.Bullet) return hit;
+                // The Living Prism's core is open while it focuses light: bullets go through (GDD 5.3, "Mở lõi").
+                if (this.wax.IsChannelingLight) return hit;
 
                 // Placeholder: a short white flash back along the shot, Scene view only.
                 Vector2 position = this.wax.transform.position;

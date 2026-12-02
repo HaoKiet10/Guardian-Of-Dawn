@@ -20,6 +20,10 @@ namespace GuardianOfDawn
         private float lureTimeLeft;
         private bool startPartway;
         private float healthScale = 1f;
+        private readonly HashSet<object> channelSources = new HashSet<object>();
+
+        // True while a trait focuses light (lens convergence, the Living Prism's beams). The prism's core opens then.
+        public bool IsChannelingLight => this.channelSources.Count > 0;
 
         public WaxDefinition Definition => definition;
         public WaxPath Path => path;
@@ -216,12 +220,23 @@ namespace GuardianOfDawn
             }
             if (hit.amount <= 0f) return;
 
-            this.hp -= hit.amount;
-            if (this.hp <= 0f)
+            float oldHp = this.hp;
+            this.hp = Mathf.Max(0f, this.hp - hit.amount);
+            for (int i = 0; i < this.traits.Count; i++)
             {
-                this.hp = 0f;
+                this.traits[i].OnHpChanged(oldHp, this.hp);
+            }
+            if (this.hp <= 0f && this.state != WaxState.Dead)
+            {
                 this.Die();
             }
+        }
+
+        // Marks this wax as focusing light for one source (a trait), or clears that source.
+        public void SetChannelingLight(object source, bool channeling)
+        {
+            if (channeling) this.channelSources.Add(source);
+            else this.channelSources.Remove(source);
         }
 
         // Returns false if the wax couldn't be healed (dead, or burning / covered in solvent).
@@ -286,6 +301,7 @@ namespace GuardianOfDawn
             {
                 this.traits[i].OnDeath();
             }
+            this.channelSources.Clear();
             Died?.Invoke(this);
             Destroy(gameObject);
         }
