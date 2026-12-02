@@ -4,13 +4,16 @@ namespace GuardianOfDawn
 {
     // Bậc 4 – Dị Thể Sáp thấu kính (GDD 4.4, proposal): its watery body focuses sunlight. When it reaches a standing
     // structure it stops and channels; after enough seconds next to the same structure, that structure is
-    // destroyed as if hit by a storm. A sun rod in range takes the strike instead. Freezing it (cryo tower)
-    // interrupts the channel and resets it.
+    // hit as if by a storm (LightStrike: a sun rod in range takes it, reflective plating overheats it).
+    // Freezing it (cryo tower) interrupts the channel and resets it. The target is marked while it charges.
+    // The Living Prism uses the same trait with a longer reach and a cooldown between beams.
     [CreateAssetMenu(menuName = "Guardian Of Dawn/Wax Traits/Convergence")]
     public class Convergence : WaxTrait
     {
         [SerializeField, Min(0.1f)] private float channelTime = 5f;
         [SerializeField, Min(0.1f)] private float reach = 1.2f;
+        // Seconds after a strike before it can channel again (0 = at once). GDD 5.3: the prism focuses every ~20 s.
+        [SerializeField, Min(0f)] private float cooldown = 0f;
 
         public override WaxTraitInstance CreateInstance(Wax wax) => new Instance(this, wax);
 
@@ -18,7 +21,9 @@ namespace GuardianOfDawn
         {
             private readonly Convergence trait;
             private Structure channelTarget;
+            private TargetMarker marker;
             private float progress;
+            private float cooldownLeft;
 
             public Instance(Convergence trait, Wax wax) : base(wax)
             {
@@ -27,6 +32,11 @@ namespace GuardianOfDawn
 
             public override void OnUpdate(float deltaTime)
             {
+                if (this.cooldownLeft > 0f)
+                {
+                    this.cooldownLeft -= deltaTime;
+                    return;
+                }
                 if (this.wax.HasEffect<Frozen>() || this.wax.State != WaxState.Walking)
                 {
                     Reset();
@@ -41,8 +51,10 @@ namespace GuardianOfDawn
                 }
                 if (nearest != this.channelTarget)
                 {
+                    Reset();
                     this.channelTarget = nearest;
-                    this.progress = 0f;
+                    this.marker = TargetMarker.Show(nearest.transform, new Color(1f, 0.95f, 0.5f), this.trait.channelTime);
+                    this.wax.SetChannelingLight(this, true);
                 }
 
                 this.wax.HoldPosition(0.1f);
@@ -51,9 +63,15 @@ namespace GuardianOfDawn
 
                 if (this.progress >= this.trait.channelTime)
                 {
-                    LightningRod.Redirect(this.channelTarget).Shatter();
+                    LightStrike.Hit(this.channelTarget);
                     Reset();
+                    this.cooldownLeft = this.trait.cooldown;
                 }
+            }
+
+            public override void OnDeath()
+            {
+                Reset();
             }
 
             private Structure NearestActiveStructure()
@@ -77,8 +95,11 @@ namespace GuardianOfDawn
 
             private void Reset()
             {
+                TargetMarker.Hide(this.marker);
+                this.marker = null;
                 this.channelTarget = null;
                 this.progress = 0f;
+                this.wax.SetChannelingLight(this, false);
             }
         }
     }
