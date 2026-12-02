@@ -68,6 +68,23 @@ namespace GuardianOfDawn
         [SerializeField] private BuildOption[] buildOptions = new BuildOption[0];
         [SerializeField] private WallLevel[] wallLevels = new WallLevel[0];
 
+        [Header("Solar storm (GDD 4.4, 4.11). Chance 0 = no storms on this map")]
+        [SerializeField, Range(0f, 1f)] private float stormChance = 0f;
+        // Days that never have a storm, e.g. the bottleneck days (map 4: 6 and 12).
+        [SerializeField] private int[] stormFreeDays = new int[0];
+        [SerializeField, Min(0)] private int stormCooldownDays = 2;
+        // Seconds into the day before targets are marked, then the warning before the bolts fall (GDD 4.4: 10 s).
+        [SerializeField, Min(0f)] private float stormDelaySeconds = 12f;
+        [SerializeField, Min(0.1f)] private float stormWarningSeconds = 10f;
+
+        [Header("Research (GDD 4.9): finished before this map, and buyable here with samples")]
+        [SerializeField] private string[] startingResearch = new string[0];
+        [SerializeField] private ResearchNode[] researchNodes = new ResearchNode[0];
+
+        [Header("Reward")]
+        // Cure ingredient earned by finishing the map (GDD 5.3), shown on the win screen.
+        [SerializeField] private string reward = "";
+
         public string DisplayName => this.displayName;
         public string MapFolder => this.mapFolder;
         public GroundType Ground => this.ground;
@@ -78,6 +95,14 @@ namespace GuardianOfDawn
         public Day[] Days => this.days;
         public BuildOption[] BuildOptions => this.buildOptions;
         public WallLevel[] WallLevels => this.wallLevels;
+        public float StormChance => this.stormChance;
+        public int[] StormFreeDays => this.stormFreeDays;
+        public int StormCooldownDays => this.stormCooldownDays;
+        public float StormDelaySeconds => this.stormDelaySeconds;
+        public float StormWarningSeconds => this.stormWarningSeconds;
+        public string[] StartingResearch => this.startingResearch;
+        public ResearchNode[] ResearchNodes => this.researchNodes;
+        public string Reward => this.reward;
 
         public int ClearBonus(int day) => this.dayClearBonus + this.dayClearBonusPerDay * day;
     }
