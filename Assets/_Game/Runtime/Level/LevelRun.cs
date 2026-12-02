@@ -31,12 +31,23 @@ namespace GuardianOfDawn
         [SerializeField] private BuildPlot[] plots = new BuildPlot[0];
         // Wax of one group follow each other this many seconds apart.
         [SerializeField, Min(0f)] private float groupSpacing = 0.25f;
+        // Runs the day's storm when the level has storms (LevelDefinition.StormChance > 0). Optional.
+        [SerializeField] private SolarStorm storm;
+        // Storm rolls. 0 = a new seed every run, so storms fall on other days each play (GDD 4.11).
+        [SerializeField] private int seed;
+        // Rebuilding rubble costs this share of what was paid; Xưởng dã chiến (R17) lowers it (GDD 4.4, 4.9).
+        [SerializeField, Range(0f, 1f)] private float rebuildShare = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float fieldWorkshopRebuildShare = 0.25f;
 
         private readonly List<Spawn> pending = new List<Spawn>();
+        private readonly int[] samples = new int[6]; // index = sample tier 1..5
         private float dayClock;
         private float dropRemainder;
         private bool paused;
         private float speed = 1f;
+        private System.Random random;
+        private StormScheduler stormSchedule;
+        private bool researchedTonight;
 
         public LevelDefinition Definition => this.definition;
         public Wall Wall => this.wall;
@@ -64,12 +75,24 @@ namespace GuardianOfDawn
         }
         public bool IsOver => this.Phase == LevelPhase.Won || this.Phase == LevelPhase.Lost;
 
+        public SolarStorm Storm => this.storm;
+        // Research finished in this run: the starting research plus nodes bought at night.
+        public ResearchState Research { get; private set; } = new ResearchState();
+        // True if the current day (or, at night, the coming day) has a solar storm.
+        public bool StormToday => this.stormSchedule != null && this.stormSchedule.HasStorm(this.Day);
+        public bool CanResearchTonight => this.Phase == LevelPhase.Night && !this.researchedTonight;
+        public bool IsBossDay => this.Day == this.DayCount;
+
         public event Action<LevelPhase> PhaseChanged;
         public event Action<int> WallLevelChanged;
 
         private void Awake()
         {
             this.Resources = this.definition.StartResources;
+            this.random = this.seed != 0 ? new System.Random(this.seed) : new System.Random();
+            this.Research = new ResearchState(this.definition.StartingResearch);
+            ResearchState.Active = this.Research;
+            this.stormSchedule = new StormScheduler(this.definition.StormChance, this.definition.StormFreeDays, this.definition.StormCooldownDays);
             ApplyTimeScale();
         }
 
@@ -78,6 +101,8 @@ namespace GuardianOfDawn
             this.wall.Reinforce(this.definition.WallLevels[0].maxHp);
             this.wall.StructureRepairAllowed = false;
             this.wall.Destroyed += OnWallDestroyed;
+            // The first night: day 1's storm is decided now, like every later day's (GDD 4.11).
+            this.stormSchedule.Decide(this.Day, this.random);
         }
 
         private void OnDestroy()
@@ -133,10 +158,15 @@ namespace GuardianOfDawn
             this.pending.Sort((a, b) => a.time.CompareTo(b.time));
             this.dayClock = 0f;
             SetPhase(LevelPhase.Day);
+            if (this.storm != null && this.StormToday)
+            {
+                this.storm.Begin(this.definition.StormDelaySeconds, this.definition.StormWarningSeconds, this.random);
+            }
         }
 
         private void EndDay()
         {
+            if (this.storm != null) this.storm.Stop();
             this.Resources += this.definition.ClearBonus(this.Day);
             if (this.Day >= this.DayCount)
             {
@@ -144,11 +174,20 @@ namespace GuardianOfDawn
                 return;
             }
             this.Day++;
+            this.researchedTonight = false;
+            // Overheated structures work again at night (GDD 4.4), and tomorrow's storm is decided now (GDD 4.11).
+            foreach (BuildPlot plot in this.plots)
+            {
+                if (plot.Occupant != null) plot.Occupant.CoolDown();
+            }
+            this.stormSchedule.Decide(this.Day, this.random);
             SetPhase(LevelPhase.Night);
         }
 
         private void OnWaxDied(Wax wax)
         {
+            int sampleTier = wax.Definition.SampleTier;
+            if (sampleTier >= 1 && sampleTier <= 5) this.samples[sampleTier]++;
             this.Kills++;
             // Scaled drops are rarely whole numbers, so the fraction carries over to the next kill.
             this.dropRemainder += wax.Definition.ResourceDrop * this.definition.DropScale;
@@ -161,6 +200,7 @@ namespace GuardianOfDawn
         {
             if (this.IsOver) return;
             this.pending.Clear();
+            if (this.storm != null) this.storm.Stop();
             SetPhase(LevelPhase.Lost);
         }
 
@@ -205,7 +245,52 @@ namespace GuardianOfDawn
             return structure.Upgrade();
         }
 
-        public int SellValue(BuildPlot plot) => Mathf.RoundToInt(plot.BuildCost * this.definition.SellRefund);
+        // Rubble is cleared for free and gives nothing back (GDD 4.5).
+        public int SellValue(BuildPlot plot) =>
+            plot.Occupant != null && plot.Occupant.State == StructureState.Rubble ? 0 : Mathf.RoundToInt(plot.BuildCost * this.definition.SellRefund);
+
+        public int RebuildCost(BuildPlot plot)
+        {
+            float share = this.Research.Has(ResearchState.FieldWorkshop) ? this.fieldWorkshopRebuildShare : this.rebuildShare;
+            return Mathf.CeilToInt(plot.BuildCost * share);
+        }
+
+        // Puts destroyed rubble back up at tier 0 for part of its price (GDD 4.4).
+        public bool Rebuild(BuildPlot plot)
+        {
+            Structure structure = plot.Occupant;
+            if (!this.CanBuild || structure == null || structure.State != StructureState.Rubble) return false;
+            int cost = RebuildCost(plot);
+            if (!CanAfford(cost)) return false;
+
+            this.Resources -= cost;
+            structure.Rebuild();
+            return true;
+        }
+
+        // ---------- research (night only, one node a night, GDD 3.4, 4.9) ----------
+
+        public int Samples(int tier) => tier >= 1 && tier <= 5 ? this.samples[tier] : 0;
+
+        public bool CanResearch(ResearchNode node)
+        {
+            if (node == null || !this.CanResearchTonight || this.Research.Has(node.Id)) return false;
+            foreach (string required in node.Requires)
+            {
+                if (!this.Research.Has(required)) return false;
+            }
+            return Samples(node.SampleTier) >= node.SampleCost;
+        }
+
+        public bool TryResearch(ResearchNode node)
+        {
+            if (!CanResearch(node)) return false;
+
+            this.samples[node.SampleTier] -= node.SampleCost;
+            this.Research.Complete(node.Id);
+            this.researchedTonight = true;
+            return true;
+        }
 
         public bool Sell(BuildPlot plot)
         {
