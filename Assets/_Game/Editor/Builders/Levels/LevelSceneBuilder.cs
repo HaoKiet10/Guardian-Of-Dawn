@@ -55,6 +55,16 @@ namespace GuardianOfDawn.Editor
             if (level != null) Build(level);
         }
 
+        // Batch mode: -executeMethod GuardianOfDawn.Editor.LevelSceneBuilder.NewFromMapFolderArg -mapFolder Assets/Art/Maps/Observatory
+        public static void NewFromMapFolderArg()
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            int index = System.Array.IndexOf(args, "-mapFolder");
+            if (index < 0 || index + 1 >= args.Length) throw new System.ArgumentException("LevelSceneBuilder: pass -mapFolder Assets/Art/Maps/<Map>");
+            LevelDefinition level = LevelSeeds.CreateFromMapFolder(args[index + 1]);
+            if (level != null) Build(level);
+        }
+
         [MenuItem("Guardian Of Dawn/Levels/New Level From Selected Map Folder", true)]
         [MenuItem("Assets/Guardian Of Dawn/New Level From This Map", true)]
         private static bool CanCreateFromSelectedFolder()
