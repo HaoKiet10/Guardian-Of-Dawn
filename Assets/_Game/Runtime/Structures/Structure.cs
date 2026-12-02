@@ -17,6 +17,7 @@ namespace GuardianOfDawn
         public StructureState State => state;
         public bool IsActive => this.state == StructureState.Active && enabled;
         public event System.Action<Structure> Shattered;
+        public event System.Action<Structure> Overheated;
         public event System.Action<Structure> Upgraded;
         // Raised every time the structure fires. Target is null for auras that need none.
         public event System.Action<Structure, Wax> Acted;
@@ -98,6 +99,33 @@ namespace GuardianOfDawn
             Shattered?.Invoke(this);
         }
 
+        // Hit by a storm bolt, a lens wax's convergence or the Living Prism (GDD 4.4). With Giáp phản quang (R14)
+        // an active structure only overheats; an overheated one, or any structure without plating, is destroyed.
+        // Rubble ignores the hit.
+        public void HitByLight(bool reflectivePlating)
+        {
+            if (this.state == StructureState.Rubble) return;
+
+            if (reflectivePlating && this.state == StructureState.Active)
+            {
+                this.state = StructureState.Overheated;
+                SetColor(new Color(1f, 0.55f, 0.35f));
+                Overheated?.Invoke(this);
+                return;
+            }
+            Shatter();
+        }
+
+        // An overheated structure works again (each night). Other states are left alone.
+        public void CoolDown()
+        {
+            if (this.state != StructureState.Overheated) return;
+
+            this.state = StructureState.Active;
+            this.cooldown = 0f;
+            SetColorMultiplier(1f);
+        }
+
         public void Rebuild()
         {
             if (this.state == StructureState.Active) return;
@@ -117,12 +145,14 @@ namespace GuardianOfDawn
             return true;
         }
 
-        private void SetColorMultiplier(float brightness)
+        private void SetColorMultiplier(float brightness) => SetColor(new Color(brightness, brightness, brightness));
+
+        private void SetColor(Color tint)
         {
             for (int i = 0; i < this.sprites.Length; i++)
             {
                 Color c = this.originalColors[i];
-                this.sprites[i].color = new Color(c.r * brightness, c.g * brightness, c.b * brightness, c.a);
+                this.sprites[i].color = new Color(c.r * tint.r, c.g * tint.g, c.b * tint.b, c.a);
             }
         }
 

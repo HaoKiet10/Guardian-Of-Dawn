@@ -22,6 +22,7 @@ namespace GuardianOfDawn.Tests
         public IEnumerator TearDownWorld()
         {
             Time.timeScale = 1f;
+            ResearchState.Active = new ResearchState();
             foreach (Wax wax in WaxRegistry.Waxes.ToList())
             {
                 if (wax != null) Object.Destroy(wax.gameObject);
