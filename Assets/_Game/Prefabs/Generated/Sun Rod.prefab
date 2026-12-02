@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4705736364219480939
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 784767208861172020, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -198371126, guid: ce4f606076eaad7408249e33f10e9b17, type: 3}
+    - target: {fileID: 784767208861172020, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 784767208861172020, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 784767208861172020, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3424345137615643888, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_Name
+      value: Sun Rod
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4520122538214321466, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3424345137615643888, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5619971778617304264}
+  m_SourcePrefab: {fileID: 100100000, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+--- !u!212 &5452222889962715743 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 784767208861172020, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+  m_PrefabInstance: {fileID: 4705736364219480939}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7983639179820670875 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3424345137615643888, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
+  m_PrefabInstance: {fileID: 4705736364219480939}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5619971778617304264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7983639179820670875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e21b9a567074946659659deac47ae724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.TowerVisual
+  baseRenderer: {fileID: 5452222889962715743}
+  headRenderer: {fileID: 0}
+  tiers:
+  - baseIdle:
+    - {fileID: -198371126, guid: ce4f606076eaad7408249e33f10e9b17, type: 3}
+    - {fileID: 1686493367, guid: ce4f606076eaad7408249e33f10e9b17, type: 3}
+    headIdle: []
+    headColumns: 1
+  - baseIdle:
+    - {fileID: -2017657394, guid: c87a686be3ed37749a03652fd40e5057, type: 3}
+    - {fileID: -502103603, guid: c87a686be3ed37749a03652fd40e5057, type: 3}
+    headIdle: []
+    headColumns: 1
+  - baseIdle:
+    - {fileID: 2008136015, guid: 39c1eaa729255c143abfa48487a04100, type: 3}
+    - {fileID: -1344222132, guid: 39c1eaa729255c143abfa48487a04100, type: 3}
+    headIdle: []
+    headColumns: 1
+  framesPerSecond: 3
+  groundSquash: 0.72
+  drawTracer: 0
+  tracerColor: {r: 0, g: 0, b: 0, a: 0}
+  muzzleOffset: {x: 0, y: 0}

@@ -113,9 +113,12 @@ namespace GuardianOfDawn.Editor
             BuildPlot[] plots = BuildPlots(layout);
 
             var levelGo = new GameObject("Level");
+            // Runs the day's storm on maps that have storms (LevelDefinition.StormChance); idle elsewhere.
+            var storm = levelGo.AddComponent<SolarStorm>();
             var run = levelGo.AddComponent<LevelRun>();
             Set(run, so =>
             {
+                so.FindProperty("storm").objectReferenceValue = storm;
                 so.FindProperty("definition").objectReferenceValue = level;
                 so.FindProperty("waxPrefab").objectReferenceValue = waxPrefab;
                 so.FindProperty("wall").objectReferenceValue = wall;

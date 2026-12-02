@@ -49,6 +49,9 @@ namespace GuardianOfDawn.Editor
                 description = "Phun vũng dung môi lên lối đi: quái đi qua mất máu dần, không hồi máu được và bị làm tan giáp. Khắc chế Dị Thể Sáp hồi phục và Sáp bào tử. Yếu với Sáp hổ vì chúng đi qua vũng quá nhanh." },
             new Tower { code = "decoy", prefab = "Heat Decoy", label = "Mồi nhiệt", artFolder = "HeatDecoy", artPrefix = "tower_heat_decoy",
                 description = "Không gây sát thương. Tỏa hơi ấm giả kéo quái trong vùng rời đường đi về phía mồi vài giây, rồi phải nguội lại. Đặt cạnh các tháp mạnh để kéo quái vào vùng hỏa lực và giữ chúng xa tường." },
+            // Map 4 on (GDD 4.4, R07): the answer to storms and convergence. No head, no shot.
+            new Tower { code = "sunrod", prefab = "Sun Rod", label = "Cột thu sáng", artFolder = "SunRod", artPrefix = "tower_sun_rod",
+                description = "Không gây sát thương. Tia bão mặt trời hoặc tia hội tụ của Sáp thấu kính nhắm vào công trình trong bán kính của cột sẽ bị hút vào cột: chỉ cột bị phá. Rẻ, đặt cạnh công trình đắt tiền hoặc đã nâng cấp." },
             new Tower { code = "pierce", prefab = "Piercing Cannon", label = "Pháo xuyên giáp", artFolder = "PiercingCannon", artPrefix = "tower_piercing_cannon", hasHead = true, headOffset = new Vector2(0f, 0.152f), tracer = true, tracerColor = new Color(0.39f, 0.95f, 1f), muzzle = new Vector2(0f, 0.3f),
                 description = "Bắn rất xa và chậm, viên đạn xuyên thẳng hàng trúng mọi con trên đường bay, gây thêm sát thương theo % máu tối đa. Khắc chế quái máu trâu, Sáp vỏ cua và trùm. Yếu với bầy quái nhỏ." },
         };
