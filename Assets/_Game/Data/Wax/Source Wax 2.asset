@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36f820c260f55f64586ab7f4d7a797f9, type: 3}
   m_Name: Source Wax 2
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
-  displayName: "D\u1ECB Th\u1EC3 S\xE1p ngu\u1ED3n \u2013 b\u1EADc 2"
+  displayName: "H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n"
   maxHp: 250
   speed: 2.5
   wallDamagePerSecond: 5
   resourceDrop: 60
   isLarge: 1
+  isBoss: 1
+  sampleTier: 2
   scale: 1.8
   tint: {r: 0.7, g: 0.35, b: 0, a: 1}
   traits: []
