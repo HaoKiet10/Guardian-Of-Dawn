@@ -84,7 +84,7 @@ Dựng lại scene sau khi đổi art hoặc layout: chọn file `.asset` của 
 
 ### Thêm một công trình vào thanh xây
 
-Danh sách công trình mà bản đồ có thể dùng nằm trong `Assets/_Game/Editor/Builders/Levels/TowerCatalog.cs`: mã trong layout (`mg`, `flame`…), prefab, thư mục art, vị trí đầu súng, mô tả hiện khi rê chuột. Hiện có 6 công trình (Súng máy, Súng phun lửa, Súng cối, Tháp gia cố, Tháp điện chuỗi, Tháp phóng lưới). Bản đồ 3 trở đi còn cho dùng tháp làm lạnh, phun dung môi, mồi nhiệt, pháo xuyên giáp: art đã có, chỉ cần thêm dòng vào catalog.
+Danh sách công trình mà bản đồ có thể dùng nằm trong `Assets/_Game/Editor/Builders/Levels/TowerCatalog.cs`: mã trong layout (`mg`, `flame`…), prefab, thư mục art, vị trí đầu súng, mô tả hiện khi rê chuột. Hiện có 11 công trình: Súng máy, Súng phun lửa, Súng cối, Tháp gia cố, Tháp điện chuỗi, Tháp phóng lưới, từ bản đồ 3 thêm Tháp làm lạnh, Tháp phun dung môi, Mồi nhiệt, Pháo xuyên giáp, và từ bản đồ 4 thêm Cột thu sáng. Bản đồ có nhiều công trình thì thanh xây chia trang, bấm ‹ › để chuyển.
 
 ## Công cụ trong menu Guardian Of Dawn
 
@@ -95,6 +95,12 @@ Danh sách công trình mà bản đồ có thể dùng nằm trong `Assets/_Gam
 | Levels → Build All Level Scenes | Dựng lại scene của mọi bản đồ trong `Assets/_Game/Data/Levels/` |
 | Levels → New Level From Selected Map Folder | Tạo dữ liệu và scene cho thư mục map đang chọn |
 | Create Missing Roster Assets | Tạo dữ liệu và prefab tháp, quái, đội lính còn thiếu |
+
+Tạo bản đồ mới mà không cần mở Editor (batch mode):
+
+```
+Unity.exe -batchmode -quit -projectPath . -executeMethod GuardianOfDawn.Editor.LevelSceneBuilder.NewFromMapFolderArg -mapFolder Assets/Art/Maps/Observatory -logFile -
+```
 
 ## Test
 
