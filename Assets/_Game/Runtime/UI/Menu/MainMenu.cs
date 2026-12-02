@@ -11,9 +11,10 @@ namespace GuardianOfDawn.UI
     {
         Main,
         Settings,
+        CampaignMap,
     }
 
-    // The main menu (GDD 9.2): Tiếp tục, Chiến dịch mới, Cài đặt, Thoát.
+    // The main menu (GDD 9.2): Tiếp tục, Chiến dịch mới, Cài đặt, Thoát. "Chiến dịch mới" opens the campaign map (UI-02).
     // "Tiếp tục" only shows when a save exists. Every screen change crosses a short fade,
     // and all timing runs on unscaled time so the menu still works when the game is paused.
     public class MainMenu : MonoBehaviour
@@ -21,6 +22,19 @@ namespace GuardianOfDawn.UI
         // A save system sets this key when it writes a campaign. Nothing writes it yet.
         public const string SaveKey = "GuardianOfDawn.Save";
         public const string VolumeKey = "GuardianOfDawn.MasterVolume";
+
+        // One map pinned on the campaign map. The scene builder fills these from Assets/Art/Maps.
+        [Serializable]
+        public class LevelEntry
+        {
+            public int number;
+            public string label = "";
+            // Scene name to load; empty when the map has no scene built yet.
+            public string scene = "";
+            public UnityEngine.UI.Button button;
+            // Line under the card: day count when playable, otherwise why it can't be opened.
+            public TMP_Text status;
+        }
 
         [Header("Main screen")]
         [SerializeField] private CanvasGroup mainGroup;
@@ -38,13 +52,21 @@ namespace GuardianOfDawn.UI
         [SerializeField] private UnityEngine.UI.Toggle fullscreenToggle;
         [SerializeField] private UnityEngine.UI.Button backButton;
 
+        [Header("Campaign map screen")]
+        [SerializeField] private CanvasGroup campaignGroup;
+        [SerializeField] private UnityEngine.UI.Button campaignBackButton;
+        [SerializeField] private LevelEntry[] levels = new LevelEntry[0];
+        // Development: every built map is open. Turn off once the campaign saves which maps were cleared;
+        // then only the first map is open until that progress exists.
+        [SerializeField] private bool unlockAllLevels = true;
+
         [Header("Transitions")]
         [SerializeField] private CanvasGroup fade;
         [SerializeField, Min(0f)] private float fadeSeconds = 0.3f;
         [SerializeField, Min(0f)] private float panelSeconds = 0.12f;
 
         [Header("Flow")]
-        // The scene "Chiến dịch mới" and "Tiếp tục" open. Point it at the campaign map once that exists.
+        // The scene "Tiếp tục" opens, and "Chiến dịch mới" when there is no campaign map. Replace with the saved map once saves exist.
         [SerializeField] private string gameplayScene = "Harbor";
 
         private bool busy;
@@ -59,10 +81,13 @@ namespace GuardianOfDawn.UI
             this.versionLabel.text = "v" + Application.version;
 
             this.continueButton.onClick.AddListener(this.StartGame);
-            this.newCampaignButton.onClick.AddListener(this.StartGame);
+            if (this.campaignGroup != null) this.newCampaignButton.onClick.AddListener(this.OpenCampaignMap);
+            else this.newCampaignButton.onClick.AddListener(this.StartGame);
             this.settingsButton.onClick.AddListener(this.OpenSettings);
             this.quitButton.onClick.AddListener(this.Quit);
             this.backButton.onClick.AddListener(this.CloseSettings);
+            if (this.campaignBackButton != null) this.campaignBackButton.onClick.AddListener(this.CloseCampaignMap);
+            this.SetUpLevels();
 
             float volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
             this.volumeSlider.SetValueWithoutNotify(volume);
@@ -75,6 +100,32 @@ namespace GuardianOfDawn.UI
             SetGroup(this.mainGroup, 1f, true);
             SetGroup(this.settingsGroup, 0f, false);
             this.settingsGroup.gameObject.SetActive(false);
+            if (this.campaignGroup != null)
+            {
+                SetGroup(this.campaignGroup, 0f, false);
+                this.campaignGroup.gameObject.SetActive(false);
+            }
+        }
+
+        // A map is playable when it has a scene that is in the build list; locked maps stay visible but dimmed.
+        private void SetUpLevels()
+        {
+            bool firstOpen = true;
+            foreach (LevelEntry entry in this.levels)
+            {
+                if (entry.button == null) continue;
+                bool built = !string.IsNullOrEmpty(entry.scene) && Application.CanStreamedLevelBeLoaded(entry.scene);
+                bool open = built && (this.unlockAllLevels || firstOpen);
+                if (built) firstOpen = false;
+
+                entry.button.interactable = open;
+                var group = entry.button.GetComponent<CanvasGroup>();
+                if (group != null) group.alpha = open ? 1f : 0.45f;
+                if (entry.status != null && !open) entry.status.text = built ? "CHƯA MỞ KHÓA" : "CHƯA DỰNG";
+
+                string scene = entry.scene;
+                entry.button.onClick.AddListener(() => this.StartLevel(scene));
+            }
         }
 
         private IEnumerator Start()
@@ -90,24 +141,48 @@ namespace GuardianOfDawn.UI
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && this.Screen == MenuScreen.Settings)
-            {
-                this.CloseSettings();
-            }
+            if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+            if (this.Screen == MenuScreen.Settings) this.CloseSettings();
+            else if (this.Screen == MenuScreen.CampaignMap) this.CloseCampaignMap();
         }
 
         public void StartGame()
         {
-            if (this.busy)
+            this.StartLevel(this.gameplayScene);
+        }
+
+        public void StartLevel(string scene)
+        {
+            if (this.busy || string.IsNullOrEmpty(scene))
             {
                 return;
             }
-            this.StartCoroutine(this.FadeOutThen(() => SceneManager.LoadScene(this.gameplayScene)));
+            this.StartCoroutine(this.FadeOutThen(() => SceneManager.LoadScene(scene)));
+        }
+
+        public void OpenCampaignMap()
+        {
+            if (this.busy || this.Screen != MenuScreen.Main || this.campaignGroup == null)
+            {
+                return;
+            }
+            this.Screen = MenuScreen.CampaignMap;
+            this.StartCoroutine(this.Swap(this.mainGroup, this.campaignGroup));
+        }
+
+        public void CloseCampaignMap()
+        {
+            if (this.busy || this.Screen != MenuScreen.CampaignMap)
+            {
+                return;
+            }
+            this.Screen = MenuScreen.Main;
+            this.StartCoroutine(this.Swap(this.campaignGroup, this.mainGroup));
         }
 
         public void OpenSettings()
         {
-            if (this.busy || this.Screen == MenuScreen.Settings)
+            if (this.busy || this.Screen != MenuScreen.Main)
             {
                 return;
             }
@@ -117,7 +192,7 @@ namespace GuardianOfDawn.UI
 
         public void CloseSettings()
         {
-            if (this.busy || this.Screen == MenuScreen.Main)
+            if (this.busy || this.Screen != MenuScreen.Settings)
             {
                 return;
             }

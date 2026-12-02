@@ -162,6 +162,48 @@ namespace GuardianOfDawn.Editor
             Object.DestroyImmediate(backButton.GetComponent<UnityEngine.UI.LayoutElement>());
             Place((RectTransform)backButton.transform, Vector2.zero, Vector2.zero, new Vector2(44f, 40f), new Vector2(260f, 64f));
 
+            // ----- campaign map screen (GDD 5.4, UI-02; art bible: Dawnhold at night, blueprint, pins, desk lamp) -----
+            MapEntry[] maps = Maps();
+            RectTransform campaign = Child("CampaignMap", root);
+            Stretch(campaign);
+            var campaignGroup = campaign.gameObject.AddComponent<CanvasGroup>();
+            BuildCampaignBoard(campaign);
+
+            TMP_Text campaignHeader = NewText("Header", campaign, "BẢN ĐỒ CHIẾN DỊCH", titleFont, 64f, Amber);
+            Place(campaignHeader.rectTransform, topLeft, topLeft, new Vector2(150f, -60f), new Vector2(1000f, 80f));
+            campaignHeader.characterSpacing = 2f;
+            TMP_Text campaignSub = NewText("Subtitle", campaign, "Hành trình của đoàn viễn chinh từ Dawnhold tới Đài thiên văn.", bodyFont, 28f, taglineColor);
+            Place(campaignSub.rectTransform, topLeft, topLeft, new Vector2(154f, -142f), new Vector2(1200f, 40f));
+            TMP_Text devTag = NewText("DevTag", campaign, "BẢN DEV · MỞ KHÓA TẤT CẢ", bodyFont, 20f, quiet);
+            devTag.characterSpacing = 6f;
+            devTag.alignment = TextAlignmentOptions.MidlineRight;
+            Place(devTag.rectTransform, Vector2.one, Vector2.one, new Vector2(-60f, -70f), new Vector2(500f, 28f));
+
+            // The march: Dawnhold, then the maps in order. Positions are on the 1920x1080 reference, from the centre.
+            var start = new Vector2(-790f, -300f);
+            Vector2[] spots = { new Vector2(-560f, -90f), new Vector2(-210f, -290f), new Vector2(70f, 40f), new Vector2(420f, -230f), new Vector2(690f, 130f) };
+            RectTransform route = Child("Route", campaign);
+            Stretch(route);
+            Vector2 previous = start;
+            for (int i = 0; i < maps.Length && i < spots.Length; i++)
+            {
+                DashedLine(route, previous, spots[i]);
+                previous = spots[i];
+            }
+            CampaignStart(campaign, start);
+
+            var levelButtons = new UnityEngine.UI.Button[maps.Length];
+            var levelStatus = new TMP_Text[maps.Length];
+            for (int i = 0; i < maps.Length; i++)
+            {
+                Vector2 spot = i < spots.Length ? spots[i] : new Vector2(-700f + 300f * i, 300f);
+                levelButtons[i] = CampaignCard(campaign, maps[i], spot, out levelStatus[i]);
+            }
+
+            UnityEngine.UI.Button campaignBackButton = MenuButton("BackButton", campaign, "QUAY LẠI");
+            Object.DestroyImmediate(campaignBackButton.GetComponent<UnityEngine.UI.LayoutElement>());
+            Place((RectTransform)campaignBackButton.transform, Vector2.zero, Vector2.zero, new Vector2(150f, 50f), new Vector2(260f, 64f));
+
             // ----- fade -----
             RectTransform fade = Child("Fade", root);
             Stretch(fade);
@@ -176,6 +218,19 @@ namespace GuardianOfDawn.Editor
             so.FindProperty("mainGroup").objectReferenceValue = mainGroup;
             so.FindProperty("continueButton").objectReferenceValue = continueButton;
             so.FindProperty("newCampaignButton").objectReferenceValue = newCampaignButton;
+            so.FindProperty("campaignGroup").objectReferenceValue = campaignGroup;
+            so.FindProperty("campaignBackButton").objectReferenceValue = campaignBackButton;
+            SerializedProperty levels = so.FindProperty("levels");
+            levels.arraySize = maps.Length;
+            for (int i = 0; i < maps.Length; i++)
+            {
+                SerializedProperty entry = levels.GetArrayElementAtIndex(i);
+                entry.FindPropertyRelative("number").intValue = maps[i].number;
+                entry.FindPropertyRelative("label").stringValue = maps[i].name;
+                entry.FindPropertyRelative("scene").stringValue = maps[i].scene;
+                entry.FindPropertyRelative("button").objectReferenceValue = levelButtons[i];
+                entry.FindPropertyRelative("status").objectReferenceValue = levelStatus[i];
+            }
             so.FindProperty("settingsButton").objectReferenceValue = settingsButton;
             so.FindProperty("quitButton").objectReferenceValue = quitButton;
             so.FindProperty("progressLabel").objectReferenceValue = progress;
@@ -189,6 +244,193 @@ namespace GuardianOfDawn.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
 
             settings.gameObject.SetActive(false);
+            campaign.gameObject.SetActive(false);
+        }
+
+        private struct MapEntry
+        {
+            public int number;
+            public string name;
+            public int days;
+            public string scene;
+            public string artPath;
+        }
+
+        // Every map folder under Assets/Art/Maps, in campaign order. A map's scene is the one the level
+        // builder writes (Assets/Scenes/<Folder>/<Folder>.unity); maps without it show as not built.
+        private static MapEntry[] Maps()
+        {
+            return MapLayout.AllFolders()
+                .Select(folder =>
+                {
+                    MapLayout layout = MapLayout.Load(folder);
+                    string name = Path.GetFileName(folder.TrimEnd('/'));
+                    bool built = File.Exists("Assets/Scenes/" + name + "/" + name + ".unity");
+                    return new MapEntry
+                    {
+                        number = layout.Id,
+                        name = layout.Name.ToUpperInvariant(),
+                        days = layout.Days,
+                        scene = built ? name : "",
+                        artPath = layout.BackgroundPath,
+                    };
+                })
+                .OrderBy(map => map.number)
+                .ToArray();
+        }
+
+        // ---------- campaign map ----------
+
+        private static readonly Vector2 Centre = new Vector2(0.5f, 0.5f);
+
+        // The planning table: night-blue paper, a faint blueprint grid and a warm lamp pool on the left.
+        private static void BuildCampaignBoard(RectTransform campaign)
+        {
+            RectTransform board = Child("Board", campaign);
+            Stretch(board);
+            NewImage(board, null, Night, false).raycastTarget = true;
+
+            RectTransform grid = Child("Grid", board);
+            Stretch(grid);
+            Color minor = Steel;
+            minor.a = 0.10f;
+            Color major = Steel;
+            major.a = 0.22f;
+            const float step = 60f;
+            for (int x = 0; x * step <= 1920f; x++)
+            {
+                RectTransform line = Child("V" + x, grid);
+                Place(line, new Vector2(0f, 0.5f), Centre, new Vector2(x * step, 0f), new Vector2(x % 4 == 0 ? 2f : 1f, 1080f));
+                NewImage(line, null, x % 4 == 0 ? major : minor, false);
+            }
+            for (int y = 0; y * step <= 1080f; y++)
+            {
+                RectTransform line = Child("H" + y, grid);
+                Place(line, new Vector2(0.5f, 0f), Centre, new Vector2(0f, y * step), new Vector2(1920f, y % 4 == 0 ? 2f : 1f));
+                NewImage(line, null, y % 4 == 0 ? major : minor, false);
+            }
+
+            Color lamp = Amber;
+            lamp.a = 0.10f;
+            RectTransform glow = Child("LampGlow", board);
+            glow.anchorMin = Vector2.zero;
+            glow.anchorMax = new Vector2(0.55f, 1f);
+            glow.offsetMin = Vector2.zero;
+            glow.offsetMax = Vector2.zero;
+            NewImage(glow, gradientH, lamp, false);
+
+            Color edge = Panel;
+            edge.a = 0.8f;
+            RectTransform bottom = Child("ShadeBottom", board);
+            bottom.anchorMin = Vector2.zero;
+            bottom.anchorMax = new Vector2(1f, 0.22f);
+            bottom.offsetMin = Vector2.zero;
+            bottom.offsetMax = Vector2.zero;
+            NewImage(bottom, gradientV, edge, false);
+            RectTransform top = Child("ShadeTop", board);
+            top.anchorMin = new Vector2(0f, 0.78f);
+            top.anchorMax = Vector2.one;
+            top.offsetMin = Vector2.zero;
+            top.offsetMax = Vector2.zero;
+            top.localScale = new Vector3(1f, -1f, 1f);
+            NewImage(top, gradientV, edge, false);
+        }
+
+        // The expedition's march between two stops, drawn as short amber dashes.
+        private static void DashedLine(RectTransform parent, Vector2 from, Vector2 to)
+        {
+            Color dashColor = Amber;
+            dashColor.a = 0.65f;
+            Vector2 delta = to - from;
+            float length = delta.magnitude;
+            float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
+            const float dash = 16f;
+            const float gap = 12f;
+            int count = Mathf.FloorToInt(length / (dash + gap));
+            for (int i = 0; i < count; i++)
+            {
+                float t = (i * (dash + gap) + dash * 0.5f) / length;
+                RectTransform piece = Child("Dash", parent);
+                Place(piece, Centre, Centre, Vector2.Lerp(from, to, t), new Vector2(dash, 4f));
+                piece.localRotation = Quaternion.Euler(0f, 0f, angle);
+                NewImage(piece, null, dashColor, false);
+            }
+        }
+
+        private static void CampaignStart(RectTransform parent, Vector2 position)
+        {
+            RectTransform mark = Child("Dawnhold", parent);
+            Place(mark, Centre, Centre, position, new Vector2(26f, 26f));
+            mark.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            NewImage(mark, null, Amber, false);
+            TMP_Text label = NewText("DawnholdLabel", parent, "DAWNHOLD", labelFont, 24f, Amber);
+            label.characterSpacing = 6f;
+            label.alignment = TextAlignmentOptions.Center;
+            Place(label.rectTransform, Centre, Centre, position + new Vector2(0f, -40f), new Vector2(240f, 32f));
+        }
+
+        // One stop: a photo of the map pinned to the table, its number, name and day count underneath.
+        private static UnityEngine.UI.Button CampaignCard(RectTransform parent, MapEntry map, Vector2 position, out TMP_Text status)
+        {
+            const float width = 300f;
+            const float height = 180f;
+            RectTransform node = Child("Map " + map.number, parent);
+            Place(node, Centre, Centre, position, new Vector2(width, height + 80f));
+            node.gameObject.AddComponent<CanvasGroup>();
+
+            RectTransform card = Child("Card", node);
+            Place(card, new Vector2(0.5f, 1f), Centre, new Vector2(0f, -height * 0.5f), new Vector2(width, height));
+
+            Color shadowColor = Panel;
+            shadowColor.a = 0.7f;
+            RectTransform shadow = Child("Shadow", card);
+            Place(shadow, Centre, Centre, new Vector2(8f, -10f), new Vector2(width, height));
+            NewImage(shadow, null, shadowColor, false);
+
+            RectTransform photo = Child("Photo", card);
+            Stretch(photo);
+            Sprite art = AssetDatabase.LoadAssetAtPath<Sprite>(map.artPath);
+            UnityEngine.UI.Image photoImage = NewImage(photo, art, art != null ? Color.white : Steel, false);
+            photoImage.raycastTarget = true;
+
+            RectTransform frame = Child("Frame", card);
+            Stretch(frame);
+            UnityEngine.UI.Image frameImage = NewImage(frame, frameLine, Amber, true);
+
+            RectTransform badge = Child("Badge", card);
+            Place(badge, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(-14f, 14f), new Vector2(52f, 52f));
+            NewImage(badge, frameFill, Amber, true);
+            TMP_Text number = NewText("Number", badge, map.number.ToString(), titleFont, 40f, Panel);
+            number.alignment = TextAlignmentOptions.Center;
+            Stretch(number.rectTransform);
+
+            RectTransform pin = Child("Pin", card);
+            Place(pin, new Vector2(0.5f, 1f), Centre, new Vector2(0f, -4f), new Vector2(18f, 18f));
+            pin.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            NewImage(pin, null, Danger, false);
+
+            TMP_Text name = NewText("Name", node, map.name, labelFont, 30f, TextLight);
+            name.characterSpacing = 4f;
+            name.alignment = TextAlignmentOptions.Center;
+            Place(name.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 36f), new Vector2(width + 120f, 40f));
+
+            Color quietText = TextLight;
+            quietText.a = 0.7f;
+            status = NewText("Status", node, map.days + " NGÀY", bodyFont, 22f, quietText);
+            status.characterSpacing = 4f;
+            status.alignment = TextAlignmentOptions.Center;
+            Place(status.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(width, 30f));
+
+            var button = node.gameObject.AddComponent<UnityEngine.UI.Button>();
+            button.transition = UnityEngine.UI.Selectable.Transition.None;
+            button.targetGraphic = photoImage;
+
+            var hover = node.gameObject.AddComponent<CampaignNode>();
+            var so = new SerializedObject(hover);
+            so.FindProperty("card").objectReferenceValue = card;
+            so.FindProperty("frame").objectReferenceValue = frameImage;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return button;
         }
 
         // The painted key art, slightly overscanned so the slow drift never shows an edge.
