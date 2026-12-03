@@ -13,6 +13,8 @@ namespace GuardianOfDawn
         [SerializeField, Min(0.1f)] private float sprayDuration = 2.5f;
         [SerializeField, Min(0f)] private float burnDamagePerSecond = 3f;
         [SerializeField, Min(0.1f)] private float burnDuration = 2f;
+        // How fast the nozzle swings to follow the wax, degrees per second. The flame sweeps instead of snapping.
+        [SerializeField, Min(1f)] private float turnDegreesPerSecond = 100f;
 
         private readonly List<Wax> hits = new List<Wax>();
         private Structure structure;
@@ -20,12 +22,16 @@ namespace GuardianOfDawn
         private Vector2 aim;
 
         public bool IsSpraying => this.sprayTimeLeft > 0f;
+        // Direction the flame points (world, normalized) and the cone's full angle, for the flame VFX.
+        public Vector2 Aim => this.aim;
+        public float ConeAngle => this.coneAngle;
 
         // Called by Structure once per TBA: only starts the spray. Update does the spraying.
         public override void Act(Structure structure, Wax target)
         {
             this.structure = structure;
-            this.aim = AimAt(target);
+            // The first spray points straight at the wax; later ones swing round from where the nozzle was left.
+            if (this.aim.sqrMagnitude < 0.0001f) this.aim = AimAt(target);
             this.sprayTimeLeft = this.sprayDuration;
         }
 
@@ -47,7 +53,7 @@ namespace GuardianOfDawn
 
             // Follow the wax closest to the wall; with nobody in range, keep spraying the same way.
             Wax target = TargetSelector.ClosestToWall(origin, range);
-            if (target != null) this.aim = AimAt(target);
+            if (target != null) this.aim = TurnToward(AimAt(target), Time.deltaTime);
 
             float damageThisFrame = this.structure.Damage * Time.deltaTime;
             TargetSelector.InRange(origin, range, this.hits);
@@ -63,6 +69,14 @@ namespace GuardianOfDawn
             }
 
             DrawCone(origin, range);
+        }
+
+        private Vector2 TurnToward(Vector2 wanted, float deltaTime)
+        {
+            float current = Mathf.Atan2(this.aim.y, this.aim.x) * Mathf.Rad2Deg;
+            float goal = Mathf.Atan2(wanted.y, wanted.x) * Mathf.Rad2Deg;
+            float angle = Mathf.MoveTowardsAngle(current, goal, this.turnDegreesPerSecond * deltaTime) * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
         }
 
         private Vector2 AimAt(Wax target)
