@@ -200,16 +200,67 @@ namespace GuardianOfDawn
             }
         }
 
-        // One loop over the body (the worst status wins) and one on the ground for being slowed.
+        // A badge over the head for every status (GDD 8.5: never colour alone). Burning and slowed show only
+        // their badge, so the body and the path under it stay clear; being frozen, netted or dissolving also
+        // changes the body, so those keep one loop over it (the worst wins).
         private void ShowStatus(int order)
         {
             WaxArtLibrary.Effect over = null;
-            if (this.wax.HasEffect<Burning>()) over = this.library.burning;
-            else if (this.wax.HasEffect<Frozen>()) over = this.library.frozen;
+            if (this.wax.HasEffect<Frozen>()) over = this.library.frozen;
             else if (this.wax.HasEffect<Netted>()) over = this.library.netted;
             else if (this.wax.HasEffect<Solvent>()) over = this.library.solvent;
             Loop(this.statusOver, over, order + 1);
-            Loop(this.statusGround, this.wax.HasEffect<Slowed>() ? this.library.slowed : null, order - 1);
+            Loop(this.statusGround, null, order - 1);
+
+            // Chilled wax turn frosty blue, so a slowed group reads at a glance (the badge says why).
+            Color tint = this.wax.HasEffect<Frozen>() ? new Color(0.7f, 0.85f, 1f)
+                : this.wax.HasEffect<Slowed>() ? new Color(0.72f, 0.88f, 1f) : Color.white;
+            if (this.art.color != tint) this.art.color = tint;
+
+            int shown = 0;
+            if (this.wax.HasEffect<Burning>()) Badge(shown++, BadgeBurning);
+            if (this.wax.HasEffect<Frozen>()) Badge(shown++, BadgeFrozen);
+            if (this.wax.HasEffect<Solvent>()) Badge(shown++, BadgeSolvent);
+            if (this.wax.HasEffect<Netted>()) Badge(shown++, BadgeNetted);
+            if (this.wax.HasEffect<Slowed>()) Badge(shown++, BadgeSlowed);
+            // No badge sheet in the library: nothing was made, nothing to place.
+            shown = Mathf.Min(shown, this.badges.Count);
+            for (int i = 0; i < this.badges.Count; i++)
+            {
+                bool visible = i < shown;
+                if (this.badges[i].enabled != visible) this.badges[i].enabled = visible;
+            }
+            // Centre the row over the head.
+            for (int i = 0; i < shown; i++)
+            {
+                float x = (i - (shown - 1) * 0.5f) * BadgeSpacing;
+                this.badges[i].transform.localPosition = new Vector3(x, this.bodyHeight + BadgeLift, 0f);
+            }
+        }
+
+        private const int BadgeBurning = 0;
+        private const int BadgeFrozen = 1;
+        private const int BadgeSolvent = 2;
+        private const int BadgeNetted = 3;
+        private const int BadgeSlowed = 4;
+        private const float BadgeSpacing = 0.3f;
+        private const float BadgeLift = 0.1f;
+        private const float BadgeScale = 0.85f;
+        private readonly System.Collections.Generic.List<SpriteRenderer> badges = new System.Collections.Generic.List<SpriteRenderer>();
+
+        private void Badge(int slot, int icon)
+        {
+            if (this.library.statusIcons == null || icon >= this.library.statusIcons.Length) return;
+            while (this.badges.Count <= slot)
+            {
+                var go = new GameObject("Status Badge");
+                go.transform.SetParent(this.transform, false);
+                go.transform.localScale = new Vector3(BadgeScale, BadgeScale, 1f);
+                var badge = go.AddComponent<SpriteRenderer>();
+                badge.sortingOrder = SortOrder.HealthBar + 2;
+                this.badges.Add(badge);
+            }
+            this.badges[slot].sprite = this.library.statusIcons[icon];
         }
 
         private static void Loop(SpriteRenderer target, WaxArtLibrary.Effect effect, int order)

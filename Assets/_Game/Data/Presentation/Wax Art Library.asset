@@ -1569,3 +1569,12 @@ MonoBehaviour:
     - {fileID: -871991181, guid: 54f995f33300aee43985955484f47c6a, type: 3}
     - {fileID: 1727476907, guid: 54f995f33300aee43985955484f47c6a, type: 3}
     fps: 10
+  statusIcons:
+  - {fileID: 1272721706, guid: dd3b2c11784331a408471395518d1b91, type: 3}
+  - {fileID: 1638377807, guid: dd3b2c11784331a408471395518d1b91, type: 3}
+  - {fileID: -1240931638, guid: dd3b2c11784331a408471395518d1b91, type: 3}
+  - {fileID: -886630777, guid: dd3b2c11784331a408471395518d1b91, type: 3}
+  - {fileID: -1395739408, guid: dd3b2c11784331a408471395518d1b91, type: 3}
+  - {fileID: 748975653, guid: dd3b2c11784331a408471395518d1b91, type: 3}
+  - {fileID: -488752979, guid: dd3b2c11784331a408471395518d1b91, type: 3}
+  - {fileID: -204890805, guid: dd3b2c11784331a408471395518d1b91, type: 3}

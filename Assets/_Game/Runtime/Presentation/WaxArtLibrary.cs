@@ -65,6 +65,10 @@ namespace GuardianOfDawn
         public Effect netted;
         public Effect slowed;
 
+        [Header("Status badges over the head (Art/VFX/Status/vfx_status_icons)")]
+        // One frame per status: 0 burning, 1 frozen, 2 solvent, 3 netted, 4 slowed, 5 tar, 6 haste, 7 regen.
+        public Sprite[] statusIcons = new Sprite[0];
+
         public Effect Step(GroundType ground)
         {
             switch (ground)
