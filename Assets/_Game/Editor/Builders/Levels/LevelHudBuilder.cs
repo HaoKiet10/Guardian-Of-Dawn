@@ -11,7 +11,73 @@ namespace GuardianOfDawn.Editor
     // tower icons and hints, structure panel, wall actions, dawn button, banner, pause and end screens.
     internal static class LevelHudBuilder
     {
-        internal static void Build(LevelRun run, PlotSelector selector, LevelDefinition level)
+        // The night forecast drawn on the map (RouteForecast): one hidden badge copied for each entrance used
+        // tomorrow. A round badge with the leading wax inside (clipped to the disc) and a pointer on its rim
+        // aimed the way they walk. No text, so it covers as little of the map as possible.
+        private static void BuildRouteForecast(Transform root, LevelRun run, Camera mapCamera, WaxPath[] routes, Vector2 mapSize)
+        {
+            RectTransform area = Child("RouteForecast", root);
+            Stretch(area);
+
+            RectTransform sign = Child("Sign", area);
+            Stretch(sign);
+            var center = new Vector2(0.5f, 0.5f);
+
+            RectTransform badge = Child("Badge", sign);
+            Place(badge, center, center, Vector2.zero, new Vector2(64f, 64f));
+
+            RectTransform shadow = Child("Shadow", badge);
+            Place(shadow, center, center, new Vector2(3f, -4f), new Vector2(68f, 68f));
+            Color shade = Night;
+            shade.a = 0.5f;
+            NewImage(shadow, disc, shade, false);
+
+            // The pointer sits under the disc, so only its tip shows past the rim.
+            RectTransform pointerRt = Child("Pointer", badge);
+            Place(pointerRt, center, center, new Vector2(40f, 0f), new Vector2(34f, 34f));
+            NewImage(pointerRt, pointer, Danger, false);
+
+            RectTransform plate = Child("Disc", badge);
+            Stretch(plate);
+            Color plateFill = Panel;
+            plateFill.a = 0.95f;
+            NewImage(plate, disc, plateFill, false);
+            var mask = plate.gameObject.AddComponent<UnityEngine.UI.Mask>();
+            mask.showMaskGraphic = true;
+
+            // The wax sheets leave room around the body, so the portrait is drawn larger than the disc and clipped.
+            RectTransform portraitRt = Child("Portrait", plate);
+            Place(portraitRt, center, center, new Vector2(0f, -6f), new Vector2(96f, 96f));
+            UnityEngine.UI.Image portrait = NewImage(portraitRt, null, Color.white, false);
+            portrait.preserveAspect = true;
+
+            RectTransform rim = Child("Ring", badge);
+            Stretch(rim);
+            UnityEngine.UI.Image ringImage = NewImage(rim, ring, Danger, false);
+
+            var marker = sign.gameObject.AddComponent<RouteMarker>();
+            Set(marker, so =>
+            {
+                so.FindProperty("badge").objectReferenceValue = badge;
+                so.FindProperty("pointer").objectReferenceValue = pointerRt;
+                so.FindProperty("ring").objectReferenceValue = ringImage;
+                so.FindProperty("portrait").objectReferenceValue = portrait;
+            });
+            sign.gameObject.SetActive(false);
+
+            var forecast = area.gameObject.AddComponent<RouteForecast>();
+            Set(forecast, so =>
+            {
+                so.FindProperty("run").objectReferenceValue = run;
+                so.FindProperty("mapCamera").objectReferenceValue = mapCamera;
+                SetArray(so.FindProperty("routes"), routes);
+                so.FindProperty("library").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WaxArtLibrary>(LevelArtBuilder.WaxLibraryPath);
+                so.FindProperty("mapSize").vector2Value = mapSize;
+                so.FindProperty("template").objectReferenceValue = marker;
+            });
+        }
+
+        internal static void Build(LevelRun run, PlotSelector selector, LevelDefinition level, Camera mapCamera, WaxPath[] routes, Vector2 mapSize)
         {
             var canvasGo = new GameObject("HUD", typeof(RectTransform));
             var canvas = canvasGo.AddComponent<Canvas>();
@@ -51,6 +117,9 @@ namespace GuardianOfDawn.Editor
             bottom.pivot = new Vector2(0.5f, 0f);
             bottom.sizeDelta = new Vector2(0f, 260f);
             NewImage(bottom, gradientV, scrim, false);
+
+            // ----- on the map: where tomorrow's wax come in (under every other HUD element) -----
+            BuildRouteForecast(root, run, mapCamera, routes, mapSize);
 
             // ----- top left: resources -----
             TMP_Text resourcesCaption = NewText("ResourcesCaption", root, "TÀI NGUYÊN", bodyFont, 18f, quiet);

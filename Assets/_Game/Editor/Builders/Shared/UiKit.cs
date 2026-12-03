@@ -34,6 +34,9 @@ namespace GuardianOfDawn.Editor
         internal static Sprite frameLine;
         internal static Sprite gradientH;
         internal static Sprite gradientV;
+        internal static Sprite disc;
+        internal static Sprite ring;
+        internal static Sprite pointer;
         internal static TMP_FontAsset titleFont;
         internal static TMP_FontAsset bodyFont;
         internal static TMP_FontAsset labelFont;
@@ -284,6 +287,14 @@ namespace GuardianOfDawn.Editor
             frameLine = NewSprite("ui_frame_line", 64, 64, 22, (x, y) => InsideFrame(x, y, 64f, 12f, 0f) && !InsideFrame(x, y, 64f, 12f, 2f) ? 1f : 0f);
             gradientH = NewSprite("ui_gradient_h", 256, 4, 0, (x, y) => Mathf.SmoothStep(1f, 0f, x / 256f));
             gradientV = NewSprite("ui_gradient_v", 4, 256, 0, (x, y) => Mathf.SmoothStep(1f, 0f, y / 256f));
+            // Round badge parts: a filled disc, a ring for its rim, and a pointer triangle aimed at +x.
+            disc = NewSprite("ui_disc", 128, 128, 0, (x, y) => Vector2.Distance(new Vector2(x, y), new Vector2(64f, 64f)) <= 60f ? 1f : 0f);
+            ring = NewSprite("ui_ring", 128, 128, 0, (x, y) =>
+            {
+                float d = Vector2.Distance(new Vector2(x, y), new Vector2(64f, 64f));
+                return d <= 62f && d >= 52f ? 1f : 0f;
+            });
+            pointer = NewSprite("ui_pointer", 64, 64, 0, (x, y) => x >= 12f && x <= 56f && Mathf.Abs(y - 32f) <= (56f - x) * 0.6f ? 1f : 0f);
         }
 
         // A square with all four corners cut at 45 degrees, shrunk inwards by inset pixels.

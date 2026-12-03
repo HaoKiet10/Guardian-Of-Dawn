@@ -145,7 +145,7 @@ namespace GuardianOfDawn.Editor
                 SetArray(so.FindProperty("wallLayers"), wallLayers);
             });
             PlotSelector selector = BuildSelector(levelGo, run, camera);
-            LevelHudBuilder.Build(run, selector, level);
+            LevelHudBuilder.Build(run, selector, level, camera, routes, layout.Size);
 
             SaveAndReopen(scene, scenePath);
             AddSceneToBuild(scenePath, false);
