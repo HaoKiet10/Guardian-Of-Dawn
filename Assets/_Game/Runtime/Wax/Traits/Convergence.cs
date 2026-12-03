@@ -22,6 +22,7 @@ namespace GuardianOfDawn
             private readonly Convergence trait;
             private Structure channelTarget;
             private TargetMarker marker;
+            private FocusBeam beam;
             private float progress;
             private float cooldownLeft;
 
@@ -54,16 +55,16 @@ namespace GuardianOfDawn
                     Reset();
                     this.channelTarget = nearest;
                     this.marker = TargetMarker.Show(nearest.transform, new Color(1f, 0.95f, 0.5f), this.trait.channelTime);
+                    this.beam = FocusBeam.Show(this.wax.transform, nearest.transform, this.trait.channelTime, new Color(1f, 0.92f, 0.45f));
                     this.wax.SetChannelingLight(this, true);
                 }
 
                 this.wax.HoldPosition(0.1f);
                 this.progress += deltaTime;
-                Debug.DrawLine(this.wax.transform.position, nearest.transform.position, new Color(1f, 1f, 0.6f));
 
                 if (this.progress >= this.trait.channelTime)
                 {
-                    LightStrike.Hit(this.channelTarget);
+                    LightStrike.Hit(this.channelTarget, (Vector2)this.wax.transform.position + Vector2.up * 0.35f);
                     Reset();
                     this.cooldownLeft = this.trait.cooldown;
                 }
@@ -97,6 +98,8 @@ namespace GuardianOfDawn
             {
                 TargetMarker.Hide(this.marker);
                 this.marker = null;
+                FocusBeam.Hide(this.beam);
+                this.beam = null;
                 this.channelTarget = null;
                 this.progress = 0f;
                 this.wax.SetChannelingLight(this, false);

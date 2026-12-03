@@ -39,6 +39,7 @@ namespace GuardianOfDawn
             private readonly MultiFocus trait;
             private readonly List<Structure> targets = new List<Structure>();
             private readonly List<TargetMarker> markers = new List<TargetMarker>();
+            private readonly List<FocusBeam> beams = new List<FocusBeam>();
             private bool used;
             private bool charging;
             private float charge;
@@ -72,7 +73,7 @@ namespace GuardianOfDawn
 
                 foreach (Structure target in this.targets)
                 {
-                    if (target != null) LightStrike.Hit(target);
+                    if (target != null) LightStrike.Hit(target, (Vector2)this.wax.transform.position + Vector2.up * 0.6f);
                 }
                 End();
             }
@@ -92,6 +93,7 @@ namespace GuardianOfDawn
                 foreach (Structure target in this.targets)
                 {
                     this.markers.Add(TargetMarker.Show(target.transform, new Color(1f, 0.35f, 0.9f), this.trait.chargeTime));
+                    this.beams.Add(FocusBeam.Show(this.wax.transform, target.transform, this.trait.chargeTime, new Color(1f, 0.4f, 0.95f)));
                 }
                 this.charging = true;
                 this.charge = 0f;
@@ -102,6 +104,8 @@ namespace GuardianOfDawn
             {
                 foreach (TargetMarker marker in this.markers) TargetMarker.Hide(marker);
                 this.markers.Clear();
+                foreach (FocusBeam beam in this.beams) FocusBeam.Hide(beam);
+                this.beams.Clear();
                 this.targets.Clear();
                 this.charging = false;
                 this.wax.SetChannelingLight(this, false);
