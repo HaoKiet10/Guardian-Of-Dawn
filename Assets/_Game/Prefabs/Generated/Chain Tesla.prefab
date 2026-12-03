@@ -30,15 +30,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.6
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.6
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.6
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8289305481483075662, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -87,6 +87,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5478630809704773097, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6339514040488544180}
+    - targetCorrespondingSourceObject: {fileID: 5478630809704773097, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 33971028090111302}
   m_SourcePrefab: {fileID: 100100000, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
 --- !u!1 &464712312087008656 stripped
 GameObject:
@@ -111,23 +114,111 @@ MonoBehaviour:
   - baseIdle:
     - {fileID: -695189181, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
     - {fileID: 77523729, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
+    baseFire:
+    - {fileID: -1014386766, guid: 1d38adde191f70f44af7c6843f921566, type: 3}
+    - {fileID: 1653723822, guid: 1d38adde191f70f44af7c6843f921566, type: 3}
+    - {fileID: 1531291116, guid: 1d38adde191f70f44af7c6843f921566, type: 3}
     headIdle: []
     headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: -322018169, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: 1817874266, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: -2014375239, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: 1594827042, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: -515250496, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: 1881257156, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    baseBuild:
+    - {fileID: 1805525573, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: 2038688209, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: 545236879, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: -577913187, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: 2048336440, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: -546633282, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
   - baseIdle:
     - {fileID: 2039995276, guid: 78dcfe99d5b989542bf81e4aeaca64e2, type: 3}
     - {fileID: 307730543, guid: 78dcfe99d5b989542bf81e4aeaca64e2, type: 3}
+    baseFire:
+    - {fileID: 69758827, guid: 4788201546c8de247a710af139c0b47f, type: 3}
+    - {fileID: 1934392746, guid: 4788201546c8de247a710af139c0b47f, type: 3}
+    - {fileID: -46045391, guid: 4788201546c8de247a710af139c0b47f, type: 3}
     headIdle: []
     headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: 212743691, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -200548220, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -1618275027, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -1966996320, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -357345961, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: 540584386, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    baseBuild:
+    - {fileID: -888162694, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: -1807648879, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: -1024489696, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: -296703999, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: 1899653633, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: 1448434309, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
   - baseIdle:
     - {fileID: 162507371, guid: 1c60b9e3536d26c4da34dabbcda9e363, type: 3}
     - {fileID: 1079868388, guid: 1c60b9e3536d26c4da34dabbcda9e363, type: 3}
+    baseFire:
+    - {fileID: -1910500998, guid: 6a435f76aeece5e4da3046e7465acb85, type: 3}
+    - {fileID: -1915661009, guid: 6a435f76aeece5e4da3046e7465acb85, type: 3}
+    - {fileID: 2018779300, guid: 6a435f76aeece5e4da3046e7465acb85, type: 3}
     headIdle: []
     headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: -997200255, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1832765579, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1615968406, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1359563220, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: -237382665, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1718573466, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    baseBuild:
+    - {fileID: 1034644399, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 179016181, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 1507791133, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: -1828609423, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 1428948307, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 1977923294, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
   framesPerSecond: 3
+  baseFireSeconds: 0.3
+  headFireFps: 12
   groundSquash: 0.72
-  drawTracer: 1
+  drawTracer: 0
   tracerColor: {r: 0.77, g: 0.55, b: 1, a: 1}
   muzzleOffset: {x: 0, y: 0.463}
+  holdAimSeconds: 0.4
+  headFireShotFrames: 0
+  destroySeconds: 1
+  rubbleBrightness: 0.85
+--- !u!114 &33971028090111302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464712312087008656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd4b9f91324f5df4db3ff18e43a42456, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.TeslaVisual
+  hit:
+  - {fileID: 897970215, guid: 46e46f754301c9b4a9769bd42b50543e, type: 3}
+  - {fileID: 1498607042, guid: 46e46f754301c9b4a9769bd42b50543e, type: 3}
+  - {fileID: 207520360, guid: 46e46f754301c9b4a9769bd42b50543e, type: 3}
+  hitFps: 14
+  jitter: 0.14
+  bodyHeight: 0.3
 --- !u!212 &6395121557628390081 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 1349661518188702392, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}

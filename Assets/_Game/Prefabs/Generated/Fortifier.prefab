@@ -115,23 +115,83 @@ MonoBehaviour:
   - baseIdle:
     - {fileID: -1650651224, guid: 262857c549858ac438d58c53c81b97b8, type: 3}
     - {fileID: -1008766710, guid: 262857c549858ac438d58c53c81b97b8, type: 3}
+    baseFire: []
     headIdle: []
     headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: 453276998, guid: a425567e8d73dfb489e53eebd3cffaba, type: 3}
+    - {fileID: -125300228, guid: a425567e8d73dfb489e53eebd3cffaba, type: 3}
+    - {fileID: -763886575, guid: a425567e8d73dfb489e53eebd3cffaba, type: 3}
+    - {fileID: -317343407, guid: a425567e8d73dfb489e53eebd3cffaba, type: 3}
+    - {fileID: -1977097439, guid: a425567e8d73dfb489e53eebd3cffaba, type: 3}
+    - {fileID: 1916921530, guid: a425567e8d73dfb489e53eebd3cffaba, type: 3}
+    baseBuild:
+    - {fileID: -154373179, guid: 491b16d5dcf477543b56b60389188ada, type: 3}
+    - {fileID: -2069715502, guid: 491b16d5dcf477543b56b60389188ada, type: 3}
+    - {fileID: 185012761, guid: 491b16d5dcf477543b56b60389188ada, type: 3}
+    - {fileID: 400938174, guid: 491b16d5dcf477543b56b60389188ada, type: 3}
+    - {fileID: -207846456, guid: 491b16d5dcf477543b56b60389188ada, type: 3}
+    - {fileID: 761922521, guid: 491b16d5dcf477543b56b60389188ada, type: 3}
   - baseIdle:
     - {fileID: -1710731739, guid: 1971896815c56914d9268fc4c7a1e50a, type: 3}
     - {fileID: -808348283, guid: 1971896815c56914d9268fc4c7a1e50a, type: 3}
+    baseFire: []
     headIdle: []
     headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: 202678006, guid: b7d30081c65c5ad49b2842da2e7ecf54, type: 3}
+    - {fileID: 1756380896, guid: b7d30081c65c5ad49b2842da2e7ecf54, type: 3}
+    - {fileID: -545017782, guid: b7d30081c65c5ad49b2842da2e7ecf54, type: 3}
+    - {fileID: -1228885912, guid: b7d30081c65c5ad49b2842da2e7ecf54, type: 3}
+    - {fileID: 1480320123, guid: b7d30081c65c5ad49b2842da2e7ecf54, type: 3}
+    - {fileID: -2080114237, guid: b7d30081c65c5ad49b2842da2e7ecf54, type: 3}
+    baseBuild:
+    - {fileID: -295441088, guid: ff3d950f5551bb34da2d8cc8ded39ad9, type: 3}
+    - {fileID: -1011962250, guid: ff3d950f5551bb34da2d8cc8ded39ad9, type: 3}
+    - {fileID: 344941534, guid: ff3d950f5551bb34da2d8cc8ded39ad9, type: 3}
+    - {fileID: 625593042, guid: ff3d950f5551bb34da2d8cc8ded39ad9, type: 3}
+    - {fileID: -749166669, guid: ff3d950f5551bb34da2d8cc8ded39ad9, type: 3}
+    - {fileID: -1125215787, guid: ff3d950f5551bb34da2d8cc8ded39ad9, type: 3}
   - baseIdle:
     - {fileID: 1888968833, guid: 563d54d7ddeb9dc4cb282718741815c0, type: 3}
     - {fileID: 289396500, guid: 563d54d7ddeb9dc4cb282718741815c0, type: 3}
+    baseFire: []
     headIdle: []
     headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: 1725503877, guid: 05421406462222443b24c7350eed2741, type: 3}
+    - {fileID: 2144826484, guid: 05421406462222443b24c7350eed2741, type: 3}
+    - {fileID: -625647911, guid: 05421406462222443b24c7350eed2741, type: 3}
+    - {fileID: -1940522390, guid: 05421406462222443b24c7350eed2741, type: 3}
+    - {fileID: -2145139039, guid: 05421406462222443b24c7350eed2741, type: 3}
+    - {fileID: 121244583, guid: 05421406462222443b24c7350eed2741, type: 3}
+    baseBuild:
+    - {fileID: 195557446, guid: 67c0d32e4d218d74c9db7846f958c15e, type: 3}
+    - {fileID: -1443402895, guid: 67c0d32e4d218d74c9db7846f958c15e, type: 3}
+    - {fileID: 452609979, guid: 67c0d32e4d218d74c9db7846f958c15e, type: 3}
+    - {fileID: -660862205, guid: 67c0d32e4d218d74c9db7846f958c15e, type: 3}
+    - {fileID: 274552394, guid: 67c0d32e4d218d74c9db7846f958c15e, type: 3}
+    - {fileID: 1025401388, guid: 67c0d32e4d218d74c9db7846f958c15e, type: 3}
   framesPerSecond: 3
+  baseFireSeconds: 0.5
+  headFireFps: 12
   groundSquash: 0.72
   drawTracer: 0
   tracerColor: {r: 0, g: 0, b: 0, a: 0}
   muzzleOffset: {x: 0, y: 0}
+  holdAimSeconds: 0.4
+  headFireShotFrames: 0
+  destroySeconds: 1
+  rubbleBrightness: 0.85
 --- !u!212 &8433180622224473363 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 3270639830757189179, guid: 04898b41cca9c764a97711c75d4a0f2a, type: 3}
