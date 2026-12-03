@@ -20,6 +20,19 @@ namespace GuardianOfDawn
         private float lureTimeLeft;
         private bool startPartway;
         private float healthScale = 1f;
+        private float speedScale = 1f;
+        // Sideways place on the road (units off the path's centre line, + = left of the walking direction), so a
+        // group walks side by side instead of on top of each other. laneOffset is the offset applied right now:
+        // it turns with the road at corners.
+        private float lane;
+        private bool hasLane;
+        private Vector2 laneOffset;
+        // Pushed back along the path (tesla tier 2); spent over a few frames so the shove is visible.
+        private float knockbackLeft;
+        private const float KnockbackSpeed = 7f;
+        // Wax at the wall queue in rows this far apart, five to a row, so none hides behind another.
+        private const float WallRowDepth = 0.4f;
+        private const int WallRowSize = 5;
         private readonly HashSet<object> channelSources = new HashSet<object>();
 
         // True while a trait focuses light (lens convergence, the Living Prism's beams). The prism's core opens then.
@@ -72,6 +85,30 @@ namespace GuardianOfDawn
         public void ScaleHealth(float scale)
         {
             this.healthScale = Mathf.Max(0.01f, scale);
+        }
+
+        // A level can make every wax walk slower or faster than its data says.
+        public void ScaleSpeed(float scale)
+        {
+            this.speedScale = Mathf.Max(0.01f, scale);
+        }
+
+        // Walk this far to the side of the path's centre line (see lane).
+        public void SetLane(float offset)
+        {
+            this.lane = offset;
+            this.hasLane = true;
+        }
+
+        // Shoves the wax back toward where it came from along its path (never past the start).
+        // Bosses don't budge; large wax move half as far.
+        public void KnockBack(float distance)
+        {
+            if (this.state == WaxState.Dead || this.definition.IsBoss) return;
+            // A wax with nowhere behind it to go (a one-point path) stays put.
+            if (this.path == null || this.path.Count < 2) return;
+            if (this.definition.IsLarge) distance *= 0.5f;
+            this.knockbackLeft = Mathf.Max(this.knockbackLeft, distance);
         }
 
         // Starts the wax partway along its path instead of at the first point,
@@ -167,7 +204,15 @@ namespace GuardianOfDawn
                 return;
             }
 
-            float step = this.definition.Speed * this.SpeedMultiplier * Time.deltaTime;
+            if (this.knockbackLeft > 0f)
+            {
+                float back = Mathf.Min(this.knockbackLeft, KnockbackSpeed * Time.deltaTime);
+                this.knockbackLeft -= back;
+                StepBack(back);
+                return;
+            }
+
+            float step = this.definition.Speed * this.speedScale * this.SpeedMultiplier * Time.deltaTime;
             Vector2 currentPosition = this.transform.position;
 
             if (this.lureTimeLeft > 0f)
@@ -178,20 +223,81 @@ namespace GuardianOfDawn
                 return;
             }
 
+            // Walk the centre line, then stand off it by the lane.
+            Vector2 onPath = currentPosition - this.laneOffset;
             Vector2 target = this.path.GetPoint(this.nextWayPoint);
-            Vector2 nextPosition = Vector2.MoveTowards(currentPosition, target, step);
-            MoveTo(currentPosition, nextPosition);
-            this.distanceTraveled += Vector2.Distance(currentPosition, nextPosition);
+            Vector2 nextOnPath = Vector2.MoveTowards(onPath, target, step);
+            this.distanceTraveled += Vector2.Distance(onPath, nextOnPath);
+            Vector2 along = target - onPath;
+            if (along.sqrMagnitude > 0.000001f)
+            {
+                along.Normalize();
+                Vector2 wanted = new Vector2(-along.y, along.x) * this.lane;
+                this.laneOffset = Vector2.MoveTowards(this.laneOffset, wanted, step);
+            }
+            MoveTo(currentPosition, nextOnPath + this.laneOffset);
 
-            if (nextPosition == target)
+            bool lastLeg = this.nextWayPoint == this.path.Count - 1;
+            if (lastLeg && Vector2.Distance(nextOnPath, target) <= WallStandOff())
+            {
+                ReachWall();
+                return;
+            }
+            if (nextOnPath == target)
             {
                 this.nextWayPoint++;
-                if (nextWayPoint >= path.Count)
-                {
-                    this.state = WaxState.AttackingTheWall;
-                    Debug.Log(this.definition.DisplayName + " has reached the wall");
-                }
+                if (nextWayPoint >= path.Count) ReachWall();
             }
+        }
+
+        private void ReachWall()
+        {
+            this.nextWayPoint = this.path.Count;
+            this.state = WaxState.AttackingTheWall;
+            Debug.Log(this.definition.DisplayName + " has reached the wall");
+        }
+
+        // How far before the wall this wax stops: the first five stand at the wall, the next five a row behind...
+        private float WallStandOff()
+        {
+            // Only wax a level spread into lanes queue; on their own they walk right up to the wall.
+            if (!this.hasLane) return 0f;
+            int waiting = 0;
+            foreach (Wax other in WaxRegistry.Waxes)
+            {
+                if (other != this && other.path == this.path && other.state == WaxState.AttackingTheWall) waiting++;
+            }
+            return (waiting / WallRowSize) * WallRowDepth;
+        }
+
+        // Moves back along the path by distance; walking resumes from there.
+        private void StepBack(float distance)
+        {
+            if (this.state == WaxState.AttackingTheWall)
+            {
+                this.state = WaxState.Walking;
+                this.nextWayPoint = this.path.Count - 1;
+            }
+            Vector2 current = this.transform.position;
+            Vector2 onPath = current - this.laneOffset;
+            while (distance > 0f && this.nextWayPoint >= 1)
+            {
+                Vector2 previous = this.path.GetPoint(this.nextWayPoint - 1);
+                float gap = Vector2.Distance(onPath, previous);
+                if (gap >= distance)
+                {
+                    onPath = Vector2.MoveTowards(onPath, previous, distance);
+                    this.distanceTraveled -= distance;
+                    break;
+                }
+                onPath = previous;
+                this.distanceTraveled -= gap;
+                distance -= gap;
+                if (this.nextWayPoint - 1 <= 0) break;
+                this.nextWayPoint--;
+            }
+            this.distanceTraveled = Mathf.Max(0f, this.distanceTraveled);
+            this.transform.position = onPath + this.laneOffset;
         }
 
         private void MoveTo(Vector2 from, Vector2 to)

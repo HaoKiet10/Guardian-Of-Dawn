@@ -147,6 +147,72 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(50f, wax.Hp);
         }
 
+        [UnityTest]
+        public IEnumerator ScaledSpeed_WalksSlowerThanItsData()
+        {
+            WaxPath path = MakePath(null, Vector2.zero, new Vector2(20f, 0f));
+            Wax wax = SpawnWax(MakeWaxDef(speed: 2f), path);
+            wax.ScaleSpeed(0.5f);
+
+            yield return null;
+            float start = Time.time;
+            float x = wax.transform.position.x;
+            yield return Seconds(1f);
+
+            float speed = (wax.transform.position.x - x) / (Time.time - start);
+            Assert.AreEqual(1f, speed, 0.1f, "speed should be data speed * scale");
+        }
+
+        [UnityTest]
+        public IEnumerator Lane_WalksBesideThePath_AndCountsDistanceAlongIt()
+        {
+            WaxPath path = MakePath(null, Vector2.zero, new Vector2(20f, 0f));
+            Wax wax = SpawnWax(MakeWaxDef(speed: 2f), path);
+            wax.SetLane(0.3f);
+
+            yield return Seconds(1f);
+
+            // Walking +x, the left side is +y.
+            Assert.AreEqual(0.3f, wax.transform.position.y, 0.01f, "should stand off the centre line by the lane");
+            Assert.AreEqual(wax.transform.position.x, wax.DistanceTraveled, 0.05f, "distance follows the centre line");
+        }
+
+        [UnityTest]
+        public IEnumerator KnockBack_MovesBackAroundACorner_AndLowersDistance()
+        {
+            WaxPath path = MakePath(null, Vector2.zero, new Vector2(2f, 0f), new Vector2(2f, 5f));
+            // One unit up the second leg: 3 units along the path.
+            Wax wax = SpawnWaxAt(MakeWaxDef(speed: 0.01f), path, new Vector2(2f, 1f), 2, 3f);
+            yield return null;
+
+            wax.KnockBack(1.5f);
+            yield return Seconds(0.5f);
+
+            Assert.AreEqual(1.5f, wax.DistanceTraveled, 0.05f);
+            Assert.That(Vector2.Distance(wax.transform.position, new Vector2(1.5f, 0f)), Is.LessThan(0.05f), "back round the corner");
+            Assert.AreEqual(1, wax.NextWayPoint, "walking the first leg again");
+            Assert.AreEqual(WaxState.Walking, wax.State);
+        }
+
+        [UnityTest]
+        public IEnumerator LanedWax_QueueInRowsAtTheWall()
+        {
+            WaxPath path = MakePath(null, Vector2.zero, new Vector2(4f, 0f));
+            for (int i = 0; i < 5; i++)
+            {
+                Wax first = SpawnWax(MakeWaxDef(speed: 4f), path);
+                first.SetLane(0.2f);
+            }
+            yield return Seconds(1.5f);
+
+            Wax late = SpawnWax(MakeWaxDef(speed: 4f), path);
+            late.SetLane(0.2f);
+            yield return Until(() => late.State == WaxState.AttackingTheWall, 3f);
+
+            Assert.AreEqual(WaxState.AttackingTheWall, late.State);
+            Assert.AreEqual(3.6f, late.transform.position.x, 0.1f, "the sixth stops one row (0.4) before the wall");
+        }
+
         private WaxDefinition MakeWaxDef(float maxHp = 100f, float speed = 1f, float wallDps = 1f)
             => WaxDef(maxHp, speed, wallDps);
     }
