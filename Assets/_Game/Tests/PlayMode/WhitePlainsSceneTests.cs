@@ -43,7 +43,7 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(LevelPhase.Night, run.Phase);
             Assert.AreEqual(1, run.Day);
             Assert.AreEqual(12, run.DayCount);
-            Assert.AreEqual(11, run.Plots.Count);
+            Assert.AreEqual(10, run.Plots.Count);
         }
 
         [UnityTest]

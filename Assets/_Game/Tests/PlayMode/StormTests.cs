@@ -156,6 +156,30 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(StructureState.Rubble, rod.State);
         }
 
+        [Test]
+        public void LightStrike_RaisesStruck_WithTheRedirectedHitAndTheSource()
+        {
+            Structure tower = MakeStructure<SingleShot>(StructDef(3f, 0.5f, 1f), Vector2.zero);
+            Structure rod = MakeStructure<LightningRod>(StructDef(2.5f, 1f, 0f), new Vector2(1f, 0f));
+            Structure aimed = null, hit = null;
+            Vector2? source = null;
+            void OnStruck(Structure a, Structure h, Vector2? s) { aimed = a; hit = h; source = s; }
+
+            LightStrike.Struck += OnStruck;
+            try
+            {
+                LightStrike.Hit(tower, new Vector2(4f, 2f));
+            }
+            finally
+            {
+                LightStrike.Struck -= OnStruck;
+            }
+
+            Assert.AreSame(tower, aimed);
+            Assert.AreSame(rod, hit, "the presentation draws the bolt to the sun rod that took it");
+            Assert.AreEqual(new Vector2(4f, 2f), source);
+        }
+
         [UnityTest]
         public IEnumerator SolarStorm_MarksThenStrikesAfterTheWarning()
         {

@@ -44,8 +44,13 @@ namespace GuardianOfDawn.Tests
             yield return null;
 
             MakeStructure<SplashShell>(StructDef(6f, 100f, 5f, DamageType.Explosive), Vector2.zero);
-            yield return Seconds(0.2f);
 
+            // The shell is still in the air: nobody is hurt yet.
+            yield return Seconds(0.2f);
+            Assert.AreEqual(20f, a.Hp, 0.001f);
+
+            // It lands 1.1 s after firing and hurts everything around the spot.
+            yield return Seconds(1.1f);
             Assert.AreEqual(15f, a.Hp, 0.001f);
             Assert.AreEqual(15f, b.Hp, 0.001f);
             Assert.AreEqual(15f, c.Hp, 0.001f);
@@ -166,6 +171,139 @@ namespace GuardianOfDawn.Tests
 
             Assert.IsFalse(outside.HasEffect<Slowed>());
             Assert.IsFalse(outside.HasEffect<Frozen>());
+        }
+
+        [UnityTest]
+        public IEnumerator Cryo_SlowLingers_AfterThePulsesStop()
+        {
+            Wax wax = Park(WaxDef(), new Vector2(2f, 0f));
+            yield return null;
+            Structure cryo = MakeStructure<CryoAura>(StructDef(5f, 0.1f, 0f), Vector2.zero, aura =>
+            {
+                SetField(aura, "effectDuration", 0.5f);
+                SetField(aura, "lingerSeconds", 0.8f);
+            });
+            yield return Seconds(0.3f);
+
+            cryo.Shatter();
+            yield return Seconds(1f);
+            Assert.IsTrue(wax.HasEffect<Slowed>(), "the cold should last effectDuration + lingerSeconds (1.3 s)");
+
+            yield return Seconds(0.6f);
+            Assert.IsFalse(wax.HasEffect<Slowed>(), "and then wear off");
+        }
+
+        [UnityTest]
+        public IEnumerator Cryo_SlowsHarder_AtHigherTiers()
+        {
+            Wax wax = Park(WaxDef(), new Vector2(2f, 0f));
+            yield return null;
+            StructureDefinition def = StructDef(5f, 0.1f, 0f);
+            SetField(def, "upgrades", new[] { new StructureUpgrade(10, 5f, 0.1f, 0f), new StructureUpgrade(10, 5f, 0.1f, 0f) });
+            Structure cryo = MakeStructure<CryoAura>(def, Vector2.zero, aura =>
+            {
+                SetField(aura, "slowMultiplier", 0.5f);
+                SetField(aura, "slowStepPerTier", 0.08f);
+            });
+            cryo.Upgrade();
+            cryo.Upgrade();
+            yield return Seconds(0.3f);
+
+            Assert.AreEqual(0.34f, wax.SpeedMultiplier, 0.001f);
+        }
+
+        // ── Chain tesla tiers ──
+
+        private StructureDefinition TeslaDef()
+        {
+            StructureDefinition def = StructDef(10f, 100f, 10f, DamageType.Electric);
+            SetField(def, "upgrades", new[] { new StructureUpgrade(10, 10f, 100f, 10f), new StructureUpgrade(10, 10f, 100f, 10f) });
+            return def;
+        }
+
+        [UnityTest]
+        public IEnumerator ChainLightning_JumpsFurther_FromTier1()
+        {
+            Wax first = Park(WaxDef(), new Vector2(1f, 0f));
+            Wax far = Park(WaxDef(), new Vector2(2.8f, 0f)); // 1.8 away: beyond the 1.5 jump, inside 1.5 + 0.5
+            yield return null;
+
+            Structure tesla = MakeStructure<ChainLightning>(TeslaDef(), Vector2.zero, chain =>
+            {
+                SetField(chain, "jumpRange", 1.5f);
+                SetField(chain, "extraJumpPerTier", 0.5f);
+            });
+            tesla.Upgrade();
+            yield return Seconds(0.2f);
+
+            Assert.Less(first.Hp, 100f);
+            Assert.Less(far.Hp, 100f, "the tier 1 bolt should reach the far wax");
+        }
+
+        [UnityTest]
+        public IEnumerator ChainLightning_KnocksWaxBack_AtTier2Only()
+        {
+            WaxPath path = MakePath(null, Vector2.zero, new Vector2(10f, 0f));
+            Wax wax = SpawnWaxAt(WaxDef(maxHp: 1000f, speed: 0.01f), path, new Vector2(3f, 0f), 1, 3f);
+            yield return null;
+
+            Structure tesla = MakeStructure<ChainLightning>(TeslaDef(), new Vector2(3f, 2f), chain =>
+            {
+                SetField(chain, "knockbackDistance", 0.6f);
+                SetField(chain, "knockbackFromTier", 2);
+            });
+            tesla.Upgrade();
+            yield return Seconds(0.4f);
+            Assert.AreEqual(3f, wax.DistanceTraveled, 0.05f, "no knockback at tier 1");
+
+            Structure strong = MakeStructure<ChainLightning>(TeslaDef(), new Vector2(3f, -2f), chain =>
+            {
+                SetField(chain, "knockbackDistance", 0.6f);
+                SetField(chain, "knockbackFromTier", 2);
+            });
+            strong.Upgrade();
+            strong.Upgrade();
+            yield return Seconds(0.4f);
+            Assert.AreEqual(2.4f, wax.DistanceTraveled, 0.05f, "pushed back 0.6 at tier 2");
+        }
+
+        // ── Construction ──
+
+        [UnityTest]
+        public IEnumerator UnderConstruction_DoesNotShoot_UntilBuilt()
+        {
+            Wax wax = Park(WaxDef(maxHp: 100f), new Vector2(2f, 0f));
+            yield return null;
+            Structure tower = MakeStructure<SingleShot>(StructDef(5f, 0.1f, 5f), Vector2.zero);
+            int built = 0;
+            tower.Built += _ => built++;
+
+            tower.StartConstruction(0.6f);
+            yield return Seconds(0.3f);
+
+            Assert.IsTrue(tower.IsBuilding);
+            Assert.IsFalse(tower.IsActive, "a structure going up is not active");
+            Assert.IsFalse(tower.CanUpgrade, "and cannot be upgraded yet");
+            Assert.AreEqual(100f, wax.Hp, "it does not shoot while it goes up");
+            Assert.AreEqual(0.5f, tower.BuildProgress, 0.15f);
+
+            yield return Seconds(0.6f);
+
+            Assert.IsFalse(tower.IsBuilding);
+            Assert.AreEqual(1, built, "Built is raised once when the work is done");
+            Assert.Less(wax.Hp, 100f, "then it shoots");
+        }
+
+        [Test]
+        public void Shatter_DuringConstruction_EndsTheWork()
+        {
+            Structure tower = MakeStructure<SingleShot>(StructDef(5f, 0.1f, 5f), Vector2.zero);
+            tower.StartConstruction(5f);
+
+            tower.Shatter();
+
+            Assert.IsFalse(tower.IsBuilding);
+            Assert.AreEqual(StructureState.Rubble, tower.State);
         }
 
         // ── Flamethrower ──
@@ -423,6 +561,7 @@ namespace GuardianOfDawn.Tests
             {
                 SetField(p, "percentOfMaxHp", 0.25f);
                 SetField(p, "beamWidth", 0.35f);
+                SetField(p, "piercingFromTier", 0);
             });
             yield return Seconds(0.2f);
 
@@ -431,6 +570,24 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(100f, offLine.Hp, 0.001f);
             Assert.AreEqual(100f, beyondRange.Hp, 0.001f);
             Assert.AreEqual(100f, behind.Hp, 0.001f);
+        }
+
+        [UnityTest]
+        public IEnumerator PiercingShot_BelowPiercingTier_HitsOnlyItsTarget()
+        {
+            Wax a = Park(WaxDef(maxHp: 100f), new Vector2(3f, 0f)); // target
+            Wax b = Park(WaxDef(maxHp: 40f), new Vector2(6f, 0f));
+            yield return null;
+
+            MakeStructure<PiercingShot>(StructDef(10f, 100f, 2f, DamageType.Piercing), Vector2.zero, p =>
+            {
+                SetField(p, "percentOfMaxHp", 0.25f);
+                SetField(p, "piercingFromTier", 2);
+            });
+            yield return Seconds(0.2f);
+
+            Assert.AreEqual(73f, a.Hp, 0.001f, "2 + 25% of 100");
+            Assert.AreEqual(40f, b.Hp, 0.001f, "tier 0 rounds stop in their target");
         }
 
         // ── Sun rod and convergence ──
