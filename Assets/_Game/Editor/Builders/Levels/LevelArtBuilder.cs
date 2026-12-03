@@ -66,7 +66,7 @@ namespace GuardianOfDawn.Editor
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
             instance.transform.position = Vector3.zero;
             // The tower art fills about 60% of its cell; scaled up, the base covers the foundation slab.
-            instance.transform.localScale = Vector3.one * TowerScale;
+            instance.transform.localScale = Vector3.one * (tower.scale > 0f ? tower.scale : TowerScale);
 
             SpriteRenderer baseRenderer = instance.GetComponentInChildren<SpriteRenderer>(true);
             baseRenderer.transform.localPosition = Vector3.zero;
@@ -84,13 +84,35 @@ namespace GuardianOfDawn.Editor
             }
 
             string sheetBase = TowerCatalog.TowerArt + "/" + tower.artFolder + "/" + tower.artPrefix;
-            var tiers = new List<(Sprite[] baseIdle, Sprite[] headIdle, int headColumns)>();
+            var tiers = new List<(Sprite[] baseIdle, Sprite[] baseFire, Sprite[] headIdle, int headColumns, Sprite[] headFire, int headFireColumns, Vector2[] headMuzzle, Sprite[] baseDestroy, Sprite[] baseBuild)>();
+            float baseFireSeconds = 0.5f;
             for (int tier = 0; File.Exists(sheetBase + "_t" + tier + "_base_idle.png"); tier++)
             {
-                Sprite[] baseIdle = Sheet(sheetBase + "_t" + tier + "_base_idle.png", out _);
+                string tierBase = sheetBase + "_t" + tier;
+                Sprite[] baseIdle = Sheet(tierBase + "_base_idle.png", out _);
+                // The shot animation of a tower without a head: the mortar's recoil, the tesla's discharge (0.3 s).
+                Sprite[] baseFire = new Sprite[0];
+                if (File.Exists(tierBase + "_base_fire.png")) baseFire = Sheet(tierBase + "_base_fire.png", out _);
+                else if (File.Exists(tierBase + "_base_discharge.png"))
+                {
+                    baseFire = Sheet(tierBase + "_base_discharge.png", out _);
+                    baseFireSeconds = 0.3f;
+                }
                 int headColumns = 1;
-                Sprite[] headIdle = tower.hasHead ? Sheet(sheetBase + "_t" + tier + "_head_idle.png", out headColumns) : new Sprite[0];
-                tiers.Add((baseIdle, headIdle, headColumns));
+                int headFireColumns = 1;
+                string headSheet = tierBase + "_head_idle.png";
+                Sprite[] headIdle = tower.hasHead ? Sheet(headSheet, out headColumns) : new Sprite[0];
+                // The head's firing loop: the flamethrower's fire_loop, the guns' fire.
+                Sprite[] headFire = new Sprite[0];
+                if (tower.hasHead && File.Exists(tierBase + "_head_fire_loop.png")) headFire = Sheet(tierBase + "_head_fire_loop.png", out headFireColumns);
+                else if (tower.hasHead && File.Exists(tierBase + "_head_fire.png")) headFire = Sheet(tierBase + "_head_fire.png", out headFireColumns);
+                Vector2[] headMuzzle = tower.hasHead ? HeadMuzzles(headSheet, headIdle, headColumns) : new Vector2[0];
+                // The collapse when a light attack destroys it (flash, blast, rubble).
+                Sprite[] baseDestroy = File.Exists(tierBase + "_base_destroy.png") ? Sheet(tierBase + "_base_destroy.png", out _) : new Sprite[0];
+                // Going up: the build sheet at tier 0 (stakes, dust, the tower rising), the upgrade sheet above it.
+                string buildSheet = tierBase + (tier == 0 ? "_base_build.png" : "_base_upgrade.png");
+                Sprite[] baseBuild = File.Exists(buildSheet) ? Sheet(buildSheet, out _) : new Sprite[0];
+                tiers.Add((baseIdle, baseFire, headIdle, headColumns, headFire, headFireColumns, headMuzzle, baseDestroy, baseBuild));
             }
             baseRenderer.sprite = tiers[0].baseIdle[0];
             if (headRenderer != null) headRenderer.sprite = tiers[0].headIdle[2 * tiers[0].headColumns];
@@ -103,21 +125,143 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("drawTracer").boolValue = tower.tracer;
                 so.FindProperty("tracerColor").colorValue = tower.tracerColor;
                 so.FindProperty("muzzleOffset").vector2Value = tower.muzzle;
+                so.FindProperty("baseFireSeconds").floatValue = baseFireSeconds;
+                so.FindProperty("headFireShotFrames").intValue = tower.headFireShotFrames;
                 SerializedProperty array = so.FindProperty("tiers");
                 array.arraySize = tiers.Count;
                 for (int i = 0; i < tiers.Count; i++)
                 {
                     SerializedProperty element = array.GetArrayElementAtIndex(i);
                     SetArray(element.FindPropertyRelative("baseIdle"), tiers[i].baseIdle);
+                    SetArray(element.FindPropertyRelative("baseFire"), tiers[i].baseFire);
+                    SetArray(element.FindPropertyRelative("baseDestroy"), tiers[i].baseDestroy);
+                    SetArray(element.FindPropertyRelative("baseBuild"), tiers[i].baseBuild);
                     SetArray(element.FindPropertyRelative("headIdle"), tiers[i].headIdle);
                     element.FindPropertyRelative("headColumns").intValue = tiers[i].headColumns;
+                    SetArray(element.FindPropertyRelative("headFire"), tiers[i].headFire);
+                    element.FindPropertyRelative("headFireColumns").intValue = tiers[i].headFireColumns;
+                    SerializedProperty muzzles = element.FindPropertyRelative("headMuzzle");
+                    muzzles.arraySize = tiers[i].headMuzzle.Length;
+                    for (int m = 0; m < tiers[i].headMuzzle.Length; m++)
+                    {
+                        muzzles.GetArrayElementAtIndex(m).vector2Value = tiers[i].headMuzzle[m];
+                    }
                 }
             });
+
+            AddShotVisual(instance, tower);
 
             string path = GeneratedFolder + "/" + tower.prefab + ".prefab";
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(instance, path);
             Object.DestroyImmediate(instance);
             return saved.GetComponent<Structure>();
+        }
+
+        // The effect that shows what each kind of tower does, picked by its action: the mortar's arcing shells,
+        // the flamethrower's fire blobs, the tesla's lightning, the cryo tower's cold waves, the cannon's bolts.
+        // Sheets are the tower's own.
+        private static void AddShotVisual(GameObject instance, TowerCatalog.Tower tower)
+        {
+            string folder = TowerCatalog.TowerArt + "/" + tower.artFolder + "/";
+            if (instance.GetComponent<SplashShell>() != null)
+            {
+                var visual = instance.AddComponent<MortarVisual>();
+                Set(visual, so =>
+                {
+                    SetArray(so.FindProperty("shell"), Sheet(folder + "vfx_mortar_shell.png", out _));
+                    SetArray(so.FindProperty("blast"), Sheet(folder + "vfx_mortar_blast.png", out _));
+                    so.FindProperty("shadow").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(VfxArt + "/Shared/vfx_shadow_blob.png");
+                });
+            }
+            else if (instance.GetComponent<ConeSpray>() != null)
+            {
+                var visual = instance.AddComponent<FlameVisual>();
+                Set(visual, so => SetArray(so.FindProperty("flame"), Sheet(folder + "vfx_burning.png", out _)));
+            }
+            else if (instance.GetComponent<ChainLightning>() != null)
+            {
+                var visual = instance.AddComponent<TeslaVisual>();
+                Set(visual, so => SetArray(so.FindProperty("hit"), Sheet(folder + "vfx_tesla_hit.png", out _)));
+            }
+            else if (instance.GetComponent<CryoAura>() != null)
+            {
+                var visual = instance.AddComponent<CryoVisual>();
+                Set(visual, so =>
+                {
+                    SetArray(so.FindProperty("ring"), Sheet(folder + "vfx_frost_ring.png", out _));
+                    SetArray(so.FindProperty("crystal"), Sheet(folder + "vfx_frozen.png", out _));
+                    SetArray(so.FindProperty("flake"), Sheet(folder + "vfx_slow.png", out _));
+                });
+            }
+            else if (instance.GetComponent<PiercingShot>() != null)
+            {
+                var visual = instance.AddComponent<PierceVisual>();
+                Set(visual, so =>
+                {
+                    SetArray(so.FindProperty("bolt"), Sheet(folder + "vfx_piercing_bolt.png", out _));
+                    SetArray(so.FindProperty("blast"), Sheet(folder + "vfx_cannon_blast.png", out _));
+                });
+            }
+        }
+
+        // Barrel tip of each head row (S, SE, E, NE, N), in the head's local units from its pivot. Read from the
+        // first frame of each row: the opaque pixel farthest along the row's facing (ground depth drawn at 72%),
+        // within a narrow band around the barrel's line, averaged over the last few pixels of the barrel end.
+        // Measured from the PNG so redrawn art moves the tip with it. Empty when the sheet cannot be read.
+        internal static Vector2[] HeadMuzzles(string sheetPath, Sprite[] headIdle, int columns)
+        {
+            const float GroundSquash = 0.72f;
+            const float BandPixels = 9f;
+            const float TipDepthPixels = 3f;
+            int rows = columns > 0 ? headIdle.Length / columns : 0;
+            if (rows == 0 || !File.Exists(sheetPath)) return new Vector2[0];
+
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!texture.LoadImage(File.ReadAllBytes(sheetPath))) return new Vector2[0];
+                var tips = new Vector2[rows];
+                for (int row = 0; row < rows; row++)
+                {
+                    Sprite sprite = headIdle[row * columns];
+                    Rect rect = sprite.rect;
+                    Vector2 pivot = rect.position + sprite.pivot;
+                    float angle = (row - 2) * 45f * Mathf.Deg2Rad;
+                    Vector2 facing = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * GroundSquash).normalized;
+                    Vector2 across = new Vector2(-facing.y, facing.x);
+
+                    float best = float.NegativeInfinity;
+                    var points = new List<(Vector2 point, float along)>();
+                    for (int y = (int)rect.yMin; y < (int)rect.yMax; y++)
+                    {
+                        for (int x = (int)rect.xMin; x < (int)rect.xMax; x++)
+                        {
+                            if (texture.GetPixel(x, y).a < 0.5f) continue;
+                            Vector2 offset = new Vector2(x + 0.5f, y + 0.5f) - pivot;
+                            if (Mathf.Abs(Vector2.Dot(offset, across)) > BandPixels) continue;
+                            float along = Vector2.Dot(offset, facing);
+                            points.Add((offset, along));
+                            best = Mathf.Max(best, along);
+                        }
+                    }
+                    if (points.Count == 0) return new Vector2[0];
+
+                    Vector2 sum = Vector2.zero;
+                    int count = 0;
+                    foreach (var p in points)
+                    {
+                        if (p.along < best - TipDepthPixels) continue;
+                        sum += p.point;
+                        count++;
+                    }
+                    tips[row] = sum / count / sprite.pixelsPerUnit;
+                }
+                return tips;
+            }
+            finally
+            {
+                Object.DestroyImmediate(texture);
+            }
         }
 
         internal static WaxArtLibrary BuildWaxLibrary()
@@ -164,6 +308,7 @@ namespace GuardianOfDawn.Editor
                     SetArray(property.FindPropertyRelative("frames"), Sheet(VfxArt + "/" + effect.sheet + ".png", out _));
                     property.FindPropertyRelative("fps").floatValue = effect.fps;
                 }
+                SetArray(so.FindProperty("statusIcons"), Sheet(VfxArt + "/Status/vfx_status_icons.png", out _));
             });
             EditorUtility.SetDirty(library);
             return library;
