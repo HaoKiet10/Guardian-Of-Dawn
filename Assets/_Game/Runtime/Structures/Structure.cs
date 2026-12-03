@@ -12,10 +12,16 @@ namespace GuardianOfDawn
         private StructureState state = StructureState.Active;
         private SpriteRenderer[] sprites;
         private Color[] originalColors;
+        private float buildSeconds;
+        private float buildTime;
 
         public StructureDefinition Definition => definition;
         public StructureState State => state;
-        public bool IsActive => this.state == StructureState.Active && enabled;
+        public bool IsActive => this.state == StructureState.Active && enabled && !this.IsBuilding;
+        // Going up (built, rebuilt or upgraded): it does nothing until the work is done.
+        public bool IsBuilding => this.buildTime < this.buildSeconds;
+        public float BuildProgress => this.buildSeconds <= 0f ? 1f : Mathf.Clamp01(this.buildTime / this.buildSeconds);
+        public event System.Action<Structure> Built;
         public event System.Action<Structure> Shattered;
         public event System.Action<Structure> Overheated;
         public event System.Action<Structure> Upgraded;
@@ -64,8 +70,21 @@ namespace GuardianOfDawn
             StructureRegistry.Unregister(this);
         }
 
+        // Puts the structure under construction for this long; it acts again once it is done.
+        public void StartConstruction(float seconds)
+        {
+            this.buildSeconds = Mathf.Max(0f, seconds);
+            this.buildTime = 0f;
+        }
+
         private void Update()
         {
+            if (this.IsBuilding)
+            {
+                this.buildTime += Time.deltaTime;
+                if (!this.IsBuilding) Built?.Invoke(this);
+                return;
+            }
             if (this.state != StructureState.Active) return;
 
             this.cooldown -= Time.deltaTime;
@@ -92,6 +111,7 @@ namespace GuardianOfDawn
             if (this.state == StructureState.Rubble) return;
 
             this.state = StructureState.Rubble;
+            this.buildSeconds = 0f;
             // GDD 4.9: the upgrades belong to this structure, so a storm takes them too.
             this.tier = 0;
             SetColorMultiplier(0.3f);
