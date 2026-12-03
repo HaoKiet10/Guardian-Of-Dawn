@@ -259,5 +259,31 @@ namespace GuardianOfDawn.Tests
             Assert.IsFalse(run.TryResearch(workshop), "needs 9 samples");
             Assert.AreEqual(5, run.Samples(4));
         }
+
+        // The night forecast signs count wax per route with the same rule BeginDay spawns them with.
+        [Test]
+        public void RouteCounts_FollowTheSpawnRule()
+        {
+            WaxDefinition standard = Track(ScriptableObject.CreateInstance<WaxDefinition>());
+            WaxDefinition tiger = Track(ScriptableObject.CreateInstance<WaxDefinition>());
+            var day = new LevelDefinition.Day
+            {
+                entries = new[]
+                {
+                    new LevelDefinition.WaveEntry { wax = standard, count = 7, groupSize = 2, route = 1 },
+                    // -1 spreads the groups over every route in turn: groups of 2 -> routes 0, 1, 2, 0.
+                    new LevelDefinition.WaveEntry { wax = tiger, count = 7, groupSize = 2, route = -1 },
+                    // A route past the last one walks the last route.
+                    new LevelDefinition.WaveEntry { wax = standard, count = 1, groupSize = 1, route = 9 },
+                },
+            };
+
+            var counts = LevelRun.RouteCounts(day, 3);
+
+            Assert.AreEqual(3, counts.Length);
+            CollectionAssert.AreEqual(new[] { (tiger, 3) }, counts[0]);
+            CollectionAssert.AreEqual(new[] { (standard, 7), (tiger, 2) }, counts[1]);
+            CollectionAssert.AreEqual(new[] { (tiger, 2), (standard, 1) }, counts[2]);
+        }
     }
 }

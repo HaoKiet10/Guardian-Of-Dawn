@@ -24,13 +24,18 @@ namespace GuardianOfDawn
             public int route;
         }
 
+        // Sideways places on the road, in turn (units off the centre line): a group walks five abreast.
+        private static readonly float[] Lanes = { 0f, 0.24f, -0.24f, 0.12f, -0.12f };
+
         [SerializeField] private LevelDefinition definition;
         [SerializeField] private Wax waxPrefab;
         [SerializeField] private WaxPath[] routes = new WaxPath[0];
         [SerializeField] private Wall wall;
         [SerializeField] private BuildPlot[] plots = new BuildPlot[0];
         // Wax of one group follow each other this many seconds apart.
-        [SerializeField, Min(0f)] private float groupSpacing = 0.25f;
+        [SerializeField, Min(0f)] private float groupSpacing = 0.55f;
+        // Every wax walks at this share of its data speed (playtest: the data speeds felt too fast).
+        [SerializeField, Range(0.1f, 2f)] private float waxSpeedScale = 0.7f;
         // Runs the day's storm when the level has storms (LevelDefinition.StormChance > 0). Optional.
         [SerializeField] private SolarStorm storm;
         // Storm rolls. 0 = a new seed every run, so storms fall on other days each play (GDD 4.11).
@@ -40,6 +45,7 @@ namespace GuardianOfDawn
         [SerializeField, Range(0f, 1f)] private float fieldWorkshopRebuildShare = 0.25f;
 
         private readonly List<Spawn> pending = new List<Spawn>();
+        private int[] spawnedOnRoute = new int[0];
         private readonly int[] samples = new int[6]; // index = sample tier 1..5
         private float dayClock;
         private float dropRemainder;
@@ -123,6 +129,9 @@ namespace GuardianOfDawn
                 Wax wax = Instantiate(this.waxPrefab);
                 wax.Init(spawn.wax, this.routes[spawn.route]);
                 wax.ScaleHealth(this.definition.Days[this.Day - 1].healthScale);
+                wax.ScaleSpeed(this.waxSpeedScale);
+                // Per route, so wax that follow each other on one road take the lanes in turn.
+                wax.SetLane(Lanes[this.spawnedOnRoute[spawn.route]++ % Lanes.Length]);
                 WaxVisual visual = wax.GetComponent<WaxVisual>();
                 if (visual != null) visual.SetGround(this.definition.Ground);
                 wax.Died += OnWaxDied;
@@ -151,17 +160,48 @@ namespace GuardianOfDawn
                     {
                         time = entry.startDelay + group * entry.interval + (i % groupSize) * this.groupSpacing,
                         wax = entry.wax,
-                        route = entry.route >= 0 ? Mathf.Min(entry.route, this.routes.Length - 1) : group % this.routes.Length,
+                        route = RouteOf(entry, group, this.routes.Length),
                     });
                 }
             }
             this.pending.Sort((a, b) => a.time.CompareTo(b.time));
+            this.spawnedOnRoute = new int[this.routes.Length];
             this.dayClock = 0f;
             SetPhase(LevelPhase.Day);
             if (this.storm != null && this.StormToday)
             {
                 this.storm.Begin(this.definition.StormDelaySeconds, this.definition.StormWarningSeconds, this.random);
             }
+        }
+
+        // The route a group of an entry walks: its own route, or every route in turn when the entry says -1.
+        // The night forecast (RouteForecast) uses the same rule, so it shows where the wax will really come from.
+        public static int RouteOf(LevelDefinition.WaveEntry entry, int group, int routeCount)
+        {
+            if (routeCount <= 0) return 0;
+            return entry.route >= 0 ? Mathf.Min(entry.route, routeCount - 1) : group % routeCount;
+        }
+
+        // How many wax of each kind come down each route on that day, in entry order.
+        public static List<(WaxDefinition wax, int count)>[] RouteCounts(LevelDefinition.Day day, int routeCount)
+        {
+            var counts = new List<(WaxDefinition wax, int count)>[Mathf.Max(0, routeCount)];
+            for (int r = 0; r < counts.Length; r++) counts[r] = new List<(WaxDefinition wax, int count)>();
+            if (day == null || counts.Length == 0) return counts;
+
+            foreach (LevelDefinition.WaveEntry entry in day.entries)
+            {
+                if (entry.wax == null) continue;
+                int groupSize = Mathf.Max(1, entry.groupSize);
+                for (int i = 0; i < entry.count; i++)
+                {
+                    List<(WaxDefinition wax, int count)> list = counts[RouteOf(entry, i / groupSize, routeCount)];
+                    int at = list.FindIndex(item => item.wax == entry.wax);
+                    if (at < 0) list.Add((entry.wax, 1));
+                    else list[at] = (entry.wax, list[at].count + 1);
+                }
+            }
+            return counts;
         }
 
         private void EndDay()
@@ -223,6 +263,10 @@ namespace GuardianOfDawn
 
         public bool CanAfford(int cost) => this.Resources >= cost;
 
+        // How long a new (or rebuilt) structure, and an upgrade, take to go up before they work.
+        [SerializeField, Min(0f)] private float buildSeconds = 1.2f;
+        [SerializeField, Min(0f)] private float upgradeSeconds = 1f;
+
         public bool Build(BuildPlot plot, LevelDefinition.BuildOption option)
         {
             int cost = option.prefab.Definition.BuildCost;
@@ -230,7 +274,10 @@ namespace GuardianOfDawn
 
             this.Resources -= cost;
             Structure structure = Instantiate(option.prefab, plot.TowerPivot, Quaternion.identity);
+            // Some maps paint bigger clearings; the structure grows to fill them (muzzles follow the transform).
+            structure.transform.localScale *= plot.StructureScale;
             plot.Place(structure, option.label, cost);
+            structure.StartConstruction(this.buildSeconds);
             return true;
         }
 
@@ -242,7 +289,9 @@ namespace GuardianOfDawn
             if (!CanAfford(cost)) return false;
 
             this.Resources -= cost;
-            return structure.Upgrade();
+            if (!structure.Upgrade()) return false;
+            structure.StartConstruction(this.upgradeSeconds);
+            return true;
         }
 
         // Rubble is cleared for free and gives nothing back (GDD 4.5).
@@ -265,6 +314,7 @@ namespace GuardianOfDawn
 
             this.Resources -= cost;
             structure.Rebuild();
+            structure.StartConstruction(this.buildSeconds);
             return true;
         }
 
