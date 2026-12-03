@@ -1,221 +1,315 @@
 /* PROTOTYPE - NOT FOR PRODUCTION
- * Sniper Nest (Tháp bắn tỉa) — v3, tier rule from the user's Kingdom Rush reference (2026-11-18).
- * Spec: design/assets/specs/sniper-nest-assets.md
- * ONE core body for all tiers: a watchtower — octagonal plinth, a narrower octagonal support drum,
- * 45° corbels, and a WIDER octagonal deck on top (deck surface 16 / 32 / 48 px above ground). One
- * kneeling gunner with a long rifle sits on the deck (Gunner layer, SHARED across tiers, ≤ 24 px
- * above the deck). Tier ladder: stone → stone + riveted steel bands → steel armour; new crown per
- * tier (t1 steel shield plates + antenna mast, t2 armoured back shield + hydraulic struts + motorised
- * stereo rangefinder bar); more lamps / props per tier. Rangefinder motif always back-right of the
- * deck with an amber glint. Nothing in the front half of the deck rises more than 4 px.
+ * Sniper Nest (Tổ bắn tỉa) — v5 (2026-12-03), drawn from the approved Flow concept "bản 2"
+ * (Assets/Art/_ArtDirection/tower_raw/sniper_nest_concept.png) in the shared mockup style, so it reads
+ * like the Machine Gun / Flamethrower family (same outline, palette, ground skirt, build / upgrade /
+ * destroy beats). Spec: design/quick-specs/new-towers-oil-sniper-2026-12-02.md.
+ *
+ * ONE body for all tiers: a square lookout platform on four legs over stone footings, X braces, a
+ * ladder on the front-right face, sandbags round the deck. Tier ladder: log legs + plank deck →
+ * steel-banded legs + lean-to canvas sunshade → riveted steel legs, hazard-striped armoured deck with
+ * low armour walls and an antenna. Deck height 22 / 26 / 30 px above the ground.
+ *
+ * Head layer = the standing gunner(s) aiming a long scoped rifle (tier 2: BLUE + RED gunners side by
+ * side, firing in turn). The game puts every tier's head at ONE offset (TowerCatalog headOffset), so
+ * head() moves the gunners by the deck-height difference to tier 1: headPos is the same for every tier.
+ * Head sheets per tier: _t<N>_head_idle (2 frames), _t<N>_head_fire (8 frames per shot, played once per shot;
+ * tier 2 holds 16: the blue gunner's shot, then the red one's).
  */
 (function () {
   const P = G.P;
   const STONE = { hi: '#e2d8c3', mid: '#b9ac93', lo: '#7e7362' };
-  const PLATE = { hi: '#9fb0c8', mid: '#62738f', lo: '#3a4660' };
-  const OLIVE = { hi: '#9aab4f', mid: '#7d8f3a', lo: '#5a682a' };
-  const COVER = { hi: '#8d9aa8', mid: '#6f7d8c', lo: '#4f5966' };
-  const GUN = { hi: '#5a6274', mid: '#323845', lo: '#1e222c' };
+  const PLATE = { hi: '#c3ccda', mid: '#8794a8', lo: '#525d72' };
   const at = (arr, f) => arr[Math.min(f, arr.length - 1)];
   const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-  const ROT8 = Math.PI / 8;
-  const octV = (cx, gy, r, a) => [cx + Math.cos(a) * r, gy + Math.sin(a) * r * G.K];
-  const DH = [16, 32, 48];
 
-  function courses(c, cx, gy, r, h, rows) {
-    const T = G.tones(STONE);
-    for (let k = 0; k < 8; k++) {
-      const a0 = ROT8 + k * Math.PI / 4, a1 = a0 + Math.PI / 4; if (Math.sin((a0 + a1) / 2) < .2) continue;
-      const p = octV(cx, gy, r, a0), q = octV(cx, gy, r, a1);
-      for (let i = 1; i < rows; i++) G.wire(c, [[p[0], p[1] - h * i / rows], [q[0], q[1] - h * i / rows]], G.rgba(T.lo, .9), 1);
-      for (let i = 0; i < rows; i++) { const m = lerp(p, q, i % 2 ? .3 : .65); G.wire(c, [[m[0], m[1] - h * i / rows - .5], [m[0], m[1] - h * (i + 1) / rows + .5]], G.rgba(T.lo, .8), 1); }
-    }
+  const DH = [22, 26, 30];               // deck surface above the ground
+  const DR = [19, 21, 25];               // deck half-diagonal (diamond)
+  const GYS = [81, 82, 83];              // ground y per tier
+  const FY = 86;                         // gunner's feet in the head cell (rifle line ~ cell centre)
+  const GK = 1.45;                       // gunner drawn 45% bigger, like the Machine Gun's heads
+  const HEAD_Y = 80 - (DH[1] + FY - 64); // head cell centre in base coords (same for all tiers)
+  const TEAM = { blue: '#3d8bff', red: '#e2412f' };
+
+  /* diamond deck corners: E, S, W, N (screen right, front, left, back) */
+  const corners = (cx, y, r) => [[cx + r, y], [cx, y + r * G.K], [cx - r, y], [cx, y - r * G.K]];
+
+  const TW = {
+    id: 'sniper_nest', folder: 'SniperNest', head: true,
+    headPos: [0, 1, 2].map(() => [64, HEAD_Y]),
+    foot: [{ r: 30, h: 50 }, { r: 33, h: 60 }, { r: 38, h: 66 }],
+    debrisCols: ['#a8713c', '#6b4224', '#d9c38f', '#5d6a80'],
+    sheets: [
+      { file: 'tower_sniper_nest_t0_base_idle.png', tier: 0, layer: 'base', anim: 'idle', frames: 2, fps: 3 },
+      { file: 'tower_sniper_nest_t0_base_build.png', tier: 0, layer: 'base', anim: 'build', frames: 6, fps: 10 },
+      { file: 'tower_sniper_nest_t0_base_destroy.png', tier: 0, layer: 'base', anim: 'destroy', frames: 6, fps: 10 },
+      { file: 'tower_sniper_nest_t0_head_idle.png', tier: 0, layer: 'head', anim: 'idle', frames: 2, fps: 3 },
+      { file: 'tower_sniper_nest_t0_head_fire.png', tier: 0, layer: 'head', anim: 'fire', frames: 8, fps: 12 },
+      { file: 'tower_sniper_nest_t1_base_upgrade.png', tier: 1, layer: 'base', anim: 'upgrade', frames: 6, fps: 10 },
+      { file: 'tower_sniper_nest_t1_base_idle.png', tier: 1, layer: 'base', anim: 'idle', frames: 2, fps: 3 },
+      { file: 'tower_sniper_nest_t1_base_destroy.png', tier: 1, layer: 'base', anim: 'destroy', frames: 6, fps: 10 },
+      { file: 'tower_sniper_nest_t1_head_idle.png', tier: 1, layer: 'head', anim: 'idle', frames: 2, fps: 3 },
+      { file: 'tower_sniper_nest_t1_head_fire.png', tier: 1, layer: 'head', anim: 'fire', frames: 8, fps: 12 },
+      { file: 'tower_sniper_nest_t2_base_upgrade.png', tier: 2, layer: 'base', anim: 'upgrade', frames: 6, fps: 10 },
+      { file: 'tower_sniper_nest_t2_base_idle.png', tier: 2, layer: 'base', anim: 'idle', frames: 2, fps: 3 },
+      { file: 'tower_sniper_nest_t2_base_destroy.png', tier: 2, layer: 'base', anim: 'destroy', frames: 6, fps: 10 },
+      { file: 'tower_sniper_nest_t2_head_idle.png', tier: 2, layer: 'head', anim: 'idle', frames: 2, fps: 3 },
+      // tier 2: 16 frames = the blue gunner's shot (0-7), then the red one's (8-15); the game plays one run per shot
+      { file: 'tower_sniper_nest_t2_head_fire.png', tier: 2, layer: 'head', anim: 'fire', frames: 16, fps: 12 },
+    ],
+
+    /* Fire, 8 frames at 12 fps (0.67 s): steady aim → shot (flash, 2 px kick) → eased recoil → bolt
+     * back (casing flies) → bolt home → settle → aim. Tier 2 takes turns: frames 0-7 the blue gunner
+     * shoots while the red one holds his aim, frames 8-15 the other way round (TowerVisual plays one run
+     * per shot, PierceVisual draws the matching blue / red round). */
+    state(tier, anim, f) {
+      if (anim === 'idle') return { lamp: f === 0, glint: f === 0, breath: f, flap: f };
+      const shot = g => ({
+        rec: at([0, 2, 1.5, 1, .6, .3, .1, 0], g), fl: at([0, 1, .45, 0, 0, 0, 0, 0], g),
+        smoke: at([0, 0, .35, .7, 1, 0, 0, 0], g), bolt: at([0, 0, 0, 1, 2, 1, 0, 0], g),
+        casing: at([0, 0, 0, 0, 1, 2, 0, 0], g), glint: g === 0 || g === 7,
+      });
+      if (tier === 2) return { lamp: true, flap: f % 2, a: f < 8 ? shot(f) : shot(0), b: f < 8 ? shot(0) : shot(f - 8) };
+      return { lamp: true, flap: f % 2, a: shot(f), b: shot(0) };
+    },
+
+    base(c, tier, s) { body(c, tier, s || {}); },
+    head(c, tier, s, dir) {
+      s = s || {}; const d = G.dir(dir), dy = DH[1] - DH[tier];
+      c.save(); c.translate(64, FY + dy); c.scale(GK, GK); c.translate(-64, -FY); thinLines(true);
+      if (tier < 2) gunner(c, d, 0, gunState(s, 'a'), null);
+      else {
+        // blue on the gunner's left, red on the right; draw the farther one first
+        const pair = [[8, 'blue', 'a'], [-8, 'red', 'b']].sort((p, q) => depth(d, 0, p[0]) - depth(d, 0, q[0]));
+        pair.forEach(([w, team, k]) => gunner(c, d, w, gunState(s, k), team));
+      }
+      c.restore(); thinLines(false);
+    },
+
+    rubble(c, tier) {
+      const plank = (x, y, r, l, col, w) => { c.save(); c.translate(x, y); c.rotate(r); c.fillStyle = col[0]; c.fillRect(-l / 2, -(w || 4) / 2, l, w || 4); c.fillStyle = col[1]; c.fillRect(-l / 2, -(w || 4) / 2, l, (w || 4) * .45); c.restore(); };
+      const wood = ['#6b4224', '#a8713c'], steel = ['#3a4258', '#8794a8'], sand = ['#a8935e', '#e3cf98'];
+      const cols = [[wood, ['#7e7362', '#b9ac93'], sand], [wood, steel, sand], [steel, ['#7e7362', '#b9ac93'], sand]][tier];
+      A.heap(c, [28, 31, 36][tier], cols);
+      plank(54, 77, -.45, [24, 26, 28][tier], tier === 2 ? steel : wood, 5);
+      plank(74, 79, .35, 20, tier === 2 ? steel : wood, 4);
+      // the fallen ladder
+      c.save(); c.translate(68, 84); c.rotate(-.12); c.fillStyle = tier === 0 ? wood[0] : steel[0]; c.fillRect(-12, -3, 24, 1.6); c.fillRect(-12, 1.6, 24, 1.6); for (let x = -10; x <= 10; x += 4) c.fillRect(x, -3, 1.3, 6); c.restore();
+      if (tier === 1) plank(60, 70, .2, 16, ['#a99a78', '#efe3c2'], 6);
+    },
+  };
+
+  const depth = (d, u, w) => d.dy * u - d.dx * w;
+  /* The gunner is drawn scaled up, but its inner lines must stay as thin as the rest of the roster's:
+   * while it draws, strokes and bar outlines are divided by the scale (a little more, so the small
+   * figure does not drown in outline). */
+  const LINE = GK * 1.25, ORIG = { stroke: G.stroke, bar: G.bar };
+  function thinLines(on) {
+    if (!on) { G.stroke = ORIG.stroke; G.bar = ORIG.bar; return; }
+    G.stroke = (c, w) => ORIG.stroke(c, (w || G.INNER) / LINE);
+    G.bar = (c, x1, y1, x2, y2, w, col) => {
+      const T = G.tones(col); c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.lineWidth = w + 2.4 / LINE; c.strokeStyle = G.OUT; c.stroke();
+      c.lineWidth = w; c.strokeStyle = T.mid; c.stroke();
+      if (w >= 2.5) { c.lineWidth = Math.max(.7, w * .32); c.strokeStyle = T.hi; const o = -w * .22; c.beginPath(); c.moveTo(x1 + o, y1 + o); c.lineTo(x2 + o, y2 + o); c.stroke(); }
+    };
   }
-  function band(c, cx, y, r, bw, col) {
-    const T = G.tones(col || P.steel);
-    for (let k = 0; k < 8; k++) {
-      const a0 = ROT8 + k * Math.PI / 4, a1 = a0 + Math.PI / 4, am = (a0 + a1) / 2; if (Math.sin(am) < .2) continue;
-      const p = octV(cx, y, r + .6, a0), q = octV(cx, y, r + .6, a1);
-      c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.lineTo(q[0], q[1] - bw); c.lineTo(p[0], p[1] - bw); c.closePath();
-      c.fillStyle = Math.cos(am) < -.3 ? T.hi : Math.cos(am) > .3 ? T.lo : T.mid; c.fill(); G.stroke(c, 1);
-      const m = lerp(p, q, .5); G.rivets(c, m[0], m[1] - bw / 2, m[0], m[1] - bw / 2, 1);
-    }
+  const gunState = (s, k) => (s[k] ? { ...s[k] } : { glint: s.glint, breath: s.breath || 0 });
+
+  /* ================= BASE ================= */
+  function leg(c, p, q, w, col) { G.bar(c, p[0], p[1], q[0], q[1], w, col); }
+  function footing(c, x, y, t) {
+    const w = [7, 8, 9][t];
+    G.boxC(c, x, y + 1.5, w, w * .9, [3, 4, 4][t], t === 2 ? P.concrete : STONE, { mat: 'concrete' });
+  }
+  function band(c, x, y, w) { G.bar(c, x - w / 2 - .8, y, x + w / 2 + .8, y, 2.2, P.steel); G.rivets(c, x, y, x, y, 1); }
+  function ladder(c, x0, y0, x1, y1, col, n) {
+    const off = 4.2;
+    G.bar(c, x0, y0, x1, y1, 1.6, col); G.bar(c, x0 + off, y0 + 1.5, x1 + off, y1 + 1.5, 1.6, col);
+    for (let i = 1; i < n; i++) { const p = lerp([x0, y0], [x1, y1], i / n); G.wire(c, [[p[0] + .6, p[1] + .1], [p[0] + off - .6, p[1] + 1.4]], G.tones(col).hi, 1.2); }
   }
   function crate(c, x, gy, w, h, col) {
     G.box(c, x, gy, w, 8, h, col, { mat: col === P.wood ? 'wood' : 'metal' });
     G.wire(c, [[x + 1, gy - h / 2], [x + w - 1, gy - h / 2]], G.rgba(G.tones(col).lo, .9), 1);
   }
 
-  const TW = {
-    id: 'sniper_nest', folder: 'SniperNest', head: true,
-    headPos: DH.map(h => [64, 82 - h - 16]),
-    foot: [{ r: 32, h: 36 }, { r: 38, h: 50 }, { r: 44, h: 64 }],
-    debrisCols: ['#b9ac93', '#7d8f3a', '#62738f', '#a8713c', '#5d6a80'],
-    sheets: [
-      { file: 'tower_sniper_nest_t0_base_idle.png', tier: 0, layer: 'base', anim: 'idle', frames: 2, fps: 2 },
-      { file: 'tower_sniper_nest_t0_base_build.png', tier: 0, layer: 'base', anim: 'build', frames: 6, fps: 10 },
-      { file: 'tower_sniper_nest_t0_base_destroy.png', tier: 0, layer: 'base', anim: 'destroy', frames: 6, fps: 10 },
-      { file: 'tower_sniper_nest_t1_base_upgrade.png', tier: 1, layer: 'base', anim: 'upgrade', frames: 6, fps: 10 },
-      { file: 'tower_sniper_nest_t1_base_idle.png', tier: 1, layer: 'base', anim: 'idle', frames: 2, fps: 2 },
-      { file: 'tower_sniper_nest_t1_base_destroy.png', tier: 1, layer: 'base', anim: 'destroy', frames: 6, fps: 10 },
-      { file: 'tower_sniper_nest_t2_base_upgrade.png', tier: 2, layer: 'base', anim: 'upgrade', frames: 6, fps: 10 },
-      { file: 'tower_sniper_nest_t2_base_idle.png', tier: 2, layer: 'base', anim: 'idle', frames: 2, fps: 2 },
-      { file: 'tower_sniper_nest_t2_base_destroy.png', tier: 2, layer: 'base', anim: 'destroy', frames: 6, fps: 10 },
-      // Gunner sheets: shared by all tiers (art bible §8 exception), no t<N> token, tier 0 in the def
-      { file: 'tower_sniper_nest_gunner_idle.png', tier: 0, layer: 'head', anim: 'idle', frames: 2, fps: 2 },
-      { file: 'tower_sniper_nest_gunner_aim.png', tier: 0, layer: 'head', anim: 'aim', frames: 3, fps: 8 },
-      { file: 'tower_sniper_nest_gunner_fire.png', tier: 0, layer: 'head', anim: 'fire', frames: 4, fps: 10 },
-      { file: 'tower_sniper_nest_gunner_reload.png', tier: 0, layer: 'head', anim: 'reload', frames: 4, fps: 5 },
-    ],
-    state(tier, anim, f) {
-      if (anim === 'idle') return { lamp: f === 0, glint: f === 0, pose: 'up', sh: f === 1 ? 1 : 0 };
-      if (anim === 'aim') return { lamp: true, pose: ['lower', 'level', 'aim'][f], glint: f === 2 };
-      if (anim === 'fire') return { lamp: true, pose: ['recoil', 'aim', 'bolt', 'aim'][f], glint: f === 3 };
-      return { lamp: true, pose: ['down', 'mag_out', 'pouch', 'mag_in'][f] };
-    },
-    base(c, tier, s) { body(c, tier, s || {}); },
-    head(c, tier, s, dir) { gunner(c, s || {}, G.dir(dir)); },
-    rubble(c, tier) {
-      const plank = (x, y, r, l, col) => { c.save(); c.translate(x, y); c.rotate(r); c.fillStyle = col[0]; c.fillRect(-l / 2, -2, l, 4); c.fillStyle = col[1]; c.fillRect(-l / 2, -2, l, 1.8); c.restore(); };
-      const cols = [[['#7e7362', '#b9ac93'], ['#6b4224', '#a8713c']], [['#7e7362', '#b9ac93'], ['#3a4258', '#5d6a80']], [['#3a4660', '#62738f'], ['#7e7362', '#b9ac93']]][tier];
-      A.heap(c, [30, 35, 40][tier], cols);
-      plank(58, 76, -.35, [18, 22, 26][tier], tier === 0 ? ['#6b4224', '#a8713c'] : ['#3a4660', '#62738f']);
-      plank(72, 80, .5, 12, ['#5a682a', '#7d8f3a']);
-    },
-  };
-
-  /* One body for all tiers: plinth → support drum (+ struts) → corbels → wide deck → back crown + rangefinder. */
   function body(c, t, s) {
-    const cx = 64, gy = 82, dh = DH[t];
-    const PR = [24, 28, 33][t], PH = [3, 4, 3][t], SR = [10, 11, 12][t], DR = [17, 19, 21][t], DT = 3;
-    const mat = t === 2 ? PLATE : STONE, mm = t === 2 ? 'metal' : 'concrete';
-    G.ground(c, cx, gy, PR + 7, { tufts: 2, pebbles: 7 });
-    let base = gy;
-    if (t === 2) { G.prism(c, cx, gy, PR + 4, 3, 8, PLATE, { rot: ROT8, stripes: true, mat: 'metal' }); base -= 3; }
-    G.prism(c, cx, base, PR, PH, 8, mat, { rot: ROT8, mat: mm });
-    if (t < 2) courses(c, cx, base, PR, PH, 1);
-    base -= PH;
-    const deckBot = gy - dh + DT, corb = [3, 5, 6][t];
-    const drumH = deckBot - corb - (base - 0); // negative number of px upward
-    const sH = base - (deckBot + 0) - 0;
-    // hydraulic struts (t2), back pair behind the drum
-    const strut = a => { const p = octV(cx, base, PR - 4, a), q = octV(cx, deckBot - 1, SR + 2, a); G.bar(c, p[0], p[1], q[0], q[1], 3.6, P.steel); const m = lerp(p, q, .45); G.bar(c, m[0], m[1], q[0], q[1], 2, P.steelLight); };
-    if (t === 2) { strut(Math.PI * 1.25); strut(Math.PI * 1.75); }
-    // support drum
-    G.prism(c, cx, base, SR, sH, 8, mat, { rot: ROT8, mat: t === 2 ? 'paint' : 'concrete', top: null });
-    if (t < 2) courses(c, cx, base, SR, sH, Math.max(2, Math.round(sH / 5)));
-    if (t === 1) [.3, .75].forEach(k => band(c, cx, base - sH * k + 1.5, SR, 3, P.steel));
-    if (t === 2) {
-      for (let k = 0; k < 8; k++) { const a = ROT8 + k * Math.PI / 4; if (Math.sin(a) < .1) continue; const p = octV(cx, base, SR, a); G.rivets(c, p[0], p[1] - 3, p[0], p[1] - sH + 3, 5); }
-      // exposed ammo hoist chain on the front-right of the trunk
-      const hx = cx + 6, y0 = base + 5, y1 = deckBot + 3;
-      G.bar(c, hx - 2, y0, hx - 2, y1, 1.2, P.steel); G.bar(c, hx + 2, y0, hx + 2, y1, 1.2, P.steel);
-      for (let y = y0 - 2; y > y1; y -= 3) G.ell(c, hx, y, 1.6, 1.1, G.tones(P.steel).hi, 1);
-      G.boxC(c, hx, base + 7, 9, 6, 6, P.paintOlive, { mat: 'paint' });
-      strut(Math.PI * .25); strut(Math.PI * .75);
+    const cx = 64, gy = GYS[t], r = DR[t], top = gy - DH[t], deckT = 3, deckBot = top + deckT;
+    const lampOn = s.lamp !== false;
+    G.ground(c, cx, gy, r + 11, { tufts: 3, pebbles: 7 });
+
+    // legs: from footings (spread a little wider) to the deck corners
+    const legCol = t === 0 ? P.wood : t === 1 ? P.woodDark : PLATE, legW = [4, 4.6, 5.6][t];
+    const fr = r + 2, foot = corners(cx, gy, fr), head = corners(cx, deckBot, r - 2.5);
+    const braceCol = t === 2 ? P.steel : P.woodDark;
+    // back leg (N) + back braces first
+    footing(c, foot[3][0], foot[3][1], t); leg(c, foot[3], head[3], legW, legCol);
+    [[2, 3], [3, 0]].forEach(([i, j]) => {
+      const a = lerp(foot[i], head[i], .12), b = lerp(foot[j], head[j], .92), a2 = lerp(foot[j], head[j], .12), b2 = lerp(foot[i], head[i], .92);
+      G.bar(c, a[0], a[1], b[0], b[1], 1.6, braceCol); G.bar(c, a2[0], a2[1], b2[0], b2[1], 1.6, braceCol);
+    });
+    // side legs (W, E)
+    [2, 0].forEach(i => { footing(c, foot[i][0], foot[i][1], t); leg(c, foot[i], head[i], legW, legCol); });
+    // front braces (X on the front-left and front-right faces)
+    [[2, 1], [1, 0]].forEach(([i, j]) => {
+      const a = lerp(foot[i], head[i], .15), b = lerp(foot[j], head[j], .9), a2 = lerp(foot[j], head[j], .15), b2 = lerp(foot[i], head[i], .9);
+      G.bar(c, a[0], a[1], b[0], b[1], t === 2 ? 2.6 : 2.2, braceCol); G.bar(c, a2[0], a2[1], b2[0], b2[1], t === 2 ? 2.6 : 2.2, braceCol);
+      if (t === 2) { const m = lerp(a, b, .5); G.ell(c, m[0], m[1], 1.8, 1.6, P.steelLight.mid, 1); }
+    });
+    // front leg (S)
+    footing(c, foot[1][0], foot[1][1], t); leg(c, foot[1], head[1], legW, legCol);
+    // tier detail on the legs: steel bands (t1), rivet columns (t2)
+    [0, 1, 2].forEach(i => {
+      if (t === 1) [.22, .7].forEach(k => { const p = lerp(foot[i], head[i], k); band(c, p[0], p[1], legW); });
+      if (t === 2) G.rivets(c, foot[i][0] - .8, foot[i][1] - 5, head[i][0] - .8, head[i][1] + 3, 4);
+    });
+
+    // the deck: plank diamond (t0), steel-rimmed planks (t1), hazard-striped armour (t2)
+    const deckCol = t === 0 ? P.wood : t === 1 ? P.wood : PLATE;
+    G.prism(c, cx, deckBot, r, deckT, 4, deckCol, { rot: 0, mat: t === 2 ? 'metal' : 'wood', stripes: t === 2, stripeStep: 6 });
+    if (t < 2) {
+      c.save(); c.beginPath(); corners(cx, top, r).forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.clip();
+      for (let i = -6; i <= 6; i++) G.wire(c, [[cx + i * 4.2 - 12, top - 12 * G.K], [cx + i * 4.2 + 12, top + 12 * G.K]], G.rgba(G.tones(P.wood).lo, .75), 1);
+      c.restore();
     }
-    // 45° corbels under the deck rim (front half)
-    for (let k = 0; k < 8; k++) {
-      const a = ROT8 + k * Math.PI / 4 + Math.PI / 8; if (Math.sin(a) < .1) continue;
-      const p = octV(cx, deckBot, SR, a), q = octV(cx, deckBot, DR - 1, a);
-      G.poly(c, [[p[0], p[1]], [q[0], q[1]], [p[0], p[1] + corb + 2]], mat, { mat: mm });
+    if (t === 1) { const k = corners(cx, deckBot, r + .6); G.wire(c, [k[2], k[1], k[0]], G.OUT, 3.4); G.wire(c, [k[2], k[1], k[0]], G.tones(P.steel).mid, 1.6); }
+    if (t === 2) { const k = corners(cx, top + 1.5, r - 1); G.rivets(c, k[2][0] + 3, k[2][1] + 3.5, k[1][0] - 2, k[1][1] + 1, 4); G.rivets(c, k[1][0] + 2, k[1][1] + 1, k[0][0] - 3, k[0][1] + 3.5, 4); }
+
+    // sunshade poles behind the deck (t1): lean-to canvas over the back half, front edge high
+    const K = corners(cx, top, r - 2);
+    const shadeH = 40, sag = s.flap ? 1 : 0;
+    if (t === 1) {
+      [2, 3, 0].forEach(i => G.bar(c, K[i][0], K[i][1], K[i][0], K[i][1] - shadeH - (i === 3 ? 4 : 0), 1.6, P.woodDark));
     }
-    // the deck (wider than the support)
-    const deckMat = t === 0 ? P.wood : t === 1 ? P.steel : PLATE;
-    G.prism(c, cx, deckBot, DR, DT, 8, deckMat, { rot: ROT8, mat: t === 0 ? 'wood' : 'metal', stripes: t >= 1, stripeStep: 6 });
-    const top = gy - dh;
-    if (t === 0) { c.save(); c.beginPath(); for (let k = 0; k < 8; k++) { const [x, y] = octV(cx, top, DR, ROT8 + k * Math.PI / 4); k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.clip(); for (let i = -5; i <= 5; i++) G.wire(c, [[cx - DR, top + i * 3.4], [cx + DR, top + i * 3.4]], G.rgba(G.tones(P.wood).lo, .7), 1); c.restore(); }
-    if (t >= 1) G.rivets(c, cx - DR + 4, top + 1, cx + DR - 4, top + 1, 0);
-    // back crown: t0 stone merlons, t1 riveted steel shield plates + antenna, t2 armoured back shield
-    for (let k = 0; k < 8; k++) {
-      const a0 = ROT8 + k * Math.PI / 4, a1 = a0 + Math.PI / 4, am = (a0 + a1) / 2; if (Math.sin(am) > -.3) continue;
-      const p = octV(cx, top, DR - 1.5, a0), q = octV(cx, top, DR - 1.5, a1), hh = [3, 4, 4][t];
-      if (t === 0) { [.25, .75].forEach(f => { const m = lerp(p, q, f); G.boxC(c, m[0], m[1] + 1, 6, 4, hh, STONE, { mat: 'concrete' }); }); }
-      else { G.poly(c, [p, q, [q[0], q[1] - hh], [p[0], p[1] - hh]], t === 2 ? PLATE : P.steel, { mat: 'metal' }); G.rivets(c, p[0] + (q[0] - p[0]) * .2, p[1] - hh + 2, q[0] - (q[0] - p[0]) * .2, q[1] - hh + 2, 2); }
+    // back cover: sandbags (t0, t1) or armour walls with sandbags (t2) round the back half of the deck
+    if (t < 2) {
+      G.bags(c, cx, top - 1, r - 4, 10, 'back', { w: 9, h: 5.5, jitter: true, phase: .3 });
+    } else {
+      [[2, 3], [3, 0]].forEach(([i, j]) => { const a = lerp(K[i], K[j], .06), b = lerp(K[i], K[j], .94); G.poly(c, [a, b, [b[0], b[1] - 7], [a[0], a[1] - 7]], PLATE, { mat: 'metal' }); G.rivets(c, a[0] + (b[0] - a[0]) * .15, a[1] + (b[1] - a[1]) * .15 - 5, a[0] + (b[0] - a[0]) * .85, a[1] + (b[1] - a[1]) * .85 - 5, 3); });
+      G.bags(c, cx, top - 1, r - 6, 10, 'back', { w: 8, h: 5, jitter: true, phase: .3 });
+      // antenna on the back-left corner, lamps on the back corners
+      G.bar(c, K[2][0] + 3, K[2][1] - 6, K[2][0] + 3, K[2][1] - 26, 1.2, P.steelLight);
+      G.lamp(c, K[2][0] + 3, K[2][1] - 27, P.amber, lampOn, 1.6);
+      G.lamp(c, K[0][0] - 2, K[0][1] - 9, P.amber, lampOn, 1.9);
     }
-    if (t === 1) { const b = octV(cx, top, DR - 2, Math.PI * 1.3); G.bar(c, b[0], b[1], b[0], b[1] - 9, 1.6, P.steel); G.lamp(c, b[0], b[1] - 10, P.amber, s.lamp !== false, 1.6); }
-    if (t === 2) { [Math.PI * 1.15, Math.PI * 1.85].forEach(a => { const b = octV(cx, top, DR - 1.5, a); G.lamp(c, b[0], b[1] - 6, P.amber, s.lamp !== false, 1.9); }); }
-    // low rifle-rest rail around the front half (t1+), ≤ 3 px above the deck
-    if (t >= 1) { const pts = []; for (let k = 0; k <= 4; k++) pts.push(octV(cx, top - 3, DR - 1.5, ROT8 + k * Math.PI / 4)); pts.forEach(([x, y]) => G.bar(c, x, y + 3, x, y, 1.3, P.steelLight)); G.wire(c, pts, G.OUT, 3); G.wire(c, pts, G.tones(P.steelLight).mid, 1.4); }
-    // rangefinder motif back-right, amber glint
-    const rf = octV(cx, top, DR - 3, -Math.PI * .22);
-    const glint = (x, y) => { G.lamp(c, x, y, P.amber, s.glint !== false && s.lamp !== false, 1.4); };
-    if (t === 0) { G.bar(c, rf[0], rf[1], rf[0], rf[1] - 9, 1.6, P.steel); G.tube(c, rf[0] - 3, rf[1] - 11, -.15, 6, 1.6, P.brass, { open: false }); G.tube(c, rf[0] - 2, rf[1] - 9, -.15, 6, 1.6, P.brass, { open: false }); glint(rf[0] + 3.5, rf[1] - 11); }
-    if (t === 1) { G.bar(c, rf[0], rf[1], rf[0], rf[1] - 10, 2.2, P.steel); G.box(c, rf[0] - 5, rf[1] - 10, 10, 5, 5, P.steel, { mat: 'metal' }); G.rivets(c, rf[0] - 4, rf[1] - 12.5, rf[0] + 4, rf[1] - 12.5, 3); glint(rf[0] + 6, rf[1] - 14); }
-    if (t === 2) {
-      G.bar(c, rf[0], rf[1], rf[0] - 2, rf[1] - 7, 2.6, P.steelLight);
-      G.boxC(c, rf[0], rf[1] + 1, 6, 5, 4, PLATE, { mat: 'metal' });
-      G.tube(c, rf[0] - 10, rf[1] - 8, 0, 20, 2, P.steel, { open: false, bands: [2, 15], band: OLIVE });
-      G.ell(c, rf[0] - 10, rf[1] - 8, 1.2, 2, '#1e222c', 1); glint(rf[0] + 10.5, rf[1] - 8);
+    // front corners: small bag piles left and right, nothing in the middle (the gunner shows)
+    const bagCol = P.sand;
+    if (t < 2) { G.bag(c, K[2][0] + 4, K[2][1] + 1, bagCol, 9, 5.5, -.35); G.bag(c, K[0][0] - 4, K[0][1] + 1, bagCol, 9, 5.5, .35); }
+    else { [[2, 1], [1, 0]].forEach(([i, j]) => { const a = lerp(K[i], K[j], .08), b = lerp(K[i], K[j], .3); G.poly(c, [a, b, [b[0], b[1] - 5], [a[0], a[1] - 5]], PLATE, { mat: 'metal' }); const a2 = lerp(K[j], K[i], .08), b2 = lerp(K[j], K[i], .3); if (j === 0) G.poly(c, [b2, a2, [a2[0], a2[1] - 5], [b2[0], b2[1] - 5]], PLATE, { mat: 'metal' }); }); }
+
+    // canvas (t1), drawn last of the deck so it sits over the poles
+    if (t === 1) {
+      const L = [K[2][0], K[2][1] - shadeH], B = [K[3][0], K[3][1] - shadeH - 4], R = [K[0][0], K[0][1] - shadeH];
+      const front = [cx, (L[1] + R[1]) / 2 + 2 + sag];
+      G.poly(c, [L, B, R, [R[0] - 3, R[1] + 2], front, [L[0] + 3, L[1] + 2]], P.paintCream, { mat: 'cloth' });
+      G.wire(c, [B, front], G.rgba(P.paintCream.lo, .9), 1);
+      // the scalloped front hem
+      for (let k = 0; k < 4; k++) { const p = lerp([L[0] + 3, L[1] + 2], front, k / 4), q = lerp(front, [R[0] - 3, R[1] + 2], k / 4); [p, q].forEach(([x, y]) => G.ell(c, x + 2.5, y + .6 + sag * .5, 2, 1.1, P.paintCream.mid, .9)); }
     }
-    // props on the ground: ammo crates front-left + amber lamp, more per tier
-    crate(c, cx - PR - 4, gy + 8, 12, [6, 7, 8][t], t === 0 ? P.wood : t === 1 ? P.steel : PLATE);
-    G.bar(c, cx - PR + 10, gy + 7, cx - PR + 10, gy - 4, 1.4, P.steel); G.lamp(c, cx - PR + 10, gy - 6, P.amber, s.lamp !== false, 2.2);
-    if (t >= 1) crate(c, cx + PR - 9, gy + 9, 11, 6, P.paintOlive);
-    if (t === 2) { crate(c, cx - PR - 1, gy + 1, 10, 6, PLATE); G.lamp(c, cx + PR - 3, gy - 2, P.amber, s.lamp !== false, 1.8); }
+
+    // amber lamp post by the ladder (motif), crate front-left, more props per tier
+    ladder(c, foot[1][0] + 5, gy + 5, head[0][0] - 9, deckBot + 4, t === 0 ? P.wood : P.steel, [6, 7, 8][t]);
+    crate(c, cx - r - 9, gy + 9, 11, [6, 7, 8][t], t === 2 ? P.steel : P.wood);
+    G.bar(c, cx + r + 7, gy + 5, cx + r + 7, gy - 8, 1.5, P.steel); G.lamp(c, cx + r + 7, gy - 10, P.amber, lampOn, 2.3);
+    if (t >= 1) G.bag(c, cx - r - 1, gy + 11, P.sand, 10, 6, .1);
+    if (t === 2) crate(c, cx + r - 2, gy + 13, 10, 6, P.paintOlive);
   }
 
-  /* ================= GUNNER (shared) =================
-   * Kneel point at (64,80) in the gunner cell (pivot 0.5, 0.375). Everything ≤ 24 px above it. */
-  const pt = (d, u, w, z) => [64 + d.dx * u + d.dy * w, 80 + (d.dy * u - d.dx * w) * G.K - z];
-  const depth = (d, u, w) => d.dy * u - d.dx * w;
-  const POSE = {
-    up: { b: [1.5, -3.4, 0], m: [2.5, -3.4, 20], lean: 0 },
-    lower: { b: [-3, -2.4, 8], m: [12, -2.4, 19], lean: .5 },
-    level: { b: [-5, -2.2, 12], m: [16, -2.2, 12], lean: 1 },
-    aim: { b: [-4, -2.2, 11.5], m: [17, -2.2, 11.5], lean: 1.6, eye: 1 },
-    recoil: { b: [-6, -2.2, 12], m: [15, -2.2, 13.2], lean: .4, eye: 1 },
-    bolt: { b: [-4, -2.2, 11.5], m: [17, -2.2, 11.5], lean: 1.2, bolt: 1 },
-    down: { b: [-3, -2.4, 12], m: [13, -2.4, 3], lean: .6 },
-    mag_out: { b: [-3, -2.4, 12], m: [13, -2.4, 3], lean: .6, mag: 'hand' },
-    pouch: { b: [-3, -2.4, 12], m: [13, -2.4, 3], lean: .6, mag: 'pouch' },
-    mag_in: { b: [-3, -2.4, 12], m: [13, -2.4, 3], lean: .6, mag: 'in' },
-  };
-  function gunner(c, s, d) {
-    const p = POSE[s.pose || 'up'], L = p.lean, up = s.sh || 0;
-    const fk = d.dy < 0 ? 1 + d.dy * .55 : 1;               // N / NE: shorter forward reach (≤ 24 px)
-    const W = ([u, w, z]) => pt(d, u * (u > 0 ? fk : 1), w, z);
-    const B = W(p.b), M = W(p.m);
-    const along = f => [p.b[0] + (p.m[0] - p.b[0]) * f, p.b[1], p.b[2] + (p.m[2] - p.b[2]) * f];
+  /* ================= GUNNER (head layer) =================
+   * Standing gunner, feet at (64, FY) + w across the facing. pt(d, u, w, z): u forward, w left, z up. */
+  const FAT = { hi: '#b3c4dc', mid: '#8195b3', lo: '#55658a' };
+  const VEST = { hi: '#939cb6', mid: '#646d88', lo: '#3f4560' };
+  const CLOAK = { hi: '#ffffff', mid: '#eef2f5', lo: '#a9b6c8' };
+  const STOCK = { hi: '#a9b38a', mid: '#7f8a62', lo: '#56603f' };
+  const GUN = { hi: '#5a6274', mid: '#323845', lo: '#1e222c' };
+  const SKIN = '#f0c9a0', GLOVE = '#3b3446', BOOT = '#2b2633', STRIPE = '#ff8a3d', VISOR = '#ffc94a';
+
+  function flash(c, x, y, ang, k) {
+    if (!k) return;
+    G.fx(c, o => {
+      o.save(); o.translate(x, y); o.rotate(ang); o.beginPath();
+      [[0, -2.6], [5 * k, -1.8], [11 * k, 0], [5 * k, 1.8], [0, 2.6], [2.5 * k, 0]].forEach(([px, py], i) => i ? o.lineTo(px, py) : o.moveTo(px, py));
+      o.closePath(); o.fillStyle = '#ffcf4a'; o.fill(); G.stroke(o, 1.1);
+      G.ell(o, 2.2 * k, 0, 2.6 * k, 1.9 * k, '#fff4c8', 0);
+      [-1, 1].forEach(sd => { o.beginPath(); o.moveTo(1, 0); o.lineTo(3 * k, sd * 4.5 * k); o.lineTo(4 * k, sd * 1.2); o.closePath(); o.fillStyle = '#ffcf4a'; o.fill(); });
+      o.restore();
+    });
+  }
+
+  function gunner(c, d, w0, s, team) {
+    const rec = s.rec || 0;
+    const fk = d.dy < 0 ? 1 + d.dy * .45 : 1;                       // N / NE: shorter forward reach
+    const lift = s.breath ? .7 : 0;                                // idle breath: upper body rises
+    const pt = (u, w, z) => [64 + d.dx * u + d.dy * (w + w0), FY + (d.dy * u - d.dx * (w + w0)) * G.K - z - (z > 8.6 ? lift : 0)];
+    const W = (u, w, z) => pt(u * (u > 0 ? fk : 1), w, z);
+    const L = .8 - rec * .35;                                        // lean into the rifle, pushed back by the kick
+    const Z = 15;                          // shoulder / rifle height
     const parts = [];
-    // legs: left knee up in front, right knee down
-    parts.push([depth(d, 1, 1.6), () => { const h = pt(d, L * .3, 1.6, 6), k = pt(d, 4.5, 1.6, 7), f = pt(d, 5, 1.6, .6); G.bar(c, h[0], h[1], k[0], k[1], 3.2, COVER); G.bar(c, k[0], k[1], f[0], f[1], 2.8, COVER); G.ell(c, f[0] + d.dx, f[1], 1.8, 1.1, '#2b2633', 1); }]);
-    parts.push([depth(d, -1, -1.6), () => { const h = pt(d, L * .3, -1.6, 6), k = pt(d, 1.5, -1.6, .8), f = pt(d, -4, -1.6, .8); G.bar(c, h[0], h[1], k[0], k[1], 3.2, COVER); G.bar(c, k[0], k[1], f[0], f[1], 2.8, COVER); G.ell(c, f[0], f[1], 1.6, 1, '#2b2633', 1); }]);
-    // torso + chest pouch
+    // cloak hanging down the back
+    parts.push([depth(d, -3, 0), () => {
+      const q = [pt(L - .8, 3.6, 16.5), pt(L - .8, -3.6, 16.5), pt(L - 3.8, -4.4, 5), pt(L - 4.3, 0, 4), pt(L - 3.8, 4.4, 5)];
+      G.poly(c, q, CLOAK, { mat: 'cloth', w: 1.1 });
+      G.wire(c, [pt(L - 2.2, 1.4, 14), pt(L - 3.6, 1.8, 6)], G.rgba(CLOAK.lo, .9), .9);
+    }]);
+    // legs: front foot forward, back foot behind (firing stance)
+    const legs = [[2.6, 1.8], [-2.6, -1.8]];
+    legs.forEach(([u, w]) => parts.push([depth(d, u * .5, w), () => {
+      const h = pt(L * .4, w * .7, 8.5), f = pt(u, w, .8); G.bar(c, h[0], h[1], f[0], f[1], 3.4, FAT);
+      const k = lerp(h, f, .5); G.ell(c, k[0], k[1], 1.4, 1.1, VEST.lo, .8);
+      G.ell(c, f[0] + d.dx * .8, f[1] + .2, 2.1, 1.3, BOOT, 1);
+    }]));
+    // torso: fatigues, plate carrier, belt, cloak collar, team shoulder patch
     parts.push([0, () => {
-      const [x, y] = pt(d, L, 0, 5 + up); G.obox(c, x, y, 4.2, 6.4, 8, d.th, COVER, { mat: 'cloth' });
-      const [bx, by] = pt(d, L, 0, 7.5 + up); G.obox(c, bx, by, 4.6, 6.8, 1.3, d.th, '#4a3f3a', { mat: 'none' });
-      if (d.dy > -.5) { const [qx, qy] = pt(d, L + 2.4, .8, 9 + up); G.obox(c, qx, qy, 1.4, 3, 2.6, d.th, OLIVE, { mat: 'none' }); }
+      const [x, y] = pt(L, 0, 8); G.obox(c, x, y, 4.4, 6.8, 8.6, d.th, FAT, { mat: 'cloth' });
+      const [vx, vy] = pt(L + .3, 0, 10); G.obox(c, vx, vy, 4.9, 6, 5.6, d.th, VEST, { mat: 'metal' });
+      const [bx, by] = pt(L, 0, 9.2); G.obox(c, bx, by, 5, 7.2, 1.3, d.th, '#4a3f3a', { mat: 'none' });
+      const [cx2, cy2] = pt(L - .4, 0, 16.6); G.ell(c, cx2, cy2, 4.2 * Math.max(.7, d.fs), 1.7, CLOAK.mid, 1);
+      const [ax, ay] = pt(L, d.dy < 0 ? 3.4 : -3.4, 14.5); G.ell(c, ax, ay, 1.6, 1.3, team ? TEAM[team] : '#c9b48a', 1);
     }]);
-    // head: balaclava + steel helmet + yellow goggles (no face)
+    // head: face, helmet with centre stripe, amber visor up, ear cup; cheek on the stock while aiming
     parts.push([.2, () => {
-      const [x, y] = pt(d, L * 1.3, 0, 15 + up);
-      G.ell(c, x, y + .6, 2.6, 2.6, COVER.lo, 1.1);
-      G.dome(c, x, y - .6, 3.7, 3.6, P.steel);
-      c.beginPath(); c.ellipse(x, y - .6, 4.2, 1.3, 0, 0, Math.PI * 2); c.fillStyle = G.tones(P.steel).mid; c.fill(); G.stroke(c, 1);
-      if (d.dy > -.8) { const [gx, gy2] = pt(d, L * 1.3 + 2.2, 0, 14.6 + up); G.ell(c, gx, gy2, 1.6 * Math.max(.5, d.fs), 1, '#ffd23a', 1); if (s.glint) G.fx(c, o => G.ell(o, gx - .5, gy2 - .4, .7, .5, '#fffbe8', 0)); }
+      const hu = L * 1.2 + .6, [x, y] = pt(hu, 0, 18.4);
+      G.dome(c, x, y, 5, 5.4, FAT);
+      if (d.dy > -.3) {
+        const [fx, fy] = pt(hu + 2.4, 0, 16.2); G.ell(c, fx, fy, 2.9 * Math.max(.6, d.fs), 2.4, SKIN, 1.1);
+        const e = [pt(hu + 3.3, 1.1, 16.8), pt(hu + 3.3, -1.1, 16.8)];
+        e.forEach(([a, b], i) => { if (d.dy > .2 || i === 1) { c.fillStyle = BOOT; c.fillRect(a - .5, b - .6, 1, 1.3); } });
+      }
+      const s0 = pt(hu + 4.4, 0, 20.2), s1 = pt(hu, 0, 24.2), s2 = pt(hu - 4.4, 0, 20.2);
+      c.beginPath(); c.moveTo(...s0); c.quadraticCurveTo(s1[0], s1[1] - 1.2, s2[0], s2[1]); c.lineWidth = 3.8; c.strokeStyle = G.OUT; c.stroke(); c.lineWidth = 2.4; c.strokeStyle = team ? TEAM[team] : STRIPE; c.stroke();
+      const [hx, hy] = pt(hu, d.dy < 0 ? 4.8 : -4.8, 18.4); G.ell(c, hx, hy, 1.3, 1.7, VEST.mid, .9);
+      if (d.dy > -.8) { const [gx, gy2] = pt(hu + 3.3, 0, 21.4); G.ell(c, gx, gy2, 3.1 * Math.max(.5, d.fs), 1.3, VISOR, 1); }
     }]);
-    // rifle: olive stock, gunmetal barrel, olive-wrapped scope, steel box magazine
-    const rifleDepth = depth(d, (p.b[0] + p.m[0]) / 2 * fk, p.b[1]) + (d.dy < -.5 ? 0 : .6);
-    parts.push([rifleDepth, () => {
-      const s1 = W(along(.3)), mz = W(along(.42));
-      G.bar(c, s1[0], s1[1], M[0], M[1], 1.5, GUN);
-      G.bar(c, B[0], B[1], s1[0], s1[1], 3, OLIVE);
-      const sc0 = W(along(.32).map((v, i) => i === 2 ? v + 2 : v)), sc1 = W(along(.56).map((v, i) => i === 2 ? v + 2 : v));
-      G.bar(c, sc0[0], sc0[1], sc1[0], sc1[1], 2.4, OLIVE); G.ell(c, sc1[0], sc1[1], 1.2, 1.2, '#1e222c', .8);
-      if (p.mag !== 'hand' && p.mag !== 'pouch') { const m2 = W(along(.4).map((v, i) => i === 2 ? v - 2.4 : v)); G.bar(c, mz[0], mz[1], m2[0], m2[1], 2, P.steel); }
-      if (p.bolt) { const k = W(along(.36).map((v, i) => i === 1 ? v - 1.6 : v)); G.bar(c, k[0] - 2 * d.dx, k[1], k[0], k[1], 1, P.steelLight); G.fx(c, o => { o.save(); o.translate(k[0] + 1.5, k[1] - 4); o.rotate(.6); o.fillStyle = '#9aa3b2'; o.fillRect(-1.3, -.6, 2.6, 1.2); o.strokeStyle = G.OUT; o.lineWidth = .8; o.strokeRect(-1.3, -.6, 2.6, 1.2); o.restore(); }); }
+    // rifle on the right shoulder: butt at the shoulder, long barrel with brake, big scope
+    const RW = -1.6, bu = -3.4 - rec, mu = 22 - rec;
+    const R = k => W(bu + (mu - bu) * k, RW, Z);
+    const Ru = (k, dz, dw) => W(bu + (mu - bu) * k, RW + (dw || 0), Z + (dz || 0));
+    parts.push([depth(d, 6 * fk, RW) + (d.dy < -.5 ? 0 : .6), () => {
+      const B = R(0), M = R(1);
+      G.bar(c, ...R(.45), ...M, team === 'red' ? 2.2 : 1.8, GUN);                 // barrel
+      G.bar(c, ...R(.93), ...M, team === 'red' ? 3.6 : 3, P.steel);              // muzzle brake
+      G.bar(c, ...B, ...R(.3), 3.6, STOCK);                                      // stock
+      const bt = Ru(0, -2.4), bu2 = Ru(0, 1.2); G.bar(c, ...bu2, ...bt, 2.2, P.rubber);
+      if (s.bolt !== 2) { const m0 = Ru(.36, -1), m1 = Ru(.38, -3.2); G.bar(c, ...m0, ...m1, 2.2, GUN); } // magazine
+      G.bar(c, ...R(.3), ...R(.52), 2.8, STOCK);                                 // fore-end
+      const f2 = Ru(.62, -1), f3 = Ru(.72, -1.2); G.bar(c, ...f2, ...f3, .9, GUN);    // folded bipod
+      [.27, .42].forEach(k => { const a = Ru(k, .8), b = Ru(k, 2.3); G.bar(c, ...a, ...b, 1, GUN); });
+      const sc0 = Ru(.18, 2.7), sc1 = Ru(.5, 2.7), ob = Ru(.58, 2.7);
+      G.bar(c, ...sc0, ...sc1, 2.2, VEST); G.bar(c, ...sc0, ...Ru(.24, 2.7), 2.8, VEST); G.bar(c, ...sc1, ...ob, 3.4, VEST);
+      G.ell(c, ...ob, 1.1, 1.4, team === 'blue' ? '#5fb4ff' : '#1e222c', .8);
+      if (team === 'blue') G.fx(c, o => G.halo(o, ob[0], ob[1], 4.5, '#5fb4ff'));
+      if (s.glint) G.fx(c, o => { G.ell(o, ob[0] + .4, ob[1] - .6, 1.3, 1.3, '#fffbe8', 0); G.ell(o, ob[0] + .4, ob[1] - .6, 2.6, .5, G.rgba('#fffbe8', .8), 0); });
+      // bolt handle: pulled back on frames bolt=1..2
+      const bk = s.bolt === 2 ? -1.6 : s.bolt === 1 ? -.8 : 0, h0 = Ru(.3 + bk * .05, 0, -1.8), h1 = Ru(.3 + bk * .05, 0, -.2);
+      G.bar(c, ...h1, ...h0, 1, P.steelLight);
+      flash(c, M[0], M[1], Math.atan2(M[1] - B[1], M[0] - B[0]), s.fl);
+      if (s.smoke) { const k = s.smoke; G.puff(c, M[0] + d.dx * 2 * k, M[1] - 3 * k, 1.6 + 1.6 * k, .75 - .35 * k, '#e9e4ee'); }
+      if (s.casing) { const k = s.casing, e = Ru(.32, 1.5, -1.5); G.fx(c, o => { o.save(); o.translate(e[0] - d.dy * 3 * k, e[1] - 3 * k + (k > 1 ? 2 : 0)); o.rotate(k * 1.4); o.fillStyle = '#d9a441'; o.fillRect(-1.3, -.6, 2.6, 1.2); o.strokeStyle = G.OUT; o.lineWidth = .8; o.strokeRect(-1.3, -.6, 2.6, 1.2); o.restore(); }); }
     }]);
-    // arms
-    const shR = [L, -2.8, 12 + up], shL = [L, 2.8, 12 + up];
-    let hR = along(.33), hL = along(.6);
-    if (p === POSE.up) { hR = [2, -3.2, 11]; hL = [4, 1.6, 7.5]; }
-    if (p.mag === 'hand') hL = [4, 1, 6];
-    if (p.mag === 'pouch') hL = [L + 2.6, .8, 9.5];
-    if (p.mag === 'in') hL = along(.42).map((v, i) => i === 2 ? v - 1.5 : v);
-    const arm = (sh, hd, w) => [depth(d, (sh[0] + hd[0]) / 2, w), () => { const a = pt(d, ...sh), b = W(hd); G.bar(c, a[0], a[1], b[0], b[1], 2.4, COVER); G.ell(c, b[0], b[1], 1.3, 1.3, '#3b3446', .8); }];
-    parts.push(arm(shR, hR, -2.8 - .3), arm(shL, hL, 2.8));
-    if (p.mag === 'hand' || p.mag === 'pouch') parts.push([depth(d, hL[0], hL[1]) + .3, () => { const q = W(hL); G.bar(c, q[0], q[1] + .5, q[0], q[1] + 3, 2, P.steel); }]);
+    // arms: right hand on the grip (pulls the bolt), left hand under the fore-end
+    const hR = s.bolt ? [bu + (mu - bu) * (.3 + (s.bolt === 2 ? -.08 : -.04)), RW - 1.8, Z] : [bu + (mu - bu) * .3, RW - .6, Z - 1];
+    const hL = [bu + (mu - bu) * .5, RW + .6, Z - 1.2];
+    const arm = (sh, hd, w) => [depth(d, (sh[0] + hd[0]) / 2, w), () => { const a = pt(...sh), b = W(...hd); G.bar(c, ...a, ...b, 2.6, FAT); G.ell(c, ...b, 1.5, 1.4, GLOVE, .8); }];
+    parts.push(arm([L, -2.8, 14.5], hR, -3.1), arm([L, 2.8, 14.5], hL, 2.8));
     parts.sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
   }
 

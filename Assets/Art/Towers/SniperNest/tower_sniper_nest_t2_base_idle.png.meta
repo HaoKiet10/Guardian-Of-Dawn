@@ -95,19 +95,6 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -127,8 +114,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2f4464151dafaa34ca1d3772b1d10267
-      internalID: -191792692
+      spriteID: 50ee53c758a109d4e8f2f2f377f3edbe
+      internalID: -1563996731
       vertices: []
       indices: 
       edges: []
@@ -149,8 +136,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 107ecdfc4f0ed1d4db7f444c0d602ba5
-      internalID: 1400304616
+      spriteID: 5d7015733e73c2444a0fcfc6efa187f2
+      internalID: -390342360
       vertices: []
       indices: 
       edges: []
@@ -159,7 +146,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 2fb08a1be515f9e42bce75e7839e59ce
+    spriteID: 0d6b804f6a7037e4287c6b6883616365
     internalID: 0
     vertices: []
     indices: 
@@ -169,8 +156,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tower_sniper_nest_t2_base_idle_r0_c0: -191792692
-      tower_sniper_nest_t2_base_idle_r0_c1: 1400304616
+      tower_sniper_nest_t2_base_idle_r0_c0: -1563996731
+      tower_sniper_nest_t2_base_idle_r0_c1: -390342360
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

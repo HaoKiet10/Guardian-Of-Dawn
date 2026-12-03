@@ -95,19 +95,6 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -127,8 +114,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3388932dad91460409fa7d51e48b450d
-      internalID: -957317141
+      spriteID: b104cb0d2beb9054c8ae23aee4d6c417
+      internalID: 1196218639
       vertices: []
       indices: 
       edges: []
@@ -149,8 +136,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d96093d47847475488b741bd8c6201cc
-      internalID: 822727006
+      spriteID: a006caa7358d47545b9c88eb7a4dd721
+      internalID: 64636463
       vertices: []
       indices: 
       edges: []
@@ -171,8 +158,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 75c1117557063fe4488d0ddeeb8f2f7b
-      internalID: 258923556
+      spriteID: 0b350747b83bc5a45a298954f31f24f3
+      internalID: -219584147
       vertices: []
       indices: 
       edges: []
@@ -193,8 +180,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 037fedc78fa30364d81e5abf14532281
-      internalID: 1993709024
+      spriteID: 5f1769ca2ee1f6b48ab34033a5fd7fab
+      internalID: 1573099145
       vertices: []
       indices: 
       edges: []
@@ -215,8 +202,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 962d25cf7a7f1154b82c1bc7e9de0b05
-      internalID: -1065385901
+      spriteID: 692bffd53ded7d84caabe8921085671e
+      internalID: 257392256
       vertices: []
       indices: 
       edges: []
@@ -237,8 +224,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3a10a4f1c9dcab24ab9dfc79f663314e
-      internalID: 41009550
+      spriteID: 30b5a0cb1e00e5f4fb49cb46c7e10a0f
+      internalID: -855648127
       vertices: []
       indices: 
       edges: []
@@ -247,7 +234,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 01404b61159160441aaf9700fadc8adc
+    spriteID: 78e161b5cfe25e04caf7cbd2593a0e31
     internalID: 0
     vertices: []
     indices: 
@@ -257,12 +244,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tower_sniper_nest_t1_base_upgrade_r0_c0: -957317141
-      tower_sniper_nest_t1_base_upgrade_r0_c1: 822727006
-      tower_sniper_nest_t1_base_upgrade_r0_c2: 258923556
-      tower_sniper_nest_t1_base_upgrade_r0_c3: 1993709024
-      tower_sniper_nest_t1_base_upgrade_r0_c4: -1065385901
-      tower_sniper_nest_t1_base_upgrade_r0_c5: 41009550
+      tower_sniper_nest_t1_base_upgrade_r0_c0: 1196218639
+      tower_sniper_nest_t1_base_upgrade_r0_c1: 64636463
+      tower_sniper_nest_t1_base_upgrade_r0_c2: -219584147
+      tower_sniper_nest_t1_base_upgrade_r0_c3: 1573099145
+      tower_sniper_nest_t1_base_upgrade_r0_c4: 257392256
+      tower_sniper_nest_t1_base_upgrade_r0_c5: -855648127
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
