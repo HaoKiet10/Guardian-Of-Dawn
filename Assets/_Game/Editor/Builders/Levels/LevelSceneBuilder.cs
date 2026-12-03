@@ -253,26 +253,101 @@ namespace GuardianOfDawn.Editor
                 go.transform.SetParent(root.transform, false);
                 go.transform.position = layout.Plots[i].Slab;
 
-                SpriteRenderer marker = Outline("Marker", go.transform, new Vector2(0.92f, 0.62f), Amber, SortOrder.GroundMarker + 1);
-                SpriteRenderer markerFill = Quad("MarkerFill", go.transform, new Color(Amber.r, Amber.g, Amber.b, 0.25f), SortOrder.GroundMarker);
-                markerFill.transform.localScale = new Vector3(0.88f, 0.58f, 1f);
+                // An empty foundation only shows a small flag planted on it, no frame over the ground.
+                var flagGo = new GameObject("Marker");
+                flagGo.transform.SetParent(go.transform, false);
+                var marker = flagGo.AddComponent<SpriteRenderer>();
+                marker.sprite = PlotFlag();
+                marker.sortingOrder = SortOrder.GroundMarker + 1;
+                // The ground shadow under a standing structure, sized to its footprint.
+                SpriteRenderer shadow = RingLayer("Foot Shadow", go.transform, "plot_tower_shadow.png", SortOrder.GroundMarker + 1);
+                // The tower base's footprint sits 16 px (of a 128 px cell at the usual 1.6 scale) below its pivot.
+                float towerSize = 1.6f * layout.StructureScale;
+                shadow.transform.localScale = new Vector3(1.05f, 0.55f, 1f) * towerSize;
+                shadow.transform.position = (Vector3)(layout.Plots[i].TowerPivot + new Vector2(0f, -0.125f * towerSize));
+                shadow.enabled = false;
                 var plot = go.AddComponent<BuildPlot>();
                 Vector2 pivot = layout.Plots[i].TowerPivot;
+                float structureScale = layout.StructureScale;
                 Set(plot, so =>
                 {
                     so.FindProperty("towerPivot").vector2Value = pivot;
+                    so.FindProperty("structureScale").floatValue = structureScale;
+                    so.FindProperty("footShadow").objectReferenceValue = shadow;
                     so.FindProperty("marker").objectReferenceValue = marker;
-                    so.FindProperty("markerFill").objectReferenceValue = markerFill;
+                    so.FindProperty("markerFill").objectReferenceValue = null;
                 });
                 plots.Add(plot);
             }
             return plots.ToArray();
         }
 
+        // Marker art drawn by Tools/ArtGen/build_plot_marker_art.py.
+        private const string SharedMapArt = "Assets/Art/Maps/Shared/";
+        // The selection ring is squashed into this ellipse (in units) so it hugs the painted dirt clearing.
+        private static readonly Vector2 SelectionRingSize = new Vector2(2.45f, 1.5f);
+
+        // The flag sprite stands on its pole base, so the plot's slab point is where the pole meets the ground.
+        private static Sprite PlotFlag()
+        {
+            return SharedSprite("plot_flag.png", 128f, new Vector2(21f / 64f, 6f / 72f));
+        }
+
+        // The selection sprites are circles one unit across (256 px at 256 PPU), centred.
+        private static SpriteRenderer RingLayer(string name, Transform parent, string file, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = SharedSprite(file, 256f, new Vector2(0.5f, 0.5f));
+            renderer.sortingOrder = order;
+            return renderer;
+        }
+
+        private static Sprite SharedSprite(string file, float pixelsPerUnit, Vector2 pivot)
+        {
+            string path = SharedMapArt + file;
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (importer == null) throw new FileNotFoundException("Missing map marker sprite", path);
+            if (importer.textureType != TextureImporterType.Sprite || importer.spritePixelsPerUnit != pixelsPerUnit ||
+                importer.spritePivot != pivot)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = pixelsPerUnit;
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                importer.SetTextureSettings(settings);
+                importer.spritePivot = pivot;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.filterMode = FilterMode.Bilinear;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
         private static PlotSelector BuildSelector(GameObject levelGo, LevelRun run, Camera camera)
         {
             var root = new GameObject("Selection");
-            SpriteRenderer ring = Outline("Ring", root.transform, new Vector2(1.08f, 0.76f), Color.white, SortOrder.GroundMarker + 2);
+            // A ground ring round the picked clearing: light inside (under the flag), the ring, a ripple and
+            // turning arcs. SelectionRingFx animates them and squashes the ring into the clearing's ellipse.
+            SpriteRenderer ring = RingLayer("Ring", root.transform, "plot_select_ring.png", SortOrder.GroundMarker + 2);
+            SpriteRenderer fill = RingLayer("Light", ring.transform, "plot_select_fill.png", SortOrder.GroundMarker);
+            SpriteRenderer ripple = RingLayer("Ripple", ring.transform, "plot_select_ripple.png", SortOrder.GroundMarker + 2);
+            SpriteRenderer arcs = RingLayer("Arcs", ring.transform, "plot_select_arcs.png", SortOrder.GroundMarker + 3);
+            ring.transform.localScale = new Vector3(SelectionRingSize.x, SelectionRingSize.y, 1f);
+            var fx = ring.gameObject.AddComponent<SelectionRingFx>();
+            Set(fx, so =>
+            {
+                so.FindProperty("size").vector2Value = SelectionRingSize;
+                so.FindProperty("arcs").objectReferenceValue = arcs.transform;
+                so.FindProperty("fill").objectReferenceValue = fill;
+                so.FindProperty("ripple").objectReferenceValue = ripple;
+            });
+            ring.gameObject.SetActive(false);
 
             var rangeGo = new GameObject("Range");
             rangeGo.transform.SetParent(root.transform, false);

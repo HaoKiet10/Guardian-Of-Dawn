@@ -29,6 +29,7 @@ namespace GuardianOfDawn.Editor
         public string Name { get; private set; }
         public int Days { get; private set; }
         public Vector2 Size { get; private set; }
+        public float StructureScale { get; private set; } = 1f;
         public List<Route> Routes { get; } = new List<Route>();
         public List<Plot> Plots { get; } = new List<Plot>();
         // Structure codes the map allows: mg, flame, mortar, reinf, tesla, net, cryo, solvent, decoy, pierce.
@@ -81,6 +82,11 @@ namespace GuardianOfDawn.Editor
             foreach (Dictionary<string, object> plot in List(json["towerPlots"]))
             {
                 layout.Plots.Add(new Plot { Slab = Point(plot["slabCenter"]), TowerPivot = Point(plot["towerPivot"]) });
+            }
+            // Optional: how much bigger than usual structures stand on this map, to fill its painted clearings.
+            if (json.TryGetValue("structureScale", out object structureScale))
+            {
+                layout.StructureScale = (float)Number(structureScale);
             }
             if (json.TryGetValue("towersAllowed", out object towers))
             {

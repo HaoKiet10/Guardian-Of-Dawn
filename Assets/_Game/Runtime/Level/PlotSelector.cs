@@ -48,7 +48,10 @@ namespace GuardianOfDawn
         public void Select(BuildPlot plot)
         {
             if (this.Selected == plot) return;
+            bool wasShowing = this.Selected != null;
             this.Selected = plot;
+            // Moving the ring to another foundation plays its pop-in again (enabling it does so by itself).
+            if (plot != null && wasShowing && this.ring.TryGetComponent(out SelectionRingFx fx)) fx.Restart();
             SelectionChanged?.Invoke(plot);
         }
 
@@ -74,7 +77,8 @@ namespace GuardianOfDawn
         private void Refresh()
         {
             bool hasSelection = this.Selected != null;
-            this.ring.enabled = hasSelection;
+            // The ring has animated children (arcs, ripple, light), so the whole object is shown or hidden.
+            if (this.ring.gameObject.activeSelf != hasSelection) this.ring.gameObject.SetActive(hasSelection);
             Structure structure = hasSelection ? this.Selected.Occupant : null;
             this.rangeLine.enabled = structure != null && structure.GetComponent<WallFortify>() == null;
             if (!hasSelection) return;

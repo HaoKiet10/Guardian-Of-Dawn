@@ -263,7 +263,7 @@ namespace GuardianOfDawn.UI
             SetActive(this.hintPanel, (night && plot == null) || dayOnEmpty);
             this.hintLabel.text = dayOnEmpty
                 ? "Chỉ xây được vào ban đêm · Hạ hết Dị Thể Sáp để qua ngày"
-                : "Bấm vào một nền móng viền sáng để xây công trình";
+                : "Bấm vào một nền móng có cắm cờ để xây công trình";
 
             this.phaseLabel.text = night ? "ĐÊM · CHUẨN BỊ" : (day ? "NGÀY · PHÒNG THỦ" : "");
 
@@ -333,7 +333,7 @@ namespace GuardianOfDawn.UI
             if (undefended && !this.warnedUndefended)
             {
                 this.warnedUndefended = true;
-                ShowBanner("CHƯA CÓ CÔNG TRÌNH", "Bấm vào một nền móng viền sáng để xây · Ban ngày không xây được");
+                ShowBanner("CHƯA CÓ CÔNG TRÌNH", "Bấm vào một nền móng có cắm cờ để xây · Ban ngày không xây được");
                 return;
             }
             this.run.BeginDay();
