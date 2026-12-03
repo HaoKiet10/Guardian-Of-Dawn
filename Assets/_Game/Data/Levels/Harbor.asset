@@ -286,3 +286,11 @@ MonoBehaviour:
   - label: "T\u01B0\u1EDDng \u0111i\u1EC7n"
     maxHp: 400
     cost: 300
+  stormChance: 0
+  stormFreeDays: 
+  stormCooldownDays: 2
+  stormDelaySeconds: 12
+  stormWarningSeconds: 10
+  startingResearch: []
+  researchNodes: []
+  reward: 

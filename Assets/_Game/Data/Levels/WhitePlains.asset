@@ -422,7 +422,7 @@ MonoBehaviour:
   - label: "M\u1ED3i nhi\u1EC7t"
     prefab: {fileID: 8093869449030202474, guid: 84acb1ad7b77045f4919b88aaa5ebdc5, type: 3}
     description: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng. T\u1ECFa h\u01A1i \u1EA5m gi\u1EA3 k\xE9o qu\xE1i trong v\xF9ng r\u1EDDi \u0111\u01B0\u1EDDng \u0111i v\u1EC1 ph\xEDa m\u1ED3i v\xE0i gi\xE2y, r\u1ED3i ph\u1EA3i ngu\u1ED9i l\u1EA1i. \u0110\u1EB7t c\u1EA1nh c\xE1c th\xE1p m\u1EA1nh \u0111\u1EC3 k\xE9o qu\xE1i v\xE0o v\xF9ng h\u1ECFa l\u1EF1c v\xE0 gi\u1EEF ch\xFAng xa t\u01B0\u1EDDng."
-  - label: "Ph\xE1o xuy\xEAn gi\xE1p"
+  - label: "T\u1ED5 b\u1EAFn t\u1EC9a"
     prefab: {fileID: 4109986982555531340, guid: 94907137079e346159b8691858b4185f, type: 3}
     description: "B\u1EAFn r\u1EA5t xa v\xE0 ch\u1EADm, vi\xEAn \u0111\u1EA1n xuy\xEAn th\u1EB3ng h\xE0ng tr\xFAng m\u1ECDi con tr\xEAn \u0111\u01B0\u1EDDng bay, g\xE2y th\xEAm s\xE1t th\u01B0\u01A1ng theo % m\xE1u t\u1ED1i \u0111a. Kh\u1EAFc ch\u1EBF qu\xE1i m\xE1u tr\xE2u, S\xE1p v\u1ECF cua v\xE0 tr\xF9m. Y\u1EBFu v\u1EDBi b\u1EA7y qu\xE1i nh\u1ECF."
   - label: "C\u1ED9t thu s\xE1ng"
