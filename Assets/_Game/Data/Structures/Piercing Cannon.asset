@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.StructureDefinition
   displayName: Piercing Cannon
   buildCost: 50
-  range: 7
+  range: 6
   tba: 4
   damage: 2
   damageType: 4
   upgrades:
   - cost: 38
-    range: 7.5
+    range: 6.5
     tba: 3.6
     damage: 3
   - cost: 62
-    range: 8
+    range: 7
     tba: 3.2
     damage: 4.4

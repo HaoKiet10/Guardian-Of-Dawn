@@ -57,7 +57,7 @@ namespace GuardianOfDawn.Editor
             Structure("Cryo Aura", 3f, 0.25f, 0f, DamageType.Bullet, typeof(CryoAura), new Color(0.7f, 0.95f, 1f));
             Structure("Solvent Sprayer", 4.5f, 3f, 1f, DamageType.Solvent, typeof(SolventSprayer), new Color(0.6f, 1f, 0.3f));
             Structure("Heat Decoy", 3f, 7f, 0f, DamageType.Bullet, typeof(HeatLure), new Color(1f, 0.3f, 0.2f));
-            Structure("Piercing Cannon", 7f, 4f, 2f, DamageType.Piercing, typeof(PiercingShot), new Color(0.75f, 0.75f, 0.85f));
+            Structure("Piercing Cannon", 6f, 4f, 2f, DamageType.Piercing, typeof(PiercingShot), new Color(0.75f, 0.75f, 0.85f));
         }
 
         private static void Structure(string name, float range, float tba, float damage, DamageType type,
