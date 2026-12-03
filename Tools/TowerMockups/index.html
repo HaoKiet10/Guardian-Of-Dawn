@@ -16,7 +16,7 @@ canvas{border-radius:6px;background:#e9e2cf}
 <div class="grid" id="g"></div>
 <script src="lib/draw.js"></script><script src="lib/anim.js"></script><script src="lib/sheet.js"></script><script src="lib/destroy_fx.js"></script>
 <script>
-const LIST=[['mortar','Súng cối'],['machine_gun','Súng máy'],['flamethrower','Súng phun lửa'],['fortifier','Tháp gia cố'],['cryo_tower','Tháp làm lạnh'],['chain_tesla','Tháp điện chuỗi'],['sun_rod','Cột thu sáng'],['net_launcher','Tháp phóng lưới'],['solvent_sprayer','Tháp phun dung môi'],['heat_decoy','Mồi nhiệt'],['piercing_cannon','Pháo xuyên giáp'],['sniper_nest','Tháp bắn tỉa']];
+const LIST=[['mortar','Súng cối'],['machine_gun','Súng máy'],['flamethrower','Súng phun lửa'],['fortifier','Tháp gia cố'],['cryo_tower','Tháp làm lạnh'],['chain_tesla','Tháp điện chuỗi'],['sun_rod','Cột thu sáng'],['net_launcher','Tháp phóng lưới'],['solvent_sprayer','Tháp phun dung môi'],['heat_decoy','Mồi nhiệt'],['piercing_cannon','Pháo xuyên giáp'],['sniper_nest','Tháp bắn tỉa'],['oil_lamp','Tháp Dầu Đèn (mới)']];
 let n=LIST.length;LIST.forEach(([id])=>{const s=document.createElement('script');s.src='towers/'+id+'.js';s.onload=s.onerror=()=>{if(--n===0)draw()};document.body.appendChild(s)});
 function draw(){const g=document.getElementById('g');
   LIST.forEach(([id,name])=>{const tw=TOWERS[id];const card=document.createElement('div');card.className='card';

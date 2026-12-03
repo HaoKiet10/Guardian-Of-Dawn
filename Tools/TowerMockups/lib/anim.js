@@ -43,7 +43,14 @@
   /** Full tower (Base + Head facing SE) at tier with state s. */
   A.composite = (c, tw, tier, s) => {
     tw.base(c, tier, s || {});
-    if (tw.head) { const [hx, hy] = tw.headPos[tier]; c.save(); c.translate(hx - 64, hy - 64); tw.head(c, tier, s || {}, 'SE'); c.restore(); }
+    A.drawHeads(c, tw, tier, s || {}, 'SE');
+  };
+  /** Head layers of a tier: one at headPos, or several when tw.heads[tier] lists them
+   * ({pos:[x,y], team}) — e.g. the Sniper Nest's tier 2 with two gunners. */
+  A.heads = (tw, tier) => (tw.heads && tw.heads[tier]) || [{ pos: tw.headPos[tier] }];
+  A.drawHeads = (c, tw, tier, s, dir) => {
+    if (!tw.head) return;
+    A.heads(tw, tier).forEach(h => { c.save(); c.translate(h.pos[0] - 64, h.pos[1] - 64); tw.head(c, tier, h.team ? { ...s, team: h.team } : s, dir); c.restore(); });
   };
   const idleS = (tw, tier) => tw.state(tier, 'idle', 0, 2);
   const compOff = (S, tw, tier, s) => A.off(S, o => A.composite(o, tw, tier, s || idleS(tw, tier)));

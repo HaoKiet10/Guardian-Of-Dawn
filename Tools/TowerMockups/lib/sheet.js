@@ -55,7 +55,7 @@
     const act = tw.sheets.find(s => s.tier === 2 && !['idle', 'build', 'upgrade', 'destroy'].includes(s.anim));
     const cells = [[0, 'idle', 0], [1, 'idle', 0], [2, 'idle', 0], [2, act ? act.anim : 'idle', 0]];
     cells.forEach(([t, anim, f], i) => {
-      const draw = o => { if (anim === 'idle') A.composite(o, tw, t, tw.state(t, 'idle', 0, 2)); else { tw.base(o, t, tw.state(t, anim, f, act.frames)); if (tw.head) { const [hx, hy] = tw.headPos[t]; o.save(); o.translate(hx - 64, hy - 64); tw.head(o, t, tw.state(t, anim, 1, act.frames), 'SE'); o.restore(); } } };
+      const draw = o => { if (anim === 'idle') A.composite(o, tw, t, tw.state(t, 'idle', 0, 2)); else { tw.base(o, t, tw.state(t, anim, f, act.frames)); A.drawHeads(o, tw, t, tw.state(t, anim, 1, act.frames), 'SE'); } };
       c.drawImage(SH.layered(1, draw), i * 128, 0);
       const sil = A.tint(SH.body(1, o => A.composite(o, tw, t, tw.state(t, 'idle', 0, 2))), '#2c2240', 1); c.save(); c.filter = 'blur(2px)'; c.drawImage(sil, i * 128, 128); c.restore();
     });
