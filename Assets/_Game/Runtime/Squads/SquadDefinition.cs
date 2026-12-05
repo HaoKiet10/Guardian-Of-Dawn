@@ -36,6 +36,20 @@ namespace GuardianOfDawn
         [SerializeField] private Vector2[] muzzleOffsets =
             { new Vector2(0.2f, 0.2f), new Vector2(0.22f, 0.27f), new Vector2(-0.16f, 0.35f) };
 
+        [Header("Rank (GDD 4.9)")]
+        // Total XP the squad needs for rank 2 and for rank 3.
+        [SerializeField] private int[] rankXp = { 10, 30 };
+        // Each rank above the first adds this share of the base health, and of the base damage.
+        [SerializeField, Range(0f, 1f)] private float rankHpBonus = 0.15f;
+        [SerializeField, Range(0f, 1f)] private float rankDamageBonus = 0.15f;
+        // How the squad earns XP, by its role: the Hunter per kill, the Warden per wave it lives through
+        // (plus a bonus when nobody fell). The Engineer earns from repairs, which are not in yet.
+        [SerializeField, Min(0)] private int xpPerKill;
+        [SerializeField, Min(0)] private int xpPerWave;
+        [SerializeField, Min(0)] private int xpFlawlessWave;
+
+        public const int MaxRank = 3;
+
         public string DisplayName => this.displayName;
         public int TrainCost => this.trainCost;
         public int MemberCount => this.memberCount;
@@ -49,6 +63,33 @@ namespace GuardianOfDawn
         public SoldierPoses Poses => this.poses;
         public RuntimeAnimatorController Animator => this.animator;
         public Sprite MuzzleFlash => this.muzzleFlash;
+        public int XpPerKill => this.xpPerKill;
+        public int XpPerWave => this.xpPerWave;
+        public int XpFlawlessWave => this.xpFlawlessWave;
+
+        // The rank (1..3) a squad with `xp` has earned.
+        public int RankFor(int xp)
+        {
+            int rank = 1;
+            for (int i = 0; this.rankXp != null && i < this.rankXp.Length && rank < MaxRank; i++)
+            {
+                if (xp < this.rankXp[i]) break;
+                rank++;
+            }
+            return rank;
+        }
+
+        // Total XP for `rank`, or -1 past the top rank.
+        public int XpFor(int rank)
+        {
+            if (rank <= 1) return 0;
+            int i = rank - 2;
+            return this.rankXp != null && i < this.rankXp.Length && rank <= MaxRank ? this.rankXp[i] : -1;
+        }
+
+        public float MaxHpAt(int rank) => this.maxHp * (1f + this.rankHpBonus * (Mathf.Clamp(rank, 1, MaxRank) - 1));
+        public float DamageAt(int rank) => this.damage * (1f + this.rankDamageBonus * (Mathf.Clamp(rank, 1, MaxRank) - 1));
+
         public Vector2 MuzzleOffset(Facing facing)
         {
             int row = facing == Facing.W ? 1 : (int)facing;

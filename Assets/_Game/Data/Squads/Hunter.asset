@@ -85,3 +85,9 @@ MonoBehaviour:
   - {x: 0.21, y: 0.22}
   - {x: 0.24, y: 0.29}
   - {x: -0.13, y: 0.34}
+  rankXp: 0f00000028000000i
+  rankHpBonus: 0.15
+  rankDamageBonus: 0.15
+  xpPerKill: 1
+  xpPerWave: 0
+  xpFlawlessWave: 0

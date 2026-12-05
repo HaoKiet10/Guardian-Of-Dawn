@@ -334,5 +334,153 @@ namespace GuardianOfDawn.Tests
             yield return Seconds(0.3f);
             Assert.IsTrue(IsGone(soldier), "the body is removed after the fade");
         }
+        // ── rank (GDD 4.9, QA-06) ──
+
+        private SquadDefinition RankDef(int members = 3, float hp = 90f, float damage = 5f, int perKill = 0,
+                                        int perWave = 0, int flawless = 0, float range = 3f, float tba = 0.2f)
+        {
+            SquadDefinition def = SquadDef(members: members, hp: hp, damage: damage, range: range, tba: tba);
+            SetField(def, "rankXp", new[] { 10, 30 });
+            SetField(def, "rankHpBonus", 0.15f);
+            SetField(def, "rankDamageBonus", 0.15f);
+            SetField(def, "xpPerKill", perKill);
+            SetField(def, "xpPerWave", perWave);
+            SetField(def, "xpFlawlessWave", flawless);
+            return def;
+        }
+
+        [UnityTest]
+        public IEnumerator Rank_ClimbsWithXp_AndEachRankAddsHealthAndDamage()
+        {
+            Squad squad = MakeSquad(RankDef(hp: 90f, damage: 5f), Vector2.zero);
+            yield return null;
+            int rankEvents = 0;
+            squad.RankChanged += _ => rankEvents++;
+            Assert.AreEqual(1, squad.Rank);
+            Assert.AreEqual(0, squad.Xp);
+            Assert.AreEqual(5f, squad.Damage);
+
+            squad.AddXp(9);
+            Assert.AreEqual(1, squad.Rank, "9 of 10 XP: not yet");
+
+            squad.AddXp(1);
+            Assert.AreEqual(2, squad.Rank);
+            Assert.AreEqual(90f * 1.15f, squad.MaxHp, 0.001f);
+            Assert.AreEqual(90f * 1.15f, squad.Hp, 0.001f, "a full squad stays full");
+            Assert.AreEqual(5f * 1.15f, squad.Damage, 0.001f);
+
+            squad.AddXp(100);
+            Assert.AreEqual(3, squad.Rank, "rank 3 is the top");
+            Assert.IsTrue(squad.IsMaxRank);
+            Assert.AreEqual(90f * 1.3f, squad.MaxHp, 0.001f);
+            Assert.AreEqual(5f * 1.3f, squad.Damage, 0.001f);
+            Assert.AreEqual(2, rankEvents);
+        }
+
+        [UnityTest]
+        public IEnumerator Rank_UpWhileHurt_AddsTheNewHealthOnTop()
+        {
+            Squad squad = MakeSquad(RankDef(hp: 90f), Vector2.zero);
+            yield return null;
+            squad.Members[0].TakeDamage(30f);
+            yield return null;
+            Assert.AreEqual(2, squad.AliveCount);
+
+            squad.AddXp(10);
+            Assert.AreEqual(60f + 13.5f, squad.Hp, 0.001f);
+            Assert.AreEqual(2, squad.AliveCount, "a rank up does not bring the fallen back");
+        }
+
+        [UnityTest]
+        public IEnumerator Rank_SoldiersShootWithTheRanksDamage()
+        {
+            Squad squad = MakeSquad(RankDef(members: 1, damage: 10f, range: 4f, tba: 10f), Vector2.zero);
+            yield return null;
+            squad.AddXp(30);
+            // Parked after the rank up, so the first shot already carries the bonus.
+            Wax wax = Park(WaxDef(maxHp: 1000f), new Vector2(2f, 0f));
+            yield return Seconds(0.3f);
+            Assert.AreEqual(1000f - 13f, wax.Hp, 0.001f, "rank 3: +30% damage");
+        }
+
+        [UnityTest]
+        public IEnumerator Hunter_EarnsXpForEachKill()
+        {
+            Wax first = Park(WaxDef(maxHp: 5f), new Vector2(1.5f, 0f));
+            Squad squad = MakeSquad(RankDef(members: 1, damage: 10f, perKill: 1, range: 4f, tba: 0.1f), Vector2.zero);
+
+            yield return Until(() => IsGone(first), 2f);
+            Assert.AreEqual(1, squad.Xp, "one kill, one XP");
+
+            Wax tough = Park(WaxDef(maxHp: 1000f), new Vector2(2f, 0f));
+            yield return Seconds(0.5f);
+            Assert.Less(tough.Hp, 1000f, "the squad keeps shooting the next one");
+            Assert.AreEqual(1, squad.Xp, "hits that don't kill earn nothing");
+        }
+
+        [UnityTest]
+        public IEnumerator Warden_EarnsXpForSurvivingAWave_AndMoreIfNobodyFell()
+        {
+            Squad squad = MakeSquad(RankDef(hp: 90f, perWave: 5, flawless: 3), Vector2.zero);
+            yield return null;
+
+            squad.BeginWave();
+            squad.EndWave();
+            Assert.AreEqual(8, squad.Xp, "survived, and nobody fell");
+
+            squad.BeginWave();
+            squad.Members[0].TakeDamage(30f);
+            yield return null;
+            squad.EndWave();
+            Assert.AreEqual(13, squad.Xp, "survived with a loss: no bonus");
+            Assert.AreEqual(2, squad.Rank, "a squad keeps its rank while someone stands");
+        }
+
+        [UnityTest]
+        public IEnumerator Rank_IsLostWhenTheSquadIsWiped()
+        {
+            Squad squad = MakeSquad(RankDef(hp: 90f, perWave: 5), Vector2.zero);
+            yield return null;
+            squad.AddXp(30);
+            Assert.AreEqual(3, squad.Rank);
+
+            squad.BeginWave();
+            squad.Members[0].TakeDamage(1000f);
+            yield return null;
+            Assert.IsTrue(squad.IsWiped);
+            Assert.AreEqual(1, squad.Rank, "the whole squad fell: the rank is gone");
+            Assert.AreEqual(0, squad.Xp);
+
+            squad.EndWave();
+            Assert.AreEqual(0, squad.Xp, "a wiped squad earns nothing for the wave");
+        }
+
+        [UnityTest]
+        public IEnumerator Warden_EarnsWaveXp_WhenTheLevelsDayEnds()
+        {
+            // A level whose day has no wax, so dawn ends the day at once.
+            LevelDefinition level = Track(ScriptableObject.CreateInstance<LevelDefinition>());
+            SetField(level, "days", new[] { new LevelDefinition.Day(), new LevelDefinition.Day() });
+            SetField(level, "wallLevels", new[] { new LevelDefinition.WallLevel { label = "Wall", maxHp = 100f } });
+            Wall wall = MakeWall(new Vector2(0f, -5f));
+            WaxPath path = MakePath(wall, new Vector2(0f, 5f), new Vector2(0f, -5f));
+            var go = new GameObject("Test Level");
+            go.SetActive(false);
+            LevelRun run = go.AddComponent<LevelRun>();
+            SetField(run, "definition", level);
+            SetField(run, "wall", wall);
+            SetField(run, "routes", new[] { path });
+            SetField(run, "plots", new BuildPlot[0]);
+            SetField(run, "seed", 1234);
+            go.SetActive(true);
+            Track(go);
+
+            Squad squad = MakeSquad(RankDef(perWave: 5, flawless: 3), new Vector2(5f, 0f));
+            yield return null;
+
+            run.BeginDay();
+            yield return Until(() => run.Day == 2, 2f);
+            Assert.AreEqual(8, squad.Xp, "the squad lived through day 1 without a loss");
+        }
     }
 }

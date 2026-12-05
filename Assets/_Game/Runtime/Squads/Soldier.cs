@@ -65,7 +65,10 @@ namespace GuardianOfDawn
             if (target == null) return;
 
             Vector2 direction = ((Vector2)(target.transform.position - this.transform.position)).normalized;
-            target.TakeHit(new Hit(this.definition.Damage, this.definition.DamageType, direction));
+            float damage = this.squad != null ? this.squad.Damage : this.definition.Damage;
+            target.TakeHit(new Hit(damage, this.definition.DamageType, direction));
+            // The target is marked dead before it goes away, so a kill is known right here.
+            if (target.State == WaxState.Dead && this.squad != null) this.squad.RegisterKill();
             if (this.animator != null) this.animator.PlayFire(direction);
             this.cooldown = this.definition.TBA;
         }

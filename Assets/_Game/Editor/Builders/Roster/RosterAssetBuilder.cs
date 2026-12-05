@@ -239,6 +239,27 @@ namespace GuardianOfDawn.Editor
             Squad("Hunter", "Thợ săn", 3, 90f, 3.5f, 0.8f, 8f, "Assets/Art/Squads/Hunter/squad_hunter_", "skill_execute");
             // Engineer is support: repairs and rebuilds; her pistol is only a weak sidearm (GDD 4.6).
             Squad("Engineer", "Công binh", 3, 75f, 2.5f, 1f, 2f, "Assets/Art/Squads/Engineer/squad_engineer_", "skill_build");
+
+            // Rank XP by role (GDD 4.9): XP for rank 2 and 3, XP per kill, per wave survived, bonus if nobody fell.
+            // A Hunter reaches rank 2 after ~15 kills; a Warden after 2 waves (sooner if nobody falls).
+            SquadRank("Warden", new[] { 10, 30 }, 0, 5, 3);
+            SquadRank("Hunter", new[] { 15, 40 }, 1, 0, 0);
+            // Engineer earns from repairs, which are not in yet.
+            SquadRank("Engineer", new[] { 10, 30 }, 0, 0, 0);
+        }
+
+        private static void SquadRank(string fileName, int[] rankXp, int perKill, int perWave, int flawless)
+        {
+            var definition = AssetDatabase.LoadAssetAtPath<SquadDefinition>($"{SquadFolder}/{fileName}.asset");
+            if (definition == null) return;
+            var so = new SerializedObject(definition);
+            SerializedProperty xp = so.FindProperty("rankXp");
+            xp.arraySize = rankXp.Length;
+            for (int i = 0; i < rankXp.Length; i++) xp.GetArrayElementAtIndex(i).intValue = rankXp[i];
+            so.FindProperty("xpPerKill").intValue = perKill;
+            so.FindProperty("xpPerWave").intValue = perWave;
+            so.FindProperty("xpFlawlessWave").intValue = flawless;
+            if (so.ApplyModifiedPropertiesWithoutUndo()) EditorUtility.SetDirty(definition);
         }
 
         private const string MuzzleFlashSheet = "Assets/Art/VFX/Shared/vfx_hit_flash.png";

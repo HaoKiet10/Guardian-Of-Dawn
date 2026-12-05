@@ -9,23 +9,39 @@ namespace GuardianOfDawn
     // The soldiers share the squad's health. A hit on any soldier takes it from the squad, and a
     // soldier falls for every share of it lost: with 3 soldiers, one at 2/3 health, one at 1/3 and the
     // last at 0. The soldier whose hit crossed the line falls first.
+    //
+    // Rank (GDD 4.9): the squad earns XP by its role (SquadDefinition) and climbs to rank 2 and 3,
+    // each adding a little health and damage. A wiped squad loses its rank.
     public class Squad : MonoBehaviour
     {
         [SerializeField] private SquadDefinition definition;
         // Root with Soldier and SoldierAnimator, and a "Body" child holding the SpriteRenderer and Animator.
         // Empty = the same object is built in code.
         [SerializeField] private Soldier soldierPrefab;
+        // Tells the squad when a wave starts and ends. Empty = the one in the scene, if any.
+        [SerializeField] private LevelRun run;
 
         private readonly List<Soldier> members = new List<Soldier>();
         private int startCount;
         private float hp;
+        private int xp;
+        private int rank = 1;
+        private int membersAtDawn;
 
         public SquadDefinition Definition => this.definition;
         public IReadOnlyList<Soldier> Members => this.members;
         public int AliveCount => this.members.Count;
         public bool IsWiped => this.startCount > 0 && this.members.Count == 0;
         public float Hp => this.hp;
-        public float MaxHp => this.definition != null ? this.definition.MaxHp : 0f;
+        public float MaxHp => this.definition != null ? this.definition.MaxHpAt(this.rank) : 0f;
+        // Damage of one soldier's shot at the squad's rank.
+        public float Damage => this.definition != null ? this.definition.DamageAt(this.rank) : 0f;
+        public int Xp => this.xp;
+        public int Rank => this.rank;
+        public bool IsMaxRank => this.rank >= SquadDefinition.MaxRank;
+
+        // Raised when the squad gains or loses a rank.
+        public event System.Action<Squad> RankChanged;
 
         // Raised when the last soldier dies (GDD 4.9: the squad loses its rank).
         public event System.Action<Squad> Wiped;
@@ -38,8 +54,59 @@ namespace GuardianOfDawn
                 enabled = false;
                 return;
             }
-            this.hp = this.definition.MaxHp;
+            this.hp = MaxHp;
             SpawnMembers();
+            this.membersAtDawn = this.members.Count;
+
+            if (this.run == null) this.run = FindAnyObjectByType<LevelRun>();
+            if (this.run != null) this.run.PhaseChanged += OnPhaseChanged;
+        }
+
+        private void OnDestroy()
+        {
+            if (this.run != null) this.run.PhaseChanged -= OnPhaseChanged;
+        }
+
+        private void OnPhaseChanged(LevelPhase phase)
+        {
+            if (phase == LevelPhase.Day) BeginWave();
+            else if (phase == LevelPhase.Night || phase == LevelPhase.Won) EndWave();
+        }
+
+        // ── rank ──
+
+        public void AddXp(int amount)
+        {
+            if (amount <= 0 || IsWiped || this.definition == null) return;
+            this.xp += amount;
+            int earned = this.definition.RankFor(this.xp);
+            if (earned > this.rank) SetRank(earned);
+        }
+
+        // A soldier of this squad killed a wax.
+        public void RegisterKill() => AddXp(this.definition != null ? this.definition.XpPerKill : 0);
+
+        // The day's wax are coming: remember who stands, to tell a flawless wave.
+        public void BeginWave() => this.membersAtDawn = this.members.Count;
+
+        // The wave is over. A squad with someone still standing earns its survival XP.
+        public void EndWave()
+        {
+            if (IsWiped || this.definition == null) return;
+            int amount = this.definition.XpPerWave;
+            if (this.members.Count >= this.membersAtDawn) amount += this.definition.XpFlawlessWave;
+            AddXp(amount);
+            this.membersAtDawn = this.members.Count;
+        }
+
+        private void SetRank(int newRank)
+        {
+            if (newRank == this.rank) return;
+            float oldMax = MaxHp;
+            this.rank = newRank;
+            // A rank up raises the health ceiling, and the squad gets that much health on top.
+            if (this.hp > 0f) this.hp = Mathf.Clamp(this.hp + MaxHp - oldMax, 0f, MaxHp);
+            RankChanged?.Invoke(this);
         }
 
         // Takes `amount` from the squad's health. `hit` is the soldier that was struck: he flinches, and
@@ -118,9 +185,14 @@ namespace GuardianOfDawn
             if (this.members.Count == 0)
             {
                 Debug.Log(this.definition.DisplayName + " squad was wiped out", this);
+                this.xp = 0;
+                SetRank(1);
                 Wiped?.Invoke(this);
             }
         }
+
+        [ContextMenu("Test: add 10 XP")]
+        private void TestXp() => AddXp(10);
 
         private void OnDrawGizmosSelected()
         {
