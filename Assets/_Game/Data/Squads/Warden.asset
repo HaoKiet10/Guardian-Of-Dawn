@@ -62,8 +62,25 @@ MonoBehaviour:
     - {fileID: -320582974, guid: ed877c4462ce8a047a6c11d411db3839, type: 3}
     - {fileID: 1623814961, guid: ed877c4462ce8a047a6c11d411db3839, type: 3}
     - {fileID: -367667889, guid: ed877c4462ce8a047a6c11d411db3839, type: 3}
+    fireS:
+    - {fileID: -622545977, guid: 5c66954f46827dd4ebbbf256bf0904eb, type: 3}
+    - {fileID: 479754879, guid: 5c66954f46827dd4ebbbf256bf0904eb, type: 3}
+    - {fileID: -801759748, guid: 5c66954f46827dd4ebbbf256bf0904eb, type: 3}
+    fireE:
+    - {fileID: 612391751, guid: fbf0fdc3f4468bb4b9feab810ee2c6ad, type: 3}
+    - {fileID: 1601450457, guid: fbf0fdc3f4468bb4b9feab810ee2c6ad, type: 3}
+    - {fileID: -1171753985, guid: fbf0fdc3f4468bb4b9feab810ee2c6ad, type: 3}
+    fireN:
+    - {fileID: -373164345, guid: dfbda879a3a480e48b27a5e8a7318395, type: 3}
+    - {fileID: 1971598818, guid: dfbda879a3a480e48b27a5e8a7318395, type: 3}
+    - {fileID: -1430672339, guid: dfbda879a3a480e48b27a5e8a7318395, type: 3}
+    death:
+    - {fileID: 519276433, guid: 14bfa6a68afd9e7468e70b67976ce1a8, type: 3}
+    - {fileID: 642894723, guid: 14bfa6a68afd9e7468e70b67976ce1a8, type: 3}
+    - {fileID: 1536369397, guid: 14bfa6a68afd9e7468e70b67976ce1a8, type: 3}
+    - {fileID: -137972824, guid: 14bfa6a68afd9e7468e70b67976ce1a8, type: 3}
   muzzleFlash: {fileID: 1414421980, guid: 81268c3d67317764ca9094af9d0a5298, type: 3}
   muzzleOffsets:
-  - {x: 0.14, y: 0.2}
+  - {x: 0.05, y: 0.2}
   - {x: 0.19, y: 0.26}
   - {x: -0.16, y: 0.35}
