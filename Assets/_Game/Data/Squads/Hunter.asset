@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SquadDefinition
   displayName: "Th\u1EE3 s\u0103n"
   trainCost: 60
-  memberCount: 2
-  soldierMaxHp: 30
+  memberCount: 3
+  maxHp: 90
   range: 3.5
   tba: 0.8
   damage: 8
@@ -79,6 +79,7 @@ MonoBehaviour:
     - {fileID: -136907946, guid: da4d252a542827b4e83bb7a12dc095fc, type: 3}
     - {fileID: 869178230, guid: da4d252a542827b4e83bb7a12dc095fc, type: 3}
     - {fileID: 472294629, guid: da4d252a542827b4e83bb7a12dc095fc, type: 3}
+  animator: {fileID: 22100000, guid: 4ca9f05bdc1f11b4ca00002a5c16e2d5, type: 2}
   muzzleFlash: {fileID: 1414421980, guid: 81268c3d67317764ca9094af9d0a5298, type: 3}
   muzzleOffsets:
   - {x: 0.21, y: 0.22}

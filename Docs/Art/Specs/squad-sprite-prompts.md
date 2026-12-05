@@ -1251,13 +1251,22 @@ flickering bursts: each frame the sparks point in different directions, the core
 frame 4 leads back into frame 1.
 ```
 
-## What Unity adds (no extra art needed)
+## How Unity plays them
 
-| Action | From | Motion |
+The frames play through a Unity **Animator**. After cutting a sheet and assigning it to the squad's
+`poses` (in `Assets/_Game/Data/Squads/<Soldier>.asset`), run **Guardian Of Dawn > Art > Build Squad
+Animations**. It writes the clips to `Assets/_Game/Animation/Squads/<Soldier>/`, one override controller
+per soldier on top of the shared `Soldier.controller` (states Idle, Walk, Fire, Skill as blend trees on
+Facing, and Death), and assigns it to the squad. A new sheet does nothing in game until this is run.
+Frame rates live in `SquadAnimationBuilder`; `SoldierAnimator` adds the code motion below.
+
+| Action | Clip | Code on top |
 |---|---|---|
 | idle | idle still | slow up-down breathing bob |
-| walk | walk loop | frames played while moving + slight forward lean |
-| fire | fire frames (3 per direction) | played once per shot + muzzle flash; without the frames, the fire still with a code recoil |
-| skill | skill still | snap into the pose, hold it while the skill lasts, plus its effect sheet |
+| walk | walk loop, 8 fps | none (the frames carry the bounce) |
+| fire | aim, then 3 frames at 12 fps, 0.35 s | muzzle flash on the aim frame |
+| skill | skill still, held while the skill lasts | a short scale pop, plus its effect sheet |
 | repair | repair still | small rhythmic nudge + `vfx_engineer_weld` (not coded yet) |
-| die | death sheet (side view) | 4 frames, then lie still and fade; without the sheet, the idle still tips over and fades |
+| die | death sheet (side view), 10 fps | lies still 0.4 s, fades 0.3 s; W flips it, S and N pick a side |
+
+A squad with no controller falls back to the stills, with a code recoil and a tip-over death.

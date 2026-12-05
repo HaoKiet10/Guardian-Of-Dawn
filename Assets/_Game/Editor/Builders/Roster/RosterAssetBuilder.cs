@@ -232,12 +232,13 @@ namespace GuardianOfDawn.Editor
 
         private static void CreateSquads()
         {
-            // name, members, soldier HP, range, TBA, damage, pose sheet prefix, skill sheet
+            // name, members, squad HP (shared; a soldier falls per third lost), range, TBA, damage,
+            // pose sheet prefix, skill sheet
             // Warden holds the wall: tougher, weaker shots. Hunter: highest single-target damage (GDD 4.6).
-            Squad("Warden", "Lính trấn thủ", 3, 40f, 3f, 0.6f, 3f, "Assets/Art/Squads/Warden/squad_warden_", "skill_hold");
-            Squad("Hunter", "Thợ săn", 2, 30f, 3.5f, 0.8f, 8f, "Assets/Art/Squads/Hunter/squad_hunter_", "skill_execute");
+            Squad("Warden", "Lính trấn thủ", 3, 120f, 3f, 0.6f, 3f, "Assets/Art/Squads/Warden/squad_warden_", "skill_hold");
+            Squad("Hunter", "Thợ săn", 3, 90f, 3.5f, 0.8f, 8f, "Assets/Art/Squads/Hunter/squad_hunter_", "skill_execute");
             // Engineer is support: repairs and rebuilds; her pistol is only a weak sidearm (GDD 4.6).
-            Squad("Engineer", "Công binh", 2, 25f, 2.5f, 1f, 2f, "Assets/Art/Squads/Engineer/squad_engineer_", "skill_build");
+            Squad("Engineer", "Công binh", 3, 75f, 2.5f, 1f, 2f, "Assets/Art/Squads/Engineer/squad_engineer_", "skill_build");
         }
 
         private const string MuzzleFlashSheet = "Assets/Art/VFX/Shared/vfx_hit_flash.png";
@@ -277,7 +278,7 @@ namespace GuardianOfDawn.Editor
                 var so = new SerializedObject(definition);
                 so.FindProperty("displayName").stringValue = displayName;
                 so.FindProperty("memberCount").intValue = members;
-                so.FindProperty("soldierMaxHp").floatValue = hp;
+                so.FindProperty("maxHp").floatValue = hp;
                 so.FindProperty("range").floatValue = range;
                 so.FindProperty("tba").floatValue = tba;
                 so.FindProperty("damage").floatValue = damage;
@@ -299,17 +300,53 @@ namespace GuardianOfDawn.Editor
             }
 
             string prefabPath = $"{SquadPrefabFolder}/{fileName} Squad.prefab";
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return;
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (prefab == null)
+            {
+                var root = new GameObject($"{fileName} Squad");
+                var squad = root.AddComponent<Squad>();
+                var squadSo = new SerializedObject(squad);
+                squadSo.FindProperty("definition").objectReferenceValue = definition;
+                squadSo.ApplyModifiedPropertiesWithoutUndo();
 
-            var root = new GameObject($"{fileName} Squad");
-            var squad = root.AddComponent<Squad>();
-            var squadSo = new SerializedObject(squad);
-            squadSo.FindProperty("definition").objectReferenceValue = definition;
-            squadSo.ApplyModifiedPropertiesWithoutUndo();
+                prefab = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                Object.DestroyImmediate(root);
+                Debug.Log($"RosterAssetBuilder: created {prefabPath}");
+            }
 
-            PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+            // Squads spawn their soldiers from the shared Soldier prefab.
+            var existing = new SerializedObject(prefab.GetComponent<Squad>());
+            SerializedProperty soldier = existing.FindProperty("soldierPrefab");
+            if (soldier.objectReferenceValue == null)
+            {
+                soldier.objectReferenceValue = SoldierPrefab();
+                existing.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(prefab);
+            }
+        }
+
+        private const string SoldierPrefabPath = SquadPrefabFolder + "/Soldier.prefab";
+
+        // One soldier: the root (Soldier, SoldierAnimator) and a "Body" child with the SpriteRenderer and
+        // the Animator, so the sprite can bob, flip and play its clips without moving the soldier.
+        // The squad's definition brings the sprites and the Animator controller at runtime.
+        public static Soldier SoldierPrefab()
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<Soldier>(SoldierPrefabPath);
+            if (existing != null) return existing;
+
+            var root = new GameObject("Soldier");
+            var body = new GameObject("Body");
+            body.transform.SetParent(root.transform, false);
+            body.AddComponent<SpriteRenderer>();
+            body.AddComponent<Animator>();
+            root.AddComponent<SoldierAnimator>();
+            root.AddComponent<Soldier>();
+
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, SoldierPrefabPath);
             Object.DestroyImmediate(root);
-            Debug.Log($"RosterAssetBuilder: created {prefabPath}");
+            Debug.Log($"RosterAssetBuilder: created {SoldierPrefabPath}");
+            return prefab.GetComponent<Soldier>();
         }
 
         private static void EnsureFolder(string path)

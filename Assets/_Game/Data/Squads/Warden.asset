@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "L\xEDnh tr\u1EA5n th\u1EE7"
   trainCost: 60
   memberCount: 3
-  soldierMaxHp: 40
+  maxHp: 120
   range: 3
   tba: 0.6
   damage: 3
@@ -79,6 +79,7 @@ MonoBehaviour:
     - {fileID: 642894723, guid: 14bfa6a68afd9e7468e70b67976ce1a8, type: 3}
     - {fileID: 1536369397, guid: 14bfa6a68afd9e7468e70b67976ce1a8, type: 3}
     - {fileID: -137972824, guid: 14bfa6a68afd9e7468e70b67976ce1a8, type: 3}
+  animator: {fileID: 22100000, guid: 54ba0dabd9d10db489e4e68c2c0df41a, type: 2}
   muzzleFlash: {fileID: 1414421980, guid: 81268c3d67317764ca9094af9d0a5298, type: 3}
   muzzleOffsets:
   - {x: 0.05, y: 0.2}

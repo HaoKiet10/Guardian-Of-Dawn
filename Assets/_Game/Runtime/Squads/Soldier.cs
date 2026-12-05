@@ -2,28 +2,27 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
-    // One member of a squad. It has its own health and shoots the wax closest to the wall within range,
-    // like a small tower. The Squad creates soldiers and calls Init; nothing else should.
+    // One member of a squad (the Soldier prefab: this root, and a "Body" child with the sprite). It
+    // shoots the wax closest to the wall within range, like a small tower. It has no health of its own:
+    // hits go to the squad, which decides when a soldier falls. The Squad spawns soldiers and calls
+    // Init; nothing else should.
     public class Soldier : MonoBehaviour
     {
         private Squad squad;
         private SquadDefinition definition;
-        private float hp;
+        private bool alive = true;
         private float cooldown;
         private SpriteRenderer spriteRenderer;
         private SoldierAnimator animator;
 
         public Squad Squad => this.squad;
-        public float Hp => this.hp;
-        public float MaxHp => this.definition.SoldierMaxHp;
-        public bool IsAlive => this.hp > 0f;
+        public bool IsAlive => this.alive;
         public event System.Action<Soldier> Died;
 
         public void Init(Squad squad, SquadDefinition definition)
         {
             this.squad = squad;
             this.definition = definition;
-            this.hp = definition.SoldierMaxHp;
         }
 
         private void Awake()
@@ -71,20 +70,26 @@ namespace GuardianOfDawn
             this.cooldown = this.definition.TBA;
         }
 
+        // A hit on this soldier: the damage comes off the squad's shared health.
         public void TakeDamage(float amount)
         {
-            if (!IsAlive || amount <= 0f) return;
-
-            this.hp = Mathf.Max(0f, this.hp - amount);
-            if (this.animator != null) this.animator.PlayHurt();
-            if (this.hp <= 0f) Die();
+            if (!IsAlive || amount <= 0f || this.squad == null) return;
+            this.squad.TakeDamage(amount, this);
         }
 
-        // Leaves the squad and the registry at once; the body stays for the death animation
-        // (about half a second, or about a second with a drawn death sheet) when there is an animator,
-        // then the animator destroys it.
-        private void Die()
+        // Called by the Squad when a hit landed on this soldier.
+        public void ShowHurt()
         {
+            if (this.animator != null) this.animator.PlayHurt();
+        }
+
+        // Called by the Squad when its health drops past this soldier's share. Leaves the squad and the
+        // registry at once; the body stays for the death animation (about a second: the Death clip, a
+        // rest on the ground and the fade), then the SoldierAnimator destroys it.
+        public void Kill()
+        {
+            if (!IsAlive) return;
+            this.alive = false;
             Died?.Invoke(this);
             enabled = false; // stops shooting; OnDisable unregisters the soldier
             if (this.animator != null) this.animator.PlayDeath();

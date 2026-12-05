@@ -45,3 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.Squad
   definition: {fileID: 11400000, guid: 7de9cc0dcc1b2884a9827594d30d3224, type: 2}
+  soldierPrefab: {fileID: 5535852644031165256, guid: 40bff1519a07d4046bbf565c42062814, type: 3}

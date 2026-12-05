@@ -8,12 +8,12 @@ namespace GuardianOfDawn.Tests
 {
     public class SquadTests : GameplayTestBase
     {
-        private SquadDefinition SquadDef(int members = 3, float hp = 30f, float range = 3f, float tba = 0.2f, float damage = 5f)
+        private SquadDefinition SquadDef(int members = 3, float hp = 90f, float range = 3f, float tba = 0.2f, float damage = 5f)
         {
             SquadDefinition def = Track(ScriptableObject.CreateInstance<SquadDefinition>());
             SetField(def, "displayName", "Test Squad");
             SetField(def, "memberCount", members);
-            SetField(def, "soldierMaxHp", hp);
+            SetField(def, "maxHp", hp);
             SetField(def, "range", range);
             SetField(def, "tba", tba);
             SetField(def, "damage", damage);
@@ -40,9 +40,10 @@ namespace GuardianOfDawn.Tests
 
             Assert.AreEqual(3, squad.AliveCount);
             Assert.AreEqual(3, SoldierRegistry.Soldiers.Count(s => s.Squad == squad));
+            Assert.AreEqual(90f, squad.Hp, "the squad starts at full health");
             foreach (Soldier soldier in squad.Members)
             {
-                Assert.AreEqual(30f, soldier.Hp);
+                Assert.IsTrue(soldier.IsAlive);
                 Assert.Less(Vector2.Distance(soldier.transform.position, squad.transform.position), 1f,
                             "soldiers should stand around the squad's point");
             }
@@ -69,36 +70,86 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
-        public IEnumerator SoldierDeath_RemovesMember_LastOneWipesSquad()
+        public IEnumerator SharedHealth_ASoldierFallsAtEachThirdLost_LastOneWipesSquad()
         {
-            Squad squad = MakeSquad(SquadDef(members: 2, hp: 20f), Vector2.zero);
+            Squad squad = MakeSquad(SquadDef(members: 3, hp: 90f), Vector2.zero);
             yield return null;
             int wipedEvents = 0;
             squad.Wiped += _ => wipedEvents++;
-
             Soldier first = squad.Members[0];
             Soldier second = squad.Members[1];
+            Soldier third = squad.Members[2];
 
-            first.TakeDamage(5f);
-            Assert.AreEqual(15f, first.Hp);
-            Assert.AreEqual(2, squad.AliveCount);
+            first.TakeDamage(20f);
+            Assert.AreEqual(70f, squad.Hp, "hits come off the squad's shared health");
+            Assert.AreEqual(3, squad.AliveCount, "above 2/3: everyone still stands");
 
-            first.TakeDamage(50f);
+            second.TakeDamage(10f);
             yield return null;
+            Assert.AreEqual(60f, squad.Hp);
+            Assert.AreEqual(2, squad.AliveCount, "at 2/3 one soldier falls");
+            Assert.IsFalse(second.IsAlive, "the one whose hit crossed the line");
+            Assert.IsFalse(SoldierRegistry.Soldiers.Contains(second), "and he leaves the registry, so wax stop targeting him");
+            Assert.IsTrue(first.IsAlive);
+
+            first.TakeDamage(30f);
+            yield return null;
+            Assert.AreEqual(1, squad.AliveCount, "at 1/3 the second falls");
             Assert.IsFalse(first.IsAlive);
-            Assert.AreEqual(1, squad.AliveCount, "a dead soldier leaves the squad at once");
-            Assert.IsFalse(SoldierRegistry.Soldiers.Contains(first), "and the registry, so wax stop targeting him");
             Assert.AreEqual(0, wipedEvents);
 
-            second.TakeDamage(20f);
+            third.TakeDamage(30f);
             yield return null;
-            Assert.IsTrue(squad.IsWiped);
+            Assert.IsTrue(squad.IsWiped, "at 0 the last one falls");
             Assert.AreEqual(1, wipedEvents);
             Assert.AreEqual(0, SoldierRegistry.Soldiers.Count(s => s != null && s.Squad == squad));
 
             yield return Seconds(1f);
-            Assert.IsTrue(IsGone(first), "the body is removed after the death animation");
+            Assert.IsTrue(IsGone(first), "the bodies are removed after the death animation");
             Assert.IsTrue(IsGone(second));
+            Assert.IsTrue(IsGone(third));
+        }
+
+        [UnityTest]
+        public IEnumerator SharedHealth_ABigHitCanDropTwoSoldiersAtOnce()
+        {
+            Squad squad = MakeSquad(SquadDef(members: 3, hp: 90f), Vector2.zero);
+            yield return null;
+            Soldier hit = squad.Members[0];
+
+            hit.TakeDamage(70f);
+            yield return null;
+            Assert.AreEqual(20f, squad.Hp);
+            Assert.AreEqual(1, squad.AliveCount, "below 1/3 only one is left standing");
+            Assert.IsFalse(hit.IsAlive, "the soldier who took the hit is among the fallen");
+        }
+
+        [UnityTest]
+        public IEnumerator SquadPrefab_SpawnsThreeSoldiers_FromTheSoldierPrefab()
+        {
+#if UNITY_EDITOR
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<Squad>("Assets/_Game/Prefabs/Squads/Warden Squad.prefab");
+            Assert.IsNotNull(prefab);
+            Squad squad = Object.Instantiate(prefab);
+            Track(squad.gameObject);
+            yield return null;
+            yield return null;
+
+            Assert.AreEqual(3, squad.AliveCount);
+            Assert.AreEqual(squad.Definition.MaxHp, squad.Hp);
+            foreach (Soldier soldier in squad.Members)
+            {
+                Assert.IsNotNull(soldier.GetComponent<SoldierAnimator>());
+                Transform body = soldier.transform.Find("Body");
+                Assert.IsNotNull(body, "the sprite sits on a Body child");
+                Assert.IsNotNull(body.GetComponent<SpriteRenderer>().sprite);
+                Assert.AreSame(squad.Definition.Animator, body.GetComponent<Animator>().runtimeAnimatorController);
+                Assert.AreEqual(1, body.GetComponents<Animator>().Length, "the prefab's Animator is reused, not doubled");
+            }
+#else
+            Assert.Ignore("needs the editor's asset database");
+            yield break;
+#endif
         }
 
         [Test]
@@ -150,68 +201,83 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(root, soldier.transform.position, "the soldier itself does not move");
         }
 
-        private Sprite TestSprite(string name)
+        // A copy of a real squad, with its Animator controller and clips, tuned for a test.
+        private SquadDefinition RealSquad(string name, float range = 4f, float tba = 10f, float hp = 30f)
         {
-            Texture2D tex = Track(new Texture2D(4, 4));
-            Sprite sprite = Track(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.125f)));
-            sprite.name = name;
-            return sprite;
+#if UNITY_EDITOR
+            var source = UnityEditor.AssetDatabase.LoadAssetAtPath<SquadDefinition>($"Assets/_Game/Data/Squads/{name}.asset");
+            Assert.IsNotNull(source, name + " squad asset");
+            Assert.IsNotNull(source.Animator, "run Guardian Of Dawn > Art > Build Squad Animations");
+            SquadDefinition def = Track(Object.Instantiate(source));
+            SetField(def, "memberCount", 1);
+            SetField(def, "range", range);
+            SetField(def, "tba", tba);
+            SetField(def, "maxHp", hp);
+            return def;
+#else
+            Assert.Ignore("needs the editor's asset database");
+            return null;
+#endif
+        }
+
+        private static Sprite[] Frames(SquadDefinition def, string field) =>
+            GetField<Sprite[]>(GetField<SoldierPoses>(def, "poses"), field);
+
+        private static SpriteRenderer Body(Soldier soldier) =>
+            soldier.transform.Find("Body").GetComponent<SpriteRenderer>();
+
+        [UnityTest]
+        public IEnumerator Animator_IsAddedToTheBody_WithTheSquadsController()
+        {
+            SquadDefinition def = RealSquad("Warden");
+            Squad squad = MakeSquad(def, Vector2.zero);
+            yield return null;
+            yield return null;
+
+            Animator animator = Body(squad.Members[0]).GetComponent<Animator>();
+            Assert.IsNotNull(animator);
+            Assert.AreSame(def.Animator, animator.runtimeAnimatorController);
+            Assert.AreSame(animator, squad.Members[0].GetComponent<SoldierAnimator>().Animator);
+            Assert.AreSame(Frames(def, "idle")[0], Body(squad.Members[0]).sprite, "standing, facing the camera");
         }
 
         [UnityTest]
-        public IEnumerator Walking_PlaysTheDrawnLoop_WhereOneExists_AndFallsBackToTheIdleStill()
+        public IEnumerator Walking_PlaysTheWalkClip_FlippedForWest_ThenBackToIdle()
         {
-            Sprite[] idle = { TestSprite("idle S"), TestSprite("idle E"), TestSprite("idle N") };
-            Sprite[] walkE = Enumerable.Range(0, 8).Select(i => TestSprite("walk E " + i)).ToArray();
-            var poses = new SoldierPoses();
-            SetField(poses, "idle", idle);
-            SetField(poses, "walkE", walkE);
-            SquadDefinition def = SquadDef(members: 1);
-            SetField(def, "poses", poses);
-
+            SquadDefinition def = RealSquad("Warden");
+            Sprite[] walkE = Frames(def, "walkE");
             Squad squad = MakeSquad(def, Vector2.zero);
             yield return null;
             SoldierAnimator anim = squad.Members[0].GetComponent<SoldierAnimator>();
-            SpriteRenderer body = squad.Members[0].transform.Find("Body").GetComponent<SpriteRenderer>();
+            SpriteRenderer body = Body(squad.Members[0]);
 
-            // Walking west: the east loop, flipped, frame after frame, with no code bob on top.
             anim.SetVelocity(Vector2.left);
+            yield return null;
             yield return null;
             var seen = new System.Collections.Generic.HashSet<Sprite>();
             for (float t = 0f; t < 1.1f; t += Time.deltaTime)
             {
-                Assert.IsTrue(anim.Walking, "the drawn loop plays");
+                Assert.IsTrue(anim.Walking, "the Walk state plays");
                 Assert.Contains(body.sprite, walkE, "only walk frames are shown");
-                Assert.IsTrue(body.flipX, "west is the east loop flipped");
-                Assert.AreEqual(0f, body.transform.localPosition.y, 1e-5f, "the loop carries its own bounce");
+                Assert.IsTrue(body.flipX, "west is the east walk flipped");
+                Assert.AreEqual(0f, body.transform.localPosition.y, 1e-5f, "the walk carries its own bounce");
                 seen.Add(body.sprite);
                 yield return null;
             }
-            Assert.GreaterOrEqual(seen.Count, 6, "about a stride per second goes through most of the 8 frames");
+            Assert.GreaterOrEqual(seen.Count, 6, "a stride per second goes through most of the 8 frames");
 
-            // Walking south: no loop drawn yet, so the idle still with the code bob.
-            anim.SetVelocity(Vector2.down);
-            yield return null;
-            Assert.IsFalse(anim.Walking);
-            Assert.AreSame(idle[0], body.sprite);
-
-            // Standing still: back to the idle still for the last facing.
             anim.SetVelocity(Vector2.zero);
             yield return null;
-            Assert.AreSame(idle[0], body.sprite);
+            yield return null;
+            Assert.IsFalse(anim.Walking);
+            Assert.AreSame(Frames(def, "idle")[1], body.sprite, "the idle still for the last facing");
         }
-    
-        [UnityTest]
-        public IEnumerator DrawnFire_PlaysTheShotOnce_WithoutTheCodeRecoil()
-        {
-            Sprite[] idle = { TestSprite("idle S"), TestSprite("idle E"), TestSprite("idle N") };
-            Sprite[] fireE = Enumerable.Range(0, 3).Select(i => TestSprite("fire E " + i)).ToArray();
-            var poses = new SoldierPoses();
-            SetField(poses, "idle", idle);
-            SetField(poses, "fireE", fireE);
-            SquadDefinition def = SquadDef(members: 1, range: 4f, tba: 10f);
-            SetField(def, "poses", poses);
 
+        [UnityTest]
+        public IEnumerator Fire_PlaysTheShotClipOnce_ThenBackToIdle()
+        {
+            SquadDefinition def = RealSquad("Warden", range: 4f, tba: 10f);
+            Sprite[] fireE = Frames(def, "fireE");
             Park(WaxDef(maxHp: 1000f), new Vector2(2f, 0f));
             Squad squad = MakeSquad(def, Vector2.zero);
             SpriteRenderer body = null;
@@ -222,41 +288,36 @@ namespace GuardianOfDawn.Tests
                 yield return null;
                 if (squad.Members.Count == 0) continue;
                 anim = anim ?? squad.Members[0].GetComponent<SoldierAnimator>();
-                body = body ?? squad.Members[0].transform.Find("Body").GetComponent<SpriteRenderer>();
+                body = body ?? Body(squad.Members[0]);
                 if (anim.Pose != SoldierPose.Fire) continue;
                 Assert.AreEqual(Facing.E, anim.Facing, "the wax is to the right");
                 Assert.Contains(body.sprite, fireE, "only shot frames while firing");
-                Assert.AreEqual(0f, body.transform.localPosition.x, 1e-5f, "the drawn kick replaces the code recoil");
+                Assert.AreEqual(0f, body.transform.localPosition.x, 1e-5f, "the drawn kick, no code recoil");
                 if (seen.Count == 0 || seen[seen.Count - 1] != body.sprite) seen.Add(body.sprite);
             }
             var expected = new[] { fireE[2], fireE[0], fireE[1], fireE[2] };
             CollectionAssert.AreEqual(expected, seen, "the aim with the flash, then the kick back to the aim, which holds");
             Assert.AreEqual(SoldierPose.Idle, anim.Pose, "back to idle once the shot is over");
-            Assert.AreSame(idle[1], body.sprite);
+            Assert.AreSame(Frames(def, "idle")[1], body.sprite);
         }
 
         [UnityTest]
-        public IEnumerator DrawnDeath_PlaysTheFramesFlippedForWest_ThenRemovesTheBody()
+        public IEnumerator Death_PlaysTheDeathClipFlippedForWest_ThenRemovesTheBody()
         {
-            Sprite[] idle = { TestSprite("idle S"), TestSprite("idle E"), TestSprite("idle N") };
-            Sprite[] death = Enumerable.Range(0, 4).Select(i => TestSprite("death " + i)).ToArray();
-            var poses = new SoldierPoses();
-            SetField(poses, "idle", idle);
-            SetField(poses, "death", death);
-            SquadDefinition def = SquadDef(members: 1, hp: 10f);
-            SetField(def, "poses", poses);
-
+            SquadDefinition def = RealSquad("Warden", hp: 10f);
+            Sprite[] death = Frames(def, "death");
             Squad squad = MakeSquad(def, Vector2.zero);
             yield return null;
             Soldier soldier = squad.Members[0];
             SoldierAnimator anim = soldier.GetComponent<SoldierAnimator>();
-            SpriteRenderer body = soldier.transform.Find("Body").GetComponent<SpriteRenderer>();
+            SpriteRenderer body = Body(soldier);
             anim.Face(Vector2.left);
+            yield return null;
 
             soldier.TakeDamage(10f);
             Assert.IsTrue(anim.IsDying);
             float duration = anim.DeathDuration;
-            Assert.Greater(duration, 0.65f, "frames, a rest on the ground and the fade");
+            Assert.AreEqual(0.4f + 0.4f + 0.3f, duration, 0.01f, "the clip, a rest on the ground and the fade");
 
             var seen = new System.Collections.Generic.List<Sprite>();
             for (float t = 0f; t < duration - 0.1f; t += Time.deltaTime)

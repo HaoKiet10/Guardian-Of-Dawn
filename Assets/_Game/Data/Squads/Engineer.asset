@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SquadDefinition
   displayName: "C\xF4ng binh"
   trainCost: 60
-  memberCount: 2
-  soldierMaxHp: 25
+  memberCount: 3
+  maxHp: 75
   range: 2.5
   tba: 1
   damage: 2
@@ -79,6 +79,7 @@ MonoBehaviour:
     - {fileID: -753899491, guid: 157be5cb4484a7542a89f05dd5dad721, type: 3}
     - {fileID: 504451244, guid: 157be5cb4484a7542a89f05dd5dad721, type: 3}
     - {fileID: -364290884, guid: 157be5cb4484a7542a89f05dd5dad721, type: 3}
+  animator: {fileID: 22100000, guid: 3f468ee2c2f3d6b4e95597076f97467e, type: 2}
   muzzleFlash: {fileID: 1414421980, guid: 81268c3d67317764ca9094af9d0a5298, type: 3}
   muzzleOffsets:
   - {x: 0.04, y: 0.2}

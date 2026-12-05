@@ -4,17 +4,28 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     // A squad of soldiers (GDD 4.6). Place the Squad object where the squad should stand; on Start it
-    // creates its soldiers around that point. Later batches add moving, skills and rank.
+    // spawns its soldiers (from the Soldier prefab) around that point.
+    //
+    // The soldiers share the squad's health. A hit on any soldier takes it from the squad, and a
+    // soldier falls for every share of it lost: with 3 soldiers, one at 2/3 health, one at 1/3 and the
+    // last at 0. The soldier whose hit crossed the line falls first.
     public class Squad : MonoBehaviour
     {
         [SerializeField] private SquadDefinition definition;
+        // Root with Soldier and SoldierAnimator, and a "Body" child holding the SpriteRenderer and Animator.
+        // Empty = the same object is built in code.
+        [SerializeField] private Soldier soldierPrefab;
 
         private readonly List<Soldier> members = new List<Soldier>();
+        private int startCount;
+        private float hp;
 
         public SquadDefinition Definition => this.definition;
         public IReadOnlyList<Soldier> Members => this.members;
         public int AliveCount => this.members.Count;
-        public bool IsWiped => this.members.Count == 0;
+        public bool IsWiped => this.startCount > 0 && this.members.Count == 0;
+        public float Hp => this.hp;
+        public float MaxHp => this.definition != null ? this.definition.MaxHp : 0f;
 
         // Raised when the last soldier dies (GDD 4.9: the squad loses its rank).
         public event System.Action<Squad> Wiped;
@@ -27,29 +38,69 @@ namespace GuardianOfDawn
                 enabled = false;
                 return;
             }
+            this.hp = this.definition.MaxHp;
             SpawnMembers();
+        }
+
+        // Takes `amount` from the squad's health. `hit` is the soldier that was struck: he flinches, and
+        // if this hit costs the squad a soldier, he is the one who falls.
+        public void TakeDamage(float amount, Soldier hit = null)
+        {
+            if (IsWiped || amount <= 0f || this.hp <= 0f) return;
+
+            this.hp = Mathf.Max(0f, this.hp - amount);
+            if (hit != null && this.members.Contains(hit)) hit.ShowHurt();
+            else hit = null;
+
+            int standing = StandingFor(this.hp);
+            for (int guard = this.members.Count; this.members.Count > standing && guard > 0; guard--)
+            {
+                Soldier falls = hit ?? this.members[this.members.Count - 1];
+                hit = null;
+                falls.Kill();
+            }
+        }
+
+        // How many soldiers are still on their feet at `hp`: one per started share of the health.
+        private int StandingFor(float hp)
+        {
+            if (hp <= 0f) return 0;
+            // The small margin keeps exactly 2/3 of the health at 2 soldiers despite float rounding.
+            return Mathf.Clamp(Mathf.CeilToInt(hp / MaxHp * this.startCount - 1e-4f), 1, this.startCount);
         }
 
         private void SpawnMembers()
         {
             int count = this.definition.MemberCount;
+            this.startCount = count;
             for (int i = 0; i < count; i++)
             {
-                var go = new GameObject($"{this.definition.DisplayName} {i + 1}");
-                go.transform.SetParent(this.transform, false);
-                go.transform.localPosition = FormationOffset(i, count, this.definition.Spacing);
-                // The sprite sits on a child so the animator can bob and tilt it without moving
-                // the soldier. Soldiers standing lower in the row draw in front.
-                var body = new GameObject("Body");
-                body.transform.SetParent(go.transform, false);
-                body.AddComponent<SpriteRenderer>().sortingOrder = i % 2;
-                go.AddComponent<SoldierAnimator>(); // before Soldier, which looks it up in Awake
+                Soldier soldier = this.soldierPrefab != null
+                    ? Instantiate(this.soldierPrefab, this.transform, false)
+                    : BuildSoldier();
+                soldier.name = $"{this.definition.DisplayName} {i + 1}";
+                soldier.transform.localPosition = FormationOffset(i, count, this.definition.Spacing);
+                // Soldiers standing lower in the row draw in front.
+                SpriteRenderer body = soldier.GetComponentInChildren<SpriteRenderer>();
+                if (body != null) body.sortingOrder = i % 2;
 
-                Soldier soldier = go.AddComponent<Soldier>();
                 soldier.Init(this, this.definition);
                 soldier.Died += OnSoldierDied;
                 this.members.Add(soldier);
             }
+        }
+
+        // The same object as the Soldier prefab, for a squad placed without one.
+        private Soldier BuildSoldier()
+        {
+            var go = new GameObject("Soldier");
+            go.transform.SetParent(this.transform, false);
+            var body = new GameObject("Body");
+            body.transform.SetParent(go.transform, false);
+            body.AddComponent<SpriteRenderer>();
+            body.AddComponent<Animator>();
+            go.AddComponent<SoldierAnimator>(); // before Soldier, which looks it up in Awake
+            return go.AddComponent<Soldier>();
         }
 
         // Soldiers stand in a small row, centred on the squad.
