@@ -14,8 +14,7 @@ animates them (bob, lean, recoil, fall, fade) and adds effects on top.
 | Engineer | idle | fire (pistol) | skill: Emergency Build | repair |
 
 Each sheet = one image with the same pose in 3 directions, left to right: **S** (toward camera),
-**E** (facing right), **N** (facing away). W is E flipped in Unity. Walk and die are made in Unity from
-the idle still, so they need no sheet.
+**E** (facing right), **N** (facing away). W is E flipped in Unity. Walk, attack and death have their own drawn frames (see "Drawn frames" below).
 
 Total: 13 images. Start with **Warden – idle** and check it before making the rest.
 
@@ -587,15 +586,565 @@ changing shoulder, the mechanical arm unfolding, moving or waving, extra hands o
 characters, text, motion blur, lighting changes, turning around or showing her face.
 ```
 
-### Death block (optional, paste after the shared block)
+### Death (one image per soldier, side view only)
 
-Death already works in code (tip over and fade). Draw it only if that looks too stiff.
+One row of **4 frames in the side view, facing right**. Unity plays it for every facing: flipped for W,
+and S and N pick a side. After the last frame the body lies still for a moment, then fades out. Without
+the sheet, the code fallback still tips the idle still over.
+
+In Flow, attach `squads_concept_final.png`, `style_anchor_towers.png` **and** the soldier's own
+`squad_raw/<soldier>_idle.png`, so the gear matches. Do **not** paste the shared block: the prompt below
+replaces it (the shared block asks for a front/side/back turnaround). Generate a fresh image and save it
+as `squad_raw/<soldier>_death.png`.
+
 ```
-Layout override: ONE soldier drawn THREE times in a single row, a short death in the side view (facing right):
-1) HIT: knocked back, head thrown back, weapon slipping from the hands.
-2) FALLING: knees buckling, body tilting backward, cloak lifting.
-3) DOWN: lying on his back on the ground, weapon beside him, cloak spread under him.
-Same size and baseline as the walk frames. No blood, no gore.
+2D game sprite sheet for a top-down tower defense game: a short DEATH animation of ONE soldier, drawn
+FOUR times in a single row, evenly spaced, same size, all in SIDE VIEW FACING RIGHT. Left to right:
+1) HIT: struck in the chest, still on his feet but already leaning BACK about 15 degrees, head thrown
+   back, mouth open, one foot lifting off the ground, arms flung out, the weapon loosening in the hands.
+2) STAGGER: LOWER than frame 1 and tilted FURTHER back, about 35 degrees: knees buckling, hips dropping,
+   the weapon slipping out of the hands, the cloak lifting. Never upright, never standing straight.
+3) FALLING: in the air, body about 70 degrees back, almost horizontal, legs folding up, the weapon falling
+   away behind him, the cloak flaring up.
+4) DOWN: lying flat on his back on the ground, head to the LEFT, boots to the right, eyes closed, arms
+   loose, the weapon on the ground beside him, the cloak spread flat under him.
+Each frame tilts further back than the one before: about 15, 35, 70, then 90 degrees (flat).
+He always falls BACKWARD, to the LEFT, away from the way he faces. The feet stay on the same spot in
+frames 1 to 3; in frame 4 the body lies across that spot. Frames 1 to 3 use the same baseline as frame 4.
+The SAME soldier with the SAME gear in all four frames: same face, same skin tone, same helmet with the
+visor, same cloak, same weapon and kit; nothing appears, disappears or changes design between frames.
+
+Copy the soldier design EXACTLY from the attached concept and idle images: chunky proportions about
+3 heads tall, steel-blue-grey fatigues, gunmetal plate carrier, orange stripe on the helmet, cool white
+sun cloak #eef2f5 with blue-grey shadows, small yellow-amber visor #ffc94a flipped up on the helmet.
+<SOLDIER LINE>
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow on the ground under it.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark. No blood, no gore, no wounds: a cartoon knock-down.
+```
+`<SOLDIER LINE>` per soldier:
+- Warden: `Older man with DARK BROWN skin (exactly as in the attached idle image, not light skin), short trimmed grey beard, long cloak to the knees. His modern dark-grey short rifle with a black stock (no wood). His big tall rectangular shield with the yellow-black hazard border is as tall as his chest: in frames 1 and 2 it is still in his left hand, tipping away; in frame 3 it falls; in frame 4 it lies flat on the ground beside him with the rifle.`
+- Hunter: `Young man, light skin, short shoulder cape, acid-green #a6ff4d solvent canister on the hip with a hose into the long rifle. The rifle with the injector spike falls beside him; the hose stays attached.`
+- Engineer: `Woman in her thirties, tan skin, short ponytail, short shoulder cape. Her BIG BACKPACK with the folded mechanical arm on top is strapped on her back in ALL FOUR frames and never comes off; teal #2fa39a tool accents. She falls onto her backpack, so in frame 4 she lies slightly propped up on it, the mechanical arm folded beside her head; the oversized wrench drops beside her.`
+
+Check frame 4 first: the body must lie flat with the head on the left. If a frame turns him to face the
+camera or away, generate again.
+
+### Attack (3 frames per direction)
+
+The fire still becomes a short shot: **3 frames**, played once per shot at 12 fps (0.25 s; the fastest
+squad shoots every 0.6 s). Unity still adds the muzzle flash on frame 1; the drawn kick replaces the
+code recoil. Without the frames the fire still and the code recoil stay.
+
+| Soldier | Images in `squad_raw/` |
+|---|---|
+| Warden | `warden_fire_s.png`, `warden_fire_e.png`, `warden_fire_n.png` |
+| Hunter | `hunter_fire_s.png`, `hunter_fire_e.png`, `hunter_fire_n.png` |
+| Engineer | `engineer_fire_s.png`, `engineer_fire_e.png`, `engineer_fire_n.png` |
+
+One direction per image. Make the **E** one first and check it. In Flow, attach `squads_concept_final.png`,
+`style_anchor_towers.png` **and** the soldier's `squad_raw/<soldier>_fire.png`, so the pose and gear match
+the still. Do **not** paste the shared block; paste this instead:
+
+```
+2D game sprite sheet for a top-down tower defense game: ONE soldier FIRING ONE SHOT, drawn THREE times in
+a single row, evenly spaced, identical size, feet on the same baseline and in the same spot, all
+<DIRECTION>. Left to right:
+1) SHOT: the moment of the shot: the weapon kicked UP about 15 degrees and BACK toward the shoulder,
+   head and shoulders pushed back a little, the cloak flicking back.
+2) RECOVER: halfway back: the weapon about 7 degrees up, the body settling forward again.
+3) AIM: steady aim, exactly the pose of the attached fire image for this direction.
+Only the arms, weapon, head and cloak move between frames; the legs and feet stay planted and
+identical. No muzzle flash, no smoke, no shell casings, no bullets: the game adds those.
+
+Copy the soldier design and the firing pose EXACTLY from the attached fire image (the figure in the same
+direction): chunky proportions about 3 heads tall, steel-blue-grey fatigues, gunmetal plate carrier,
+orange stripe on the helmet, cool white sun cloak #eef2f5 with blue-grey shadows, small yellow-amber
+visor #ffc94a flipped up on the helmet.
+<SOLDIER LINE>
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow under the feet.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark.
+```
+`<DIRECTION>` for the side view (`<soldier>_fire_e.png`): `facing right (side profile), aiming to the right`.
+Front and back views have their own full prompts below.
+
+`<SOLDIER LINE>` per soldier:
+- Warden: `Older man, dark skin, short grey beard, long cloak to the knees. The big shield with the yellow-black hazard border stays planted on the ground and does NOT move; only the short rifle resting on its top edge kicks up.`
+- Hunter: `Young man, light skin, short shoulder cape, the long rifle with the injector spike held to the shoulder; the acid-green #a6ff4d canister on the hip and its hose into the rifle stay attached. A heavy kick: the rifle butt shoves his shoulder back.`
+- Engineer: `Woman in her thirties, tan skin, short ponytail, short shoulder cape, big backpack with the folded mechanical arm, teal #2fa39a tool accents. A small pistol in a two-handed grip: a light snap of both wrists upward, the ponytail flicks. The wrench stays clipped to the backpack, the mechanical arm stays folded.`
+
+### Attack – front and back views (full prompts)
+
+The template above is for the side view. Front and back need their own prompts, because the kick reads
+differently when the gun points at the camera or away from it. Attach the same 3 images as for the side view.
+
+**Warden – front view** → `squad_raw/warden_fire_s.png`
+```
+2D game sprite sheet for a top-down tower defense game: ONE soldier FIRING ONE SHOT, drawn THREE times in
+a single row, evenly spaced, identical size, feet on the same baseline and in the same spot.
+All three in FRONT VIEW: the WARDEN faces the camera and shoots TOWARD the camera. He crouches slightly
+behind his big shield, which stands planted on the ground in front of him and hides most of his body; his
+short rifle rests across the top edge of the shield, the muzzle pointing straight at the camera
+(foreshortened, we look down the barrel). Left to right:
+1) SHOT: the muzzle jerks UP (toward the top of the image) so we see the underside of the barrel, the
+   rifle slides back toward his shoulder, his head and shoulders behind the shield rock back away from
+   the camera, his beard and the top of his helmet tip back.
+2) RECOVER: halfway back: the muzzle a little up, the head and shoulders settling forward again.
+3) AIM: steady aim over the shield, exactly the front-view pose of the attached fire image.
+The SHIELD does NOT move at all in any frame: same position, same angle, same size. The legs and feet
+stay planted and identical. No muzzle flash, no smoke, no shell casings, no bullets: the game adds those.
+
+Copy the soldier design and the firing pose EXACTLY from the attached fire image: use the figure that
+faces the camera (the LEFT figure). Chunky proportions about 3 heads tall, steel-blue-grey fatigues, gunmetal plate
+carrier, orange stripe on the helmet, cool white sun cloak #eef2f5 with blue-grey shadows, small
+yellow-amber visor #ffc94a flipped up on the helmet.
+Older man, dark skin, short grey beard, long cloak to the knees, big rectangular shield with a yellow-black hazard border, short rifle.
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow under the feet.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark.
+```
+
+**Warden – back view** → `squad_raw/warden_fire_n.png`
+```
+2D game sprite sheet for a top-down tower defense game: ONE soldier FIRING ONE SHOT, drawn THREE times in
+a single row, evenly spaced, identical size, feet on the same baseline and in the same spot.
+All three in BACK VIEW: the WARDEN faces away from the camera and shoots AWAY from it. We see his back,
+the long cloak, the back of the helmet and both elbows. He crouches slightly behind his big shield, which
+stands planted on the ground on the far side of him; his short rifle rests across the top edge of the
+shield, pointing away. Left to right:
+1) SHOT: the rifle kicks: its front end jumps UP above the top edge of the shield, the butt drives back
+   into his shoulder, his shoulders and both elbows rock back toward the camera, his head tips back,
+   the cloak flicks.
+2) RECOVER: halfway back: the rifle a little above the shield edge, the shoulders settling forward.
+3) AIM: steady aim over the shield, exactly the back-view pose of the attached fire image.
+The SHIELD does NOT move at all in any frame: same position, same angle, same size. The legs and feet
+stay planted and identical. Never show his face. No muzzle flash, no smoke, no shell casings, no
+bullets: the game adds those.
+
+Copy the soldier design and the firing pose EXACTLY from the attached fire image: use the figure that
+faces away from the camera (the RIGHT figure). Chunky proportions about 3 heads tall, steel-blue-grey fatigues, gunmetal plate
+carrier, orange stripe on the helmet, cool white sun cloak #eef2f5 with blue-grey shadows, small
+yellow-amber visor #ffc94a flipped up on the helmet.
+Older man, dark skin, short grey beard, long cloak to the knees, big rectangular shield with a yellow-black hazard border, short rifle.
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow under the feet.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark.
+```
+
+**Hunter – front view** → `squad_raw/hunter_fire_s.png`
+```
+2D game sprite sheet for a top-down tower defense game: ONE soldier FIRING ONE SHOT, drawn THREE times in
+a single row, evenly spaced, identical size, feet on the same baseline and in the same spot.
+All three in FRONT VIEW: the HUNTER faces the camera and shoots TOWARD the camera. He aims down the
+sights, the long rifle raised to his right shoulder with his cheek on the stock, the muzzle and the
+injector spike under it pointing straight at the camera (foreshortened, we look down the barrel), legs
+braced, leaning in. Left to right:
+1) SHOT: a heavy kick: the muzzle jerks UP (toward the top of the image) so we see the underside of the
+   barrel and the spike, the rifle butt shoves his right shoulder back, his head and upper body rock
+   back away from the camera, the short cape flicks out to the sides.
+2) RECOVER: halfway back: the muzzle a little up, the upper body leaning in again.
+3) AIM: steady aim, exactly the front-view pose of the attached fire image.
+The acid-green canister on his hip and the hose into the rifle stay attached in every frame. The legs
+and feet stay planted and identical. No muzzle flash, no smoke, no shell casings, no bullets: the game
+adds those.
+
+Copy the soldier design and the firing pose EXACTLY from the attached fire image: use the figure that
+faces the camera (the LEFT figure). Chunky proportions about 3 heads tall, steel-blue-grey fatigues, gunmetal plate
+carrier, orange stripe on the helmet, cool white sun cloak #eef2f5 with blue-grey shadows, small
+yellow-amber visor #ffc94a flipped up on the helmet.
+Young man, light skin, short shoulder cape, long rifle with an injector spike under the barrel, small acid-green #a6ff4d solvent canister on the hip with a hose into the rifle.
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow under the feet.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark.
+```
+
+**Hunter – back view** → `squad_raw/hunter_fire_n.png`
+```
+2D game sprite sheet for a top-down tower defense game: ONE soldier FIRING ONE SHOT, drawn THREE times in
+a single row, evenly spaced, identical size, feet on the same baseline and in the same spot.
+All three in BACK VIEW: the HUNTER faces away from the camera and shoots AWAY from it. We see his back,
+the short cape, the back of the helmet, his right elbow raised out to the side and the long rifle at his
+right shoulder, its barrel pointing away past the right side of his head. Legs braced, leaning in. Left
+to right:
+1) SHOT: a heavy kick: the barrel jumps UP above his helmet, the rifle butt shoves his right shoulder
+   back toward the camera, both elbows rock back, his head tips back, the cape flicks.
+2) RECOVER: halfway back: the barrel a little up, the upper body leaning in again.
+3) AIM: steady aim, exactly the back-view pose of the attached fire image.
+The acid-green canister on his hip and the hose into the rifle stay attached and visible in every frame.
+The legs and feet stay planted and identical. Never show his face. No muzzle flash, no smoke, no shell
+casings, no bullets: the game adds those.
+
+Copy the soldier design and the firing pose EXACTLY from the attached fire image: use the figure that
+faces away from the camera (the RIGHT figure). Chunky proportions about 3 heads tall, steel-blue-grey fatigues, gunmetal plate
+carrier, orange stripe on the helmet, cool white sun cloak #eef2f5 with blue-grey shadows, small
+yellow-amber visor #ffc94a flipped up on the helmet.
+Young man, light skin, short shoulder cape, long rifle with an injector spike under the barrel, small acid-green #a6ff4d solvent canister on the hip with a hose into the rifle.
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow under the feet.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark.
+```
+
+**Engineer – front view** → `squad_raw/engineer_fire_s.png`
+```
+2D game sprite sheet for a top-down tower defense game: ONE soldier FIRING ONE SHOT, drawn THREE times in
+a single row, evenly spaced, identical size, feet on the same baseline and in the same spot.
+All three in FRONT VIEW: the ENGINEER faces the camera and shoots TOWARD the camera. She holds her small
+pistol in a two-handed grip, both arms extended toward the camera at shoulder height, the pistol at eye
+level pointing straight at the camera (foreshortened), feet apart, knees slightly bent, leaning in. Left
+to right:
+1) SHOT: a light snap: both wrists flick UP so the pistol tips up (toward the top of the image) and we see
+   its underside, the elbows bend a little, her head tips back slightly, the ponytail flicks out to the
+   side.
+2) RECOVER: halfway back: the pistol a little up, the arms straightening again.
+3) AIM: steady aim, exactly the front-view pose of the attached fire image.
+The backpack, the folded mechanical arm and the wrench clipped to the backpack do NOT move. The legs and
+feet stay planted and identical. No muzzle flash, no smoke, no shell casings, no bullets: the game adds
+those.
+
+Copy the soldier design and the firing pose EXACTLY from the attached fire image: use the figure that
+faces the camera (the LEFT figure). Chunky proportions about 3 heads tall, steel-blue-grey fatigues, gunmetal plate
+carrier, orange stripe on the helmet, cool white sun cloak #eef2f5 with blue-grey shadows, small
+yellow-amber visor #ffc94a flipped up on the helmet.
+Woman in her thirties, tan skin, short ponytail, short shoulder cape, big backpack with a folded mechanical arm, oversized wrench clipped to the side of the backpack, teal #2fa39a tool accents, small pistol.
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow under the feet.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark.
+```
+
+**Engineer – back view** → `squad_raw/engineer_fire_n.png`
+```
+2D game sprite sheet for a top-down tower defense game: ONE soldier FIRING ONE SHOT, drawn THREE times in
+a single row, evenly spaced, identical size, feet on the same baseline and in the same spot.
+All three in BACK VIEW: the ENGINEER faces away from the camera and shoots AWAY from it. We see her big
+backpack with the folded mechanical arm, the short cape, the ponytail and the back of the helmet; both
+elbows stick out at her sides because her arms are extended forward in a two-handed pistol grip, the
+pistol mostly hidden in front of her. Feet apart, knees slightly bent. Left to right:
+1) SHOT: a light snap: the pistol pops UP into view just above her helmet line, both elbows bend and
+   rock back toward the camera, her head tips back slightly, the ponytail flicks.
+2) RECOVER: halfway back: the tip of the pistol barely visible, the arms straightening again.
+3) AIM: steady aim, exactly the back-view pose of the attached fire image.
+The backpack, the folded mechanical arm and the wrench clipped to the backpack do NOT move. The legs and
+feet stay planted and identical. Never show her face. No muzzle flash, no smoke, no shell casings, no
+bullets: the game adds those.
+
+Copy the soldier design and the firing pose EXACTLY from the attached fire image: use the figure that
+faces away from the camera (the RIGHT figure). Chunky proportions about 3 heads tall, steel-blue-grey fatigues, gunmetal plate
+carrier, orange stripe on the helmet, cool white sun cloak #eef2f5 with blue-grey shadows, small
+yellow-amber visor #ffc94a flipped up on the helmet.
+Woman in her thirties, tan skin, short ponytail, short shoulder cape, big backpack with a folded mechanical arm, oversized wrench clipped to the side of the backpack, teal #2fa39a tool accents, small pistol.
+
+Match the attached tower art style: flat cel shading, 3 tones per colour, one soft highlight max, thick
+dark-violet outline #2c2240, broad flat colour areas, few small details, one light from the top-left.
+Camera looks down from above at about 40 degrees, the same angle as the attached towers. Each figure has
+a small soft dark contact shadow under the feet.
+
+Background: one flat solid pure magenta #FF00FF, no gradient, no floor, no texture, nothing else in the
+image. No text, no labels, no watermark.
+```
+
+### Death and attack from a video (image-to-video)
+
+Video keeps the soldier the same from frame to frame, so it is the recommended way to make death and
+attack. Start frames are in `Tools/ArtGen/source/squad_video/`.
+
+- **Death:** Frames to Video with `<soldier>_walk_e_start.png` (the side-view idle) as the **first frame
+  only**, no last frame. 16:9, 8 s, sound off. Save as `squad_raw/<soldier>_death.mp4`.
+- **Attack:** Frames to Video with `<soldier>_fire_<s|e|n>_start.png` as the first **and** last frame.
+  16:9, 8 s, sound off. Save as `squad_raw/<soldier>_fire_<s|e|n>.mp4`. Several shots are fired; one
+  clean shot is picked from the clip (3 frames: kick, recover, aim).
+  Start frames are cut by `python Tools/ArtGen/cut_walk_start_frames.py <soldier> fire`.
+
+**Warden – death** → start `warden_walk_e_start.png` (first frame only) → save `warden_death.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The WARDEN, an older man with dark brown skin and a short grey beard, standing in side view facing right,
+is struck in the chest and dies in a cartoon knock-down. In one continuous motion: his upper body
+jerks backward, head thrown back; his knees buckle; he topples BACKWARD to the LEFT, away from the way
+he faces, and lands flat on his back with his head to the left and his boots to the right. His big
+shield with the yellow-black hazard border slips from his left hand, tips over and falls flat on the
+ground beside him; the short rifle drops beside it. The long cloak flares up as he falls and settles
+flat under him. Then he lies completely STILL, eyes closed, for the rest of the clip.
+His feet start on the spot where he stands; when he lies down his body lies across that spot. He never
+slides across the frame. The soft dark oval shadow stays under him and stretches as he lies down.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: blood, gore, wounds, the warden getting up again, turning to face the camera, the gear changing
+design or vanishing, extra limbs or hands, other characters, text, motion blur, lighting changes.
+```
+
+**Hunter – death** → start `hunter_walk_e_start.png` (first frame only) → save `hunter_death.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The HUNTER, a young man with light skin, standing in side view facing right, is struck in the chest and
+dies in a cartoon knock-down. In one continuous motion: his upper body jerks backward, head thrown
+back; his knees buckle; he topples BACKWARD to the LEFT, away from the way he faces, and lands flat on
+his back with his head to the left and his boots to the right. The long rifle with the injector spike
+slips from his hands and falls beside him, the green hose from the acid-green canister on his hip
+still attached to it. The short cape flares up as he falls and settles under him. Then he lies
+completely STILL, eyes closed, for the rest of the clip.
+His feet start on the spot where he stands; when he lies down his body lies across that spot. He never
+slides across the frame. The soft dark oval shadow stays under him and stretches as he lies down.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: blood, gore, wounds, the hunter getting up again, turning to face the camera, the gear changing
+design or vanishing, extra limbs or hands, other characters, text, motion blur, lighting changes.
+```
+
+**Engineer – death** → start `engineer_walk_e_start.png` (first frame only) → save `engineer_death.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The ENGINEER, a woman in her thirties with tan skin and a short ponytail, standing in side view facing
+right, is struck in the chest and dies in a cartoon knock-down. In one continuous motion: her upper
+body jerks backward, head thrown back; her knees buckle; she topples BACKWARD to the LEFT, away from
+the way she faces, and lands on her back on top of her big backpack, so she lies slightly propped up
+on it, head to the left, boots to the right. The backpack and the folded mechanical arm stay strapped
+on her back the whole time and never come off; the arm stays folded. The oversized wrench slips from
+her hand and drops beside her. The short cape flares up as she falls. Then she lies completely STILL,
+eyes closed, for the rest of the clip.
+Her feet start on the spot where she stands; when she lies down her body lies across that spot. She
+never slides across the frame. The soft dark oval shadow stays under her and stretches as she lies
+down.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: blood, gore, wounds, the engineer getting up again, turning to face the camera, the gear changing
+design or vanishing, extra limbs or hands, other characters, text, motion blur, lighting changes.
+```
+
+**Warden – attack, side** → start and end `warden_fire_e_start.png` → save `warden_fire_e.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The WARDEN, side view facing right, crouched behind his big shield planted on the ground, his short
+rifle resting on the top edge of the shield aimed to the right, exactly as in the start frame. He fires
+a steady series of single shots, about one shot per second: on each shot the rifle kicks UP and BACK
+toward his shoulder and his head and shoulders jolt back a little, then he settles back into the exact
+aim of the start frame before the next shot. The cloak flicks back slightly on each shot.
+The SHIELD never moves. His legs and feet stay planted and never move.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Warden – attack, front** → start and end `warden_fire_s_start.png` → save `warden_fire_s.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The WARDEN, front view, facing the camera, crouched behind his big shield planted on the ground in front
+of him, his short rifle resting on the top edge of the shield and aimed straight at the camera, exactly
+as in the start frame. He fires a steady series of single shots, about one shot per second: on each
+shot the muzzle jerks UP and the rifle slides back toward his shoulder, his head and shoulders rock back
+away from the camera, then he settles back into the exact aim of the start frame before the next shot.
+The SHIELD never moves. His legs and feet stay planted and never move.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Warden – attack, back** → start and end `warden_fire_n_start.png` → save `warden_fire_n.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The WARDEN, back view, facing away from the camera, crouched behind his big shield planted on the ground
+on the far side of him, his short rifle resting on the top edge of the shield aimed away, exactly as in
+the start frame. We only see his back, the long cloak and the back of his helmet. He fires a steady
+series of single shots, about one shot per second: on each shot the front of the rifle jumps UP above
+the shield edge, his shoulders and elbows rock back toward the camera and his head tips back, then he
+settles back into the exact aim of the start frame before the next shot.
+The SHIELD never moves. His legs and feet stay planted and never move. He never turns around.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Hunter – attack, side** → start and end `hunter_fire_e_start.png` → save `hunter_fire_e.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The HUNTER, side view facing right, aiming down the sights, the long rifle with the injector spike
+raised to his shoulder and aimed to the right, legs braced, leaning in, exactly as in the start frame.
+He fires a steady series of heavy single shots, about one shot per second: on each shot the rifle kicks
+UP and the butt shoves his shoulder BACK, his head and upper body rock back, then he leans in again
+into the exact aim of the start frame before the next shot. The short cape flicks on each shot.
+The acid-green canister on his hip and its hose into the rifle stay attached. His legs and feet stay
+planted and never move.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Hunter – attack, front** → start and end `hunter_fire_s_start.png` → save `hunter_fire_s.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The HUNTER, front view, facing the camera, aiming down the sights, the long rifle at his shoulder with
+the muzzle and injector spike pointing at the camera, legs braced, exactly as in the start frame. He
+fires a steady series of heavy single shots, about one shot per second: on each shot the muzzle jerks
+UP, the rifle butt shoves his shoulder back and his head and upper body rock back away from the camera,
+then he leans in again into the exact aim of the start frame before the next shot. The short cape
+flicks out on each shot.
+The acid-green canister on his hip and its hose into the rifle stay attached. His legs and feet stay
+planted and never move.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Hunter – attack, back** → start and end `hunter_fire_n_start.png` → save `hunter_fire_n.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The HUNTER, back view, facing away from the camera, the long rifle at his shoulder aimed away past the
+side of his head, legs braced, exactly as in the start frame. We only see his back, the short cape and
+the back of his helmet. He fires a steady series of heavy single shots, about one shot per second: on
+each shot the barrel jumps UP, the butt shoves his shoulder back toward the camera, his elbows rock back
+and his head tips back, then he leans in again into the exact aim of the start frame before the next
+shot. The cape flicks on each shot.
+His legs and feet stay planted and never move. He never turns around.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Engineer – attack, side** → start and end `engineer_fire_e_start.png` → save `engineer_fire_e.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The ENGINEER, side view facing right, firing her small pistol in a two-handed grip, arms extended at
+shoulder height, feet apart, knees slightly bent, exactly as in the start frame. She fires a steady
+series of light single shots, about one shot per second: on each shot both wrists snap UP so the pistol
+tips up, her elbows bend a little and her head tips back slightly, then she settles back into the exact
+aim of the start frame before the next shot. The ponytail and the short cape flick on each shot.
+The backpack, the folded mechanical arm and the wrench stay exactly where they are. Her legs and feet
+stay planted and never move.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Engineer – attack, front** → start and end `engineer_fire_s_start.png` → save `engineer_fire_s.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The ENGINEER, front view, facing the camera, firing her small pistol in a two-handed grip, arms extended
+toward the camera at shoulder height, feet apart, exactly as in the start frame. She fires a steady
+series of light single shots, about one shot per second: on each shot both wrists snap UP so the pistol
+tips up, her elbows bend a little and her head tips back slightly, then she settles back into the exact
+aim of the start frame before the next shot. The ponytail flicks on each shot.
+The backpack, the folded mechanical arm and the wrench stay exactly where they are. Her legs and feet
+stay planted and never move.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
+```
+
+**Engineer – attack, back** → start and end `engineer_fire_n_start.png` → save `engineer_fire_n.mp4`
+```
+A 2D cartoon game sprite animation, flat cel-shaded with thick dark outlines, matching the start frame exactly.
+
+The ENGINEER, back view, facing away from the camera, arms extended forward in a two-handed pistol grip,
+both elbows out at her sides, feet apart, exactly as in the start frame. We only see her big backpack
+with the folded mechanical arm, the short cape, the ponytail and the back of her helmet. She fires a
+steady series of light single shots, about one shot per second: on each shot the pistol pops UP just
+into view, both elbows bend and rock back toward the camera and her head tips back slightly, then she
+settles back into the exact aim of the start frame before the next shot. The ponytail flicks.
+The backpack and the folded mechanical arm stay exactly where they are. Her legs and feet stay planted
+and never move. She never turns around.
+
+Camera completely locked: no zoom, no pan, no rotation, no shake. Same viewing angle from above as the
+start frame. Background: one flat solid pure magenta #FF00FF the whole clip. Style, colours, outline
+thickness, face, skin tone, gear and size identical to the start frame in every frame.
+
+Avoid: muzzle flash, smoke, sparks, bullets, shell casings, the feet moving, walking, turning, the
+weapon changing hands or shape, extra hands or fingers, other characters, text, motion blur, lighting
+changes.
 ```
 
 ## Skill effects
@@ -708,7 +1257,7 @@ frame 4 leads back into frame 1.
 |---|---|---|
 | idle | idle still | slow up-down breathing bob |
 | walk | walk loop | frames played while moving + slight forward lean |
-| fire | fire still | short backward recoil each shot + muzzle flash effect |
+| fire | fire frames (3 per direction) | played once per shot + muzzle flash; without the frames, the fire still with a code recoil |
 | skill | skill still | snap into the pose, hold it while the skill lasts, plus its effect sheet |
 | repair | repair still | small rhythmic nudge + `vfx_engineer_weld` (not coded yet) |
-| die | idle still | tip over, flash, fade out |
+| die | death sheet (side view) | 4 frames, then lie still and fade; without the sheet, the idle still tips over and fades |
