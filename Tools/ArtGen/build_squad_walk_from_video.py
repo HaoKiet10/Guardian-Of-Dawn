@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a squad soldier's walk frames from a Google Flow image-to-video clip.
+"""Build a squad soldier's walk (or shot) frames from a Google Flow image-to-video clip.
 
 Input: Assets/Art/_ArtDirection/squad_raw/<clip>.mp4, a soldier walking in place on flat magenta
 (prompt in Docs/Art/Specs/squad-sprite-prompts.md, "Walk from a video"). The frames to use are picked
@@ -7,6 +7,8 @@ by hand (one stride, evenly spaced, skipping frames with artefacts) and listed i
 
 Output (contract of Assets/Editor/UnitSpriteImporter.cs):
     Assets/Art/Squads/<Soldier>/squad_<soldier>_walk_<s|e|n>.png
+    Assets/Art/Squads/<Soldier>/squad_<soldier>_fire_<s|e|n>.png   (keys of FIRES: one shot,
+        kick / recover / aim, scaled so the aim frame matches the fire still)
     one row of 128 px cells, one per frame, feet on the pivot (0.5, 0.125), soft shadow drawn in.
 
 The camera of the clip is locked, so every frame gets the SAME scale and offset: the bounce and the
@@ -16,6 +18,7 @@ for that direction, so walking and standing match in size.
 Usage (repo root):
     python Tools/ArtGen/build_squad_walk_from_video.py                 # every clip in WALKS
     python Tools/ArtGen/build_squad_walk_from_video.py --only hunter_e --preview <dir>
+    python Tools/ArtGen/build_squad_walk_from_video.py --fire                          # every shot in FIRES
 Needs Python 3 with Pillow and numpy, and ffmpeg on PATH.
 """
 import argparse
@@ -48,6 +51,11 @@ WALKS = {
     "engineer_n": ("engineer_walk_n.mp4", [131, 134, 137, 140, 143, 146, 149, 152]),
 }
 
+# "<soldier>_<dir>": (clip, 1-based frames of one clean shot without a drawn muzzle flash: kick, recover, aim)
+FIRES = {
+    "warden_e": ("warden_fire_e.mp4", [42, 47, 49]),
+}
+
 
 def extract(clip, numbers, tmp):
     """The listed frames of the clip as RGB arrays."""
@@ -73,18 +81,18 @@ def figure_only(rgba):
     return out
 
 
-def idle_height(soldier, direction):
-    """Height in cell px of the idle sprite for this direction (helmet to boots)."""
+def idle_height(soldier, direction, pose="idle"):
+    """Height in cell px of a still sprite for this direction (helmet to boots)."""
     folder = poses.SOLDIERS[soldier][0]
-    sheet = np.asarray(Image.open(os.path.join(poses.ART, folder, f"squad_{soldier}_idle.png")).convert("RGBA"))
+    sheet = np.asarray(Image.open(os.path.join(poses.ART, folder, f"squad_{soldier}_{pose}.png")).convert("RGBA"))
     cell = sheet[ROWS[direction] * CELL:(ROWS[direction] + 1) * CELL, :, 3]
     ys = np.nonzero(cell > 128)[0]   # solid pixels only, not the soft shadow
     return ys.max() - ys.min() + 1
 
 
-def build(key, preview=None, dry=False):
+def build(key, preview=None, dry=False, kind="walk"):
     soldier, direction = key.rsplit("_", 1)
-    clip, numbers = WALKS[key]
+    clip, numbers = (WALKS if kind == "walk" else FIRES)[key]
     with tempfile.TemporaryDirectory() as tmp:
         frames = [figure_only(poses.magenta_key(rgb)) for rgb in extract(os.path.join(poses.RAW, clip), numbers, tmp)]
 
@@ -96,7 +104,10 @@ def build(key, preview=None, dry=False):
     x0 = min(xs.min() for _, xs in boxes)
     x1 = max(xs.max() for _, xs in boxes)
     anchor = float(np.median([poses.feet_x(f[y0:ground + 1, x0:x1 + 1]) for f in frames]))
-    scale = idle_height(soldier, direction) / float(np.median(heights))
+    if kind == "walk":
+        scale = idle_height(soldier, direction) / float(np.median(heights))
+    else:  # the last frame is the steady aim, drawn like the fire still
+        scale = idle_height(soldier, direction, "fire") / float(heights[-1])
 
     s = scale * SS
     W = CELL * SS
@@ -124,7 +135,7 @@ def build(key, preview=None, dry=False):
     for i, c in enumerate(cells):
         sheet.paste(c, (i * CELL, 0))
     folder = poses.SOLDIERS[soldier][0]
-    name = f"squad_{soldier}_walk_{direction}"
+    name = f"squad_{soldier}_{kind}_{direction}"
     if not dry:
         sheet.save(os.path.join(poses.ART, folder, name + ".png"))
     print(f"{key}: {name}.png, {len(cells)} frames, scale {scale:.4f}" + (" (dry)" if dry else ""))
@@ -138,19 +149,21 @@ def build(key, preview=None, dry=False):
             bg.alpha_composite(c)
             out.append(bg.resize((CELL * 3, CELL * 3), Image.NEAREST))
         out[0].save(os.path.join(preview, name + "_3x.gif"), save_all=True, append_images=out[1:],
-                    duration=1000 // 8, loop=0)
+                    duration=1000 // (8 if kind == "walk" else 12), loop=0)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--only", help="comma-separated keys of WALKS, e.g. hunter_e")
+    ap.add_argument("--only", help="comma-separated keys of WALKS (or FIRES with --fire), e.g. hunter_e")
+    ap.add_argument("--fire", action="store_true", help="build the shots in FIRES instead of the walks")
     ap.add_argument("--dry", action="store_true", help="do not write into Assets")
     ap.add_argument("--preview", help="folder for a 3x preview GIF")
     args = ap.parse_args()
     if shutil.which("ffmpeg") is None:
         raise SystemExit("ffmpeg not found on PATH")
-    for key in (args.only.split(",") if args.only else WALKS):
-        build(key.strip(), args.preview, args.dry)
+    kind = "fire" if args.fire else "walk"
+    for key in (args.only.split(",") if args.only else (FIRES if args.fire else WALKS)):
+        build(key.strip(), args.preview, args.dry, kind)
 
 
 if __name__ == "__main__":

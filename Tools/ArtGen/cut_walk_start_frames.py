@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Cut a soldier's S, E and N figures out of his idle sheet as image-to-video start frames.
+"""Cut a soldier's S, E and N figures out of a still sheet as image-to-video start frames.
 
-Input:  Assets/Art/_ArtDirection/squad_raw/<soldier>_idle.png (three figures: S, E, N)
-Output: Tools/ArtGen/source/squad_video/<soldier>_walk_<s|e|n>_start.png
+Input:  Assets/Art/_ArtDirection/squad_raw/<soldier>_<pose>.png (three figures: S, E, N); pose
+        defaults to idle
+Output: Tools/ArtGen/source/squad_video/<soldier>_<clip>_<s|e|n>_start.png, where clip is "walk"
+        for the idle sheet and the pose name otherwise (e.g. fire)
         1920x1080 flat magenta, the figure's ORIGINAL pixels (no keyed pink fringe), boots centred
         at x = 960, and a fresh soft shadow oval centred under his body (below the middle of the
         helmet), whatever the shield or cape do.
@@ -11,7 +13,7 @@ All three use one scale, set so the S figure is 600 px tall.
 These are only the starting point: fix the grip and pose with an image edit first
 (Docs/Art/Specs/squad-sprite-prompts.md, "Walk from a video").
 
-Usage (repo root): python Tools/ArtGen/cut_walk_start_frames.py warden
+Usage (repo root): python Tools/ArtGen/cut_walk_start_frames.py warden [fire]
 """
 import os
 import sys
@@ -65,8 +67,9 @@ def figures_with_masks(rgb):
     return out
 
 
-def main(soldier):
-    rgb = np.asarray(Image.open(os.path.join(poses.RAW, f"{soldier}_idle.png")).convert("RGB"))
+def main(soldier, pose="idle"):
+    clip = "walk" if pose == "idle" else pose
+    rgb = np.asarray(Image.open(os.path.join(poses.RAW, f"{soldier}_{pose}.png")).convert("RGB"))
     figs = figures_with_masks(rgb)
     scale = S_HEIGHT / figs[0][0].shape[0]
     for (crop, mask, keyed), d in zip(figs, "sen"):
@@ -96,10 +99,10 @@ def main(soldier):
         fig = Image.fromarray(crop).resize(size, Image.LANCZOS)
         m = Image.fromarray((mask * 255).astype(np.uint8)).resize(size, Image.LANCZOS)
         canvas.paste(fig, (left, BOOTS_Y - size[1]), m)
-        path = os.path.join(OUT, f"{soldier}_walk_{d}_start.png")
+        path = os.path.join(OUT, f"{soldier}_{clip}_{d}_start.png")
         canvas.save(path)
         print(f"{os.path.basename(path)}: figure {size[0]}x{size[1]}, scale {scale:.3f}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "warden")
+    main(sys.argv[1] if len(sys.argv) > 1 else "warden", sys.argv[2] if len(sys.argv) > 2 else "idle")
