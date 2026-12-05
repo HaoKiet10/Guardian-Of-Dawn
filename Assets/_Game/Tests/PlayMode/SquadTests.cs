@@ -200,5 +200,78 @@ namespace GuardianOfDawn.Tests
             yield return null;
             Assert.AreSame(idle[0], body.sprite);
         }
+    
+        [UnityTest]
+        public IEnumerator DrawnFire_PlaysTheShotOnce_WithoutTheCodeRecoil()
+        {
+            Sprite[] idle = { TestSprite("idle S"), TestSprite("idle E"), TestSprite("idle N") };
+            Sprite[] fireE = Enumerable.Range(0, 3).Select(i => TestSprite("fire E " + i)).ToArray();
+            var poses = new SoldierPoses();
+            SetField(poses, "idle", idle);
+            SetField(poses, "fireE", fireE);
+            SquadDefinition def = SquadDef(members: 1, range: 4f, tba: 10f);
+            SetField(def, "poses", poses);
+
+            Park(WaxDef(maxHp: 1000f), new Vector2(2f, 0f));
+            Squad squad = MakeSquad(def, Vector2.zero);
+            SpriteRenderer body = null;
+            SoldierAnimator anim = null;
+            var seen = new System.Collections.Generic.List<Sprite>();
+            for (float t = 0f; t < 0.6f; t += Time.deltaTime)
+            {
+                yield return null;
+                if (squad.Members.Count == 0) continue;
+                anim = anim ?? squad.Members[0].GetComponent<SoldierAnimator>();
+                body = body ?? squad.Members[0].transform.Find("Body").GetComponent<SpriteRenderer>();
+                if (anim.Pose != SoldierPose.Fire) continue;
+                Assert.AreEqual(Facing.E, anim.Facing, "the wax is to the right");
+                Assert.Contains(body.sprite, fireE, "only shot frames while firing");
+                Assert.AreEqual(0f, body.transform.localPosition.x, 1e-5f, "the drawn kick replaces the code recoil");
+                if (seen.Count == 0 || seen[seen.Count - 1] != body.sprite) seen.Add(body.sprite);
+            }
+            var expected = new[] { fireE[2], fireE[0], fireE[1], fireE[2] };
+            CollectionAssert.AreEqual(expected, seen, "the aim with the flash, then the kick back to the aim, which holds");
+            Assert.AreEqual(SoldierPose.Idle, anim.Pose, "back to idle once the shot is over");
+            Assert.AreSame(idle[1], body.sprite);
+        }
+
+        [UnityTest]
+        public IEnumerator DrawnDeath_PlaysTheFramesFlippedForWest_ThenRemovesTheBody()
+        {
+            Sprite[] idle = { TestSprite("idle S"), TestSprite("idle E"), TestSprite("idle N") };
+            Sprite[] death = Enumerable.Range(0, 4).Select(i => TestSprite("death " + i)).ToArray();
+            var poses = new SoldierPoses();
+            SetField(poses, "idle", idle);
+            SetField(poses, "death", death);
+            SquadDefinition def = SquadDef(members: 1, hp: 10f);
+            SetField(def, "poses", poses);
+
+            Squad squad = MakeSquad(def, Vector2.zero);
+            yield return null;
+            Soldier soldier = squad.Members[0];
+            SoldierAnimator anim = soldier.GetComponent<SoldierAnimator>();
+            SpriteRenderer body = soldier.transform.Find("Body").GetComponent<SpriteRenderer>();
+            anim.Face(Vector2.left);
+
+            soldier.TakeDamage(10f);
+            Assert.IsTrue(anim.IsDying);
+            float duration = anim.DeathDuration;
+            Assert.Greater(duration, 0.65f, "frames, a rest on the ground and the fade");
+
+            var seen = new System.Collections.Generic.List<Sprite>();
+            for (float t = 0f; t < duration - 0.1f; t += Time.deltaTime)
+            {
+                yield return null;
+                if (IsGone(soldier)) break;
+                Assert.Contains(body.sprite, death, "only death frames are shown");
+                Assert.IsTrue(body.flipX, "west is the east death flipped");
+                Assert.AreEqual(Quaternion.identity, body.transform.localRotation, "drawn frames are not tipped");
+                if (seen.Count == 0 || seen[seen.Count - 1] != body.sprite) seen.Add(body.sprite);
+            }
+            CollectionAssert.AreEqual(death, seen, "the frames play once, in order, and the last one holds");
+
+            yield return Seconds(0.3f);
+            Assert.IsTrue(IsGone(soldier), "the body is removed after the fade");
+        }
     }
 }

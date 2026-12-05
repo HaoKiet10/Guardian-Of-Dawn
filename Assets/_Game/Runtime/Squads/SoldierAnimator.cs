@@ -4,8 +4,8 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     // Brings a soldier's still poses to life with code-driven motion: facing, idle breathing,
-    // walking bob and lean, fire recoil with a muzzle flash, a hurt tint, the skill pose and a
-    // fall-and-fade death. Every number is a tunable below.
+    // walking bob and lean, the shot (drawn frames, or the still with a recoil) with a muzzle flash, a hurt tint, the skill pose and the
+    // death (the drawn frames, or a fall-and-fade of the still when none are drawn). Every number is a tunable below.
     //
     // It moves only the "Body" child (the sprite), never the soldier itself, so targeting and
     // formation positions are untouched. The sprite pivot is at the feet, so tilting the body
@@ -29,6 +29,9 @@ namespace GuardianOfDawn
 
         [Header("Fire")]
         [SerializeField] private float fireHold = 0.35f;
+        // Frames per second of a drawn shot: the aim with the flash, then 3 frames (0.25 s) of kick back to
+        // the aim, which holds until fireHold ends.
+        [SerializeField] private float fireFps = 12f;
         [SerializeField] private float recoilDistance = 3f * Px;
         [SerializeField] private float recoilTime = 0.09f;
         [SerializeField] private float flashTime = 0.06f;
@@ -47,6 +50,9 @@ namespace GuardianOfDawn
         [SerializeField] private float deathTipAngle = 80f;
         [SerializeField] private float deathTipTime = 0.35f;
         [SerializeField] private float deathFadeTime = 0.3f;
+        // With a drawn death sheet: frames per second, then how long the body lies still before the fade.
+        [SerializeField] private float deathFps = 10f;
+        [SerializeField] private float deathLieTime = 0.4f;
 
         private SquadDefinition definition;
         private SpriteRenderer body;
@@ -66,7 +72,14 @@ namespace GuardianOfDawn
         public bool IsDying { get; private set; }
         // True while the drawn walk loop is playing (moving, not firing, and a loop exists for the facing).
         public bool Walking { get; private set; }
-        public float DeathDuration => this.deathTipTime + this.deathFadeTime;
+        public float DeathDuration => HasDeathFrames
+            ? DeathFrameCount / this.deathFps + this.deathLieTime + this.deathFadeTime
+            : this.deathTipTime + this.deathFadeTime;
+
+        private bool DrawnFire => this.definition.Poses != null && this.definition.Poses.HasFireFrames(Facing);
+
+        private int DeathFrameCount => this.definition != null && this.definition.Poses != null ? this.definition.Poses.DeathFrameCount : 0;
+        private bool HasDeathFrames => DeathFrameCount > 0;
 
         public void Init(SquadDefinition definition, SpriteRenderer body)
         {
@@ -138,12 +151,13 @@ namespace GuardianOfDawn
             if (velocity.sqrMagnitude > 1e-4f && Time.time > this.fireUntil) Face(velocity);
         }
 
-        // Tips the soldier over, fades him out, then destroys the soldier's GameObject.
+        // Plays the drawn death (or tips the still over when there is none), fades the soldier out,
+        // then destroys the soldier's GameObject.
         public void PlayDeath()
         {
             if (IsDying) return;
             IsDying = true;
-            StartCoroutine(Die());
+            StartCoroutine(HasDeathFrames ? DieDrawn() : Die());
         }
 
         private void Update()
@@ -165,6 +179,13 @@ namespace GuardianOfDawn
             bool flipX;
             if (Walking)
                 sprite = this.definition.Poses.GetWalk(Facing, Mathf.FloorToInt((t + this.phase) * this.walkFps), out flipX);
+            else if (Pose == SoldierPose.Fire && DrawnFire)
+            {
+                // The flash sits at the barrel of the steady aim, so the shot opens on the aim (the
+                // last frame) while the flash shows, then plays the drawn kick back to the aim.
+                float kick = t - this.recoilStart - this.flashTime;
+                sprite = this.definition.Poses.GetFire(Facing, kick < 0f ? int.MaxValue : Mathf.FloorToInt(kick * this.fireFps), out flipX);
+            }
             else if (this.definition.Poses.HasAny)
                 sprite = this.definition.Poses.Get(Pose, Facing, out flipX);
             else
@@ -178,7 +199,8 @@ namespace GuardianOfDawn
             float wave = Mathf.Sin((t + this.phase) * Mathf.PI * 2f / period);
             Vector2 offset = new Vector2(0f, codeWalk ? Mathf.Abs(wave) * height : (wave * 0.5f + 0.5f) * height);
 
-            if (this.recoilStart >= 0f && t - this.recoilStart < this.recoilTime)
+            // Drawn fire frames carry their own kick, so the code recoil is only for the still.
+            if (!DrawnFire && this.recoilStart >= 0f && t - this.recoilStart < this.recoilTime)
             {
                 float k = 1f - Ease.OutCubic((t - this.recoilStart) / this.recoilTime);
                 offset -= this.recoilDirection * this.recoilDistance * k;
@@ -217,6 +239,33 @@ namespace GuardianOfDawn
         {
             flipX = Facing == Facing.W;
             return this.definition.Sprite;
+        }
+
+        // The drawn death: the side-view frames (flipped for W; S and N pick a side), a short rest on
+        // the ground, then the fade.
+        private IEnumerator DieDrawn()
+        {
+            if (this.flash != null) this.flash.enabled = false;
+            bool flipX = Facing == Facing.W || ((Facing == Facing.S || Facing == Facing.N) && Random.value < 0.5f);
+            Transform tr = this.body.transform;
+            tr.localPosition = Vector3.zero;
+            tr.localRotation = Quaternion.identity;
+            tr.localScale = Vector3.one;
+            this.body.flipX = flipX;
+
+            float play = DeathFrameCount / this.deathFps;
+            float fadeFrom = play + this.deathLieTime;
+            float total = DeathDuration;
+            for (float time = 0f; time < total; time += Time.deltaTime)
+            {
+                this.body.sprite = this.definition.Poses.GetDeath(Mathf.FloorToInt(time * this.deathFps));
+                // The hurt tint of the killing blow fades over the first frame or two.
+                Color c = Color.Lerp(this.hurtTint, Color.white, Mathf.Clamp01(time / 0.15f));
+                c.a = 1f - Mathf.Clamp01((time - fadeFrom) / this.deathFadeTime);
+                this.body.color = c;
+                yield return null;
+            }
+            Destroy(this.gameObject);
         }
 
         private IEnumerator Die()
