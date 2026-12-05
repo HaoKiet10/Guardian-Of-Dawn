@@ -81,7 +81,8 @@ namespace GuardianOfDawn
         }
 
         // Leaves the squad and the registry at once; the body stays for the death animation
-        // (about half a second) when there is an animator, then the animator destroys it.
+        // (about half a second, or about a second with a drawn death sheet) when there is an animator,
+        // then the animator destroys it.
         private void Die()
         {
             Died?.Invoke(this);
