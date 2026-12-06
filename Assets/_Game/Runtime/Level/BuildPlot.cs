@@ -9,8 +9,6 @@ namespace GuardianOfDawn
         [SerializeField] private Vector2 towerPivot;
         // How much bigger than its prefab a structure stands here (the map's structureScale).
         [SerializeField, Min(0.1f)] private float structureScale = 1f;
-        // Soft shadow on the ground under a standing structure, so it sits on the clearing instead of over it.
-        [SerializeField] private SpriteRenderer footShadow;
         [SerializeField] private SpriteRenderer marker;
         // Optional soft fill under the marker that breathes; scenes built with the flag marker leave it empty.
         [SerializeField] private SpriteRenderer markerFill;
@@ -42,7 +40,6 @@ namespace GuardianOfDawn
         public void ShowMarker(bool show)
         {
             bool visible = show && this.IsEmpty;
-            if (this.footShadow != null) this.footShadow.enabled = !this.IsEmpty;
             if (this.marker != null)
             {
                 this.marker.enabled = visible;

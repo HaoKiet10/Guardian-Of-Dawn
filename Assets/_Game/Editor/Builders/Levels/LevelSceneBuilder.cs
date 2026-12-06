@@ -259,13 +259,6 @@ namespace GuardianOfDawn.Editor
                 var marker = flagGo.AddComponent<SpriteRenderer>();
                 marker.sprite = PlotFlag();
                 marker.sortingOrder = SortOrder.GroundMarker + 1;
-                // The ground shadow under a standing structure, sized to its footprint.
-                SpriteRenderer shadow = RingLayer("Foot Shadow", go.transform, "plot_tower_shadow.png", SortOrder.GroundMarker + 1);
-                // The tower base's footprint sits 16 px (of a 128 px cell at the usual 1.6 scale) below its pivot.
-                float towerSize = 1.6f * layout.StructureScale;
-                shadow.transform.localScale = new Vector3(1.05f, 0.55f, 1f) * towerSize;
-                shadow.transform.position = (Vector3)(layout.Plots[i].TowerPivot + new Vector2(0f, -0.125f * towerSize));
-                shadow.enabled = false;
                 var plot = go.AddComponent<BuildPlot>();
                 Vector2 pivot = layout.Plots[i].TowerPivot;
                 float structureScale = layout.StructureScale;
@@ -273,7 +266,6 @@ namespace GuardianOfDawn.Editor
                 {
                     so.FindProperty("towerPivot").vector2Value = pivot;
                     so.FindProperty("structureScale").floatValue = structureScale;
-                    so.FindProperty("footShadow").objectReferenceValue = shadow;
                     so.FindProperty("marker").objectReferenceValue = marker;
                     so.FindProperty("markerFill").objectReferenceValue = null;
                 });

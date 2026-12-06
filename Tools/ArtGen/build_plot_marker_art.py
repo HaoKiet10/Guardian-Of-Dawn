@@ -5,7 +5,6 @@
   plot_select_arcs.png    three tapered light arcs that turn around the ring
   plot_select_fill.png    soft amber light that gets stronger toward the ring
   plot_select_ripple.png  thin cream ring that grows out and fades
-  plot_tower_shadow.png   soft dark ground shadow under a standing structure
 
 The selection sprites are circles (256 px = 1 unit at 256 PPU); the level builder squashes their parent into
 an ellipse that fits the painted dirt clearing, so the band reads thinner at top and bottom like a ground ring.
@@ -95,11 +94,6 @@ def ripple():
     save('plot_select_ripple.png', np.ones(R.shape + (3,)) * CREAM / 255, band(0.40, 0.004, 0.003))
 
 
-def shadow():
-    a = np.clip(1 - R / 0.48, 0, 1) ** 1.6 * 0.55
-    save('plot_tower_shadow.png', np.ones(R.shape + (3,)) * np.array([40, 26, 14]) / 255, a)
-
-
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     flag()
@@ -107,5 +101,4 @@ if __name__ == '__main__':
     arcs()
     fill()
     ripple()
-    shadow()
     print('plot marker art written to', OUT)
