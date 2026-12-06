@@ -35,6 +35,13 @@ namespace GuardianOfDawn
             // True when the S, E and N rows are each drawn for their own direction (S faces down-left,
             // E faces right, N walks away up-right). Otherwise only the S row is used, mirrored.
             public bool directional;
+            // Optional: standing still (netted, frozen) and rising out of the ground when spawned.
+            public Sprite[] idle = new Sprite[0];
+            public Sprite[] spawn = new Sprite[0];
+            [Min(1)] public int idleColumns = 6;
+            [Min(1)] public int spawnColumns = 6;
+            [Min(1f)] public float idleFps = 8f;
+            [Min(1f)] public float spawnFps = 10f;
         }
 
         [Serializable]
