@@ -10,16 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f820c260f55f64586ab7f4d7a797f9, type: 3}
-  m_Name: Source Wax 1
+  m_Name: Myriad Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
-  displayName: "S\xE1p Nguy\xEAn Th\u1EE7y"
-  maxHp: 400
-  speed: 0.9
-  wallDamagePerSecond: 5
-  resourceDrop: 60
+  displayName: "Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi"
+  maxHp: 1200
+  speed: 0.6
+  wallDamagePerSecond: 8
+  resourceDrop: 100
   isLarge: 1
   isBoss: 1
-  sampleTier: 1
-  scale: 2
-  tint: {r: 0.6, g: 0, b: 0, a: 1}
-  traits: []
+  sampleTier: 5
+  traits:
+  - {fileID: 11400000, guid: 79e7ed6da84cee149969bc31e5004d07, type: 2}

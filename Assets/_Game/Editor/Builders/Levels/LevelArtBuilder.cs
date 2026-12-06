@@ -66,6 +66,7 @@ namespace GuardianOfDawn.Editor
             string path = StructureArtFolder + "/" + tower.prefab + ".prefab";
             GameObject instance = PrefabUtility.LoadPrefabContents(path);
             ClearArt(instance, "Head");
+            SyncDisplayName(instance.GetComponent<Structure>(), tower.label);
             instance.transform.position = Vector3.zero;
             // The tower art fills about 60% of its cell; scaled up, the base covers the foundation slab.
             instance.transform.localScale = Vector3.one * (tower.scale > 0f ? tower.scale : TowerScale);
@@ -156,6 +157,18 @@ namespace GuardianOfDawn.Editor
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(instance, path);
             PrefabUtility.UnloadPrefabContents(instance);
             return saved.GetComponent<Structure>();
+        }
+
+        // The tower's name in its definition follows the catalog, as the build buttons do.
+        private static void SyncDisplayName(Structure structure, string label)
+        {
+            if (structure == null || structure.Definition == null || string.IsNullOrEmpty(label)) return;
+            var so = new SerializedObject(structure.Definition);
+            SerializedProperty name = so.FindProperty("displayName");
+            if (name.stringValue == label) return;
+            name.stringValue = label;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(structure.Definition);
         }
 
         // Takes off what an earlier run of this builder added: the *Visual components and the named children.

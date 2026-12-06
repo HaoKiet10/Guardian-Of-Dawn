@@ -27,7 +27,11 @@ namespace GuardianOfDawn.Editor
         };
         private static readonly Dictionary<int, string> VariantWax = new Dictionary<int, string>
         {
-            { 1, "Sap Vun" }, { 2, "Shell Wax" }, { 3, "Spore Wax" }, { 4, "Mirror Wax" }, { 5, "Rally Wax" },
+            { 1, "Shard Wax" }, { 2, "Shell Wax" }, { 3, "Spore Wax" }, { 4, "Mirror Wax" }, { 5, "Rally Wax" },
+        };
+        private static readonly Dictionary<int, string> BossWax = new Dictionary<int, string>
+        {
+            { 1, "Primordial Wax" }, { 2, "Alpha Tiger Wax" }, { 3, "Mother Tree Wax" }, { 4, "Prism Wax" }, { 5, "Myriad Wax" },
         };
 
         // Boss names per map (GDD 5.3), shown on the last day's dawn banner.
@@ -124,7 +128,7 @@ namespace GuardianOfDawn.Editor
             int newTier = layout.EnemyTiers.Count > 0 ? layout.EnemyTiers.Max() : Mathf.Clamp(layout.Id, 1, 5);
             int variantDay = Mathf.CeilToInt(dayCount * 0.5f);
             WaxDefinition variant = LoadWax(VariantWax, layout.Id);
-            WaxDefinition boss = AssetDatabase.LoadAssetAtPath<WaxDefinition>(WaxDataFolder + "/Source Wax " + layout.Id + ".asset");
+            WaxDefinition boss = LoadWax(BossWax, layout.Id);
 
             days.arraySize = dayCount;
             for (int d = 1; d <= dayCount; d++)

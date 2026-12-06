@@ -48,7 +48,7 @@ namespace GuardianOfDawn.Editor
             new Tower { code = "net", prefab = "Net Launcher", label = "Tháp phóng lưới", artFolder = "NetLauncher", artPrefix = "tower_net_launcher", hasHead = true, headOffset = new Vector2(0f, 0.146f), tracer = true, tracerColor = new Color(0.73f, 0.87f, 0.23f), muzzle = new Vector2(0f, 0.28f),
                 description = "Không gây sát thương. Bắn lưới trói một con đứng yên 2 giây; trùm chỉ bị chậm lại. Đặt trước các tháp gây sát thương để giữ Sáp hổ lại trong vùng hỏa lực." },
             // Unlocked from map 3 on (GDD 4.9 research). The cryo tower and heat decoy do not turn, so they have no head.
-            new Tower { code = "cryo", prefab = "CryoAura", label = "Tháp làm lạnh", artFolder = "CryoTower", artPrefix = "tower_cryo_tower",
+            new Tower { code = "cryo", prefab = "Cryo Aura", label = "Tháp làm lạnh", artFolder = "CryoTower", artPrefix = "tower_cryo_tower",
                 description = "Không gây sát thương. Thổi khí lạnh làm chậm một nửa mọi Dị Thể Sáp trong vùng, còn lạnh thêm một lúc sau khi ra khỏi vùng; nâng cấp làm chậm mạnh và lâu hơn. Đặt ở khúc cua hoặc trước vùng hỏa lực để quái đứng lâu hơn dưới làn đạn. Mạnh với Sáp hổ." },
             new Tower { code = "solvent", prefab = "Solvent Sprayer", label = "Tháp phun dung môi", artFolder = "SolventSprayer", artPrefix = "tower_solvent_sprayer", hasHead = true, headOffset = new Vector2(0f, 0.146f), tracer = true, tracerColor = new Color(0.65f, 1f, 0.3f), muzzle = new Vector2(0f, 0.27f),
                 description = "Phun vũng dung môi lên lối đi: quái đi qua mất máu dần, không hồi máu được và bị làm tan giáp. Khắc chế Dị Thể Sáp hồi phục và Sáp bào tử. Yếu với Sáp hổ vì chúng đi qua vũng quá nhanh." },
@@ -60,7 +60,7 @@ namespace GuardianOfDawn.Editor
             // The sniper nest replaces the piercing cannon (design/quick-specs/new-towers-oil-sniper-2026-12-02.md);
             // it keeps the cannon's prefab and shot for now. Art: Tools/TowerMockups/towers/sniper_nest.js (the
             // gunners' head cell sits 48 px above the base pivot for every tier: headOffset 48/128).
-            new Tower { code = "pierce", prefab = "Piercing Cannon", label = "Tổ bắn tỉa", artFolder = "SniperNest", artPrefix = "tower_sniper_nest", hasHead = true, headOffset = new Vector2(0f, 0.375f), tracer = false, tracerColor = new Color(1f, 0.85f, 0.55f), muzzle = new Vector2(0f, 0.375f), headFireShotFrames = 8,
+            new Tower { code = "pierce", prefab = "Piercing Cannon", label = "Pháo xuyên giáp", artFolder = "SniperNest", artPrefix = "tower_sniper_nest", hasHead = true, headOffset = new Vector2(0f, 0.375f), tracer = false, tracerColor = new Color(1f, 0.85f, 0.55f), muzzle = new Vector2(0f, 0.375f), headFireShotFrames = 8,
                 description = "Xạ thủ trên chòi canh bắn rất xa và chậm, viên đạn xuyên thẳng hàng trúng mọi con trên đường bay, gây thêm sát thương theo % máu tối đa. Khắc chế quái máu trâu, Sáp vỏ cua và trùm. Yếu với bầy quái nhỏ." },
         };
 
@@ -69,7 +69,7 @@ namespace GuardianOfDawn.Editor
         internal static readonly (string data, string folder, string prefix, bool claw, float fx)[] WaxSheets =
         {
             ("Standard Wax", "Standard", "wax_standard", false, 1f),
-            ("Sap Vun", "Shard", "wax_shard", false, 0.6f),
+            ("Shard Wax", "Shard", "wax_shard", false, 0.6f),
             ("Tiger Wax", "Tiger", "wax_tiger", true, 1f),
             ("Shell Wax", "Crab", "wax_crab", true, 1f),
             ("Healer Wax", "Healer", "wax_healer", false, 1f),
@@ -78,11 +78,11 @@ namespace GuardianOfDawn.Editor
             ("Mirror Wax", "Mirror", "wax_mirror", false, 1f),
             ("Ultimate Wax", "Ultimate", "wax_ultimate", false, 1.4f),
             ("Rally Wax", "Frenzy", "wax_frenzy", true, 1f),
-            ("Source Wax 1", "Primordial", "wax_primordial", false, 1.8f),
-            ("Source Wax 2", "AlphaTiger", "wax_alpha_tiger", true, 1.8f),
-            ("Source Wax 3", "MotherTree", "wax_mother_tree", false, 1.8f),
-            ("Source Wax 4", "Prism", "wax_prism", false, 1.8f),
-            ("Source Wax 5", "Myriad", "wax_myriad", false, 1.8f),
+            ("Primordial Wax", "Primordial", "wax_primordial", false, 1.8f),
+            ("Alpha Tiger Wax", "AlphaTiger", "wax_alpha_tiger", true, 1.8f),
+            ("Mother Tree Wax", "MotherTree", "wax_mother_tree", false, 1.8f),
+            ("Prism Wax", "Prism", "wax_prism", false, 1.8f),
+            ("Myriad Wax", "Myriad", "wax_myriad", false, 1.8f),
         };
 
         // Library field -> effect sheet under Assets/Art/VFX and its frame rate (vfx_manifest.json).

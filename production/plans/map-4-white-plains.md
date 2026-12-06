@@ -35,7 +35,7 @@ Về code và data:
 - `LightningRod.Redirect` đã xử lý Cột thu sáng hút tia.
 - `Wall` có một thanh máu chung, `TakeDamage`, `Heal`, sự kiện `Destroyed`.
 - `WaxPath` là danh sách waypoint kèm tham chiếu tới `Wall`.
-- Data: `Lens Wax` (35 máu, trait Convergence), `Mirror Wax` (30 máu, trait Mirror), `Source Wax 4` (550 máu, hiện chỉ có trait Convergence). Theo GDD 3.1, "Dị Thể Sáp nguồn" chính là trùm, nên `Source Wax 4` là Lăng Kính Sống.
+- Data: `Lens Wax` (35 máu, trait Convergence), `Mirror Wax` (30 máu, trait Mirror), `Prism Wax` (550 máu, hiện chỉ có trait Convergence). Theo GDD 3.1, "Dị Thể Sáp nguồn" chính là trùm, nên `Prism Wax` là Lăng Kính Sống.
 - 11 tháp có prefab và 3 đội lính. PlayMode tests nằm ở `Assets/_Game/Tests/PlayMode/` với `GameplayTestBase`.
 
 ### Chưa có
@@ -183,7 +183,7 @@ Ghi chú về nhịp này:
 - Ngày 7 nhẹ hơn ngày 6 là cố ý, theo quy tắc 3 của Level Flow.
 - Cái mới chỉ xuất hiện sau nút thắt, theo quy tắc 4: Sáp gương ra ngày 8, ngay sau ngày nghỉ.
 - Trùm kiểm tra cả hai đoạn, theo quy tắc 5: hội tụ (đoạn 1) và da gương (đoạn 2).
-- Ngày 6 dùng một con Sáp thấu kính cỡ lớn, không dùng `Source Wax 4`, vì `Source Wax 4` là trùm.
+- Ngày 6 dùng một con Sáp thấu kính cỡ lớn, không dùng `Prism Wax`, vì `Prism Wax` là trùm.
 
 Việc cần làm:
 
@@ -219,7 +219,7 @@ Khi chết: chạy sprite `die`, trao NL4 qua `MapSession`, và kết thúc màn
 
 Việc khác:
 
-1. Sửa dòng `Source Wax 4` trong `Editor/RosterAssetBuilder.cs` (không sửa tay file `.asset`, vì builder sẽ ghi đè): thay trait `convergence` bằng `PrismFocus`, `PrismMultiFocus`, `Mirror`, `OpenCore`; bật `isBoss` (`isLarge` đã bật sẵn). Đổi tên hiển thị "Dị Thể Sáp nguồn, bậc 4" thành "Lăng Kính Sống". Trùm 1 trong builder đã dùng tên riêng "Sáp Nguyên Thủy", nên đổi theo cùng cách.
+1. Sửa dòng `Prism Wax` trong `Editor/RosterAssetBuilder.cs` (không sửa tay file `.asset`, vì builder sẽ ghi đè): thay trait `convergence` bằng `PrismFocus`, `PrismMultiFocus`, `Mirror`, `OpenCore`; bật `isBoss` (`isLarge` đã bật sẵn). Đổi tên hiển thị "Dị Thể Sáp nguồn, bậc 4" thành "Lăng Kính Sống". Trùm 1 trong builder đã dùng tên riêng "Sáp Nguyên Thủy", nên đổi theo cùng cách.
 2. Tháp làm lạnh ngắt được Hội tụ đơn. Với Hội tụ đa điểm, GDD ghi lời giải "như Hội tụ", nên đề xuất cho đóng băng ngắt luôn cả đòn này.
 
 Test:
@@ -319,7 +319,7 @@ Nếu chỉ có 2 người: một người làm 1, 3, 5, người kia làm 2, 4,
 | Hội tụ đa điểm phá 3 công trình cấp cao cùng lúc | Cú phạt quá lớn, khó gỡ | R14 và R17 phải mua được trước ngày 12; Dựng khẩn cấp của Công binh; báo trước 5 giây |
 | Bể quái ngẫu nhiên làm test không ổn định | Test lúc pass lúc fail | Truyền `System.Random` có seed vào `WaveSpawner` và `StormScheduler`; không gọi `UnityEngine.Random` trong logic |
 | Khung chung kéo dài, màn 4 chậm có thứ chơi được | Không có gì để playtest sớm | Hết giai đoạn 3 thì chơi được 12 ngày bằng data tạm, chưa cần HUD đẹp |
-| Data quái sinh bằng `RosterAssetBuilder` (đã kiểm tra: mọi asset quái, kể cả `Source Wax 4`, đều sinh từ đây) | Sửa tay file `.asset` sẽ bị ghi đè khi chạy lại builder | Mọi thay đổi data quái đều sửa trong builder rồi chạy lại builder |
+| Data quái sinh bằng `RosterAssetBuilder` (đã kiểm tra: mọi asset quái, kể cả `Prism Wax`, đều sinh từ đây) | Sửa tay file `.asset` sẽ bị ghi đè khi chạy lại builder | Mọi thay đổi data quái đều sửa trong builder rồi chạy lại builder |
 
 ## 7. Ngoài phạm vi của plan này
 

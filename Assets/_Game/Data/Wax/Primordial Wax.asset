@@ -10,16 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f820c260f55f64586ab7f4d7a797f9, type: 3}
-  m_Name: Sap Vun
+  m_Name: Primordial Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
-  displayName: "S\xE1p v\u1EE5n"
-  maxHp: 3
-  speed: 2.2
-  wallDamagePerSecond: 0.3
-  resourceDrop: 1
-  isLarge: 0
-  isBoss: 0
+  displayName: "S\xE1p Nguy\xEAn Th\u1EE7y"
+  maxHp: 400
+  speed: 0.9
+  wallDamagePerSecond: 5
+  resourceDrop: 60
+  isLarge: 1
+  isBoss: 1
   sampleTier: 1
-  scale: 0.5
-  tint: {r: 1, g: 0.5, b: 0.75, a: 1}
   traits: []

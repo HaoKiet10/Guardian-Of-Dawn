@@ -35707,7 +35707,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "T\u1ED4 B\u1EAEN T\u1EC8A\n<size=135%>50</size>"
+  m_text: "PH\xC1O XUY\xCAN GI\xC1P\n<size=135%>50</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: eb909bb293a504c37a420a9383170823, type: 2}
   m_sharedMaterial: {fileID: -6328360804520858716, guid: eb909bb293a504c37a420a9383170823, type: 2}

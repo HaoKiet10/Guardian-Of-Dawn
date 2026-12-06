@@ -17,15 +17,15 @@ namespace GuardianOfDawn.Editor
         // GDD 4.8: map N's wax drop sample N. Variants count for the map that introduces them.
         private static readonly (string wax, int sample, bool boss, string name)[] WaxData =
         {
-            ("Standard Wax", 1, false, null), ("Sap Vun", 1, false, null),
+            ("Standard Wax", 1, false, null), ("Shard Wax", 1, false, null),
             ("Tiger Wax", 2, false, null), ("Shell Wax", 2, false, null),
             ("Healer Wax", 3, false, null), ("Spore Wax", 3, false, null),
             ("Lens Wax", 4, false, null), ("Mirror Wax", 4, false, null),
             ("Ultimate Wax", 5, false, null), ("Rally Wax", 5, false, null),
             // Bosses carry their GDD 5.3 name, shown on the boss health bar.
-            ("Source Wax 1", 1, true, "Sáp Nguyên Thủy"), ("Source Wax 2", 2, true, "Hổ Sáp Đầu Đàn"),
-            ("Source Wax 3", 3, true, "Cây Sáp Mẹ"), ("Source Wax 4", 4, true, "Lăng Kính Sống"),
-            ("Source Wax 5", 5, true, "Khối Sáp Vạn Người"),
+            ("Primordial Wax", 1, true, "Sáp Nguyên Thủy"), ("Alpha Tiger Wax", 2, true, "Hổ Sáp Đầu Đàn"),
+            ("Mother Tree Wax", 3, true, "Cây Sáp Mẹ"), ("Prism Wax", 4, true, "Lăng Kính Sống"),
+            ("Myriad Wax", 5, true, "Khối Sáp Vạn Người"),
         };
 
         [MenuItem("Guardian Of Dawn/Levels/Set Up White Plains (Map 4)")]
@@ -111,11 +111,11 @@ namespace GuardianOfDawn.Editor
         // the 3 strongest structures (quick spec Q5), Da gương, and Mở lõi (x2 damage while it focuses light).
         private static void ApplyPrism()
         {
-            var boss = AssetDatabase.LoadAssetAtPath<WaxDefinition>($"{WaxFolder}/Source Wax 4.asset");
+            var boss = AssetDatabase.LoadAssetAtPath<WaxDefinition>($"{WaxFolder}/Prism Wax.asset");
             var mirror = AssetDatabase.LoadAssetAtPath<WaxTrait>($"{TraitFolder}/Mirror.asset");
             if (boss == null || mirror == null)
             {
-                Debug.LogError("WhitePlainsSetup: Source Wax 4 or the Mirror trait is missing; run the roster builder first");
+                Debug.LogError("WhitePlainsSetup: Prism Wax (the map 4 boss) or the Mirror trait is missing; run the roster builder first");
                 return;
             }
 

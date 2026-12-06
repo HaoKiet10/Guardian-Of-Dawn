@@ -2,10 +2,9 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
-    // Draws a wax with its sprite sheets and effects instead of the tinted placeholder (GDD 7.8, 8.3):
+    // Draws a wax with its sprite sheets and effects instead of the plain placeholder square (GDD 7.8, 8.3):
     // walking with splashes underfoot, striking the wall, flinching and shedding wax when shot, the status
     // it suffers from, a health bar once it is hurt, and melting into a puddle when it dies.
-    // Runs after Wax so it can undo the placeholder look that Wax.Start applies.
     [DefaultExecutionOrder(100)]
     public class WaxVisual : MonoBehaviour
     {
@@ -73,7 +72,7 @@ namespace GuardianOfDawn
                 return;
             }
 
-            // The sheets are drawn at their real size, so the placeholder's scale does not apply.
+            // The sheets are drawn at their real size.
             this.transform.localScale = Vector3.one;
             Show(this.entry.walk, this.entry.walkColumns, 0);
             this.bodyHeight = this.art.sprite.bounds.max.y * 0.8f;

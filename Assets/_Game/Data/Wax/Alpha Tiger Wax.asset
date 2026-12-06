@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f820c260f55f64586ab7f4d7a797f9, type: 3}
-  m_Name: Source Wax 2
+  m_Name: Alpha Tiger Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n"
   maxHp: 250
@@ -20,6 +20,4 @@ MonoBehaviour:
   isLarge: 1
   isBoss: 1
   sampleTier: 2
-  scale: 1.8
-  tint: {r: 0.7, g: 0.35, b: 0, a: 1}
   traits: []

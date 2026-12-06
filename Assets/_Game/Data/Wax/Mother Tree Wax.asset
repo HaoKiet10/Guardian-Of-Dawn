@@ -10,20 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f820c260f55f64586ab7f4d7a797f9, type: 3}
-  m_Name: Source Wax 4
+  m_Name: Mother Tree Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
-  displayName: "L\u0103ng K\xEDnh S\u1ED1ng"
-  maxHp: 550
-  speed: 1
+  displayName: "C\xE2y S\xE1p M\u1EB9"
+  maxHp: 500
+  speed: 0.9
   wallDamagePerSecond: 6
   resourceDrop: 70
   isLarge: 1
   isBoss: 1
-  sampleTier: 4
-  scale: 2
-  tint: {r: 0.1, g: 0.4, b: 0.7, a: 1}
+  sampleTier: 3
   traits:
-  - {fileID: 11400000, guid: 270b30d9d49b1d445bf49587b57fda35, type: 2}
-  - {fileID: 11400000, guid: 46d8455751de9b74984f3a3951a7358f, type: 2}
-  - {fileID: 11400000, guid: e56c6e27e3e17a34bafb39475e14a9d0, type: 2}
-  - {fileID: 11400000, guid: e6d55938ded9b1444aa95610e1c73482, type: 2}
+  - {fileID: 11400000, guid: 79e7ed6da84cee149969bc31e5004d07, type: 2}

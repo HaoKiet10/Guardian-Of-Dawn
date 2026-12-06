@@ -20,7 +20,5 @@ MonoBehaviour:
   isLarge: 0
   isBoss: 0
   sampleTier: 4
-  scale: 1
-  tint: {r: 0.85, g: 0.9, b: 0.95, a: 1}
   traits:
   - {fileID: 11400000, guid: e56c6e27e3e17a34bafb39475e14a9d0, type: 2}

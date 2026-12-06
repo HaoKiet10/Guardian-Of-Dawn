@@ -10,17 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36f820c260f55f64586ab7f4d7a797f9, type: 3}
-  m_Name: Source Wax 5
+  m_Name: Prism Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
-  displayName: "Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi"
-  maxHp: 1200
-  speed: 0.6
-  wallDamagePerSecond: 8
-  resourceDrop: 100
+  displayName: "L\u0103ng K\xEDnh S\u1ED1ng"
+  maxHp: 550
+  speed: 1
+  wallDamagePerSecond: 6
+  resourceDrop: 70
   isLarge: 1
   isBoss: 1
-  sampleTier: 5
-  scale: 2.4
-  tint: {r: 0.35, g: 0.15, b: 0.55, a: 1}
+  sampleTier: 4
   traits:
-  - {fileID: 11400000, guid: 79e7ed6da84cee149969bc31e5004d07, type: 2}
+  - {fileID: 11400000, guid: 270b30d9d49b1d445bf49587b57fda35, type: 2}
+  - {fileID: 11400000, guid: 46d8455751de9b74984f3a3951a7358f, type: 2}
+  - {fileID: 11400000, guid: e56c6e27e3e17a34bafb39475e14a9d0, type: 2}
+  - {fileID: 11400000, guid: e6d55938ded9b1444aa95610e1c73482, type: 2}

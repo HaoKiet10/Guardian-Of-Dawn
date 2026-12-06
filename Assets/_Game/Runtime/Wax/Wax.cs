@@ -146,18 +146,10 @@ namespace GuardianOfDawn
             }
             this.state = this.nextWayPoint >= this.path.Count ? WaxState.AttackingTheWall : WaxState.Walking;
 
-            ApplyLook();
             foreach (WaxTrait trait in this.definition.Traits)
             {
                 if (trait != null) this.traits.Add(trait.CreateInstance(this));
             }
-        }
-
-        private void ApplyLook()
-        {
-            this.transform.localScale = Vector3.one * this.definition.Scale;
-            SpriteRenderer sprite = GetComponentInChildren<SpriteRenderer>();
-            if (sprite != null) sprite.color = this.definition.Tint;
         }
 
         private void Update()

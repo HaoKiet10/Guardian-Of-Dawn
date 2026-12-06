@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d2b4b1e269ab404a848fc965aea0647, type: 3}
   m_Name: Flame Thrower
   m_EditorClassIdentifier: Assembly-CSharp::GuardianOfDawn.StructureDefinition
-  displayName: "Th\xE1p phun l\u1EEDa"
+  displayName: "S\xFAng phun l\u1EEDa"
   buildCost: 150
   range: 3
   tba: 2

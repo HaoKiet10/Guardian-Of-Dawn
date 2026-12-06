@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d2b4b1e269ab404a848fc965aea0647, type: 3}
   m_Name: Chain Tesla
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.StructureDefinition
-  displayName: Chain Tesla
+  displayName: "Th\xE1p \u0111i\u1EC7n chu\u1ED7i"
   buildCost: 50
   range: 4
   tba: 1.5

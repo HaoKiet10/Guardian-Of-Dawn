@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8613036432052373116}
   - component: {fileID: 6979299941430188673}
   m_Layer: 0
-  m_Name: CryoAura
+  m_Name: Cryo Aura
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

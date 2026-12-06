@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d2b4b1e269ab404a848fc965aea0647, type: 3}
   m_Name: Solvent Sprayer
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.StructureDefinition
-  displayName: Solvent Sprayer
+  displayName: "Th\xE1p phun dung m\xF4i"
   buildCost: 50
   range: 4.5
   tba: 3

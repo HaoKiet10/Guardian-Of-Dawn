@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d2b4b1e269ab404a848fc965aea0647, type: 3}
   m_Name: Sun Rod
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.StructureDefinition
-  displayName: Sun Rod
+  displayName: "C\u1ED9t thu s\xE1ng"
   buildCost: 50
   range: 2.5
   tba: 1

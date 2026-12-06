@@ -82,10 +82,7 @@ namespace GuardianOfDawn.Editor
             FillUpgradesIfEmpty(definition, assetPath);
 
             string prefabPath = $"{PrefabFolder}/{name}.prefab";
-            // Also accept a hand-made prefab saved without spaces (e.g. CryoAura.prefab).
-            string noSpacesPath = $"{PrefabFolder}/{name.Replace(" ", "")}.prefab";
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null
-                || AssetDatabase.LoadAssetAtPath<GameObject>(noSpacesPath) != null) return;
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return;
 
             var root = new GameObject(name);
             var art = new GameObject("Sprite");
@@ -144,7 +141,7 @@ namespace GuardianOfDawn.Editor
 
         private static void CreateWax()
         {
-            WaxDefinition sapVun = Wax("Sap Vun", "Sáp vụn", 3f, 2.2f, 0.3f, 1, false, 0.5f, new Color(1f, 0.5f, 0.75f));
+            WaxDefinition shard = Wax("Shard Wax", "Sáp vụn", 3f, 2.2f, 0.3f, 1, false);
 
             WaxTrait frontShell = Trait<FrontShell>("Front Shell");
             WaxTrait mirror = Trait<Mirror>("Mirror");
@@ -154,33 +151,33 @@ namespace GuardianOfDawn.Editor
             WaxTrait convergence = Trait<Convergence>("Convergence");
             WaxTrait splitOnDeath = Trait<SplitOnDeath>("Split On Death", so =>
             {
-                so.FindProperty("spawnDefinition").objectReferenceValue = sapVun;
+                so.FindProperty("spawnDefinition").objectReferenceValue = shard;
             });
 
             // Evolution tiers (map N introduces tier N)
-            Wax("Standard Wax", "Dị Thể Sáp tiêu chuẩn", 20f, 2f, 1f, 5, false, 1f, Color.red);
-            Wax("Tiger Wax", "Dị Thể Sáp hổ", 12f, 4f, 1f, 4, false, 0.9f, new Color(1f, 0.55f, 0f));
-            Wax("Healer Wax", "Dị Thể Sáp hồi phục", 30f, 1.6f, 1.5f, 6, false, 1.1f, new Color(0.3f, 0.8f, 0.3f), healAura);
-            Wax("Lens Wax", "Dị Thể Sáp thấu kính", 35f, 1.8f, 1.5f, 7, false, 1.1f, new Color(0.3f, 0.7f, 1f), convergence);
-            Wax("Ultimate Wax", "Dị Thể Sáp tối thượng", 150f, 0.8f, 4f, 15, true, 1.6f, new Color(0.55f, 0.3f, 0.8f), selfRegen);
+            Wax("Standard Wax", "Dị Thể Sáp tiêu chuẩn", 20f, 2f, 1f, 5, false);
+            Wax("Tiger Wax", "Dị Thể Sáp hổ", 12f, 4f, 1f, 4, false);
+            Wax("Healer Wax", "Dị Thể Sáp hồi phục", 30f, 1.6f, 1.5f, 6, false, healAura);
+            Wax("Lens Wax", "Dị Thể Sáp thấu kính", 35f, 1.8f, 1.5f, 7, false, convergence);
+            Wax("Ultimate Wax", "Dị Thể Sáp tối thượng", 150f, 0.8f, 4f, 15, true, selfRegen);
 
             // Variants (one per map)
-            Wax("Shell Wax", "Sáp vỏ cua", 25f, 1.2f, 1f, 5, false, 1f, new Color(0.6f, 0.4f, 0.2f), frontShell);
-            Wax("Spore Wax", "Sáp bào tử", 20f, 1.6f, 1f, 5, false, 1f, new Color(0.6f, 0.7f, 0.2f), splitOnDeath);
-            Wax("Mirror Wax", "Sáp gương", 30f, 1.8f, 1.5f, 6, false, 1f, new Color(0.85f, 0.9f, 0.95f), mirror);
-            Wax("Rally Wax", "Sáp kích động", 15f, 3.5f, 1f, 5, false, 0.9f, new Color(1f, 0.9f, 0.2f), rally);
+            Wax("Shell Wax", "Sáp vỏ cua", 25f, 1.2f, 1f, 5, false, frontShell);
+            Wax("Spore Wax", "Sáp bào tử", 20f, 1.6f, 1f, 5, false, splitOnDeath);
+            Wax("Mirror Wax", "Sáp gương", 30f, 1.8f, 1.5f, 6, false, mirror);
+            Wax("Rally Wax", "Sáp kích động", 15f, 3.5f, 1f, 5, false, rally);
 
             // Bosses: Dị Thể Sáp nguồn, a large version of each map's new tier. The map 3 boss never stops
             // moving (GDD: "Trùm luôn di chuyển, không đứng yên"), so it regenerates instead of using the healing aura.
-            Wax("Source Wax 1", "Dị Thể Sáp nguồn – Sáp Nguyên Thủy", 400f, 0.9f, 5f, 60, true, 2f, new Color(0.6f, 0f, 0f));
-            Wax("Source Wax 2", "Dị Thể Sáp nguồn – bậc 2", 250f, 2.5f, 5f, 60, true, 1.8f, new Color(0.7f, 0.35f, 0f));
-            Wax("Source Wax 3", "Dị Thể Sáp nguồn – bậc 3", 500f, 0.9f, 6f, 70, true, 2f, new Color(0.1f, 0.5f, 0.1f), selfRegen);
-            Wax("Source Wax 4", "Dị Thể Sáp nguồn – bậc 4", 550f, 1f, 6f, 70, true, 2f, new Color(0.1f, 0.4f, 0.7f), convergence);
-            Wax("Source Wax 5", "Dị Thể Sáp nguồn – bậc 5", 1200f, 0.6f, 8f, 100, true, 2.4f, new Color(0.35f, 0.15f, 0.55f), selfRegen);
+            Wax("Primordial Wax", "Sáp Nguyên Thủy", 400f, 0.9f, 5f, 60, true);
+            Wax("Alpha Tiger Wax", "Hổ Sáp Đầu Đàn", 250f, 2.5f, 5f, 60, true);
+            Wax("Mother Tree Wax", "Cây Sáp Mẹ", 500f, 0.9f, 6f, 70, true, selfRegen);
+            Wax("Prism Wax", "Lăng Kính Sống", 550f, 1f, 6f, 70, true, convergence);
+            Wax("Myriad Wax", "Khối Sáp Vạn Người", 1200f, 0.6f, 8f, 100, true, selfRegen);
         }
 
         private static WaxDefinition Wax(string fileName, string displayName, float maxHp, float speed, float wallDps,
-                                         int drop, bool isLarge, float scale, Color tint, params WaxTrait[] traits)
+                                         int drop, bool isLarge, params WaxTrait[] traits)
         {
             string path = $"{WaxFolder}/{fileName}.asset";
             WaxDefinition existing = AssetDatabase.LoadAssetAtPath<WaxDefinition>(path);
@@ -194,8 +191,6 @@ namespace GuardianOfDawn.Editor
             so.FindProperty("wallDamagePerSecond").floatValue = wallDps;
             so.FindProperty("resourceDrop").intValue = drop;
             so.FindProperty("isLarge").boolValue = isLarge;
-            so.FindProperty("scale").floatValue = scale;
-            so.FindProperty("tint").colorValue = tint;
             SerializedProperty traitList = so.FindProperty("traits");
             traitList.arraySize = traits.Length;
             for (int i = 0; i < traits.Length; i++)
