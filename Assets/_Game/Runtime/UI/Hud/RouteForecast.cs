@@ -28,6 +28,7 @@ namespace GuardianOfDawn.UI
         private struct Sign
         {
             public RouteMarker marker;
+            public WaxPath path;
             public Vector2 entry;
             public Vector2 direction;
         }
@@ -74,12 +75,17 @@ namespace GuardianOfDawn.UI
 
             // Group the used routes by where they come in.
             var groups = new List<(Vector2 entry, Vector2 direction, List<int> routes)>();
+            var paths = new List<WaxPath>();
             for (int r = 0; r < this.routes.Length; r++)
             {
                 if (counts[r].Count == 0 || this.routes[r] == null || this.routes[r].Count == 0) continue;
                 Entry(this.routes[r], out Vector2 entry, out Vector2 direction);
                 int at = groups.FindIndex(g => Vector2.Distance(g.entry, entry) < this.mergeDistance);
-                if (at < 0) groups.Add((entry, direction, new List<int> { r }));
+                if (at < 0)
+                {
+                    groups.Add((entry, direction, new List<int> { r }));
+                    paths.Add(this.routes[r]);
+                }
                 else groups[at].routes.Add(r);
             }
 
@@ -89,7 +95,7 @@ namespace GuardianOfDawn.UI
                 RouteMarker marker = Marker(g);
                 marker.Show(Portrait(lead), lead != null && lead.IsBoss);
                 marker.gameObject.SetActive(true);
-                this.signs.Add(new Sign { marker = marker, entry = groups[g].entry, direction = groups[g].direction });
+                this.signs.Add(new Sign { marker = marker, path = paths[g], entry = groups[g].entry, direction = groups[g].direction });
             }
             LateUpdate();
         }
@@ -98,14 +104,19 @@ namespace GuardianOfDawn.UI
         {
             if (this.signs.Count == 0 || this.mapCamera == null) return;
             Rect rect = this.area.rect;
+            var clear = Rect.MinMaxRect(rect.xMin + this.sideMargin, rect.yMin + this.bottomBand,
+                                        rect.xMax - this.sideMargin, rect.yMax - this.topBand);
             foreach (Sign sign in this.signs)
             {
-                Vector2 at = ToArea(sign.entry);
-                Vector2 ahead = ToArea(sign.entry + sign.direction);
+                // Slide along the route until the badge is clear of the HUD, so it stays on the road.
+                Vector2 entry = sign.entry, direction = sign.direction;
+                Clear(sign.path, clear, ref entry, ref direction);
+                Vector2 at = ToArea(entry);
+                Vector2 ahead = ToArea(entry + direction);
                 Vector2 walk = (ahead - at).sqrMagnitude > 0.0001f ? (ahead - at).normalized : Vector2.right;
 
-                at.x = Mathf.Clamp(at.x, rect.xMin + this.sideMargin, rect.xMax - this.sideMargin);
-                at.y = Mathf.Clamp(at.y, rect.yMin + this.bottomBand, rect.yMax - this.topBand);
+                at.x = Mathf.Clamp(at.x, clear.xMin, clear.xMax);
+                at.y = Mathf.Clamp(at.y, clear.yMin, clear.yMax);
                 sign.marker.Badge.anchoredPosition = at;
                 sign.marker.Point(walk);
                 sign.marker.Animate(Time.unscaledTime, walk);
@@ -117,6 +128,30 @@ namespace GuardianOfDawn.UI
             Vector2 screen = this.mapCamera.WorldToScreenPoint(world);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(this.area, screen, null, out Vector2 local);
             return local;
+        }
+
+        // The first point of the route, from its entry on, that shows inside the clear canvas area.
+        // Leaves entry and direction as they are if the route never gets there.
+        private void Clear(WaxPath path, Rect clear, ref Vector2 entry, ref Vector2 direction)
+        {
+            if (path == null || clear.Contains(ToArea(entry))) return;
+            bool started = false;
+            for (int i = 0; i < path.Count - 1; i++)
+            {
+                Vector2 a = path.GetPoint(i);
+                Vector2 b = path.GetPoint(i + 1);
+                float length = Vector2.Distance(a, b);
+                if (length < 0.0001f) continue;
+                for (float t = 0f; t <= length; t += 0.1f)
+                {
+                    Vector2 point = Vector2.Lerp(a, b, t / length);
+                    started |= Vector2.Distance(point, entry) < 0.1f;
+                    if (!started || !clear.Contains(ToArea(point))) continue;
+                    entry = point;
+                    direction = (b - a) / length;
+                    return;
+                }
+            }
         }
 
         private RouteMarker Marker(int index)
