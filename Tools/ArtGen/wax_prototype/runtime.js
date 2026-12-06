@@ -117,13 +117,19 @@ const ringS=(R,ell)=>2*R/(ell*WS());
 function mkUnit(kind,d){const k=K[kind],b=!!k.boss;
   return {k:kind,t:k.t,hp:k.hp,max:k.hp,slow:0,frozen:0,burn:0,sol:0,net:0,hit:0,lure:0,d:d||0,ph:Math.random()*4,atk:0,
     jx:b?0:Math.round((Math.random()-.5)*12),jy:b?0:Math.round((Math.random()-.5)*10),
-    w:{face:-1,vx:0,walkT:Math.random(),lastF:-1,hitT:0,ox:0,oy:0,tar:0,haste:0,regen:0,core:0,barkT:0,skillT:rnd(2,5),queue:[],act:null,atkT:0,swing:0,atkHit:0,
+    w:{face:-1,vx:0,vy:0,row:0,walkT:Math.random(),lastF:-1,hitT:0,ox:0,oy:0,tar:0,haste:0,regen:0,core:0,barkT:0,skillT:rnd(2,5),queue:[],act:null,atkT:0,swing:0,atkHit:0,
       lastHit:-9,lastSplash:-9,lastRef:-9,drip:rnd(0.6,2.4),cd:{},th:(TH[kind]||[]).slice(),demoI:0,r:null,L:1,born:WX.t}};}
 function pickKind(){const pool=POOL[mapId()]||POOL[1],sum=pool.reduce((a,p)=>a+p[1],0);let r=Math.random()*sum;for(const p of pool){r-=p[1];if(r<=0)return p[0];}return pool[0][0];}
 function basePos(e){return pos(e.w.r.cells,e.d);}
-function place(e,first){const w=e.w,b=basePos(e),px=e.x;e.x=b[0]+e.jx+w.ox;e.y=b[1]+e.jy+w.oy;
-  if(first){const L=w.r.cells.length-1,q=pos(w.r.cells,Math.min(L,e.d+0.6)),p0=pos(w.r.cells,Math.max(0,Math.min(L,e.d+0.6)-0.6));w.face=q[0]-p0[0]>0.01?1:-1;}
-  else if(px!==undefined&&!w.lockFace){w.vx=w.vx*0.82+(e.x-px);if(Math.abs(w.vx)>0.5)w.face=w.vx>0?1:-1;}}
+function place(e,first){const w=e.w,b=basePos(e),px=e.x,py=e.y;e.x=b[0]+e.jx+w.ox;e.y=b[1]+e.jy+w.oy;
+  w.moved=px===undefined||first?0:Math.hypot(e.x-px,e.y-py);
+  if(first){const L=w.r.cells.length-1,q=pos(w.r.cells,Math.min(L,e.d+0.6)),p0=pos(w.r.cells,Math.max(0,Math.min(L,e.d+0.6)-0.6));w.face=q[0]-p0[0]>0.01?1:-1;
+    w.vx=q[0]-p0[0];w.vy=q[1]-p0[1];pickRow(w,true);}
+  else if(px!==undefined&&!w.lockFace){w.vx=w.vx*0.82+(e.x-px);if(Math.abs(w.vx)>0.5)w.face=w.vx>0?1:-1;w.vy=w.vy*0.9+(e.y-py);pickRow(w,false);}}
+/* Hàng hình theo hướng đi (chỉ con có hình 3 hướng): S = đi xuống, E = đi ngang, N = đi lên.
+   Giống WaxVisual.cs: phải đi dọc rõ ràng mới quay mặt, và phải đi ngang hẳn mới quay lại, nên đường zigzag không làm quái quay lung tung. */
+function pickRow(w,first){const d=Math.hypot(w.vx,w.vy);if(d<0.05)return;const up=-w.vy/d,v=Math.abs(up);
+  if(first?v>0.5:(w.row===1?v>0.6:v>0.35))w.row=up>0?2:0;else w.row=1;}
 function spawn(r,kind,d,o){const e=mkUnit(kind,d);e.w.r=r;e.w.L=r.cells.length-1;if(o){if(o.ox!==undefined){e.w.ox=o.ox;e.w.oy=o.oy;}if(o.jx!==undefined){e.jx=o.jx;e.jy=o.jy;}}place(e,true);r.list.push(e);return e;}
 function spawnRing(src,kind,n,r0,r1){const out=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd(-.3,.3),rr=rnd(r0,r1);
   out.push(spawn(src.w.r,kind,Math.max(0,Math.min(src.w.L-0.2,src.d+rnd(-.3,.3))),{ox:src.w.ox+Math.cos(a)*rr,oy:src.w.oy+Math.sin(a)*rr*0.6}));}return out;}
@@ -246,8 +252,11 @@ function upUnit(e,dt){
       if(w.atkT>=cyc){w.atkT-=cyc;w.atkHit=0;w.swing++;if(w.swing>=(k.boss?6:3)){despawn(e);return;}}}}
   else{ai(e,dt);if(!w.act){mv=1;walking=true;}else mv=w.act.move||0;}
   if(mv>0&&e.d<L){const sp=k.sp*(w.heart?2.2:1)*mul*mv;e.d=Math.min(L,e.d+sp*dt);
-    if(sp>0){w.walkT+=dt*Math.max(0.45,Math.min(1.6,mul));
-      const A=U_(e.k).anims.walk,f=Math.floor(w.walkT*A.fps)%A.n;if(f!==w.lastF){w.lastF=f;if(f===0||f===(A.n>>1))step(e);}
+    if(sp>0){const U=U_(e.k),A=U.anims.walk;
+      /* con có "st" (bước dài, phần của ô hình): nhịp chân theo quãng đường đã đi, chân không trượt trên đất */
+      if(U.st)w.walkT+=(w.moved||0)/(U.st*U.cell*WS())*(A.n/A.fps);
+      else w.walkT+=dt*Math.max(0.45,Math.min(1.6,mul));
+      const f=Math.floor(w.walkT*A.fps)%A.n;if(f!==w.lastF){w.lastF=f;if(f===0||f===(A.n>>1))step(e);}
       w.drip-=dt;if(w.drip<=0){w.drip=rnd(1.1,2.6);vfx('wax_drip',e.x+rnd(-3,3)*uf(e),feet(e)+rnd(-1,1),{s:Math.max(0.7,uf(e)),tint:k.acc});}}
     if(walking&&(w.ox||w.oy)){const dl=Math.hypot(w.ox,w.oy),st=Math.max(8,k.sp*T*0.8)*dt;if(dl<=st){w.ox=0;w.oy=0;}else{w.ox-=w.ox/dl*st;w.oy-=w.oy/dl*st;}}}
   place(e);
@@ -305,7 +314,7 @@ damage=function(e,a,o){
 function onDeath(e,killed){
   const w=e.w,k=K[e.k],fy=feet(e),s=k.small?0.5:k.boss?2:uf(e);
   if(e.k==='pod'){if(killed){const q=body(e);vfx('hit_splash',q[0],q[1],{s:0.8,tint:k.acc});}return;}
-  const A=U_(e.k).anims.die;WX.corpses.push({k:e.k,x:e.x,y:fy,face:w.face,t:0,dur:A.n/A.fps+0.05});
+  const A=U_(e.k).anims.die;WX.corpses.push({k:e.k,x:e.x,y:fy,face:w.face,row:w.row,t:0,dur:A.n/A.fps+0.05});
   vfx('death_melt',e.x,fy+1,{s:s,tint:k.acc});
   if(killed){vfx(Math.random()<0.22||k.boss?'drop_specimen':'drop_resource',e.x,fy-uh(e)*0.35,{s:k.boss?1.6:1,dur:0.5});
     if(k.boss){shake=Math.max(shake,0.5);for(let i=0;i<5;i++)after(0.08*i,()=>vfx('drop_resource',e.x+rnd(-18,18),fy-rnd(4,26),{s:1.1}));}
@@ -318,15 +327,19 @@ kill=function(e){if(!e||e.dead)return;kill0(e);if(e.w&&e.x!==undefined)onDeath(e
 
 /* ---- vẽ quái ---- */
 const FROST={};
-function frostFrame(kind,A,f){const key=kind+A.r+'_'+f;if(FROST[key])return FROST[key];const U=U_(kind),im=IMG[kind],c=document.createElement('canvas');c.width=c.height=U.ce;const x=c.getContext('2d');
-  x.drawImage(im,f*U.ce,A.r*U.ce,U.ce,U.ce,0,0,U.ce,U.ce);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(150,214,255,0.46)';x.fillRect(0,0,U.ce,U.ce);return FROST[key]=c;}
+function frostFrame(kind,A,f,r){r=r===undefined?A.r:r;const key=kind+r+'_'+f;if(FROST[key])return FROST[key];const U=U_(kind),im=IMG[kind],c=document.createElement('canvas');c.width=c.height=U.ce;const x=c.getContext('2d');
+  x.drawImage(im,f*U.ce,r*U.ce,U.ce,U.ce,0,0,U.ce,U.ce);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(150,214,255,0.46)';x.fillRect(0,0,U.ce,U.ce);return FROST[key]=c;}
 function blit(c,kind,anim,frame,x,y,face,o){const U=U_(kind),im=IMG[kind];if(!U||!rdy(im))return false;const A=U.anims[anim]||U.anims.walk,f=Math.max(0,Math.min(A.n-1,frame|0)),w=U.cell*((o&&o.k)||WS());
-  c.save();c.translate(x,y);if(face>0)c.scale(-1,1);if(o&&o.a!==undefined)c.globalAlpha=o.a;
-  if(o&&o.frost)c.drawImage(frostFrame(kind,A,f),0,0,U.ce,U.ce,-w*U.px,-w*(1-U.py),w,w);
-  else c.drawImage(im,f*U.ce,A.r*U.ce,U.ce,U.ce,-w*U.px,-w*(1-U.py),w,w);
+  const dr=U.dir&&o&&o.row?o.row:0,r=dr===1?A.re:dr===2?A.rn:A.r,flip=dr?face<0:face>0;
+  c.save();c.translate(x,y);if(flip)c.scale(-1,1);if(o&&o.a!==undefined)c.globalAlpha=o.a;
+  if(o&&o.frost)c.drawImage(frostFrame(kind,A,f,r),0,0,U.ce,U.ce,-w*U.px,-w*(1-U.py),w,w);
+  else c.drawImage(im,f*U.ce,r*U.ce,U.ce,U.ce,-w*U.px,-w*(1-U.py),w,w);
   c.restore();return true;}
 function pose(e){const w=e.w,U=U_(e.k);
   if(w.act)return [w.act.anim,actFrame(U,w.act)];
+  /* con có hình mới: trồi lên lúc vừa ra, đứng thở khi bị lưới hoặc đóng băng */
+  if(U.anims.spawn){const A=U.anims.spawn,age=WX.t-w.born;if(age>=0&&age<A.n/A.fps)return ['spawn',Math.floor(age*A.fps)];}
+  if(U.anims.idle&&(e.net>0||e.frozen>0)&&e.d<w.L){const A=U.anims.idle;return ['idle',Math.floor(WX.t*A.fps)%A.n];}
   if(w.hitT>0){const A=U.anims.hit;return ['hit',Math.min(A.n-1,Math.floor((A.n/A.fps-w.hitT)*A.fps))];}
   if(e.d>=w.L){const A=U.anims.attack;return ['attack',w.atkT<A.n/A.fps?Math.floor(w.atkT*A.fps):0];}
   const nm=w.heart&&U.anims.charge?'charge':'walk',A=U.anims[nm];return [nm,Math.floor(w.walkT*A.fps)%A.n];}
@@ -337,7 +350,7 @@ drawEnemy=function(e,now){
   if(e.k==='pod'){drawV('tree_seed_pod_blink',Math.floor(w.blink||0)%4,e.x,fy,{s:1});return;}
   if(!rdy(IMG[e.k]))return drawEnemy0(e,now);
   const p=pose(e),a=w.act,z=a&&a.z||0;
-  blit(ctx,e.k,p[0],p[1],e.x,fy-z,w.face,e.frozen>0?{frost:1}:null);
+  blit(ctx,e.k,p[0],p[1],e.x,fy-z,w.face,e.frozen>0?{frost:1,row:w.row}:{row:w.row});
   /* lớp phủ gắn với quái */
   if(a){
     if(a.glow!==undefined&&a.warn){const q=pt(e,0,108);drawV('primordial_crack_glow',Math.floor(a.glow)%8,q[0],q[1],{s:1,a:Math.min(1,0.45+a.t/3)});}
@@ -372,7 +385,7 @@ function drawGround(){
     if(w.tar>0)drawV('status_tar',vframe(D.vfx.status_tar,t+e.ph,true),e.x,fy,{s:f*1.1});
     if((e.slow>0||(e.net>0&&hv))&&e.frozen<=0)drawV('status_slowed',vframe(D.vfx.status_slowed,t+e.ph,true),e.x,fy,{s:f*1.1});
     const z=w.act&&w.act.z||0,hw=e.k==='pod'?26:U_(e.k).h*0.95;drawV('shadow_blob',0,e.x,fy+0.5,{sx:hw/128*(1-z/40),sy:hw/128*0.8*(1-z/40),a:e.k==='pod'?0.5:0.3});}
-  for(const c of WX.corpses){const A=U_(c.k).anims.die;blit(ctx,c.k,'die',Math.min(A.n-1,Math.floor(c.t*A.fps)),c.x,c.y,c.face);}
+  for(const c of WX.corpses){const A=U_(c.k).anims.die;blit(ctx,c.k,'die',Math.min(A.n-1,Math.floor(c.t*A.fps)),c.x,c.y,c.face,{row:c.row});}
 }
 /* ---- lớp trên: hiệu ứng rời, tia, biểu tượng, viền màn hình ---- */
 const BAD=['burning','frozen','solvent','netted','slowed','tar','haste','regen'];

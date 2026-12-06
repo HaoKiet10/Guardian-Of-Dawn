@@ -32,6 +32,19 @@ namespace GuardianOfDawn
             public bool clawAttack;
             // Size of the shared effects on this wax: about 0.6 for the small ones, 1.8 for bosses.
             [Min(0.1f)] public float effectScale = 1f;
+            // True when the S, E and N rows are each drawn for their own direction (S faces down-left,
+            // E faces right, N walks away up-right). Otherwise only the S row is used, mirrored.
+            public bool directional;
+            // Optional: standing still (netted, frozen) and rising out of the ground when spawned.
+            public Sprite[] idle = new Sprite[0];
+            public Sprite[] spawn = new Sprite[0];
+            [Min(1)] public int idleColumns = 6;
+            [Min(1)] public int spawnColumns = 6;
+            [Min(1f)] public float idleFps = 8f;
+            [Min(1f)] public float spawnFps = 10f;
+            // Distance covered by one whole walk cycle, as a fraction of the sprite cell. Above 0 the walk
+            // plays by distance walked instead of by clock, so the feet stay planted on the ground.
+            [Min(0f)] public float walkStride;
         }
 
         [Serializable]

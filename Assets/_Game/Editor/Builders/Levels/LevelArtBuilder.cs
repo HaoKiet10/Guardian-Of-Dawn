@@ -19,6 +19,8 @@ namespace GuardianOfDawn.Editor
         internal const string WaxLibraryPath = "Assets/_Game/Data/Presentation/Wax Art Library.asset";
         private const string WaxArt = "Assets/Art/Wax";
         private const string VfxArt = "Assets/Art/VFX";
+        // Relative to the project folder, like the Assets paths (Unity runs with it as the working directory).
+        private const string DirectionalFrames = "Tools/ArtGen/source/wax_frames";
         private const string WaxDataFolder = "Assets/_Game/Data/Wax";
         // The tower art fills about 60% of its cell; scaled up, the base covers the foundation slab.
         private const float TowerScale = 1.6f;
@@ -36,6 +38,15 @@ namespace GuardianOfDawn.Editor
             {
                 if (File.Exists(StructureArtFolder + "/" + tower.prefab + ".prefab")) BuildTowerPrefab(tower);
             }
+        }
+
+        // Refills only the wax library after new wax sheets were built (Tools/ArtGen).
+        // Batch mode: -executeMethod GuardianOfDawn.Editor.LevelArtBuilder.RebuildWaxLibrary
+        public static void RebuildWaxLibrary()
+        {
+            AssetDatabase.Refresh();
+            BuildWaxLibrary();
+            AssetDatabase.SaveAssets();
         }
 
         internal static Wax LoadWaxPrefab()
@@ -329,6 +340,16 @@ namespace GuardianOfDawn.Editor
                     entry.FindPropertyRelative("attackImpactFrame").intValue = 3;
                     entry.FindPropertyRelative("clawAttack").boolValue = TowerCatalog.WaxSheets[i].claw;
                     entry.FindPropertyRelative("effectScale").floatValue = TowerCatalog.WaxSheets[i].fx;
+                    // Sheets built by Tools/ArtGen/build_wax_directional.py draw every direction separately.
+                    entry.FindPropertyRelative("directional").boolValue =
+                        Directory.Exists(DirectionalFrames + "/" + TowerCatalog.WaxSheets[i].folder);
+                    Sprite[] idle = File.Exists(sheet + "_idle.png") ? Sheet(sheet + "_idle.png", out int idleColumns) : new Sprite[0];
+                    Sprite[] spawn = File.Exists(sheet + "_spawn.png") ? Sheet(sheet + "_spawn.png", out int spawnColumns) : new Sprite[0];
+                    SetArray(entry.FindPropertyRelative("idle"), idle);
+                    SetArray(entry.FindPropertyRelative("spawn"), spawn);
+                    if (idle.Length > 0) entry.FindPropertyRelative("idleColumns").intValue = idle.Length / 3;
+                    if (spawn.Length > 0) entry.FindPropertyRelative("spawnColumns").intValue = spawn.Length / 3;
+                    entry.FindPropertyRelative("walkStride").floatValue = WalkStride(TowerCatalog.WaxSheets[i].folder);
                 }
                 foreach (var effect in TowerCatalog.WaxEffects)
                 {
@@ -340,6 +361,16 @@ namespace GuardianOfDawn.Editor
             });
             EditorUtility.SetDirty(library);
             return library;
+        }
+
+        // "stride" of a creature in Assets/Art/Wax/anim_manifest.json (written right after "cell"), 0 if it has none.
+        private static float WalkStride(string folder)
+        {
+            const string Manifest = "Assets/Art/Wax/anim_manifest.json";
+            if (!File.Exists(Manifest)) return 0f;
+            var match = Regex.Match(File.ReadAllText(Manifest),
+                "\"folder\":\\s*\"" + Regex.Escape(folder) + "\"[^{]*?\"stride\":\\s*([0-9.]+)");
+            return match.Success ? float.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : 0f;
         }
 
         internal static Wax BuildWaxPrefab(WaxArtLibrary library)

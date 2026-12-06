@@ -123,6 +123,7 @@
     "Crab": {
       "folder": "Crab",
       "cell": 128,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -143,7 +144,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi: 8 tư thế vẽ riêng cho mỗi hướng, luôn đủ 2 càng và 8 chân"
         },
         "attack": {
           "file": "Crab/wax_crab_attack.png",
@@ -152,7 +153,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "lùi lại, chồm lên giơ 2 càng, đập xuống kẹp (frame 3 = lúc trúng), hạ xuống"
         },
         "hit": {
           "file": "Crab/wax_crab_hit.png",
@@ -161,7 +162,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "bật ngửa, chổng lên, đập xuống, giơ càng tức giận"
         },
         "die": {
           "file": "Crab/wax_crab_die.png",
@@ -170,9 +171,28 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp còn hà và mũi càng"
+        },
+        "idle": {
+          "file": "Crab/wax_crab_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng gác, nhấp nhô, hai càng lần lượt kẹp; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Crab/wax_crab_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp đỏ lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Crab/"
     },
     "Tiger": {
       "folder": "Tiger",
@@ -708,6 +728,7 @@
     "AlphaTiger": {
       "folder": "AlphaTiger",
       "cell": 256,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -728,7 +749,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi: 8 tư thế vẽ riêng cho mỗi hướng"
         },
         "attack": {
           "file": "AlphaTiger/wax_alpha_tiger_attack.png",
@@ -737,7 +758,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "lấy đà, giơ vuốt, cào xuống (frame 3 = lúc trúng), thu về"
         },
         "hit": {
           "file": "AlphaTiger/wax_alpha_tiger_hit.png",
@@ -746,7 +767,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật đầu, lùi lại, lắc mình, gầm lại"
         },
         "die": {
           "file": "AlphaTiger/wax_alpha_tiger_die.png",
@@ -755,7 +776,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp còn mỏ neo và giáo gãy"
         },
         "crouch": {
           "file": "AlphaTiger/wax_alpha_tiger_crouch.png",
@@ -764,25 +785,25 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.6,
-          "note": "Vồ – cảnh báo: cúi người rung, lặp trong 2 giây"
+          "note": "Vồ – cảnh báo: hạ ngực, nhún mông, quất đuôi; lặp trong 2 giây"
         },
         "pounce": {
           "file": "AlphaTiger/wax_alpha_tiger_pounce.png",
           "frames": 6,
           "fps": 10,
           "loop": false,
-          "impact_frame": 5,
+          "impact_frame": 4,
           "duration_s": 0.6,
-          "note": "Vồ – bật nhảy (hình giữa không trung); code dời vị trí theo cung, frame 5 = chạm đất"
+          "note": "Vồ – bật nhảy qua không trung; code dời vị trí theo cung, frame 4 = chạm đất"
         },
         "headbutt": {
           "file": "AlphaTiger/wax_alpha_tiger_headbutt.png",
           "frames": 6,
           "fps": 10,
           "loop": false,
-          "impact_frame": 2,
+          "impact_frame": 3,
           "duration_s": 0.6,
-          "note": "Húc tường: frame 0-1 cúi đầu (giữ 1,5 giây), frame 2 = lúc trúng"
+          "note": "Húc tường: cúi đầu, lao tới, frame 3 = lúc trúng, bật lại"
         },
         "roar": {
           "file": "AlphaTiger/wax_alpha_tiger_roar.png",
@@ -791,9 +812,28 @@
           "loop": false,
           "impact_frame": 2,
           "duration_s": 0.75,
-          "note": "Gọi bầy: gầm, code triệu hồi 4–6 hổ con ở frame 2"
+          "note": "Gọi bầy: hít hơi, chồm lên, gầm (frame 2 code triệu hồi hổ con), hạ xuống"
+        },
+        "idle": {
+          "file": "AlphaTiger/wax_alpha_tiger_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, nhìn quanh, đuôi ve vẩy; lặp (lúc bị lưới, đóng băng, chờ)"
+        },
+        "spawn": {
+          "file": "AlphaTiger/wax_alpha_tiger_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/AlphaTiger/"
     },
     "MotherTree": {
       "folder": "MotherTree",

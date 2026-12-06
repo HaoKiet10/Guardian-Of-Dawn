@@ -71,24 +71,33 @@ def pack_units(scale, quality):
             continue
         cell = c["cell"]
         ce = int(round(cell * scale))
-        row = c["rows"].index("S")
         anims = c["anims"]
-        atlas = Image.new("RGBA", (max(a["frames"] for a in anims.values()) * ce, len(anims) * ce), (0, 0, 0, 0))
+        # Creatures built by build_wax_directional.py draw S, E and N separately: pack all three rows
+        # (S rows first, then E, then N). Older sheets only draw S, the rest is mirrored or copied.
+        directional = "frames_source" in c
+        dirs = ["S", "E", "N"] if directional else ["S"]
+        atlas = Image.new("RGBA", (max(a["frames"] for a in anims.values()) * ce, len(anims) * len(dirs) * ce), (0, 0, 0, 0))
         meta = {}
         for r, (an, a) in enumerate(anims.items()):
             sheet = Image.open(os.path.join(WAX, a["file"])).convert("RGBA")
-            for f in range(a["frames"]):
-                fr = sheet.crop((f * cell, row * cell, (f + 1) * cell, (row + 1) * cell))
-                if ce != cell:
-                    fr = fr.resize((ce, ce), Image.LANCZOS)
-                atlas.paste(fr, (f * ce, r * ce))
+            for k, d in enumerate(dirs):
+                row = c["rows"].index(d)
+                for f in range(a["frames"]):
+                    fr = sheet.crop((f * cell, row * cell, (f + 1) * cell, (row + 1) * cell))
+                    if ce != cell:
+                        fr = fr.resize((ce, ce), Image.LANCZOS)
+                    atlas.paste(fr, (f * ce, (r + k * len(anims)) * ce))
             imp = a.get("impact_frame")
             meta[an] = {"r": r, "n": a["frames"], "fps": a["fps"], "loop": 1 if a["loop"] else 0,
                         "imp": -1 if imp is None else imp}
+            if directional:
+                meta[an]["re"] = r + len(anims)
+                meta[an]["rn"] = r + 2 * len(anims)
         uri, n = webp_uri(atlas, quality)
         total += n
         out[key] = {"cell": cell, "ce": ce, "h": c["height_px"], "px": c["pivot"][0], "py": c["pivot"][1],
-                    "anims": meta, "img": uri}
+                    "anims": meta, "img": uri, "dir": 1 if directional else 0,
+                    "st": c.get("stride", 0)}
     return out, total
 
 
