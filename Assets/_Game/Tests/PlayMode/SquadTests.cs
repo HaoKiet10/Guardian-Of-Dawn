@@ -137,6 +137,11 @@ namespace GuardianOfDawn.Tests
                 Assert.IsNotNull(soldier.GetComponentInChildren<SpriteRenderer>().sprite, "each shows the squad's sprite");
             }
 
+            Transform plateInPrefab = prefab.transform.Find("Squad Plate");
+            Assert.IsNotNull(plateInPrefab, "the rank plate is part of the prefab, so it shows in the editor");
+            Assert.IsNotNull(plateInPrefab.Find("Star 1").GetComponent<SpriteRenderer>().sprite);
+            Assert.IsNotNull(plateInPrefab.Find("Health/Soldier 3"), "one health segment per soldier");
+
             Squad squad = Object.Instantiate(prefab);
             Track(squad.gameObject);
             yield return null;
@@ -144,6 +149,9 @@ namespace GuardianOfDawn.Tests
 
             Assert.AreEqual(3, squad.AliveCount);
             Assert.AreEqual(3, squad.GetComponentsInChildren<Soldier>().Length, "no extra soldiers are spawned");
+            Assert.AreEqual(1, squad.GetComponentsInChildren<SquadPlate>().Length);
+            Assert.AreEqual(1, squad.transform.Cast<Transform>().Count(t => t.name == "Squad Plate"), "the prefab's plate is used, not a second one");
+            Assert.AreEqual(1, squad.GetComponent<SquadPlate>().StarsShown);
             Assert.AreEqual(3, SoldierRegistry.Soldiers.Count(s => s.Squad == squad));
             Assert.AreEqual(squad.Definition.MaxHp, squad.Hp);
             foreach (Soldier soldier in squad.Members)
@@ -490,6 +498,57 @@ namespace GuardianOfDawn.Tests
             run.BeginDay();
             yield return Until(() => run.Day == 2, 2f);
             Assert.AreEqual(8, squad.Xp, "the squad lived through day 1 without a loss");
+        }
+        // ── squad plate ──
+
+        private SquadPlate AddPlate(Squad squad) => squad.gameObject.AddComponent<SquadPlate>();
+
+        [UnityTest]
+        public IEnumerator Plate_ShowsOneStarPerRank_AndARankUpMakesTheSoldiersGlow()
+        {
+            Squad squad = MakeSquad(RankDef(), new Vector2(20f, 20f));
+            SquadPlate plate = AddPlate(squad);
+            yield return null;
+            Assert.AreEqual(1, plate.StarsShown, "rank 1: one star");
+
+            squad.AddXp(10);
+            yield return null;
+            Assert.AreEqual(2, plate.StarsShown);
+            foreach (Soldier soldier in squad.Members)
+            {
+                Color c = Body(soldier).color;
+                Assert.Less(c.b, 0.9f, "the soldiers glow gold just after the rank up");
+            }
+            Assert.IsNotNull(squad.transform.Find("Squad Plate/Rank Up"), "\"Cấp 2\" floats up");
+
+            yield return Seconds(1.2f);
+            foreach (Soldier soldier in squad.Members) Assert.AreEqual(Color.white, Body(soldier).color, "the glow fades");
+            Assert.IsNull(squad.transform.Find("Squad Plate/Rank Up"), "the label is gone");
+
+            squad.AddXp(100);
+            yield return null;
+            Assert.AreEqual(3, plate.StarsShown);
+        }
+
+        [UnityTest]
+        public IEnumerator Plate_HealthBar_HiddenAtFull_ASegmentPerSoldier_EmptiesAsTheyFall()
+        {
+            Squad squad = MakeSquad(RankDef(hp: 90f), new Vector2(20f, 20f));
+            SquadPlate plate = AddPlate(squad);
+            yield return null;
+            Assert.IsFalse(plate.BarVisible, "a squad at full health shows no bar");
+
+            squad.Members[0].TakeDamage(45f);
+            yield return null;
+            Assert.IsTrue(plate.BarVisible);
+            Assert.AreEqual(1f, plate.SegmentFill(0), 0.001f);
+            Assert.AreEqual(0.5f, plate.SegmentFill(1), 0.001f, "the second soldier's share is half gone");
+            Assert.AreEqual(0f, plate.SegmentFill(2), 0.001f, "the third soldier fell with his share");
+            Assert.AreEqual(2, squad.AliveCount);
+
+            squad.Members[0].TakeDamage(1000f);
+            yield return null;
+            Assert.IsFalse(squad.transform.Find("Squad Plate").gameObject.activeSelf, "a wiped squad has no plate");
         }
     }
 }

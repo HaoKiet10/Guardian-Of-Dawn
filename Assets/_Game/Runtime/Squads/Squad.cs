@@ -32,6 +32,8 @@ namespace GuardianOfDawn
         public SquadDefinition Definition => this.definition;
         public IReadOnlyList<Soldier> Members => this.members;
         public int AliveCount => this.members.Count;
+        // How many soldiers the squad started the level with.
+        public int StartCount => this.startCount;
         public bool IsWiped => this.startCount > 0 && this.members.Count == 0;
         public float Hp => this.hp;
         public float MaxHp => this.definition != null ? this.definition.MaxHpAt(this.rank) : 0f;
@@ -43,6 +45,8 @@ namespace GuardianOfDawn
 
         // Raised when the squad gains or loses a rank.
         public event System.Action<Squad> RankChanged;
+        // Raised when the squad's health changes (a hit, or a rank up raising it).
+        public event System.Action<Squad> HealthChanged;
 
         // Raised when the last soldier dies (GDD 4.9: the squad loses its rank).
         public event System.Action<Squad> Wiped;
@@ -116,6 +120,7 @@ namespace GuardianOfDawn
             // A rank up raises the health ceiling, and the squad gets that much health on top.
             if (this.hp > 0f) this.hp = Mathf.Clamp(this.hp + MaxHp - oldMax, 0f, MaxHp);
             RankChanged?.Invoke(this);
+            HealthChanged?.Invoke(this);
         }
 
         // Takes `amount` from the squad's health. `hit` is the soldier that was struck: he flinches, and
@@ -125,6 +130,7 @@ namespace GuardianOfDawn
             if (IsWiped || amount <= 0f || this.hp <= 0f) return;
 
             this.hp = Mathf.Max(0f, this.hp - amount);
+            HealthChanged?.Invoke(this);
             if (hit != null && this.members.Contains(hit)) hit.ShowHurt();
             else hit = null;
 
@@ -163,7 +169,7 @@ namespace GuardianOfDawn
                     ? Instantiate(this.soldierPrefab, this.transform, false)
                     : BuildSoldier();
                 soldier.name = $"{this.definition.DisplayName} {i + 1}";
-                soldier.transform.localPosition = FormationOffset(i, count, this.definition.Spacing);
+                soldier.transform.localPosition = FormationOffset(i, count, this.definition);
                 // Soldiers standing lower in the row draw in front.
                 SpriteRenderer body = soldier.GetComponentInChildren<SpriteRenderer>();
                 if (body != null) body.sortingOrder = i % 2;
@@ -193,10 +199,10 @@ namespace GuardianOfDawn
         }
 
         // Soldiers stand in a small row, centred on the squad.
-        public static Vector2 FormationOffset(int index, int count, float spacing)
+        public static Vector2 FormationOffset(int index, int count, SquadDefinition definition)
         {
-            float x = (index - (count - 1) * 0.5f) * spacing;
-            float y = (index % 2 == 0) ? 0f : -spacing * 0.3f;
+            float x = (index - (count - 1) * 0.5f) * definition.Spacing;
+            float y = (index % 2 == 0) ? 0f : -definition.RowDepth;
             return new Vector2(x, y);
         }
 

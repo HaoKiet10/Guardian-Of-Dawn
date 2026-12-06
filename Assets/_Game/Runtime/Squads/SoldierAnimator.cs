@@ -47,6 +47,10 @@ namespace GuardianOfDawn
         [SerializeField] private Color hurtTint = new Color(1f, 0.55f, 0.55f);
         [SerializeField] private float hurtTime = 0.1f;
 
+        [Header("Rank up")]
+        [SerializeField] private Color rankUpTint = new Color(1f, 0.86f, 0.4f);
+        [SerializeField] private float rankUpTime = 0.5f;
+
         [Header("Skill")]
         [SerializeField] private float skillPop = 1.12f;
         [SerializeField] private float skillPopTime = 0.18f;
@@ -72,6 +76,7 @@ namespace GuardianOfDawn
         private Vector2 recoilDirection;
         private float flashUntil = -1f;
         private float hurtUntil = -1f;
+        private float rankUpStart = -100f;
         private Vector2 velocity;
 
         public Facing Facing { get; private set; } = Facing.S;
@@ -152,6 +157,12 @@ namespace GuardianOfDawn
             }
         }
 
+        // A gold glow that fades out, when the squad gains a rank.
+        public void PlayRankUp()
+        {
+            if (!IsDying) this.rankUpStart = Time.time;
+        }
+
         public void PlayHurt()
         {
             if (!IsDying) this.hurtUntil = Time.time + this.hurtTime;
@@ -178,6 +189,12 @@ namespace GuardianOfDawn
         {
             if (IsDying) return;
             IsDying = true;
+            // Killed before its first frame (Init not run yet): nothing to animate.
+            if (this.body == null)
+            {
+                Destroy(this.gameObject);
+                return;
+            }
             StartCoroutine(this.animator != null ? DieAnimated() : Die());
         }
 
@@ -234,7 +251,8 @@ namespace GuardianOfDawn
             }
             this.body.transform.localScale = new Vector3(pop, pop, 1f);
 
-            this.body.color = t < this.hurtUntil ? this.hurtTint : Color.white;
+            float glow = 1f - Mathf.Clamp01((t - this.rankUpStart) / this.rankUpTime);
+            this.body.color = t < this.hurtUntil ? this.hurtTint : Color.Lerp(Color.white, this.rankUpTint, glow);
 
             if (this.flash != null)
             {

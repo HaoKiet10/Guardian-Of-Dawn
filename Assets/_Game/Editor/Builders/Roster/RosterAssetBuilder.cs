@@ -345,6 +345,44 @@ namespace GuardianOfDawn.Editor
                 EditorUtility.SetDirty(prefab);
             }
             AddSoldiers(prefabPath, definition);
+            AddPlate(prefabPath);
+        }
+
+        private const string PlateFont = "Assets/_Game/UI/Fonts/BarlowCondensed-SemiBold SDF.asset";
+        private const string RankStarPath = "Assets/_Game/UI/Squads/squad_rank_star.png";
+        private const string BarSquarePath = "Assets/_Game/UI/Squads/squad_bar_square.png";
+
+        // The rank stars and health bar over the squad, as children of the prefab so they show in the editor.
+        // Leaves a prefab that already has its plate alone (it may have been moved).
+        public static void AddPlate(string prefabPath)
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+            try
+            {
+                SquadPlate plate = root.GetComponent<SquadPlate>();
+                if (plate == null) plate = root.AddComponent<SquadPlate>();
+                var so = new SerializedObject(plate);
+                SerializedProperty font = so.FindProperty("font");
+                if (font.objectReferenceValue == null)
+                {
+                    font.objectReferenceValue = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>(PlateFont);
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+                if (so.FindProperty("plate").objectReferenceValue == null)
+                {
+                    int soldiers = Mathf.Max(1, root.GetComponentsInChildren<Soldier>(true).Length);
+                    Sprite star = SpriteAsset(RankStarPath, SquadPlate.Star.texture, new Vector2(0.5f, 0.5f), 72f);
+                    // Pivot at the left edge, so a fill grows rightward (as FxShapes.Square).
+                    Sprite square = SpriteAsset(BarSquarePath, FxShapes.Square.texture, new Vector2(0f, 0.5f), 4f);
+                    plate.BuildParts(soldiers, star, square);
+                    Debug.Log($"RosterAssetBuilder: put the rank plate into {prefabPath}");
+                }
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         // Puts the squad's soldiers into its prefab, as instances of the Soldier prefab standing in
@@ -363,7 +401,7 @@ namespace GuardianOfDawn.Editor
                 {
                     var soldier = (GameObject)PrefabUtility.InstantiatePrefab(soldierPrefab.gameObject, root.transform);
                     soldier.name = $"{definition.DisplayName} {i + 1}";
-                    soldier.transform.localPosition = GuardianOfDawn.Squad.FormationOffset(i, count, definition.Spacing);
+                    soldier.transform.localPosition = GuardianOfDawn.Squad.FormationOffset(i, count, definition);
                     var body = soldier.GetComponentInChildren<SpriteRenderer>();
                     body.sprite = definition.Sprite;
                     // Soldiers standing lower in the row draw in front.
@@ -381,6 +419,8 @@ namespace GuardianOfDawn.Editor
         }
 
         private const string SoldierPrefabPath = SquadPrefabFolder + "/Soldier.prefab";
+        // Soldiers are drawn 1.8x the art's size (playtest: they read too small next to the towers).
+        private const float SoldierScale = 1.8f;
 
         // One soldier: the root (Soldier, SoldierAnimator) and a "Body" child with the SpriteRenderer and
         // the Animator, so the sprite can bob, flip and play its clips without moving the soldier.
@@ -391,6 +431,7 @@ namespace GuardianOfDawn.Editor
             if (existing != null) return existing;
 
             var root = new GameObject("Soldier");
+            root.transform.localScale = Vector3.one * SoldierScale;
             var body = new GameObject("Body");
             body.transform.SetParent(root.transform, false);
             body.AddComponent<SpriteRenderer>();
@@ -402,6 +443,32 @@ namespace GuardianOfDawn.Editor
             Object.DestroyImmediate(root);
             Debug.Log($"RosterAssetBuilder: created {SoldierPrefabPath}");
             return prefab.GetComponent<Soldier>();
+        }
+
+        // A sprite saved from a texture drawn in code, so prefabs can reference it. Written only when the
+        // file is missing, so a redrawn image is kept.
+        private static Sprite SpriteAsset(string path, Texture2D source, Vector2 pivot, float pixelsPerUnit)
+        {
+            if (!File.Exists(path))
+            {
+                File.WriteAllBytes(path, source.EncodeToPNG());
+                AssetDatabase.ImportAsset(path);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = pixelsPerUnit;
+                importer.filterMode = FilterMode.Point;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                settings.spritePivot = pivot;
+                importer.SetTextureSettings(settings);
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         private static void EnsureFolder(string path)

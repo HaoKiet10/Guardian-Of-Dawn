@@ -20,8 +20,10 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float damage = 3f;
         [SerializeField] private DamageType damageType = DamageType.Bullet;
 
-        // Distance between soldiers in the formation.
-        [SerializeField, Min(0.1f)] private float spacing = 0.45f;
+        // Formation: sideways distance between soldiers, and how far below the row every second soldier
+        // stands (the middle one of three), so the squad reads as a group, not a line.
+        [SerializeField, Min(0.1f)] private float spacing = 0.35f;
+        [SerializeField, Min(0f)] private float rowDepth = 0.25f;
         // Icon and fallback look (idle, facing the camera).
         [SerializeField] private Sprite sprite;
 
@@ -59,6 +61,7 @@ namespace GuardianOfDawn
         public float Damage => this.damage;
         public DamageType DamageType => this.damageType;
         public float Spacing => this.spacing;
+        public float RowDepth => this.rowDepth;
         public Sprite Sprite => this.sprite;
         public SoldierPoses Poses => this.poses;
         public RuntimeAnimatorController Animator => this.animator;

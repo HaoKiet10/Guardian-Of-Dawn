@@ -20,7 +20,8 @@ MonoBehaviour:
   tba: 1
   damage: 2
   damageType: 0
-  spacing: 0.45
+  spacing: 0.35
+  rowDepth: 0.25
   sprite: {fileID: 633377311, guid: 68cc16a59bc36f840954ae7c05a8648b, type: 3}
   poses:
     idle:

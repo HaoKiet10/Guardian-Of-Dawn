@@ -143,7 +143,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9083613075825540429}
@@ -171,6 +171,8 @@ MonoBehaviour:
   recoilTime: 0.09
   hurtTint: {r: 1, g: 0.55, b: 0.55, a: 1}
   hurtTime: 0.1
+  rankUpTint: {r: 1, g: 0.86, b: 0.4, a: 1}
+  rankUpTime: 0.5
   skillPop: 1.12
   skillPopTime: 0.18
   deathLieTime: 0.4
