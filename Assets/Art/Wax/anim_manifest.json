@@ -810,7 +810,7 @@
           "loop": false,
           "impact_frame": 2,
           "duration_s": 0.75,
-          "note": "Gọi bầy: gầm, code triệu hồi 4–6 hổ con ở frame 2"
+          "note": "Gọi bầy: hít hơi, chồm lên, gầm (frame 2 code triệu hồi hổ con), hạ xuống"
         },
         "idle": {
           "file": "AlphaTiger/wax_alpha_tiger_idle.png",
