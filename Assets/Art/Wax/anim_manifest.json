@@ -799,9 +799,9 @@
           "frames": 6,
           "fps": 10,
           "loop": false,
-          "impact_frame": 2,
+          "impact_frame": 3,
           "duration_s": 0.6,
-          "note": "Húc tường: frame 0-1 cúi đầu (giữ 1,5 giây), frame 2 = lúc trúng"
+          "note": "Húc tường: cúi đầu, lao tới, frame 3 = lúc trúng, bật lại"
         },
         "roar": {
           "file": "AlphaTiger/wax_alpha_tiger_roar.png",
