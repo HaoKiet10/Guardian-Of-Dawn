@@ -379,6 +379,9 @@ namespace GuardianOfDawn.Editor
             Stretch(bossFill);
             NewImage(bossFill, null, new Color32(0xd9, 0x5a, 0xe6, 0xff), false);
 
+            // ----- bottom left, above the research button: the squad cards -----
+            SquadCardBuilder.Build(root);
+
             var hud = canvasGo.AddComponent<LevelHud>();
             Set(hud, so =>
             {

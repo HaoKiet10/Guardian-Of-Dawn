@@ -29,7 +29,13 @@ namespace GuardianOfDawn
         private int rank = 1;
         private int membersAtDawn;
 
+        private static readonly List<Squad> all = new List<Squad>();
+        // Every squad in the scene, in the order they appeared (the HUD gives each one a card).
+        public static IReadOnlyList<Squad> All => all;
+
         public SquadDefinition Definition => this.definition;
+        // The level this squad fights in, or null (a squad placed on its own, as in tests).
+        public LevelRun Run => this.run;
         public IReadOnlyList<Soldier> Members => this.members;
         public int AliveCount => this.members.Count;
         // How many soldiers the squad started the level with.
@@ -73,6 +79,16 @@ namespace GuardianOfDawn
             if (this.definition == null) return;
             if (this.run == null) this.run = FindAnyObjectByType<LevelRun>();
             if (this.run != null) this.run.PhaseChanged += OnPhaseChanged;
+        }
+
+        private void OnEnable()
+        {
+            if (!all.Contains(this)) all.Add(this);
+        }
+
+        private void OnDisable()
+        {
+            all.Remove(this);
         }
 
         private void OnDestroy()

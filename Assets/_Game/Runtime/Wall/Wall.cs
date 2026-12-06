@@ -11,6 +11,7 @@ namespace GuardianOfDawn
         [SerializeField, Range(0f, 1f)] private float maxDamageReduction = 0.6f;
 
         private readonly Dictionary<Object, float> damageReductions = new Dictionary<Object, float>();
+        private float heldUntil = -1f;
 
         // Structures such as the fortifier only repair the wall while this is on. A level turns it off
         // at night (GDD 3.2: structures fight during the day) so repairs at night are paid for.
@@ -19,6 +20,8 @@ namespace GuardianOfDawn
         public float MaxHp => maxHp;
         public bool IsDestroyed => this.Hp <= 0f ? true : false;
         public event System.Action<Wall> Destroyed;
+        // True while Giữ vững (the Warden's Hold) keeps every hit off the wall.
+        public bool IsHeld => Time.time < this.heldUntil;
 
         public float DamageReduction
         {
@@ -38,9 +41,15 @@ namespace GuardianOfDawn
             this.hp = this.maxHp;
         }
 
+        // Giữ vững (GDD 4.6): the wall takes no damage for `seconds`. Unlike the reductions, not capped.
+        public void HoldFor(float seconds)
+        {
+            this.heldUntil = Mathf.Max(this.heldUntil, Time.time + seconds);
+        }
+
         public void TakeDamage(float amount)
         {
-            if (IsDestroyed) return;
+            if (IsDestroyed || IsHeld) return;
             this.hp -= amount * (1f - this.DamageReduction);
             if (this.hp <= 0)
             {

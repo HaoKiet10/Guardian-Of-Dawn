@@ -912,6 +912,7 @@ GameObject:
   - component: {fileID: 1410110403095838460}
   - component: {fileID: 2021077368145228541}
   - component: {fileID: 7117204338282157721}
+  - component: {fileID: 2224300789845801531}
   m_Layer: 0
   m_Name: Engineer Squad
   m_TagString: Untagged
@@ -980,6 +981,31 @@ MonoBehaviour:
   labelColor: {r: 1, g: 0.86, b: 0.4, a: 1}
   labelRise: 0.4
   labelTime: 1
+--- !u!114 &2224300789845801531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7410536456306969013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c46f9e784a39eb042b668d851599ece9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.EmergencyBuildSkill
+  displayName: "D\u1EF1ng kh\u1EA9n c\u1EA5p"
+  cooldown: 45
+  poseTime: 0.8
+  effectFrames:
+  - {fileID: 1718083195, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
+  - {fileID: 853716672, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
+  - {fileID: 2072594576, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
+  - {fileID: -818356951, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
+  - {fileID: -1725582956, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
+  - {fileID: 1932702162, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
+  effectFps: 10
+  effectScale: 1
+  boostedTiers: 1
 --- !u!1 &8009694383654412406
 GameObject:
   m_ObjectHideFlags: 0

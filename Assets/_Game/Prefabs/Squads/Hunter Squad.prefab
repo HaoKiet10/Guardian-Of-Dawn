@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 324819265684659757}
   - component: {fileID: 6040796282120411427}
   - component: {fileID: 2472407660291675351}
+  - component: {fileID: 5363036290122934189}
   m_Layer: 0
   m_Name: Hunter Squad
   m_TagString: Untagged
@@ -79,6 +80,33 @@ MonoBehaviour:
   labelColor: {r: 1, g: 0.86, b: 0.4, a: 1}
   labelRise: 0.4
   labelTime: 1
+--- !u!114 &5363036290122934189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 359307078071992343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b40734e5f2c930440940536882236d0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.ExecuteSkill
+  displayName: "H\u1EA1 s\xE1t"
+  cooldown: 20
+  poseTime: 0.8
+  effectFrames:
+  - {fileID: -179964469, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
+  - {fileID: -1455721711, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
+  - {fileID: 1458324171, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
+  - {fileID: -1301991723, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
+  - {fileID: -1592130562, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
+  - {fileID: 73691674, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
+  effectFps: 10
+  effectScale: 1
+  shotMultiplier: 10
+  healerMultiplier: 2
+  boostedMultiplier: 1.5
 --- !u!1 &372594621973015242
 GameObject:
   m_ObjectHideFlags: 0

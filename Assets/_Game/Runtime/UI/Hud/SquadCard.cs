@@ -1,0 +1,155 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace GuardianOfDawn.UI
+{
+    // One squad on the HUD (GDD 9.1, item 6), as a small tile: the portrait is the skill button, with the rank
+    // stars above it and the health (split by soldier) and XP below. The portrait sweeps while the skill
+    // recharges, glows when it is ready and fires it on click. The name and XP numbers show in a tag above the
+    // tile while it is hovered or selected. Display only, apart from the click: it reads the Squad and its
+    // SquadSkill.
+    public class SquadCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        // The name and XP tag; hidden unless the tile is hovered or selected.
+        [SerializeField] private CanvasGroup details;
+        [SerializeField] private CanvasGroup group;
+        [SerializeField] private Image selectedOutline;
+        [SerializeField] private Image portrait;
+        [SerializeField] private TMP_Text nameLabel;
+        [SerializeField] private Image[] stars = new Image[0];
+        [SerializeField] private Image[] healthFills = new Image[0];
+        [SerializeField] private Image xpFill;
+        [SerializeField] private TMP_Text xpLabel;
+        [SerializeField] private Button skillButton;
+        [SerializeField] private CanvasGroup skillGroup;
+        [SerializeField] private Image skillIcon;
+        [SerializeField] private Image cooldownSweep;
+        [SerializeField] private TMP_Text cooldownLabel;
+        [SerializeField] private TMP_Text skillLabel;
+        [SerializeField] private Image readyGlow;
+
+        [SerializeField] private Color starOff = new Color(1f, 1f, 1f, 0.18f);
+        [SerializeField] private Color health = new Color(0.45f, 0.9f, 0.35f, 1f);
+        [SerializeField] private Color healthLow = new Color(1f, 0.29f, 0.18f, 1f);
+
+        private Squad squad;
+        private SquadSkill skill;
+        private bool selected;
+        private bool hovered;
+
+        public Squad Squad => this.squad;
+        public SquadSkill Skill => this.skill;
+        public Button SkillButton => this.skillButton;
+        public bool Selected => this.selected;
+
+        private void Awake()
+        {
+            if (this.skillButton != null) this.skillButton.onClick.AddListener(UseSkill);
+            ShowDetails();
+        }
+
+        // Shows `squad` on this card, or hides the card when null.
+        public void Bind(Squad squad)
+        {
+            this.squad = squad;
+            this.skill = squad != null ? squad.GetComponent<SquadSkill>() : null;
+            gameObject.SetActive(squad != null);
+            if (squad == null) return;
+
+            SquadDefinition definition = squad.Definition;
+            this.nameLabel.text = definition.DisplayName.ToUpperInvariant();
+            this.portrait.sprite = definition.Sprite;
+            if (this.skillIcon != null) this.skillIcon.sprite = definition.Poses.Get(SoldierPose.Skill, Facing.S, out _) ?? definition.Sprite;
+            this.skillLabel.text = this.skill != null ? this.skill.DisplayName.ToUpperInvariant() : "";
+            this.skillButton.gameObject.SetActive(this.skill != null);
+            Refresh();
+        }
+
+        public void SetSelected(bool on)
+        {
+            this.selected = on;
+            if (this.selectedOutline != null) this.selectedOutline.enabled = on;
+            ShowDetails();
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            this.hovered = true;
+            ShowDetails();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            this.hovered = false;
+            ShowDetails();
+        }
+
+        public bool DetailsShown => this.details == null || this.details.alpha > 0f;
+
+        private void ShowDetails()
+        {
+            if (this.details != null) this.details.alpha = this.hovered || this.selected ? 1f : 0f;
+        }
+
+        public void UseSkill()
+        {
+            if (this.skill != null) this.skill.TryUse();
+        }
+
+        private void LateUpdate()
+        {
+            if (this.squad != null) Refresh();
+        }
+
+        private void Refresh()
+        {
+            bool wiped = this.squad.IsWiped;
+            this.group.alpha = wiped ? 0.45f : 1f;
+
+            int rank = wiped ? 0 : this.squad.Rank;
+            for (int i = 0; i < this.stars.Length; i++) this.stars[i].color = i < rank ? Color.white : this.starOff;
+
+            float share = this.squad.MaxHp > 0f ? Mathf.Clamp01(this.squad.Hp / this.squad.MaxHp) : 0f;
+            int segments = this.healthFills.Length;
+            for (int i = 0; i < segments; i++)
+            {
+                this.healthFills[i].fillAmount = Mathf.Clamp01(share * segments - i);
+                this.healthFills[i].color = share <= 1f / segments ? this.healthLow : this.health;
+            }
+
+            SquadDefinition definition = this.squad.Definition;
+            int next = definition.XpFor(this.squad.Rank + 1);
+            if (wiped)
+            {
+                this.xpFill.fillAmount = 0f;
+                this.xpLabel.text = "ĐỘI ĐÃ NGÃ";
+            }
+            else if (next < 0)
+            {
+                this.xpFill.fillAmount = 1f;
+                this.xpLabel.text = "CẤP TỐI ĐA";
+            }
+            else
+            {
+                int from = definition.XpFor(this.squad.Rank);
+                this.xpFill.fillAmount = Mathf.Clamp01((float)(this.squad.Xp - from) / Mathf.Max(1, next - from));
+                this.xpLabel.text = $"XP {this.squad.Xp} / {next}";
+            }
+
+            if (this.skill == null) return;
+            float left = this.skill.CooldownLeft;
+            bool usable = this.skill.CanUse;
+            this.cooldownSweep.fillAmount = this.skill.CooldownShare;
+            this.cooldownLabel.text = left > 0f ? Mathf.CeilToInt(left).ToString() : "";
+            // The portrait stays readable while the skill can't be used (all night long).
+            this.skillGroup.alpha = usable ? 1f : 0.7f;
+            this.skillButton.interactable = usable;
+            // A soft pulse while the skill is ready to use.
+            Color glow = this.readyGlow.color;
+            glow.a = usable ? 0.55f + 0.35f * Mathf.Sin(Time.unscaledTime * 5f) : 0f;
+            this.readyGlow.color = glow;
+        }
+    }
+}

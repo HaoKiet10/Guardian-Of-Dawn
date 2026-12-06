@@ -346,6 +346,43 @@ namespace GuardianOfDawn.Editor
             }
             AddSoldiers(prefabPath, definition);
             AddPlate(prefabPath);
+            AddSkill(prefabPath, fileName);
+        }
+
+        // Each squad's active skill (GDD 4.6): its name, cooldown and effect sheet.
+        // Leaves a prefab that already has its skill alone (it may have been tuned).
+        public static void AddSkill(string prefabPath, string fileName)
+        {
+            System.Type type;
+            string name, effect;
+            float cooldown;
+            switch (fileName)
+            {
+                case "Warden": type = typeof(HoldSkill); name = "Giữ vững"; cooldown = 30f; effect = "Assets/Art/Squads/Warden/vfx_warden_hold.png"; break;
+                case "Hunter": type = typeof(ExecuteSkill); name = "Hạ sát"; cooldown = 20f; effect = "Assets/Art/Squads/Hunter/vfx_hunter_execute.png"; break;
+                case "Engineer": type = typeof(EmergencyBuildSkill); name = "Dựng khẩn cấp"; cooldown = 45f; effect = "Assets/Art/Squads/Engineer/vfx_engineer_build.png"; break;
+                default: return;
+            }
+            GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+            try
+            {
+                if (root.GetComponent<SquadSkill>() != null) return;
+                var skill = (SquadSkill)root.AddComponent(type);
+                var so = new SerializedObject(skill);
+                so.FindProperty("displayName").stringValue = name;
+                so.FindProperty("cooldown").floatValue = cooldown;
+                Sprite[] frames = WalkLoop(effect);
+                SerializedProperty array = so.FindProperty("effectFrames");
+                array.arraySize = frames.Length;
+                for (int i = 0; i < frames.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+                so.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                Debug.Log($"RosterAssetBuilder: put the {name} skill ({frames.Length} effect frames) into {prefabPath}");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         private const string PlateFont = "Assets/_Game/UI/Fonts/BarlowCondensed-SemiBold SDF.asset";
