@@ -42,6 +42,9 @@ namespace GuardianOfDawn
             [Min(1)] public int spawnColumns = 6;
             [Min(1f)] public float idleFps = 8f;
             [Min(1f)] public float spawnFps = 10f;
+            // Distance covered by one whole walk cycle, as a fraction of the sprite cell. Above 0 the walk
+            // plays by distance walked instead of by clock, so the feet stay planted on the ground.
+            [Min(0f)] public float walkStride;
         }
 
         [Serializable]
