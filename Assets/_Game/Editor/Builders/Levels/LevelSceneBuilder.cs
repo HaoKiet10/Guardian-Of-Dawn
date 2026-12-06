@@ -146,10 +146,39 @@ namespace GuardianOfDawn.Editor
             });
             PlotSelector selector = BuildSelector(levelGo, run, camera);
             LevelHudBuilder.Build(run, selector, level, camera, routes, layout.Size);
+            Group(scene);
 
             SaveAndReopen(scene, scenePath);
             AddSceneToBuild(scenePath, false);
             Debug.Log("LevelSceneBuilder: built " + scenePath);
+        }
+
+        // Top-level groups, in hierarchy order. Every group sits at the origin and keeps world positions, so
+        // nothing moves; things spawned while playing (wax, towers, puddles) still go to the scene root.
+        private static readonly (string group, string[] members)[] Groups =
+        {
+            ("Setup", new[] { "Main Camera", "Global Light 2D", "EventSystem" }),
+            ("Systems", new[] { "Level" }),
+            ("World", new[] { "Map", "Wall", "Routes", "Plots", "Selection" }),
+            ("UI", new[] { "HUD" }),
+        };
+
+        private static void Group(UnityEngine.SceneManagement.Scene scene)
+        {
+            var roots = new Dictionary<string, GameObject>();
+            foreach (GameObject root in scene.GetRootGameObjects()) roots[root.name] = root;
+            for (int i = 0; i < Groups.Length; i++)
+            {
+                var group = new GameObject(Groups[i].group);
+                group.transform.SetSiblingIndex(i);
+                foreach (string member in Groups[i].members)
+                {
+                    if (!roots.TryGetValue(member, out GameObject go)) continue;
+                    go.transform.SetParent(group.transform, true);
+                    roots.Remove(member);
+                }
+            }
+            foreach (string left in roots.Keys) Debug.LogWarning("LevelSceneBuilder: " + left + " has no group; left at the scene root");
         }
 
         // ---------- world ----------
@@ -180,7 +209,7 @@ namespace GuardianOfDawn.Editor
         {
             var map = new GameObject("Map");
             Layer("Background", map.transform, layout.BackgroundPath, SortOrder.Background);
-            Layer("Plots", map.transform, layout.PlotsPath, SortOrder.Plots);
+            Layer("Plot Art", map.transform, layout.PlotsPath, SortOrder.Plots);
 
             var walls = new List<SpriteRenderer>();
             for (int level = 0; File.Exists(layout.WallPath(level)); level++)
