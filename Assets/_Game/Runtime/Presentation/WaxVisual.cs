@@ -54,6 +54,8 @@ namespace GuardianOfDawn
         private float sideways;
         private float upward;
         private int row = RowS;
+        private float spawnLeft;
+        private float idleClock;
         private GroundType ground;
 
         private void Awake()
@@ -95,6 +97,7 @@ namespace GuardianOfDawn
             this.upward = this.wax.MoveDirection.y;
             this.facingRight = this.sideways > 0f;
             if (this.entry.directional) this.row = PickRow(RowE);
+            if (this.entry.spawn.Length > 0) this.spawnLeft = this.entry.spawnColumns / this.entry.spawnFps;
             this.wax.Died += OnDied;
         }
 
@@ -114,7 +117,20 @@ namespace GuardianOfDawn
 
             // A netted or frozen wax can neither walk nor strike, so its animation stops with it.
             float pace = Mathf.Min(1f, this.wax.SpeedMultiplier);
-            if (this.wax.State == WaxState.AttackingTheWall)
+            if (this.spawnLeft > 0f)
+            {
+                // Rising out of the ground: plays once, whatever the wax is doing meanwhile.
+                this.spawnLeft -= delta;
+                float played = this.entry.spawnColumns / this.entry.spawnFps - this.spawnLeft;
+                Show(this.entry.spawn, this.entry.spawnColumns, Mathf.Clamp(Mathf.FloorToInt(played * this.entry.spawnFps), 0, this.entry.spawnColumns - 1));
+            }
+            else if (this.wax.State != WaxState.AttackingTheWall && this.wax.SpeedMultiplier < 0.05f && this.entry.idle.Length > 0)
+            {
+                // Held in place (netted, frozen): stand and breathe instead of a frozen mid-step.
+                this.idleClock += delta;
+                Show(this.entry.idle, this.entry.idleColumns, Mathf.FloorToInt(this.idleClock * this.entry.idleFps));
+            }
+            else if (this.wax.State == WaxState.AttackingTheWall)
             {
                 Attack(delta * pace, order);
             }
