@@ -349,6 +349,7 @@ namespace GuardianOfDawn.Editor
                     SetArray(entry.FindPropertyRelative("spawn"), spawn);
                     if (idle.Length > 0) entry.FindPropertyRelative("idleColumns").intValue = idle.Length / 3;
                     if (spawn.Length > 0) entry.FindPropertyRelative("spawnColumns").intValue = spawn.Length / 3;
+                    entry.FindPropertyRelative("walkStride").floatValue = WalkStride(TowerCatalog.WaxSheets[i].folder);
                 }
                 foreach (var effect in TowerCatalog.WaxEffects)
                 {
@@ -360,6 +361,16 @@ namespace GuardianOfDawn.Editor
             });
             EditorUtility.SetDirty(library);
             return library;
+        }
+
+        // "stride" of a creature in Assets/Art/Wax/anim_manifest.json (written right after "cell"), 0 if it has none.
+        private static float WalkStride(string folder)
+        {
+            const string Manifest = "Assets/Art/Wax/anim_manifest.json";
+            if (!File.Exists(Manifest)) return 0f;
+            var match = Regex.Match(File.ReadAllText(Manifest),
+                "\"folder\":\\s*\"" + Regex.Escape(folder) + "\"[^{]*?\"stride\":\\s*([0-9.]+)");
+            return match.Success ? float.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) : 0f;
         }
 
         internal static Wax BuildWaxPrefab(WaxArtLibrary library)
