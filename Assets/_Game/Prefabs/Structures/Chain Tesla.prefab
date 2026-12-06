@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 4139788520426020919}
   - component: {fileID: 8362101397656537498}
   - component: {fileID: 4408577112712488632}
-  - component: {fileID: 372409022423088336}
-  - component: {fileID: 2628432077422699024}
+  - component: {fileID: 2726004160492606529}
+  - component: {fileID: 2663195468555973913}
   m_Layer: 0
   m_Name: Chain Tesla
   m_TagString: Untagged
@@ -68,7 +68,7 @@ MonoBehaviour:
   extraJumpPerTier: 0.5
   knockbackFromTier: 2
   knockbackDistance: 0.6
---- !u!114 &372409022423088336
+--- !u!114 &2726004160492606529
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -172,7 +172,7 @@ MonoBehaviour:
   headFireShotFrames: 0
   destroySeconds: 1
   rubbleBrightness: 0.85
---- !u!114 &2628432077422699024
+--- !u!114 &2663195468555973913
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

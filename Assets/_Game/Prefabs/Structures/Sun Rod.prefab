@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 9220153996041311825}
   - component: {fileID: 3780716799124485047}
   - component: {fileID: 8169050172966146173}
-  - component: {fileID: 4618104665646200375}
+  - component: {fileID: 2835221527084732156}
   m_Layer: 0
   m_Name: Sun Rod
   m_TagString: Untagged
@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b347600aff9e464293232e5fe9027f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.LightningRod
---- !u!114 &4618104665646200375
+--- !u!114 &2835221527084732156
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

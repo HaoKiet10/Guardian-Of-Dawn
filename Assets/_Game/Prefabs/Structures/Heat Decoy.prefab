@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8768484870714253040}
   - component: {fileID: 8093869449030202474}
   - component: {fileID: 395828686216227034}
-  - component: {fileID: 8875905009364085160}
+  - component: {fileID: 2979509052739742913}
   m_Layer: 0
   m_Name: Heat Decoy
   m_TagString: Untagged
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.HeatLure
   activeDuration: 3
---- !u!114 &8875905009364085160
+--- !u!114 &2979509052739742913
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 5820545000205714022}
   - component: {fileID: 4580182665239163672}
   - component: {fileID: 4704119139526591646}
-  - component: {fileID: 8613036432052373116}
-  - component: {fileID: 6979299941430188673}
+  - component: {fileID: 989344670400755806}
+  - component: {fileID: 5301169174815260317}
   m_Layer: 0
   m_Name: Cryo Aura
   m_TagString: Untagged
@@ -66,7 +66,7 @@ MonoBehaviour:
   effectDuration: 0.5
   lingerSeconds: 0.8
   lingerStepPerTier: 0.5
---- !u!114 &8613036432052373116
+--- !u!114 &989344670400755806
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,7 +161,7 @@ MonoBehaviour:
   headFireShotFrames: 0
   destroySeconds: 1
   rubbleBrightness: 0.85
---- !u!114 &6979299941430188673
+--- !u!114 &5301169174815260317
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

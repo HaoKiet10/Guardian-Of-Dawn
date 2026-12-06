@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 1344475042775742539}
   - component: {fileID: 5874926192705775681}
   - component: {fileID: 7015157657289435831}
-  - component: {fileID: 8615436466385415180}
-  - component: {fileID: 3982660480693501895}
+  - component: {fileID: 5656599453142967593}
+  - component: {fileID: 8111509307674998702}
   m_Layer: 0
   m_Name: Mortar
   m_TagString: Untagged
@@ -63,7 +63,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GuardianOfDawn.SplashShell
   splashRadius: 1.2
   flightSeconds: 1.1
---- !u!114 &8615436466385415180
+--- !u!114 &5656599453142967593
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -180,7 +180,7 @@ MonoBehaviour:
   headFireShotFrames: 0
   destroySeconds: 1
   rubbleBrightness: 0.85
---- !u!114 &3982660480693501895
+--- !u!114 &8111509307674998702
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
