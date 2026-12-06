@@ -96,7 +96,8 @@ def pack_units(scale, quality):
         uri, n = webp_uri(atlas, quality)
         total += n
         out[key] = {"cell": cell, "ce": ce, "h": c["height_px"], "px": c["pivot"][0], "py": c["pivot"][1],
-                    "anims": meta, "img": uri, "dir": 1 if directional else 0}
+                    "anims": meta, "img": uri, "dir": 1 if directional else 0,
+                    "st": c.get("stride", 0)}
     return out, total
 
 
