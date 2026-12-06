@@ -32,6 +32,9 @@ namespace GuardianOfDawn
             public bool clawAttack;
             // Size of the shared effects on this wax: about 0.6 for the small ones, 1.8 for bosses.
             [Min(0.1f)] public float effectScale = 1f;
+            // True when the S, E and N rows are each drawn for their own direction (S faces down-left,
+            // E faces right, N walks away up-right). Otherwise only the S row is used, mirrored.
+            public bool directional;
         }
 
         [Serializable]
