@@ -333,6 +333,9 @@ function blit(c,kind,anim,frame,x,y,face,o){const U=U_(kind),im=IMG[kind];if(!U|
   c.restore();return true;}
 function pose(e){const w=e.w,U=U_(e.k);
   if(w.act)return [w.act.anim,actFrame(U,w.act)];
+  /* con có hình mới: trồi lên lúc vừa ra, đứng thở khi bị lưới hoặc đóng băng */
+  if(U.anims.spawn){const A=U.anims.spawn,age=WX.t-w.born;if(age>=0&&age<A.n/A.fps)return ['spawn',Math.floor(age*A.fps)];}
+  if(U.anims.idle&&(e.net>0||e.frozen>0)&&e.d<w.L){const A=U.anims.idle;return ['idle',Math.floor(WX.t*A.fps)%A.n];}
   if(w.hitT>0){const A=U.anims.hit;return ['hit',Math.min(A.n-1,Math.floor((A.n/A.fps-w.hitT)*A.fps))];}
   if(e.d>=w.L){const A=U.anims.attack;return ['attack',w.atkT<A.n/A.fps?Math.floor(w.atkT*A.fps):0];}
   const nm=w.heart&&U.anims.charge?'charge':'walk',A=U.anims[nm];return [nm,Math.floor(w.walkT*A.fps)%A.n];}
