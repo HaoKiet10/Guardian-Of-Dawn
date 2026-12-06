@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4021261497255269741
+--- !u!1 &464712312087008656
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,8 +8,199 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7455358019448096127}
-  - component: {fileID: 1349661518188702392}
+  - component: {fileID: 4139788520426020919}
+  - component: {fileID: 8362101397656537498}
+  - component: {fileID: 4408577112712488632}
+  - component: {fileID: 372409022423088336}
+  - component: {fileID: 2628432077422699024}
+  m_Layer: 0
+  m_Name: Chain Tesla
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4139788520426020919
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464712312087008656}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3246035733539235078}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8362101397656537498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464712312087008656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd99eda312af544f8abfdce0c551052, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.Structure
+  definition: {fileID: 11400000, guid: 2e4d2674f97b56647a3590602ef66a0f, type: 2}
+--- !u!114 &4408577112712488632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464712312087008656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f693c593b465de4b9efb11d2590ad46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.ChainLightning
+  maxTargets: 4
+  jumpRange: 1.5
+  damageFalloff: 0.7
+  extraTargetsPerTier: 2
+  extraJumpPerTier: 0.5
+  knockbackFromTier: 2
+  knockbackDistance: 0.6
+--- !u!114 &372409022423088336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464712312087008656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e21b9a567074946659659deac47ae724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.TowerVisual
+  baseRenderer: {fileID: 6395121557628390081}
+  headRenderer: {fileID: 0}
+  tiers:
+  - baseIdle:
+    - {fileID: -695189181, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
+    - {fileID: 77523729, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
+    baseFire:
+    - {fileID: -1014386766, guid: 1d38adde191f70f44af7c6843f921566, type: 3}
+    - {fileID: 1653723822, guid: 1d38adde191f70f44af7c6843f921566, type: 3}
+    - {fileID: 1531291116, guid: 1d38adde191f70f44af7c6843f921566, type: 3}
+    headIdle: []
+    headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: -322018169, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: 1817874266, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: -2014375239, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: 1594827042, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: -515250496, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    - {fileID: 1881257156, guid: 64412a9072b7eae40a2e1b1436e03466, type: 3}
+    baseBuild:
+    - {fileID: 1805525573, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: 2038688209, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: 545236879, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: -577913187, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: 2048336440, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+    - {fileID: -546633282, guid: 1ca3448bb8c40dc44b2a6a60538ace91, type: 3}
+  - baseIdle:
+    - {fileID: 2039995276, guid: 78dcfe99d5b989542bf81e4aeaca64e2, type: 3}
+    - {fileID: 307730543, guid: 78dcfe99d5b989542bf81e4aeaca64e2, type: 3}
+    baseFire:
+    - {fileID: 69758827, guid: 4788201546c8de247a710af139c0b47f, type: 3}
+    - {fileID: 1934392746, guid: 4788201546c8de247a710af139c0b47f, type: 3}
+    - {fileID: -46045391, guid: 4788201546c8de247a710af139c0b47f, type: 3}
+    headIdle: []
+    headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: 212743691, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -200548220, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -1618275027, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -1966996320, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: -357345961, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    - {fileID: 540584386, guid: f39811ba11e2e0649a970473906d0c85, type: 3}
+    baseBuild:
+    - {fileID: -888162694, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: -1807648879, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: -1024489696, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: -296703999, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: 1899653633, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+    - {fileID: 1448434309, guid: 67c96a89045a954459b1651b81dc4947, type: 3}
+  - baseIdle:
+    - {fileID: 162507371, guid: 1c60b9e3536d26c4da34dabbcda9e363, type: 3}
+    - {fileID: 1079868388, guid: 1c60b9e3536d26c4da34dabbcda9e363, type: 3}
+    baseFire:
+    - {fileID: -1910500998, guid: 6a435f76aeece5e4da3046e7465acb85, type: 3}
+    - {fileID: -1915661009, guid: 6a435f76aeece5e4da3046e7465acb85, type: 3}
+    - {fileID: 2018779300, guid: 6a435f76aeece5e4da3046e7465acb85, type: 3}
+    headIdle: []
+    headColumns: 1
+    headFire: []
+    headFireColumns: 1
+    headMuzzle: []
+    baseDestroy:
+    - {fileID: -997200255, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1832765579, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1615968406, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1359563220, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: -237382665, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    - {fileID: 1718573466, guid: 8651cb2a8f4ddee439746fbd16b8eedf, type: 3}
+    baseBuild:
+    - {fileID: 1034644399, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 179016181, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 1507791133, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: -1828609423, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 1428948307, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+    - {fileID: 1977923294, guid: dd4345f70f4c2ea4ba4ac27a8e6b6c00, type: 3}
+  framesPerSecond: 3
+  baseFireSeconds: 0.3
+  headFireFps: 12
+  groundSquash: 0.72
+  drawTracer: 0
+  tracerColor: {r: 0.77, g: 0.55, b: 1, a: 1}
+  muzzleOffset: {x: 0, y: 0.463}
+  holdAimSeconds: 0.4
+  headFireShotFrames: 0
+  destroySeconds: 1
+  rubbleBrightness: 0.85
+--- !u!114 &2628432077422699024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464712312087008656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd4b9f91324f5df4db3ff18e43a42456, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.TeslaVisual
+  hit:
+  - {fileID: 897970215, guid: 46e46f754301c9b4a9769bd42b50543e, type: 3}
+  - {fileID: 1498607042, guid: 46e46f754301c9b4a9769bd42b50543e, type: 3}
+  - {fileID: 207520360, guid: 46e46f754301c9b4a9769bd42b50543e, type: 3}
+  hitFps: 14
+  jitter: 0.14
+  bodyHeight: 0.3
+--- !u!1 &9058032794560623892
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3246035733539235078}
+  - component: {fileID: 6395121557628390081}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -17,29 +208,29 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7455358019448096127
+--- !u!4 &3246035733539235078
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4021261497255269741}
+  m_GameObject: {fileID: 9058032794560623892}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8289305481483075662}
+  m_Father: {fileID: 4139788520426020919}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &1349661518188702392
+--- !u!212 &6395121557628390081
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4021261497255269741}
+  m_GameObject: {fileID: 9058032794560623892}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -81,8 +272,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  m_Color: {r: 0.6, g: 0.8, b: 1, a: 1}
+  m_Sprite: {fileID: -695189181, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -90,67 +281,5 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
---- !u!1 &5478630809704773097
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8289305481483075662}
-  - component: {fileID: 4501024819312683491}
-  - component: {fileID: 8598661784072734401}
-  m_Layer: 0
-  m_Name: Chain Tesla
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8289305481483075662
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5478630809704773097}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7455358019448096127}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4501024819312683491
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5478630809704773097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dd99eda312af544f8abfdce0c551052, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.Structure
-  definition: {fileID: 11400000, guid: 2e4d2674f97b56647a3590602ef66a0f, type: 2}
---- !u!114 &8598661784072734401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5478630809704773097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f693c593b465de4b9efb11d2590ad46, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.ChainLightning
-  maxTargets: 4
-  jumpRange: 1.5
-  damageFalloff: 0.7

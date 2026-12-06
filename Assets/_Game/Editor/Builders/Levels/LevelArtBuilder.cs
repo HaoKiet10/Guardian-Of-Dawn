@@ -10,12 +10,12 @@ namespace GuardianOfDawn.Editor
 {
     // Makes the art versions of the gameplay prefabs that every map shares: each structure prefab with its
     // tower sprites (TowerVisual), the wax prefab with its sheets and effects (WaxVisual), and the wax art
-    // library. The hand-made prefabs stay untouched; the art versions are prefab variants in GeneratedFolder.
+    // library. Works on the prefabs in place: it clears the art it added last time and adds it again, so the
+    // gameplay components (and their Inspector tuning) and the prefabs' GUIDs stay as they are.
     internal static class LevelArtBuilder
     {
-        internal const string StructurePrefabFolder = "Assets/_Game/Prefabs/Structures";
-        internal const string WaxPrefabPath = "Assets/_Game/Prefabs/Wax/Wax.prefab";
-        internal const string GeneratedFolder = "Assets/_Game/Prefabs/Generated";
+        internal const string StructureArtFolder = "Assets/_Game/Prefabs/Structures";
+        internal const string WaxArtPath = "Assets/_Game/Prefabs/Wax/Wax.prefab";
         internal const string WaxLibraryPath = "Assets/_Game/Data/Presentation/Wax Art Library.asset";
         private const string WaxArt = "Assets/Art/Wax";
         private const string VfxArt = "Assets/Art/VFX";
@@ -27,24 +27,25 @@ namespace GuardianOfDawn.Editor
         // Rebuilds every art prefab and the wax library. Safe to run again: the files keep their GUIDs.
         internal static void BuildAll()
         {
-            EnsureFolder(GeneratedFolder);
+            EnsureFolder(StructureArtFolder);
+            EnsureFolder(Path.GetDirectoryName(WaxArtPath).Replace('\\', '/'));
             EnsureFolder(Path.GetDirectoryName(WaxLibraryPath).Replace('\\', '/'));
             WaxArtLibrary library = BuildWaxLibrary();
             BuildWaxPrefab(library);
             foreach (TowerCatalog.Tower tower in TowerCatalog.Towers)
             {
-                if (File.Exists(StructurePrefabFolder + "/" + tower.prefab + ".prefab")) BuildTowerPrefab(tower);
+                if (File.Exists(StructureArtFolder + "/" + tower.prefab + ".prefab")) BuildTowerPrefab(tower);
             }
         }
 
         internal static Wax LoadWaxPrefab()
         {
-            return AssetDatabase.LoadAssetAtPath<GameObject>(GeneratedFolder + "/Wax.prefab").GetComponent<Wax>();
+            return AssetDatabase.LoadAssetAtPath<GameObject>(WaxArtPath).GetComponent<Wax>();
         }
 
         internal static Structure LoadTowerPrefab(string prefabName)
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(GeneratedFolder + "/" + prefabName + ".prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StructureArtFolder + "/" + prefabName + ".prefab");
             return prefab != null ? prefab.GetComponent<Structure>() : null;
         }
 
@@ -62,8 +63,9 @@ namespace GuardianOfDawn.Editor
 
         internal static Structure BuildTowerPrefab(TowerCatalog.Tower tower)
         {
-            var source = AssetDatabase.LoadAssetAtPath<GameObject>(StructurePrefabFolder + "/" + tower.prefab + ".prefab");
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
+            string path = StructureArtFolder + "/" + tower.prefab + ".prefab";
+            GameObject instance = PrefabUtility.LoadPrefabContents(path);
+            ClearArt(instance, "Head");
             instance.transform.position = Vector3.zero;
             // The tower art fills about 60% of its cell; scaled up, the base covers the foundation slab.
             instance.transform.localScale = Vector3.one * (tower.scale > 0f ? tower.scale : TowerScale);
@@ -151,10 +153,23 @@ namespace GuardianOfDawn.Editor
 
             AddShotVisual(instance, tower);
 
-            string path = GeneratedFolder + "/" + tower.prefab + ".prefab";
             GameObject saved = PrefabUtility.SaveAsPrefabAsset(instance, path);
-            Object.DestroyImmediate(instance);
+            PrefabUtility.UnloadPrefabContents(instance);
             return saved.GetComponent<Structure>();
+        }
+
+        // Takes off what an earlier run of this builder added: the *Visual components and the named children.
+        private static void ClearArt(GameObject root, params string[] children)
+        {
+            foreach (MonoBehaviour behaviour in root.GetComponents<MonoBehaviour>())
+            {
+                if (behaviour != null && behaviour.GetType().Name.EndsWith("Visual")) Object.DestroyImmediate(behaviour);
+            }
+            foreach (string child in children)
+            {
+                Transform found;
+                while ((found = root.transform.Find(child)) != null) Object.DestroyImmediate(found.gameObject);
+            }
         }
 
         // The effect that shows what each kind of tower does, picked by its action: the mortar's arcing shells,
@@ -316,8 +331,8 @@ namespace GuardianOfDawn.Editor
 
         internal static Wax BuildWaxPrefab(WaxArtLibrary library)
         {
-            var source = AssetDatabase.LoadAssetAtPath<GameObject>(WaxPrefabPath);
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
+            GameObject instance = PrefabUtility.LoadPrefabContents(WaxArtPath);
+            ClearArt(instance, "Art", "StatusOver", "StatusGround", "HealthBar");
             SpriteRenderer placeholder = instance.GetComponentInChildren<SpriteRenderer>(true);
 
             var artGo = new GameObject("Art");
@@ -355,8 +370,8 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("healthFill").objectReferenceValue = fillPivot.transform;
             });
 
-            GameObject saved = PrefabUtility.SaveAsPrefabAsset(instance, GeneratedFolder + "/Wax.prefab");
-            Object.DestroyImmediate(instance);
+            GameObject saved = PrefabUtility.SaveAsPrefabAsset(instance, WaxArtPath);
+            PrefabUtility.UnloadPrefabContents(instance);
             return saved.GetComponent<Wax>();
         }
 

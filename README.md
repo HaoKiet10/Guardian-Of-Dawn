@@ -66,7 +66,7 @@ Ngoài `Assets/`:
 - **Di chuyển hoặc đổi tên file trong cửa sổ Project của Unity**, không dùng Finder hay Explorer. Unity giữ file `.meta` (mã GUID) đi cùng, nên các liên kết trong scene và prefab không bị gãy.
 - **Code chia theo hệ thống của game**, không theo map. Thứ dùng chung cho mọi bản đồ (tháp, quái, HUD) nằm một chỗ; chỉ dữ liệu, scene và art là tách theo bản đồ.
 - **Số liệu cân bằng để trong `Assets/_Game/Data/`**, chỉnh trong Inspector, không ghi cứng trong code.
-- **Không sửa tay** `Assets/_Game/Prefabs/Generated/` và scene trong `Assets/Scenes/<Bản đồ>/`: công cụ dựng sẽ ghi đè. Muốn đổi bố cục thì sửa dữ liệu hoặc công cụ rồi dựng lại.
+- **Không sửa tay phần hình** của prefab tháp và quái trong `Assets/_Game/Prefabs/Structures/` và `Wax/` (các component `…Visual`, con `Head`, `Art`, thanh máu), và scene trong `Assets/Scenes/<Bản đồ>/`: công cụ dựng sẽ ghi đè. Muốn đổi bố cục thì sửa dữ liệu hoặc công cụ rồi dựng lại.
 - Scene mới chỉ vào được trong game khi có trong danh sách build: **File → Build Profiles → Scene List**. Công cụ dựng màn chơi tự thêm.
 
 ## Thêm một bản đồ mới

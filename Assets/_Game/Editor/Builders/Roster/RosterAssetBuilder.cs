@@ -21,7 +21,8 @@ namespace GuardianOfDawn.Editor
         private const string SquadFolder = "Assets/_Game/Data/Squads";
         private const string PrefabFolder = "Assets/_Game/Prefabs/Structures";
         private const string SquadPrefabFolder = "Assets/_Game/Prefabs/Squads";
-        private const string SpriteSourcePrefab = "Assets/_Game/Prefabs/Structures/Machine Gun.prefab";
+        // Stand-in art for a new structure until LevelArtBuilder gives it its tower sprites.
+        private const string PlaceholderSpritePath = "Packages/com.unity.2d.sprite/Editor/ObjectMenuCreation/DefaultAssets/Textures/v2/Triangle.png";
 
         [MenuItem("Guardian Of Dawn/Create Missing Roster Assets")]
         public static void CreateMissing()
@@ -136,9 +137,7 @@ namespace GuardianOfDawn.Editor
 
         private static Sprite PlaceholderSprite()
         {
-            var source = AssetDatabase.LoadAssetAtPath<GameObject>(SpriteSourcePrefab);
-            var renderer = source != null ? source.GetComponentInChildren<SpriteRenderer>() : null;
-            return renderer != null ? renderer.sprite : null;
+            return AssetDatabase.LoadAssetAtPath<Sprite>(PlaceholderSpritePath);
         }
 
         // ── Wax and traits ──
