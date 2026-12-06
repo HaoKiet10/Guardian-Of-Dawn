@@ -344,6 +344,40 @@ namespace GuardianOfDawn.Editor
                 existing.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(prefab);
             }
+            AddSoldiers(prefabPath, definition);
+        }
+
+        // Puts the squad's soldiers into its prefab, as instances of the Soldier prefab standing in
+        // formation and showing the squad's idle sprite, so the squad shows in the editor. The Squad takes
+        // them over at runtime. Leaves a prefab that already has soldiers alone (they may have been moved).
+        public static void AddSoldiers(string prefabPath, SquadDefinition definition)
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+            try
+            {
+                if (root.GetComponentsInChildren<Soldier>(true).Length > 0) return;
+
+                Soldier soldierPrefab = SoldierPrefab();
+                int count = definition.MemberCount;
+                for (int i = 0; i < count; i++)
+                {
+                    var soldier = (GameObject)PrefabUtility.InstantiatePrefab(soldierPrefab.gameObject, root.transform);
+                    soldier.name = $"{definition.DisplayName} {i + 1}";
+                    soldier.transform.localPosition = GuardianOfDawn.Squad.FormationOffset(i, count, definition.Spacing);
+                    var body = soldier.GetComponentInChildren<SpriteRenderer>();
+                    body.sprite = definition.Sprite;
+                    // Soldiers standing lower in the row draw in front.
+                    body.sortingOrder = i % 2;
+                    var animator = body.GetComponent<Animator>();
+                    if (animator != null) animator.runtimeAnimatorController = definition.Animator;
+                }
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                Debug.Log($"RosterAssetBuilder: put {count} soldiers into {prefabPath}");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         private const string SoldierPrefabPath = SquadPrefabFolder + "/Soldier.prefab";

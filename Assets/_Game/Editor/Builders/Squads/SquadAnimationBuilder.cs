@@ -26,12 +26,16 @@ namespace GuardianOfDawn.Editor
         // Frames per second. A walk loop of 8 frames = one stride per second.
         public const float WalkFps = 8f;
         public const float FireFps = 12f;
-        public const float DeathFps = 10f;
+        public const float DeathFps = 8f;
         // A shot opens on the aim frame while the muzzle flash shows, then plays kick, recover, aim and
         // holds the aim until the shot is over.
         public const float FlashTime = 0.06f;
         public const float FireLength = 0.35f;
-        // Length given to one-frame clips (idle and skill stills).
+        // Looping one-frame clips (idle and skill) are written at 1 fps and last HoldLength: nothing in
+        // them moves, and they are left on a parameter, never on exit time.
+        private const float HoldFps = 1f;
+        private const float HoldLength = 15f;
+        // One-shot one-frame clips (the fallback death still).
         private const float StillLength = 0.25f;
 
         private static readonly string[] Dirs = { "S", "E", "N" };
@@ -161,14 +165,14 @@ namespace GuardianOfDawn.Editor
                 Sprite[] walk = Frames("walk" + d);
                 Sprite[] fire = Frames("fire" + d);
 
-                overrides.Add(Pair(placeholders["Idle_" + d], Still(folder, soldier, "Idle_" + d, still)));
+                overrides.Add(Pair(placeholders["Idle_" + d], Hold(folder, soldier, "Idle_" + d, still)));
                 overrides.Add(Pair(placeholders["Walk_" + d], walk.Length > 0
                     ? Sequence(folder, soldier, "Walk_" + d, walk, WalkFps, loop: true)
-                    : Still(folder, soldier, "Walk_" + d, still)));
+                    : Hold(folder, soldier, "Walk_" + d, still)));
                 overrides.Add(Pair(placeholders["Fire_" + d], fire.Length > 0
                     ? Shot(folder, soldier, "Fire_" + d, fire)
                     : Still(folder, soldier, "Fire_" + d, At(fireStill, i) ?? still, FireLength, loop: false)));
-                overrides.Add(Pair(placeholders["Skill_" + d], Still(folder, soldier, "Skill_" + d, At(skill, i) ?? still)));
+                overrides.Add(Pair(placeholders["Skill_" + d], Hold(folder, soldier, "Skill_" + d, At(skill, i) ?? still)));
             }
             Sprite[] death = Frames("death");
             overrides.Add(Pair(placeholders["Death"], death.Length > 0
@@ -223,9 +227,19 @@ namespace GuardianOfDawn.Editor
         {
             Sprite aim = frames[frames.Length - 1];
             var keys = new List<ObjectReferenceKeyframe> { Key(0f, aim) };
-            for (int i = 0; i < frames.Length; i++) keys.Add(Key(FlashTime + i / FireFps, frames[i]));
+            // Snapped to whole frames of the clip's rate, so the Animation window shows them on its grid.
+            for (int i = 0; i < frames.Length; i++) keys.Add(Key(Snap(FlashTime + i / FireFps), frames[i]));
             keys.Add(Key(Mathf.Max(FireLength, FlashTime + frames.Length / FireFps) - 1f / KeyRate, aim));
             return Write(folder, soldier, name, keys, KeyRate, loop: false);
+        }
+
+        private static float Snap(float time) => Mathf.Round(time * KeyRate) / KeyRate;
+
+        // One sprite held in a loop.
+        private static AnimationClip Hold(string folder, string soldier, string name, Sprite sprite)
+        {
+            var keys = new List<ObjectReferenceKeyframe> { Key(0f, sprite), Key(HoldLength - 1f / HoldFps, sprite) };
+            return Write(folder, soldier, name, keys, HoldFps, loop: true);
         }
 
         private static AnimationClip Still(string folder, string soldier, string name, Sprite sprite,

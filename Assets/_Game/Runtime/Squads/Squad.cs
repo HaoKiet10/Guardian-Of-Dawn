@@ -3,8 +3,9 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
-    // A squad of soldiers (GDD 4.6). Place the Squad object where the squad should stand; on Start it
-    // spawns its soldiers (from the Soldier prefab) around that point.
+    // A squad of soldiers (GDD 4.6). The squad prefab holds its soldiers as children (instances of the
+    // Soldier prefab), so they show and can be moved in the editor; the squad takes them over on Start.
+    // A squad with no soldier children (one put together in code) spawns MemberCount of them instead.
     //
     // The soldiers share the squad's health. A hit on any soldier takes it from the squad, and a
     // soldier falls for every share of it lost: with 3 soldiers, one at 2/3 health, one at 1/3 and the
@@ -15,8 +16,8 @@ namespace GuardianOfDawn
     public class Squad : MonoBehaviour
     {
         [SerializeField] private SquadDefinition definition;
-        // Root with Soldier and SoldierAnimator, and a "Body" child holding the SpriteRenderer and Animator.
-        // Empty = the same object is built in code.
+        // Only for a squad without soldier children: what it spawns. Root with Soldier and SoldierAnimator,
+        // and a "Body" child holding the SpriteRenderer and Animator. Empty = the same object built in code.
         [SerializeField] private Soldier soldierPrefab;
         // Tells the squad when a wave starts and ends. Empty = the one in the scene, if any.
         [SerializeField] private LevelRun run;
@@ -46,7 +47,9 @@ namespace GuardianOfDawn
         // Raised when the last soldier dies (GDD 4.9: the squad loses its rank).
         public event System.Action<Squad> Wiped;
 
-        private void Start()
+        // Awake, not Start: the soldiers' Start reads the definition Init gives them, and every Awake
+        // runs before any Start.
+        private void Awake()
         {
             if (this.definition == null)
             {
@@ -55,9 +58,15 @@ namespace GuardianOfDawn
                 return;
             }
             this.hp = MaxHp;
-            SpawnMembers();
+            GatherMembers();
+            if (this.members.Count == 0) SpawnMembers();
+            this.startCount = this.members.Count;
             this.membersAtDawn = this.members.Count;
+        }
 
+        private void Start()
+        {
+            if (this.definition == null) return;
             if (this.run == null) this.run = FindAnyObjectByType<LevelRun>();
             if (this.run != null) this.run.PhaseChanged += OnPhaseChanged;
         }
@@ -136,10 +145,18 @@ namespace GuardianOfDawn
             return Mathf.Clamp(Mathf.CeilToInt(hp / MaxHp * this.startCount - 1e-4f), 1, this.startCount);
         }
 
+        // The soldiers placed in the prefab or scene, in hierarchy order.
+        private void GatherMembers()
+        {
+            foreach (Soldier soldier in GetComponentsInChildren<Soldier>(true))
+            {
+                AddMember(soldier);
+            }
+        }
+
         private void SpawnMembers()
         {
             int count = this.definition.MemberCount;
-            this.startCount = count;
             for (int i = 0; i < count; i++)
             {
                 Soldier soldier = this.soldierPrefab != null
@@ -151,10 +168,15 @@ namespace GuardianOfDawn
                 SpriteRenderer body = soldier.GetComponentInChildren<SpriteRenderer>();
                 if (body != null) body.sortingOrder = i % 2;
 
-                soldier.Init(this, this.definition);
-                soldier.Died += OnSoldierDied;
-                this.members.Add(soldier);
+                AddMember(soldier);
             }
+        }
+
+        private void AddMember(Soldier soldier)
+        {
+            soldier.Init(this, this.definition);
+            soldier.Died += OnSoldierDied;
+            this.members.Add(soldier);
         }
 
         // The same object as the Soldier prefab, for a squad placed without one.
@@ -171,7 +193,7 @@ namespace GuardianOfDawn
         }
 
         // Soldiers stand in a small row, centred on the squad.
-        private static Vector2 FormationOffset(int index, int count, float spacing)
+        public static Vector2 FormationOffset(int index, int count, float spacing)
         {
             float x = (index - (count - 1) * 0.5f) * spacing;
             float y = (index % 2 == 0) ? 0f : -spacing * 0.3f;

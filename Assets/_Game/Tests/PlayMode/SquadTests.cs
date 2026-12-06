@@ -125,17 +125,26 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
-        public IEnumerator SquadPrefab_SpawnsThreeSoldiers_FromTheSoldierPrefab()
+        public IEnumerator SquadPrefab_HoldsItsThreeSoldiers_AndTheSquadTakesThemOver()
         {
 #if UNITY_EDITOR
             var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<Squad>("Assets/_Game/Prefabs/Squads/Warden Squad.prefab");
             Assert.IsNotNull(prefab);
+            Soldier[] placed = prefab.GetComponentsInChildren<Soldier>(true);
+            Assert.AreEqual(3, placed.Length, "the prefab holds its soldiers, so they show in the editor");
+            foreach (Soldier soldier in placed)
+            {
+                Assert.IsNotNull(soldier.GetComponentInChildren<SpriteRenderer>().sprite, "each shows the squad's sprite");
+            }
+
             Squad squad = Object.Instantiate(prefab);
             Track(squad.gameObject);
             yield return null;
             yield return null;
 
             Assert.AreEqual(3, squad.AliveCount);
+            Assert.AreEqual(3, squad.GetComponentsInChildren<Soldier>().Length, "no extra soldiers are spawned");
+            Assert.AreEqual(3, SoldierRegistry.Soldiers.Count(s => s.Squad == squad));
             Assert.AreEqual(squad.Definition.MaxHp, squad.Hp);
             foreach (Soldier soldier in squad.Members)
             {
@@ -317,7 +326,7 @@ namespace GuardianOfDawn.Tests
             soldier.TakeDamage(10f);
             Assert.IsTrue(anim.IsDying);
             float duration = anim.DeathDuration;
-            Assert.AreEqual(0.4f + 0.4f + 0.3f, duration, 0.01f, "the clip, a rest on the ground and the fade");
+            Assert.AreEqual(0.5f + 0.4f + 0.3f, duration, 0.01f, "the clip (4 frames at 8 fps), a rest on the ground and the fade");
 
             var seen = new System.Collections.Generic.List<Sprite>();
             for (float t = 0f; t < duration - 0.1f; t += Time.deltaTime)
