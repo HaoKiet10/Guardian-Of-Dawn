@@ -56,6 +56,10 @@ namespace GuardianOfDawn
         private int row = RowS;
         private float spawnLeft;
         private float idleClock;
+        // Walk played by distance: world length of one walk cycle (0 = by clock), and where the wax was last frame.
+        private float strideLength;
+        private Vector3 lastPosition;
+        private float moved;
         private GroundType ground;
 
         private void Awake()
@@ -88,6 +92,8 @@ namespace GuardianOfDawn
             this.transform.localScale = Vector3.one;
             Show(this.entry.walk, this.entry.walkColumns, 0);
             this.bodyHeight = this.art.sprite.bounds.max.y * 0.8f;
+            this.strideLength = this.entry.walkStride * this.art.sprite.rect.width / this.art.sprite.pixelsPerUnit;
+            this.lastPosition = this.transform.position;
             this.healthBar.localPosition = new Vector3(0f, this.bodyHeight, 0f);
             float scale = this.entry.effectScale;
             this.statusOver.transform.localScale = new Vector3(scale, scale, 1f);
@@ -106,6 +112,9 @@ namespace GuardianOfDawn
             if (this.entry == null) return;
 
             float delta = Time.deltaTime;
+            Vector3 position = this.transform.position;
+            this.moved = Vector2.Distance(position, this.lastPosition);
+            this.lastPosition = position;
             this.sinceHitEffect += delta;
             this.sinceFlinch += delta;
             int order = SortOrder.ForY(this.transform.position.y);
@@ -165,7 +174,11 @@ namespace GuardianOfDawn
                 if (Mathf.Abs(this.sideways) > TurnThreshold) this.facingRight = this.sideways > 0f;
                 this.upward = Mathf.Lerp(this.upward, direction.y, 1f - Mathf.Exp(-VerticalSharpness * Time.deltaTime));
                 if (this.entry.directional) this.row = PickRow(this.row);
-                this.walkClock += delta;
+                // With a stride the feet keep pace with the ground actually covered, so a slow wax
+                // takes slow steps instead of paddling on the spot; otherwise the walk runs by clock.
+                this.walkClock += this.strideLength > 0f
+                    ? this.moved / this.strideLength * this.entry.walkColumns / this.entry.walkFps
+                    : delta;
             }
 
             int frame = Mathf.FloorToInt(this.walkClock * this.entry.walkFps) % this.entry.walkColumns;
