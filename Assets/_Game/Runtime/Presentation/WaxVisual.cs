@@ -19,9 +19,17 @@ namespace GuardianOfDawn
         // How fast the remembered sideways speed follows the real one, and how much of it turns the wax round.
         private const float HeadingSharpness = 6f;
         private const float TurnThreshold = 0.3f;
-        // The sheets draw a wax facing down and to the left. Like the map prototype, only that row is used,
-        // mirrored when the wax heads right; the other rows turned it round every few steps on the zigzag paths.
-        private const int Row = 0;
+        // Sheet rows: S (toward the camera, facing down-left), E (side, facing right), N (walking away, up-right).
+        // Older sheets only draw S (E is its mirror and N a copy), so for them only S is used, mirrored when the
+        // wax heads right. Directional sheets pick the row from the smoothed heading; the vertical part must pass
+        // a high mark to turn toward or away from the camera and fall below a lower one to turn back, so the
+        // zigzag paths do not swing the wax round every few steps.
+        private const int RowS = 0;
+        private const int RowE = 1;
+        private const int RowN = 2;
+        private const float VerticalSharpness = 3f;
+        private const float FaceVerticalAbove = 0.6f;
+        private const float FaceSideBelow = 0.35f;
 
         [SerializeField] private WaxArtLibrary library;
         [SerializeField] private SpriteRenderer art;
@@ -44,6 +52,8 @@ namespace GuardianOfDawn
         private int lastAttackFrame = -1;
         private float bodyHeight;
         private float sideways;
+        private float upward;
+        private int row = RowS;
         private GroundType ground;
 
         private void Awake()
@@ -82,7 +92,9 @@ namespace GuardianOfDawn
             this.statusGround.transform.localScale = new Vector3(scale, scale, 1f);
             this.lastHp = this.wax.Hp;
             this.sideways = this.wax.MoveDirection.x;
+            this.upward = this.wax.MoveDirection.y;
             this.facingRight = this.sideways > 0f;
+            if (this.entry.directional) this.row = PickRow(RowE);
             this.wax.Died += OnDied;
         }
 
@@ -135,6 +147,8 @@ namespace GuardianOfDawn
                 // so a short up-and-down stretch of path does not flip it.
                 this.sideways = Mathf.Lerp(this.sideways, direction.x, 1f - Mathf.Exp(-HeadingSharpness * Time.deltaTime));
                 if (Mathf.Abs(this.sideways) > TurnThreshold) this.facingRight = this.sideways > 0f;
+                this.upward = Mathf.Lerp(this.upward, direction.y, 1f - Mathf.Exp(-VerticalSharpness * Time.deltaTime));
+                if (this.entry.directional) this.row = PickRow(this.row);
                 this.walkClock += delta;
             }
 
@@ -271,11 +285,26 @@ namespace GuardianOfDawn
             target.sortingOrder = order;
         }
 
+        // Keeps the current row unless the smoothed heading clearly calls for another.
+        private int PickRow(int current)
+        {
+            float vertical = Mathf.Abs(this.upward);
+            if (current == RowE ? vertical > FaceVerticalAbove : vertical > FaceSideBelow)
+            {
+                return this.upward > 0f ? RowN : RowS;
+            }
+            return RowE;
+        }
+
         private void Show(Sprite[] sheet, int columns, int frame)
         {
-            this.art.sprite = sheet[Row * columns + frame % columns];
-            this.art.flipX = this.facingRight;
+            int shown = this.entry.directional ? this.row : RowS;
+            this.art.sprite = sheet[shown * columns + frame % columns];
+            this.art.flipX = Mirrored(shown);
         }
+
+        // S is drawn facing left, E and N facing right; W is E mirrored.
+        private bool Mirrored(int shownRow) => shownRow == RowS ? this.facingRight : !this.facingRight;
 
         private void OnDied(Wax dead)
         {
@@ -289,9 +318,10 @@ namespace GuardianOfDawn
             OneShotSprite.Play(drop.frames, drop.fps, position + new Vector3(0f, this.bodyHeight * 0.5f, 0f), false, order + 4);
 
             if (this.entry.die.Length == 0) return;
+            int shown = this.entry.directional ? this.row : RowS;
             var frames = new Sprite[this.entry.dieColumns];
-            System.Array.Copy(this.entry.die, Row * this.entry.dieColumns, frames, 0, frames.Length);
-            OneShotSprite.Play(frames, this.entry.dieFps, position, this.facingRight, order);
+            System.Array.Copy(this.entry.die, shown * this.entry.dieColumns, frames, 0, frames.Length);
+            OneShotSprite.Play(frames, this.entry.dieFps, position, Mirrored(shown), order);
         }
     }
 }
