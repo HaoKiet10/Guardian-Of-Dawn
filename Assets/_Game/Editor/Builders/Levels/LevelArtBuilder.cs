@@ -334,6 +334,12 @@ namespace GuardianOfDawn.Editor
                     // Sheets built by Tools/ArtGen/build_wax_directional.py draw every direction separately.
                     entry.FindPropertyRelative("directional").boolValue =
                         Directory.Exists(DirectionalFrames + "/" + TowerCatalog.WaxSheets[i].folder);
+                    Sprite[] idle = File.Exists(sheet + "_idle.png") ? Sheet(sheet + "_idle.png", out int idleColumns) : new Sprite[0];
+                    Sprite[] spawn = File.Exists(sheet + "_spawn.png") ? Sheet(sheet + "_spawn.png", out int spawnColumns) : new Sprite[0];
+                    SetArray(entry.FindPropertyRelative("idle"), idle);
+                    SetArray(entry.FindPropertyRelative("spawn"), spawn);
+                    if (idle.Length > 0) entry.FindPropertyRelative("idleColumns").intValue = idle.Length / 3;
+                    if (spawn.Length > 0) entry.FindPropertyRelative("spawnColumns").intValue = spawn.Length / 3;
                 }
                 foreach (var effect in TowerCatalog.WaxEffects)
                 {
