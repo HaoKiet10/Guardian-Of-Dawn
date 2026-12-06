@@ -122,6 +122,7 @@ function mkUnit(kind,d){const k=K[kind],b=!!k.boss;
 function pickKind(){const pool=POOL[mapId()]||POOL[1],sum=pool.reduce((a,p)=>a+p[1],0);let r=Math.random()*sum;for(const p of pool){r-=p[1];if(r<=0)return p[0];}return pool[0][0];}
 function basePos(e){return pos(e.w.r.cells,e.d);}
 function place(e,first){const w=e.w,b=basePos(e),px=e.x,py=e.y;e.x=b[0]+e.jx+w.ox;e.y=b[1]+e.jy+w.oy;
+  w.moved=px===undefined||first?0:Math.hypot(e.x-px,e.y-py);
   if(first){const L=w.r.cells.length-1,q=pos(w.r.cells,Math.min(L,e.d+0.6)),p0=pos(w.r.cells,Math.max(0,Math.min(L,e.d+0.6)-0.6));w.face=q[0]-p0[0]>0.01?1:-1;
     w.vx=q[0]-p0[0];w.vy=q[1]-p0[1];pickRow(w,true);}
   else if(px!==undefined&&!w.lockFace){w.vx=w.vx*0.82+(e.x-px);if(Math.abs(w.vx)>0.5)w.face=w.vx>0?1:-1;w.vy=w.vy*0.9+(e.y-py);pickRow(w,false);}}
@@ -251,8 +252,11 @@ function upUnit(e,dt){
       if(w.atkT>=cyc){w.atkT-=cyc;w.atkHit=0;w.swing++;if(w.swing>=(k.boss?6:3)){despawn(e);return;}}}}
   else{ai(e,dt);if(!w.act){mv=1;walking=true;}else mv=w.act.move||0;}
   if(mv>0&&e.d<L){const sp=k.sp*(w.heart?2.2:1)*mul*mv;e.d=Math.min(L,e.d+sp*dt);
-    if(sp>0){w.walkT+=dt*Math.max(0.45,Math.min(1.6,mul));
-      const A=U_(e.k).anims.walk,f=Math.floor(w.walkT*A.fps)%A.n;if(f!==w.lastF){w.lastF=f;if(f===0||f===(A.n>>1))step(e);}
+    if(sp>0){const U=U_(e.k),A=U.anims.walk;
+      /* con có "st" (bước dài, phần của ô hình): nhịp chân theo quãng đường đã đi, chân không trượt trên đất */
+      if(U.st)w.walkT+=(w.moved||0)/(U.st*U.cell*WS())*(A.n/A.fps);
+      else w.walkT+=dt*Math.max(0.45,Math.min(1.6,mul));
+      const f=Math.floor(w.walkT*A.fps)%A.n;if(f!==w.lastF){w.lastF=f;if(f===0||f===(A.n>>1))step(e);}
       w.drip-=dt;if(w.drip<=0){w.drip=rnd(1.1,2.6);vfx('wax_drip',e.x+rnd(-3,3)*uf(e),feet(e)+rnd(-1,1),{s:Math.max(0.7,uf(e)),tint:k.acc});}}
     if(walking&&(w.ox||w.oy)){const dl=Math.hypot(w.ox,w.oy),st=Math.max(8,k.sp*T*0.8)*dt;if(dl<=st){w.ox=0;w.oy=0;}else{w.ox-=w.ox/dl*st;w.oy-=w.oy/dl*st;}}}
   place(e);
