@@ -820,6 +820,15 @@
           "impact_frame": null,
           "duration_s": 0.75,
           "note": "đứng thở, nhìn quanh, đuôi ve vẩy; lặp (lúc bị lưới, đóng băng, chờ)"
+        },
+        "spawn": {
+          "file": "AlphaTiger/wax_alpha_tiger_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp lúc xuất hiện"
         }
       },
       "frames_source": "Tools/ArtGen/source/wax_frames/AlphaTiger/"
