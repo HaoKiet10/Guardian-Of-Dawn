@@ -123,6 +123,7 @@
     "Crab": {
       "folder": "Crab",
       "cell": 128,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -727,6 +728,7 @@
     "AlphaTiger": {
       "folder": "AlphaTiger",
       "cell": 256,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
