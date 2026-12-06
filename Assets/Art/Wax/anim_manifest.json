@@ -790,9 +790,9 @@
           "frames": 6,
           "fps": 10,
           "loop": false,
-          "impact_frame": 5,
+          "impact_frame": 4,
           "duration_s": 0.6,
-          "note": "Vồ – bật nhảy (hình giữa không trung); code dời vị trí theo cung, frame 5 = chạm đất"
+          "note": "Vồ – bật nhảy qua không trung; code dời vị trí theo cung, frame 4 = chạm đất"
         },
         "headbutt": {
           "file": "AlphaTiger/wax_alpha_tiger_headbutt.png",
