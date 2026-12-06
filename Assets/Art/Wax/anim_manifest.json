@@ -171,6 +171,15 @@
           "impact_frame": null,
           "duration_s": 0.438,
           "note": "tan chảy 7 giai đoạn thành vũng sáp còn hà và mũi càng"
+        },
+        "idle": {
+          "file": "Crab/wax_crab_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng gác, nhấp nhô, hai càng lần lượt kẹp; lặp (lúc bị lưới, đóng băng)"
         }
       },
       "frames_source": "Tools/ArtGen/source/wax_frames/Crab/"
