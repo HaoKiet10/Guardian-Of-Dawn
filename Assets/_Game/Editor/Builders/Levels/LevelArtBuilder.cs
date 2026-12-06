@@ -40,6 +40,15 @@ namespace GuardianOfDawn.Editor
             }
         }
 
+        // Refills only the wax library after new wax sheets were built (Tools/ArtGen).
+        // Batch mode: -executeMethod GuardianOfDawn.Editor.LevelArtBuilder.RebuildWaxLibrary
+        public static void RebuildWaxLibrary()
+        {
+            AssetDatabase.Refresh();
+            BuildWaxLibrary();
+            AssetDatabase.SaveAssets();
+        }
+
         internal static Wax LoadWaxPrefab()
         {
             return AssetDatabase.LoadAssetAtPath<GameObject>(WaxArtPath).GetComponent<Wax>();
