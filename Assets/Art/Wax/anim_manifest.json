@@ -602,6 +602,7 @@
     "Frenzy": {
       "folder": "Frenzy",
       "cell": 128,
+      "stride": 1.0,
       "rows": [
         "S",
         "E",
