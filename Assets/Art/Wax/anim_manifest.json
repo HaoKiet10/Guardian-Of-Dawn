@@ -371,6 +371,15 @@
           "impact_frame": null,
           "duration_s": 0.75,
           "note": "đứng thở, nhìn quanh; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Healer/wax_healer_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp đỏ thẫm lúc xuất hiện"
         }
       },
       "frames_source": "Tools/ArtGen/source/wax_frames/Healer/"
