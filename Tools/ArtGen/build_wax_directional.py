@@ -130,7 +130,11 @@ def render(im, cell, scale, ax):
     canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(SS * 1.6)))
     layer = Image.new("RGBA", (W, W), (0, 0, 0, 0))
     layer.paste(pil, (x, y), pil)
-    return premult_resize(Image.alpha_composite(canvas, layer), (cell, cell))
+    out = np.asarray(premult_resize(Image.alpha_composite(canvas, layer), (cell, cell))).copy()
+    # Lanczos rings a little at faint edge pixels; once alpha is divided back out those can come
+    # out vivid green. Same rule as despill(): nothing may be greener than both red and blue.
+    out[..., 1] = np.minimum(out[..., 1], np.maximum(out[..., 0], out[..., 2]))
+    return Image.fromarray(out, "RGBA")
 
 
 def build(name, dry, preview):
@@ -157,6 +161,16 @@ def build(name, dry, preview):
         mu, sd = stats(whole_body(key[0], frames))
         for f in frames:
             f[..., :3] = np.clip((f[..., :3] - mu) / sd * ref_sd + ref_mu, 0, 1)
+    # despill: glows drawn over the green (heal halos, sparkles) keep a green cast after keying. Green is
+    # the key colour, so nothing on a wax is meant to be greener than both red and blue: pull
+    # green down to the larger of the two everywhere (cyan or teal details keep their blue).
+    for frames in loaded.values():
+        for f in frames:
+            f[..., 1] = np.minimum(f[..., 1], np.maximum(f[..., 0], f[..., 2]))
+            # A see-through halo mixed with the green reads olive (green close to red): there,
+            # hold green to the mean of red and blue. Solid gold and amber parts are untouched.
+            soft = f[..., 3] < 0.95
+            f[..., 1] = np.where(soft, np.minimum(f[..., 1], (f[..., 0] + f[..., 2]) / 2), f[..., 1])
 
     # GPT draws every sheet at its own zoom, so each sheet is first brought to the size of
     # the walk in the same direction (by body area; a melt is measured on its first frame).
