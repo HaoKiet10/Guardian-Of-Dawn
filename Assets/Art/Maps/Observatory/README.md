@@ -9,7 +9,7 @@ Chương 5 trong GDD v2 (mục 5.3) · 15 ngày · Đất xây: Hẹp
 Bản mẫu chạy được: `Docs/Final Project/Guardian of Dawn - Map Prototype.html` (mở bằng trình duyệt, thêm `#map-5` vào cuối đường dẫn để vào thẳng bản đồ này).
 
 ## Bố cục
-- 3 hướng tấn công. Quái xuất hiện ở mép bản đồ, đi theo `routes` trong layout.json tới tường. Độ dài từng lối (ô lưới): 25, 13, 24, 33, 28, 19
+- 3 hướng tấn công, 4 nhánh đường vào thành. Quái xuất hiện ở mép bản đồ, đi theo `routes` trong layout.json tới tường. Độ dài từng lối (ô lưới): 25, 13 (hướng bắc), 24 (hướng tây), 28 (hướng đông)
 - Bậc quái: 1 – Sáp tiêu chuẩn, 2 – Sáp hổ, 3 – Sáp hồi phục, 4 – Sáp thấu kính, 5 – Sáp tối thượng. Bậc mới: Bậc 5 – Sáp tối thượng, biến thể: Sáp kích động
 - Trùm ngày cuối: Khối Sáp Vạn Người. Bão mặt trời: 20% mỗi ngày
 - Tháp dùng được: Súng máy, Súng phun lửa, Súng cối, Tháp gia cố, Tháp điện chuỗi, Tháp phóng lưới, Tháp làm lạnh, Tháp phun dung môi, Mồi nhiệt, Pháo xuyên giáp
@@ -17,7 +17,7 @@ Bản mẫu chạy được: `Docs/Final Project/Guardian of Dawn - Map Prototyp
 
 Ý đồ bố cục:
 - Đài thiên văn cuối cùng của thế giới đứng giữa đỉnh núi, giờ là tiền đồn cuối cùng của loài người. Tường thép bao quanh, kính viễn vọng lớn vẫn hướng lên Dị Thể Mặt Trời.
-- Ba hướng tấn công tách thành sáu nhánh đường sỏi đá. Hướng bắc chia hai nhánh vào mặt bắc. Hướng tây một nhánh vào cổng tây, một nhánh vượt cầu treo xuống đảo tây rồi vòng vào mặt nam. Hướng đông một nhánh vượt cầu vào cổng đông, một nhánh vòng xuống mặt nam.
+- Ba hướng tấn công, bốn nhánh đường sỏi đá vào thành. Hướng bắc chia hai nhánh vào mặt bắc. Hướng tây một nhánh vào cổng tây. Hướng đông một nhánh vượt cầu vào cổng đông. Mặt nam không có đường tới.
 - Chỉ xây trên 12 nền móng dựng sẵn sát đường (đề xuất, thay cho đặt tự do ở GDD 4.5). Mỗi nền là một hố đất vừa đào, cây và đá quanh đó bị chặt, bị đập để đổ móng. Xây tháp lên thì mặt móng nứt và vỡ mép.
 - Sáp tràn vào từ các cửa lối đi và đổ qua vách xuống vực. Hố bão cháy đen rải khắp đỉnh núi, cầu treo cũ đã đứt.
 

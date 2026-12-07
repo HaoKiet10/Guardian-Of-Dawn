@@ -69,7 +69,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 3
       groupSize: 1
-      route: 3
+      route: 2
       startDelay: 26
       interval: 3.5
   - title: "D\u1ECB Th\u1EC3 S\xE1p t\u1ED1i th\u01B0\u1EE3ng xu\u1EA5t hi\u1EC7n"
@@ -79,7 +79,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 14
       groupSize: 2
-      route: 3
+      route: 2
       startDelay: 2
       interval: 2.2
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
@@ -119,13 +119,13 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 12
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 6
       interval: 2.2
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 10
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 14
       interval: 1.8
     - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
@@ -137,7 +137,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 2
       groupSize: 1
-      route: 3
+      route: 2
       startDelay: 30
       interval: 7
   - title: "\u0110\u1EE2T TR\xC0N \xB7 ba h\u01B0\u1EDBng c\xF9ng l\xFAc"
@@ -153,7 +153,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 12
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 6
       interval: 1.6
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
@@ -171,13 +171,13 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
       count: 36
       groupSize: 12
-      route: 5
+      route: 3
       startDelay: 26
       interval: 6
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 12
       groupSize: 3
-      route: 3
+      route: 2
       startDelay: 34
       interval: 2
   - title: 
@@ -193,7 +193,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 6
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 10
       interval: 3
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
@@ -205,7 +205,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 6
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 28
       interval: 2
   - title: 
@@ -227,19 +227,19 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
       count: 6
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 12
       interval: 3
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 4
       groupSize: 2
-      route: 3
+      route: 2
       startDelay: 22
       interval: 7
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 10
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 28
       interval: 1.6
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
@@ -261,25 +261,25 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
       count: 6
       groupSize: 2
-      route: 3
+      route: 2
       startDelay: 10
       interval: 3.5
     - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
       count: 6
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 12
       interval: 3
     - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
       count: 1
       groupSize: 1
-      route: 3
+      route: 2
       startDelay: 22
       interval: 1
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 3
       groupSize: 1
-      route: 5
+      route: 3
       startDelay: 30
       interval: 6
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
@@ -313,7 +313,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 2
       groupSize: 1
-      route: 4
+      route: 3
       startDelay: 26
       interval: 8
   - title: 
@@ -335,19 +335,19 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 14
       groupSize: 2
-      route: 3
+      route: 2
       startDelay: 6
       interval: 1.6
     - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
       count: 6
       groupSize: 1
-      route: 4
+      route: 3
       startDelay: 12
       interval: 3.5
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 5
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 22
       interval: 6
     - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
@@ -381,13 +381,13 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 9
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 12
       interval: 3
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 6
       groupSize: 1
-      route: 4
+      route: 3
       startDelay: 22
       interval: 5
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
@@ -409,13 +409,13 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 22
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 4
       interval: 1.4
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
       count: 7
       groupSize: 1
-      route: 4
+      route: 3
       startDelay: 10
       interval: 5
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
@@ -427,13 +427,13 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
       count: 8
       groupSize: 1
-      route: 3
+      route: 2
       startDelay: 14
       interval: 3.5
     - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
       count: 8
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 16
       interval: 3
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
@@ -451,7 +451,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 22
       groupSize: 4
-      route: 3
+      route: 2
       startDelay: 40
       interval: 2
   - title: 
@@ -461,13 +461,13 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 20
       groupSize: 2
-      route: 3
+      route: 2
       startDelay: 2
       interval: 2
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 7
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 10
       interval: 3
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
@@ -479,7 +479,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
       count: 2
       groupSize: 1
-      route: 3
+      route: 2
       startDelay: 24
       interval: 8
   - title: 
@@ -495,13 +495,13 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 19
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 4
       interval: 1.4
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
       count: 7
       groupSize: 1
-      route: 5
+      route: 3
       startDelay: 10
       interval: 5
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
@@ -513,7 +513,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
       count: 9
       groupSize: 1
-      route: 3
+      route: 2
       startDelay: 14
       interval: 3.5
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
@@ -525,7 +525,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 11
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 24
       interval: 5
   - title: "TR\xD9M \xB7 Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi"
@@ -541,7 +541,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 17
       groupSize: 2
-      route: 4
+      route: 3
       startDelay: 6
       interval: 1.6
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
@@ -553,7 +553,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 6
       groupSize: 1
-      route: 3
+      route: 2
       startDelay: 16
       interval: 7
     - wax: {fileID: 11400000, guid: 8a2e02aad3d04354b833bc5337218b7e, type: 2}
@@ -565,7 +565,7 @@ MonoBehaviour:
     - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
       count: 8
       groupSize: 2
-      route: 5
+      route: 3
       startDelay: 20
       interval: 3
     - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}

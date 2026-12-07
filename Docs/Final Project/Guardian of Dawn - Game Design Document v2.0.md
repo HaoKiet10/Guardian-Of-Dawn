@@ -995,7 +995,7 @@ Bố cục thực tế của từng bản đồ (ảnh chụp bản mẫu trong 
 #### Bản đồ 5 – Đài thiên văn
 
 - **Hướng tấn công:** 3 – HƯỚNG 1 (phía trên, cạnh đài thiên văn), HƯỚNG 2 (rìa trái), HƯỚNG 3 (rìa phải).
-- **Tuyến đường:** các lối đi qua cầu gỗ bắc ngang vực rồi dồn về tiền đồn ở giữa; HƯỚNG 1 và HƯỚNG 2 đánh vào cạnh trái, HƯỚNG 3 vào cạnh phải.
+- **Tuyến đường:** 4 nhánh vào thành, các lối đi qua cầu gỗ bắc ngang vực rồi dồn về tiền đồn ở giữa. HƯỚNG 1 tách hai nhánh đánh vào mặt trên; HƯỚNG 2 một nhánh vào cổng trái; HƯỚNG 3 một nhánh vào cổng phải. Mặt dưới không có đường tới.
 - **Bố trí:** mỏm núi tuyết bị chia cắt bởi vực; cầu gỗ là nút thắt tự nhiên; đất xây hẹp, chỉ có trên các mỏm cạnh đường.
 
 ![Bố cục Bản đồ 5 – Đài thiên văn (bản mẫu)](../../Assets/Art/Maps/Observatory/map_observatory_background.png)

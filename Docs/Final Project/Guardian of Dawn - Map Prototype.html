@@ -345,7 +345,7 @@ const MAPS=[
 {id:5,name:'Đài thiên văn',en:'Observatory',epi:'Vạn người.',days:15,tier:'Bậc 5 – Sáp tối thượng',variant:'Sáp kích động',dirs:3,land:'Hẹp',landCls:'narrow',storm:'20% mỗi ngày',boss:'Khối Sáp Vạn Người',mat:'NL5 – Tim sáp',
  setting:'Đài thiên văn cuối cùng của thế giới, nơi Dị Thể Mặt Trời lần đầu được ghi nhận. Giờ đây nó là tiền đồn cuối cùng của loài người.',
  purpose:'Kiểm tra mọi kỹ năng, bão thường xuyên nhất. Trùm là Dị Thể Sáp tối thượng lớn nhất: chậm, máu cực cao, tự hồi phục.',
- notes:["Đài thiên văn cuối cùng của thế giới đứng giữa đỉnh núi, giờ là tiền đồn cuối cùng của loài người. Tường thép bao quanh, kính viễn vọng lớn vẫn hướng lên Dị Thể Mặt Trời.","Ba hướng tấn công tách thành sáu nhánh đường sỏi đá. Hướng bắc chia hai nhánh vào mặt bắc. Hướng tây một nhánh vào cổng tây, một nhánh vượt cầu treo xuống đảo tây rồi vòng vào mặt nam. Hướng đông một nhánh vượt cầu vào cổng đông, một nhánh vòng xuống mặt nam.","Chỉ xây trên 12 nền móng dựng sẵn sát đường (đề xuất, thay cho đặt tự do ở GDD 4.5). Mỗi nền là một hố đất vừa đào, cây và đá quanh đó bị chặt, bị đập để đổ móng. Xây tháp lên thì mặt móng nứt và vỡ mép.","Sáp tràn vào từ các cửa lối đi và đổ qua vách xuống vực. Hố bão cháy đen rải khắp đỉnh núi, cầu treo cũ đã đứt."],
+ notes:["Đài thiên văn cuối cùng của thế giới đứng giữa đỉnh núi, giờ là tiền đồn cuối cùng của loài người. Tường thép bao quanh, kính viễn vọng lớn vẫn hướng lên Dị Thể Mặt Trời.","Ba hướng tấn công, bốn nhánh đường sỏi đá vào thành. Hướng bắc chia hai nhánh vào mặt bắc. Hướng tây một nhánh vào cổng tây. Hướng đông một nhánh vượt cầu vào cổng đông. Mặt nam không có đường tới.","Chỉ xây trên 12 nền móng dựng sẵn sát đường (đề xuất, thay cho đặt tự do ở GDD 4.5). Mỗi nền là một hố đất vừa đào, cây và đá quanh đó bị chặt, bị đập để đổ móng. Xây tháp lên thì mặt móng nứt và vỡ mép.","Sáp tràn vào từ các cửa lối đi và đổ qua vách xuống vực. Hố bão cháy đen rải khắp đỉnh núi, cầu treo cũ đã đứt."],
  towers:['mg','flame','mortar','reinf','tesla','net','cryo','solvent','decoy','pierce'],showOrder:['mg','cryo','mortar','tesla','flame','net','pierce','solvent','decoy','reinf'],tiers:[1,2,3,4,5],
  names:{',':'Gờ đá','.':'Đường sỏi đá (lối Dị Thể Sáp)','B':'Đài thiên văn cuối cùng','A':'Ăng-ten gãy',':':'Cầu treo (lối Dị Thể Sáp)','v':'Biển mây (vực sâu)','P':'Mỏm đá'},
  theme:{groundA:['#6a5a52','#76665c','#827266','#8e7e70'],groundB:['#55613f','#606d48'],mix:0.68,road:'stairs',roadRamp:['#7a7384','#817a8b','#888192'],curb:'#211d28',curbHi:'#a39cb0',dim:0.18,stairLine:'#4a4452',stairHi:'#7d768a',
@@ -357,7 +357,7 @@ const MAPS=[
   {t:'crater',x:1,y:17,s:0.85,block:false,name:'Hố bão mặt trời',text:'Mép hố còn âm ỉ nóng.'},
   {t:'brokenBridge',x:12,y:1,dir:-1,len:58,block:false,name:'Cầu treo đứt',text:'Cầu treo cũ nối hai đỉnh đã đứt, nửa cầu rủ xuống biển mây.'},
   {t:'brokenBridge',x:30,y:2,dir:-1,len:42,block:false,name:'Cầu treo đứt',text:'Nửa còn lại của một cây cầu treo, ván rơi dần xuống vực.'}],
- plotSpots:[[23,0],[2,6],[35,17],[11,16],[27,10],[12,6],[28,17],[6,15],[34,11],[21,6],[19,18],[17,0]],
+ plotSpots:[[23,0],[2,6],[35,17],[10,15],[27,10],[12,6],[27,15],[12,10],[34,11],[21,6],[15,8],[17,0]],
  build(){const m=builder('v');
    m.rect(',',12,0,17,4).rect(',',0,2,8,8).rect(',',0,13,8,9).rect(',',9,6,22,16).rect(',',33,8,7,14).rect(',',30,0,10,6);
    m.rect('O',15,11,10,6).rect('#',14,10,12,1).rect('#',14,17,12,1).rect('#',14,10,1,8).rect('#',25,10,1,8);
@@ -367,9 +367,7 @@ const MAPS=[
    m.road([[26,0],[26,2],[14,2],[14,6],[17,6],[17,9]]);
    m.road([[26,0],[26,2],[23,2],[23,9]]);
    m.road([[0,3],[4,3],[4,7],[10,7],[10,13],[13,13]]);
-   m.road([[0,3],[4,3],[4,18],[17,18]]);
    m.road([[39,19],[37,19],[37,9],[29,9],[29,13],[26,13]]);
-   m.road([[39,19],[37,19],[22,19],[22,18]]);
    return m;}}
 ];
 
