@@ -55,6 +55,24 @@ ANIMS = {
         "headbutt": (3, 2, 6, 10, False, 3, "Húc tường: cúi đầu, lao tới, frame 3 = lúc trúng, bật lại"),
         "roar": (3, 2, 6, 8, False, 2, "Gọi bầy: hít hơi, chồm lên, gầm (frame 2 code triệu hồi hổ con), hạ xuống"),
     },
+    "Frenzy": {
+        "walk": (4, 2, 8, 10, True, None, "đi rình: 8 tư thế vẽ riêng cho mỗi hướng, cờ đung đưa theo bước"),
+        "attack": (4, 2, 7, 12, False, 3, "thu mình, chồm lên giơ vuốt, cào và cắn xuống (frame 3 = lúc trúng), lùi lại"),
+        "hit": (4, 1, 4, 14, False, 0, "giật đầu, bật ngồi xuống, lắc bờm, gầm lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn mũi răng nanh và mảnh cờ"),
+        "howl": (4, 2, 8, 10, False, 4, "Gào: hít hơi, ngửa cổ gào (frame 4 = tiếng gào, code tăng tốc đồng loại xung quanh), hạ xuống"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, nhìn quanh, quất đuôi; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp đỏ lúc xuất hiện"),
+    },
+    "Healer": {
+        "walk": (4, 2, 8, 10, True, None, "đi: chân bước luân phiên dưới áo, gậy chuông chống đất, đèn lồng đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "vung gậy chuông ra sau, đập xuống (frame 3 = lúc trúng, chuông vang), thu về"),
+        "hit": (4, 1, 4, 14, False, 0, "giật đầu, mất thăng bằng, loạng choạng, gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn chuông vàng và một bông hoa"),
+        "heal": (3, 2, 6, 8, True, None, "Đứng yên hồi máu: rung chuông, hoa trên gạc sáng lên, nến bùng cao; lặp trong lúc hồi"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, nhìn quanh; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp đỏ thẫm lúc xuất hiện"),
+    },
 }
 
 
@@ -130,7 +148,11 @@ def render(im, cell, scale, ax):
     canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(SS * 1.6)))
     layer = Image.new("RGBA", (W, W), (0, 0, 0, 0))
     layer.paste(pil, (x, y), pil)
-    return premult_resize(Image.alpha_composite(canvas, layer), (cell, cell))
+    out = np.asarray(premult_resize(Image.alpha_composite(canvas, layer), (cell, cell))).copy()
+    # Lanczos rings a little at faint edge pixels; once alpha is divided back out those can come
+    # out vivid green. Same rule as despill(): nothing may be greener than both red and blue.
+    out[..., 1] = np.minimum(out[..., 1], np.maximum(out[..., 0], out[..., 2]))
+    return Image.fromarray(out, "RGBA")
 
 
 def build(name, dry, preview):
@@ -157,6 +179,16 @@ def build(name, dry, preview):
         mu, sd = stats(whole_body(key[0], frames))
         for f in frames:
             f[..., :3] = np.clip((f[..., :3] - mu) / sd * ref_sd + ref_mu, 0, 1)
+    # despill: glows drawn over the green (heal halos, sparkles) keep a green cast after keying. Green is
+    # the key colour, so nothing on a wax is meant to be greener than both red and blue: pull
+    # green down to the larger of the two everywhere (cyan or teal details keep their blue).
+    for frames in loaded.values():
+        for f in frames:
+            f[..., 1] = np.minimum(f[..., 1], np.maximum(f[..., 0], f[..., 2]))
+            # A see-through halo mixed with the green reads olive (green close to red): there,
+            # hold green to the mean of red and blue. Solid gold and amber parts are untouched.
+            soft = f[..., 3] < 0.95
+            f[..., 1] = np.where(soft, np.minimum(f[..., 1], (f[..., 0] + f[..., 2]) / 2), f[..., 1])
 
     # GPT draws every sheet at its own zoom, so each sheet is first brought to the size of
     # the walk in the same direction (by body area; a melt is measured on its first frame).
@@ -207,7 +239,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6}
 
 
 def main():

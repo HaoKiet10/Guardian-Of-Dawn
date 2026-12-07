@@ -305,6 +305,7 @@
     "Healer": {
       "folder": "Healer",
       "cell": 128,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -325,7 +326,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi: chân bước luân phiên dưới áo, gậy chuông chống đất, đèn lồng đung đưa"
         },
         "attack": {
           "file": "Healer/wax_healer_attack.png",
@@ -334,7 +335,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "vung gậy chuông ra sau, đập xuống (frame 3 = lúc trúng, chuông vang), thu về"
         },
         "hit": {
           "file": "Healer/wax_healer_hit.png",
@@ -343,7 +344,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật đầu, mất thăng bằng, loạng choạng, gượng lại"
         },
         "die": {
           "file": "Healer/wax_healer_die.png",
@@ -352,7 +353,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp còn chuông vàng và một bông hoa"
         },
         "heal": {
           "file": "Healer/wax_healer_heal.png",
@@ -361,9 +362,28 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Đứng yên hồi máu: rung chuông, hoa nến sáng; lặp trong lúc hồi"
+          "note": "Đứng yên hồi máu: rung chuông, hoa trên gạc sáng lên, nến bùng cao; lặp trong lúc hồi"
+        },
+        "idle": {
+          "file": "Healer/wax_healer_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, nhìn quanh; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Healer/wax_healer_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp đỏ thẫm lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Healer/"
     },
     "Spore": {
       "folder": "Spore",
@@ -602,6 +622,7 @@
     "Frenzy": {
       "folder": "Frenzy",
       "cell": 128,
+      "stride": 1.0,
       "rows": [
         "S",
         "E",
@@ -622,7 +643,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi rình: 8 tư thế vẽ riêng cho mỗi hướng, cờ đung đưa theo bước"
         },
         "attack": {
           "file": "Frenzy/wax_frenzy_attack.png",
@@ -631,7 +652,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "thu mình, chồm lên giơ vuốt, cào và cắn xuống (frame 3 = lúc trúng), lùi lại"
         },
         "hit": {
           "file": "Frenzy/wax_frenzy_hit.png",
@@ -640,7 +661,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật đầu, bật ngồi xuống, lắc bờm, gầm lại"
         },
         "die": {
           "file": "Frenzy/wax_frenzy_die.png",
@@ -649,7 +670,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp còn mũi răng nanh và mảnh cờ"
         },
         "howl": {
           "file": "Frenzy/wax_frenzy_howl.png",
@@ -658,9 +679,28 @@
           "loop": false,
           "impact_frame": 4,
           "duration_s": 0.8,
-          "note": "Gào: frame 4 = tiếng gào, code tăng tốc đồng loại xung quanh"
+          "note": "Gào: hít hơi, ngửa cổ gào (frame 4 = tiếng gào, code tăng tốc đồng loại xung quanh), hạ xuống"
+        },
+        "idle": {
+          "file": "Frenzy/wax_frenzy_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, nhìn quanh, quất đuôi; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Frenzy/wax_frenzy_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp đỏ lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Frenzy/"
     },
     "Primordial": {
       "folder": "Primordial",
