@@ -622,7 +622,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi rình: 8 tư thế vẽ riêng cho mỗi hướng, cờ đung đưa theo bước"
         },
         "attack": {
           "file": "Frenzy/wax_frenzy_attack.png",
@@ -660,7 +660,8 @@
           "duration_s": 0.8,
           "note": "Gào: frame 4 = tiếng gào, code tăng tốc đồng loại xung quanh"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Frenzy/"
     },
     "Primordial": {
       "folder": "Primordial",
