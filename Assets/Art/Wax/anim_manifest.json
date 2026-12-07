@@ -658,7 +658,7 @@
           "loop": false,
           "impact_frame": 4,
           "duration_s": 0.8,
-          "note": "Gào: frame 4 = tiếng gào, code tăng tốc đồng loại xung quanh"
+          "note": "Gào: hít hơi, ngửa cổ gào (frame 4 = tiếng gào, code tăng tốc đồng loại xung quanh), hạ xuống"
         }
       },
       "frames_source": "Tools/ArtGen/source/wax_frames/Frenzy/"
