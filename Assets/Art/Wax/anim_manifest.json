@@ -305,6 +305,7 @@
     "Healer": {
       "folder": "Healer",
       "cell": 128,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
