@@ -3,26 +3,29 @@
 Xuất hiện: Bản đồ 3 (từ ngày 3), còn ở bản đồ 4–5
 
 ## Hình
-- Bảng tư thế gốc: `Tools/ArtGen/source/wax_poses/healer.png` – vẽ bằng AI (ChatGPT) theo hình đã chốt `Assets/Art/_ArtDirection/options/gothic_v5/ingame_sprites/src_healer.png`, nền xanh lá
-- Mọi frame là hình vẽ thật: `Tools/ArtGen/build_wax_from_poses.py` chỉ tách nền, căn chân, giữ frame, và dịch/co nhẹ cả hình (nhún, lao tới, nảy lùi, nháy trắng, mờ dần) – không bẻ cong hình
-- Hàng S = hình vẽ (quay xuống trái), hàng E = lật ngang (quay phải), hàng N = giống S (chưa có hình nhìn sau)
+- Vẽ bằng AI (ChatGPT) theo hình đã chốt `Assets/Art/_ArtDirection/options/gothic_v5/ingame_sprites/src_healer.png`: áo choàng đỏ thẫm viền vàng, mắt hồng phát sáng, gạc hươu cắm nến và hoa hồng, gậy chuông vàng và đèn lồng đồng
+- Mỗi animation có 3 bảng vẽ riêng trong `Tools/ArtGen/source/wax_frames/Healer/` (`<animation>_S.png`, `_E.png`, `_N.png`), nền xanh lá
+- Quy tắc: **mọi khung là một hình vẽ riêng**. Không hàng nào lật hay chép từ hàng khác, không khung nào giữ hay lặp lại. `Tools/ArtGen/build_wax_directional.py` chỉ tách nền, khử ám xanh, đưa mọi bảng về cùng cỡ và cùng màu, rồi đặt chân lên đường chân
+- Hàng S = đi về phía camera (quay xuống trái), hàng E = nhìn ngang (quay phải), hàng N = đi ra xa (quay lưng). Hướng W = hàng E lật ngang trong game
 
 ## File
 
 | File | Bố cục | fps | Lặp | Frame trúng | Ghi chú |
 |---|---|---|---|---|---|
-| `wax_healer_walk.png` | 3 hàng (S, E, N) × 8 frame | 10 | có | – | đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún |
-| `wax_healer_attack.png` | 3 hàng (S, E, N) × 7 frame | 12 | không | 3 | lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng |
-| `wax_healer_hit.png` | 3 hàng (S, E, N) × 4 frame | 14 | không | 0 | tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi |
-| `wax_healer_die.png` | 3 hàng (S, E, N) × 7 frame | 16 | không | – | 3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây |
-| `wax_healer_heal.png` | 3 hàng (S, E, N) × 6 frame | 8 | có | – | Đứng yên hồi máu: rung chuông, hoa nến sáng; lặp trong lúc hồi |
+| `wax_healer_walk.png` | 3 hàng (S, E, N) × 8 frame | 10 | có | – | đi: chân bước luân phiên dưới áo, gậy chuông chống đất, đèn lồng đung đưa |
+| `wax_healer_attack.png` | 3 hàng × 7 frame | 12 | không | 3 | vung gậy chuông ra sau, đập xuống (chuông vang), thu về |
+| `wax_healer_hit.png` | 3 hàng × 4 frame | 14 | không | 0 | giật đầu, mất thăng bằng, loạng choạng, gượng lại |
+| `wax_healer_die.png` | 3 hàng × 7 frame | 16 | không | – | tan chảy thành vũng sáp còn chuông vàng và một bông hoa |
+| `wax_healer_heal.png` | 3 hàng × 6 frame | 8 | có | – | Đứng yên hồi máu: rung chuông, hoa trên gạc sáng lên, nến bùng cao; lặp trong lúc hồi |
+| `wax_healer_idle.png` | 3 hàng × 6 frame | 8 | có | – | đứng thở, nhìn quanh; dùng khi bị lưới hoặc đóng băng |
+| `wax_healer_spawn.png` | 3 hàng × 6 frame | 10 | không | – | trồi lên từ vũng sáp đỏ thẫm lúc xuất hiện |
 
 ## Thông số Unity
-- Ô sprite 128×128, Pixels Per Unit = 128 (1 ô xây = 1 unit); con vật cao khoảng 110 px
+- Ô sprite 128×128, Pixels Per Unit = 128 (1 ô xây = 1 unit)
 - Pivot Custom (0.5, 0.125): chân nằm cách mép dưới ô 16 px
-- Hàng 0 = S, hàng 1 = E, hàng 2 = N; hướng W dùng hàng E + flipX
-- `Assets/Editor/UnitSpriteImporter.cs` tự cắt ô và đặt pivot khi import lần đầu. Đổi kích thước ô thì chạy Tools > Units > Reapply Sprite Import Settings
-- Bóng đổ mềm dưới chân đã vẽ sẵn trong sprite
-- Số frame, fps, frame trúng của mọi con: `Assets/Art/Wax/anim_manifest.json`
+- `Assets/Editor/UnitSpriteImporter.cs` tự cắt ô và đặt pivot khi import lần đầu
+- Wax Art Library đánh dấu con này `directional`, nên `WaxVisual` chọn hàng theo hướng đi
+- Bước dài (`stride` trong manifest) = 0.6 ô: mỗi vòng đi 8 frame ứng với quãng đường 0.6 ô hình, nên chân không trượt trên đất
+- Số frame, fps, frame trúng: `Assets/Art/Wax/anim_manifest.json`
 
-Dựng lại: `python3 Tools/ArtGen/build_wax_from_poses.py --only Healer`
+Dựng lại: `python3 Tools/ArtGen/build_wax_directional.py --only Healer`, rồi nạp lại thư viện quái (`-executeMethod GuardianOfDawn.Editor.LevelArtBuilder.RebuildWaxLibrary`)
