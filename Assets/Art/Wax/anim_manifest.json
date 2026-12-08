@@ -987,6 +987,7 @@
     "MotherTree": {
       "folder": "MotherTree",
       "cell": 256,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -1081,7 +1082,8 @@
           "duration_s": 0.6,
           "note": "trồi lên từ vũng sáp nâu: gốc rễ, tán hoa và tháp chuông nhô lên trước, lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/MotherTree/"
     },
     "Prism": {
       "folder": "Prism",
