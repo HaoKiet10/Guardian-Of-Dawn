@@ -850,7 +850,7 @@
           "loop": false,
           "impact_frame": 4,
           "duration_s": 1.0,
-          "note": "Bong tróc: frame 0-3 vết nứt sáng (lặp 2-3 cho đủ 3 giây cảnh báo), frame 4 mảng sáp văng ra, code thả Sáp vụn"
+          "note": "Bong tróc: frame 0-3 vết nứt sáng lan dần (lặp 2-3 cho đủ 3 giây cảnh báo), frame 4 mảng sáp văng ra (code thả Sáp vụn), frame 5-7 hồi lại"
         }
       }
     },
