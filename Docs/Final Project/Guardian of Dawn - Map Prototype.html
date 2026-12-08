@@ -254,14 +254,14 @@ const MAPS=[
 {id:1,name:'Ngoại ô',en:'Outskirts',epi:'Còn ai trong đó?',days:8,tier:'Bậc 1 – Sáp tiêu chuẩn',variant:'Sáp vụn',dirs:1,land:'Rộng',landCls:'wide',storm:'1 cơn hướng dẫn (ngày 6)',boss:'Sáp Nguyên Thủy',mat:'NL1 – Sáp nguyên sơ',
  setting:'Rìa Dawnhold, khu dân cư bỏ hoang.',
  purpose:'Dạy lõi tower defense, nghiên cứu, mở khóa binh lính (R03) và cơn bão mặt trời đầu tiên. Sống sót 8 ngày rồi đánh bại Sáp Nguyên Thủy, người đầu tiên bị biến đổi trong vùng.',
- notes:["Một lối vào duy nhất từ phía bắc, uốn qua cả khu dân cư rồi tới tiền đồn nhỏ ở góc đông nam. Chỉ một con đường, không rẽ nhánh: vòng qua phía bắc, trải xuống tận mép nam rồi chạy dọc đáy bản đồ. Đường dài cho người mới thời gian quan sát tháp bắn.","13 nền móng dựng sẵn sát đường (đề xuất, thay cho đặt tự do ở GDD 4.5). Nền đặt giữa hai vòng đường bắn được quái ở cả hai lượt đi qua.","Bối cảnh theo GDD 6.2: nhà dân bỏ hoang, hàng rào, đường nhựa nứt, ổ gà, bó vỉa gãy, tông nâu xám."],
+ notes:["Một lối vào duy nhất từ phía bắc, uốn qua cả khu dân cư rồi tới tiền đồn nhỏ ở góc đông nam. Chỉ một con đường, không rẽ nhánh: vòng qua phía bắc, trải xuống tận mép nam rồi chạy dọc đáy bản đồ. Đường dài cho người mới thời gian quan sát tháp bắn.","6 nền móng dựng sẵn sát đường (đề xuất, thay cho đặt tự do ở GDD 4.5). Nền đặt giữa hai vòng đường bắn được quái ở cả hai lượt đi qua.","Bối cảnh theo GDD 6.2: nhà dân bỏ hoang, hàng rào, đường nhựa nứt, ổ gà, bó vỉa gãy, tông nâu xám."],
  towers:['mg','flame','mortar','reinf','tesla'],tiers:[1],
  names:{',':'Bãi cỏ khô','H':'Nhà bỏ hoang','T':'Cây chết khô'},
  theme:{groundA:['#4a5a34','#58683b','#667644','#75824c','#848c56'],groundB:['#5e4e38','#6b5a40','#78664a','#857356'],mix:0.56,road:'asphalt',roadRamp:['#57555c','#5d5b62','#64626a'],curb:'#211f27',curbHi:'#7b7980',dim:0.2,roadLine:'#8f7f4c',
    crackCol:'#26252b',scorch:9,cracks:60,puddles:10,debris:240,weeds:true,debrisCols:['#6d6670','#8a4a2e','#cfc8b5','#4a443e'],
    roofs:['#57504f','#4c525c','#664a3e','#5a5646'],walls:['#9e937c','#8f9393','#a8977a','#878274'],plank:'#7a5a3a',tree:'dead'},
  props:[],
- plotSpots:[[31,5],[8,11],[21,7],[15,1],[26,5],[26,18],[14,7],[7,14],[12,18],[19,18],[26,11],[20,1],[7,22]],
+ plotSpots:[[31,5],[9,12],[21,7],[26,18],[2,18],[19,18]],
  build(){const m=builder(',');
    m.rect('O',31,17,9,7).rect('#',30,16,10,1).rect('#',30,16,1,8);
    m.rect('B',33,19,5,3).rect('n',31,17,2,2).rect('n',37,17,2,2).rect('b',31,21,2,2).rect('b',38,22,2,2);
@@ -280,7 +280,7 @@ const MAPS=[
  theme:{groundA:['#5c6066','#666a70','#707479','#7a7e82','#84878b'],groundB:['#5e554c','#6a6056','#766b60'],mix:0.62,seam:'#3a3d42',road:'asphalt',roadRamp:['#4e4e57','#55555e','#5c5c65'],curb:'#1c1c23',curbHi:'#74747d',dim:0.2,roadLine:'#9c8a4e',
    waterRamp:['#0f1b2d','#132238','#172a43','#1c334f'],foam:'#7f97aa',crackCol:'#2a2a30',scorch:6,cracks:45,puddles:8,debris:200,oil:true,debrisCols:['#6d6670','#8a4a2e','#b0b8c0','#3d566e']},
  props:[{t:'landmark',x:30,y:0,w:10,h:6,name:'Tàu hàng đắm',text:'Cảnh nền ở cửa cảng, chỉ để trang trí, không ảnh hưởng lối chơi.'},{t:'gantry',x:20,y:0,w:9,h:6,name:'Giàn cẩu container sập',text:'Giàn cẩu bờ gãy chân, cần cẩu gãy đôi gục xuống boong tàu đắm. Cảnh nền, không ảnh hưởng lối chơi.'},{t:'attach',x:27,y:8,w:2,h:3,name:'Cần cẩu đổ',text:'Cần cẩu bến đổ nhào xuống nước, đè bẹp một container (GDD 6.2).'}],
- plotSpots:[[9,5],[10,19],[17,12],[16,20],[23,13],[22,19],[28,16],[13,5],[28,13],[3,20],[19,8]],
+ plotSpots:[[9,5],[10,19,11,19],[17,12],[16,20,17,21.5],[23,13,24,14],[22,19,23,19.5],[28,16,29.5,16.8],[13,5],[28,13,29.5,14.2],[3,20,3,21.5],[19,8]], // [x,y,cx,cy]: pad centred on its pier/platform (cx,cy in tiles)
  build(){const m=builder(',');
    m.rect('~',0,13,30,11).rect('~',30,0,10,6).rect('~',30,19,10,5);
    m.rect(',',15,13,4,1).rect(',',9,17,4,4).rect(',',15,20,4,3).rect(',',21,18,4,3).rect(',',23,13,2,2).rect(',',28,13,2,5);
@@ -345,7 +345,7 @@ const MAPS=[
 {id:5,name:'Đài thiên văn',en:'Observatory',epi:'Vạn người.',days:15,tier:'Bậc 5 – Sáp tối thượng',variant:'Sáp kích động',dirs:3,land:'Hẹp',landCls:'narrow',storm:'20% mỗi ngày',boss:'Khối Sáp Vạn Người',mat:'NL5 – Tim sáp',
  setting:'Đài thiên văn cuối cùng của thế giới, nơi Dị Thể Mặt Trời lần đầu được ghi nhận. Giờ đây nó là tiền đồn cuối cùng của loài người.',
  purpose:'Kiểm tra mọi kỹ năng, bão thường xuyên nhất. Trùm là Dị Thể Sáp tối thượng lớn nhất: chậm, máu cực cao, tự hồi phục.',
- notes:["Đài thiên văn cuối cùng của thế giới đứng giữa đỉnh núi, giờ là tiền đồn cuối cùng của loài người. Tường thép bao quanh, kính viễn vọng lớn vẫn hướng lên Dị Thể Mặt Trời.","Ba hướng tấn công tách thành sáu nhánh đường sỏi đá. Hướng bắc chia hai nhánh vào mặt bắc. Hướng tây một nhánh vào cổng tây, một nhánh vượt cầu treo xuống đảo tây rồi vòng vào mặt nam. Hướng đông một nhánh vượt cầu vào cổng đông, một nhánh vòng xuống mặt nam.","Chỉ xây trên 12 nền móng dựng sẵn sát đường (đề xuất, thay cho đặt tự do ở GDD 4.5). Mỗi nền là một hố đất vừa đào, cây và đá quanh đó bị chặt, bị đập để đổ móng. Xây tháp lên thì mặt móng nứt và vỡ mép.","Sáp tràn vào từ các cửa lối đi và đổ qua vách xuống vực. Hố bão cháy đen rải khắp đỉnh núi, cầu treo cũ đã đứt."],
+ notes:["Đài thiên văn cuối cùng của thế giới đứng giữa đỉnh núi, giờ là tiền đồn cuối cùng của loài người. Tường thép bao quanh, kính viễn vọng lớn vẫn hướng lên Dị Thể Mặt Trời.","Ba hướng tấn công, bốn nhánh đường sỏi đá vào thành. Hướng bắc chia hai nhánh vào mặt bắc. Hướng tây và hướng đông đối xứng nhau: cả hai vào từ góc trên, men xuống dọc sườn núi qua cầu treo, chạy ngang ở chân núi rồi mới quay lên vào cổng tây và cổng đông. Mặt nam không có đường tới, ngay dưới thành là vách đá đổ xuống biển mây.","Chỉ xây trên 12 nền móng dựng sẵn sát đường (đề xuất, thay cho đặt tự do ở GDD 4.5). Mỗi nền là một hố đất vừa đào, cây và đá quanh đó bị chặt, bị đập để đổ móng. Xây tháp lên thì mặt móng nứt và vỡ mép.","Sáp tràn vào từ các cửa lối đi và đổ qua vách xuống vực. Hố bão cháy đen rải khắp đỉnh núi, cầu treo cũ đã đứt."],
  towers:['mg','flame','mortar','reinf','tesla','net','cryo','solvent','decoy','pierce'],showOrder:['mg','cryo','mortar','tesla','flame','net','pierce','solvent','decoy','reinf'],tiers:[1,2,3,4,5],
  names:{',':'Gờ đá','.':'Đường sỏi đá (lối Dị Thể Sáp)','B':'Đài thiên văn cuối cùng','A':'Ăng-ten gãy',':':'Cầu treo (lối Dị Thể Sáp)','v':'Biển mây (vực sâu)','P':'Mỏm đá'},
  theme:{groundA:['#6a5a52','#76665c','#827266','#8e7e70'],groundB:['#55613f','#606d48'],mix:0.68,road:'stairs',roadRamp:['#7a7384','#817a8b','#888192'],curb:'#211d28',curbHi:'#a39cb0',dim:0.18,stairLine:'#4a4452',stairHi:'#7d768a',
@@ -357,19 +357,17 @@ const MAPS=[
   {t:'crater',x:1,y:17,s:0.85,block:false,name:'Hố bão mặt trời',text:'Mép hố còn âm ỉ nóng.'},
   {t:'brokenBridge',x:12,y:1,dir:-1,len:58,block:false,name:'Cầu treo đứt',text:'Cầu treo cũ nối hai đỉnh đã đứt, nửa cầu rủ xuống biển mây.'},
   {t:'brokenBridge',x:30,y:2,dir:-1,len:42,block:false,name:'Cầu treo đứt',text:'Nửa còn lại của một cây cầu treo, ván rơi dần xuống vực.'}],
- plotSpots:[[23,0],[2,6],[35,17],[11,16],[27,10],[12,6],[28,17],[6,15],[34,11],[21,6],[19,18],[17,0]],
+ plotSpots:[[23,0],[1,6],[37,8],[9,10],[29,10],[17,0],[1,14],[37,14],[11,7],[26,7],[1,19],[37,19]],
  build(){const m=builder('v');
    m.rect(',',12,0,17,4).rect(',',0,2,8,8).rect(',',0,13,8,9).rect(',',9,6,22,16).rect(',',33,8,7,14).rect(',',30,0,10,6);
    m.rect('O',15,11,10,6).rect('#',14,10,12,1).rect('#',14,17,12,1).rect('#',14,10,1,8).rect('#',25,10,1,8);
    m.rect('B',17,11,6,4).rect('n',15,11,2,2).rect('n',23,11,2,2).rect('b',15,16,2,1).rect('b',23,16,2,1);
-   m.rect('A',35,1,2,2);
+   m.rect('v',13,19,14,3);m.rect('A',36,0,2,2);
    m.set('P',[[10,1],[9,4],[8,12],[1,11],[31,14],[33,6],[38,7],[14,23],[27,22],[36,23],[4,23],[20,23]]);
    m.road([[26,0],[26,2],[14,2],[14,6],[17,6],[17,9]]);
    m.road([[26,0],[26,2],[23,2],[23,9]]);
-   m.road([[0,3],[4,3],[4,7],[10,7],[10,13],[13,13]]);
-   m.road([[0,3],[4,3],[4,18],[17,18]]);
-   m.road([[39,19],[37,19],[37,9],[29,9],[29,13],[26,13]]);
-   m.road([[39,19],[37,19],[22,19],[22,18]]);
+   m.road([[0,3],[4,3],[4,19],[11,19],[11,13],[13,13]]);
+   m.road([[39,3],[34,3],[34,19],[27,19],[27,13],[26,13]]);
    return m;}}
 ];
 
@@ -672,40 +670,39 @@ function quayDeco(ctx,M){const land=c=>c===','||c==='.'||c==='X'||c==='C'||c==='
 function foundationSite(ctx,p,M){const cx=p.x*T+16+(p.ox||0),cy=p.y*T+24+(p.oy||0),r=rng(p.x*53+p.y*29+M.id),snow=M.theme.snow;
   const free=(x,y)=>{const c=at(M,Math.floor(x/T),Math.floor(y/T));return c===','||c==='Q';};
   // the ground torn open to pour the footing
-  const pts=[];for(let k=0;k<12;k++){const a=k/12*Math.PI*2,rr=1+(r()-.5)*0.2;pts.push([cx+Math.cos(a)*21*rr,cy+1+Math.sin(a)*12.5*rr]);}
+  const pts=[];for(let k=0;k<12;k++){const a=k/12*Math.PI*2,rr=1+(r()-.5)*0.2;pts.push([cx+Math.cos(a)*17*rr,cy+1+Math.sin(a)*10*rr]);}
   ctx.save();ctx.lineJoin='miter';ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=lg(ctx,0,cy-14,0,cy+16,['#1e1612','#3e2f26','#6a5644']);ctx.fill();ctx.strokeStyle='rgba(16,10,8,0.95)';ctx.lineWidth=1.4;ctx.stroke();
   ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y-1.6):ctx.moveTo(x,y-1.6));ctx.closePath();ctx.strokeStyle=M.theme.snow?'rgba(214,206,208,0.7)':'rgba(190,160,110,0.6)';ctx.lineWidth=1.1;ctx.stroke();ctx.restore();
-  for(let k=0;k<10;k++){const a=r()*Math.PI*2,d=17+r()*6,x=cx+Math.cos(a)*d,y=cy+1.5+Math.sin(a)*d*0.6;line(ctx,x-2.4,y,x+2.4,y+0.8,'rgba(150,120,90,0.55)',0.8);}
+  for(let k=0;k<6;k++){const a=r()*Math.PI*2,d=14+r()*4,x=cx+Math.cos(a)*d,y=cy+1.5+Math.sin(a)*d*0.6;line(ctx,x-2.4,y,x+2.4,y+0.8,'rgba(150,120,90,0.55)',0.8);}
   // spoil heaps shovelled to the side
-  for(let k=0;k<3;k++){const a=Math.PI*(0.9+k*0.42)+(r()-.5)*0.3,x=cx+Math.cos(a)*25,y=cy+Math.sin(a)*13;if(!free(x,y))continue;
-    blobUnion(ctx,[[x,y,6,3.4],[x+4,y+1,4,2.6],[x-4,y+1,4,2.4]],'#5a4636',INK,0.6);ellp(ctx,x-1,y-1.4,4,1.5,snow?'#d4cecf':'#7a644c');}
+  for(let k=0;k<1;k++){const a=Math.PI*(0.9+r()*0.8),x=cx+Math.cos(a)*19,y=cy+Math.sin(a)*10;if(!free(x,y))continue;
+    blobUnion(ctx,[[x,y,4.2,2.4],[x+3,y+0.8,2.8,1.8],[x-3,y+0.8,2.8,1.7]],'#5a4636',INK,0.6);ellp(ctx,x-1,y-1,2.8,1.1,snow?'#d4cecf':'#7a644c');}
   // rock split to make room
-  for(let k=0;k<6;k++){const a=r()*Math.PI*2,d=23+r()*8,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.58,sz=1.8+r()*2.8;if(!free(x,y))continue;ctx.save();ctx.translate(x,y);ctx.rotate(r()*3);
+  for(let k=0;k<3;k++){const a=r()*Math.PI*2,d=18+r()*3,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.58,sz=1.4+r()*1.6;if(!free(x,y))continue;ctx.save();ctx.translate(x,y);ctx.rotate(r()*3);
     poly(ctx,[[-sz,sz*0.5],[-sz*0.6,-sz*0.7],[sz*0.3,-sz],[sz,-sz*0.1],[sz*0.6,sz*0.6]],pick(['#8a8290','#6e6672','#a49ca8'],r()),INK,0.6);line(ctx,-sz*0.4,-sz*0.6,sz*0.2,sz*0.4,'rgba(20,14,20,0.6)',0.5);ctx.restore();}
-  // a tree felled for the site: stump left behind, trunk dragged aside
-  {const a=r()<0.5?-1:1,sx=cx+a*(27+r()*3),sy=cy-7+r()*6;if(free(sx,sy)){stump(ctx,sx,sy,r,M);if(free(sx-a*6,sy+9)){ctx.save();ctx.translate(sx-a*5,sy+8);ctx.rotate(a*(0.15+r()*0.25));
-    rrect(ctx,-10,-2.1,20,4.2,2,lg(ctx,0,-2,0,2,['#6a4a30','#3e2a1a']),INK,0.6);ellp(ctx,a*10,0,1.6,2.1,'#d8b888',INK,0.5);for(let k=-6;k<8;k+=5)line(ctx,k,-2,k+2,-4.4,'#3e2a1a',0.8);ctx.restore();}}}
-  for(let k=0;k<12;k++){const a=r()*Math.PI*2,d=16+r()*12,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.6;if(!free(x,y))continue;ctx.save();ctx.translate(x,y);ctx.rotate(r()*3);rrect(ctx,-1,-0.4,2,0.8,0.3,pick(['#d8b884','#c49a62','#9a9098'],r()));ctx.restore();}
+  // a tree felled for the site: only its stump is left beside the pit
+  {const a=r()<0.5?-1:1,sx=cx+a*(20+r()*2),sy=cy-5+r()*4;if(r()<0.45&&free(sx,sy))stump(ctx,sx,sy,r,M);}
+  for(let k=0;k<6;k++){const a=r()*Math.PI*2,d=13+r()*6,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.6;if(!free(x,y))continue;ctx.save();ctx.translate(x,y);ctx.rotate(r()*3);rrect(ctx,-1,-0.4,2,0.8,0.3,pick(['#d8b884','#c49a62','#9a9098'],r()));ctx.restore();}
   // fractures running out from the dig into the untouched rock
-  for(let k=0;k<4;k++){let a=r()*Math.PI*2,x=cx+Math.cos(a)*22,y=cy+Math.sin(a)*12.5;ctx.strokeStyle='rgba(18,10,10,0.7)';ctx.lineWidth=0.9;ctx.beginPath();ctx.moveTo(x,y);for(let i=0;i<5;i++){a+=(r()-.5)*0.8;const nx=x+Math.cos(a)*3,ny=y+Math.sin(a)*2;if(!free(nx,ny))break;x=nx;y=ny;ctx.lineTo(x,y);}ctx.stroke();}
+  for(let k=0;k<3;k++){let a=r()*Math.PI*2,x=cx+Math.cos(a)*17,y=cy+Math.sin(a)*10;ctx.strokeStyle='rgba(18,10,10,0.6)';ctx.lineWidth=0.8;ctx.beginPath();ctx.moveTo(x,y);for(let i=0;i<3;i++){a+=(r()-.5)*0.8;const nx=x+Math.cos(a)*3,ny=y+Math.sin(a)*2;if(!free(nx,ny))break;x=nx;y=ny;ctx.lineTo(x,y);}ctx.stroke();}
 }
 function drawFoundation(p,now,night,hot,busy){const cx=p.x*T+16+(p.ox||0),cy=p.y*T+24+(p.oy||0),r=rng(p.x*41+p.y*7);
-  const top=octPts(cx,cy-2,15,8.4,5.4),bot=octPts(cx,cy+1.4,15,8.4,5.4);
+  const top=octPts(cx,cy-2,12.5,7,4.5),bot=octPts(cx,cy+1.2,12.5,7,4.5);
   poly(ctx,[top[7],top[6],top[5],top[4],top[3],top[2],bot[2],bot[3],bot[4],bot[5],bot[6],bot[7]],lg(ctx,0,cy,0,cy+11,['#6a625a','#3e3832']),INK,LW);
   poly(ctx,top,lg(ctx,0,cy-12,0,cy+8,['#d6cec0','#b2a89a','#8e8478']),INK,LW);
   ctx.save();poly(ctx,top);ctx.clip();ctx.strokeStyle='rgba(60,50,40,0.45)';ctx.lineWidth=0.6;
   for(let k=-3;k<=2;k++){const y0=cy-2+k*3.8;ctx.beginPath();ctx.moveTo(cx-18,y0);ctx.lineTo(cx+18,y0);ctx.stroke();for(let j=-3;j<=3;j++){const x=cx+j*7+(k&1)*3.5;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0+3.8);ctx.stroke();}}
-  ctx.fillStyle='rgba(255,250,240,0.25)';ctx.fillRect(cx-17,cy-12,34,3);ctx.restore();
-  for(const [dx,dy] of [[-9,-4.5],[9,-4.5],[-9,1.2],[9,1.2]]){circ(ctx,cx+dx,cy+dy-1,1.2,'#5a5e68',INK,0.5);if(!busy)line(ctx,cx+dx,cy+dy-1,cx+dx,cy+dy-4.6,'#9a5a32',0.9);}
+  ctx.fillStyle='rgba(255,250,240,0.25)';ctx.fillRect(cx-14,cy-10,28,2.5);ctx.restore();
+  for(const [dx,dy] of [[-7.5,-3.8],[7.5,-3.8],[-7.5,1],[7.5,1]]){circ(ctx,cx+dx,cy+dy-1,1,'#5a5e68',INK,0.45);if(!busy)line(ctx,cx+dx,cy+dy-1,cx+dx,cy+dy-3.6,'#9a5a32',0.8);}
   if(busy){
     for(let k=0;k<5;k++){let a=r()*Math.PI*2,x=cx+Math.cos(a)*11,y=cy-2+Math.sin(a)*6.4;ctx.strokeStyle='rgba(20,14,12,0.85)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);for(let i=0;i<4;i++){a+=(r()-.5)*0.6;x+=Math.cos(a)*3.2;y+=Math.sin(a)*2;ctx.lineTo(x,y);}ctx.stroke();}
     for(let k=0;k<3;k++){const i=Math.floor(r()*8),[x,y]=top[i];poly(ctx,[[x,y],[x+(cx-x)*0.2,y+(cy-2-y)*0.2+1],[x+(r()-.5)*6,y+2.6]],'#3a342e');}
-    for(let k=0;k<7;k++){const a=r()*Math.PI*2,d=19+r()*6,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.58,sz=1+r()*1.7;poly(ctx,[[x-sz,y+sz*0.4],[x-sz*0.3,y-sz],[x+sz,y-sz*0.2],[x+sz*0.4,y+sz*0.6]],pick(['#b0a698','#8e8478','#6e665e'],r()),INK,0.4);}
-    if(hot)ellp(ctx,cx,cy-1,20,11.5,null,'rgba(255,230,160,0.95)',1.2);return;}
-  const wv=reduced?0:Math.sin(now/260+cx)*1.2;line(ctx,cx+13,cy-1,cx+13,cy-18,'#4a2e16',1.4);
-  ctx.beginPath();ctx.moveTo(cx+13.6,cy-18);ctx.quadraticCurveTo(cx+17,cy-17.5+wv,cx+21,cy-16+wv);ctx.lineTo(cx+13.6,cy-13);ctx.closePath();ctx.fillStyle=lg(ctx,cx+13,0,cx+21,0,['#ff9a3a','#d8561e']);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=0.6;ctx.stroke();
-  if(night||hot){ctx.save();ctx.globalCompositeOperation='lighter';const pl=hot?0.55:0.24+Math.sin(now/400+cx)*0.08;ctx.fillStyle=rgr(ctx,cx,cy-2,0,20,['rgba(255,220,140,'+pl.toFixed(3)+')','rgba(255,200,120,0)']);ctx.beginPath();ctx.ellipse(cx,cy-2,20,12,0,0,Math.PI*2);ctx.fill();ctx.restore();}
-  if(hot)ellp(ctx,cx,cy-1,20,11.5,null,'rgba(255,230,160,0.95)',1.2);
+    for(let k=0;k<5;k++){const a=r()*Math.PI*2,d=14+r()*4,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*0.58,sz=0.9+r()*1.3;poly(ctx,[[x-sz,y+sz*0.4],[x-sz*0.3,y-sz],[x+sz,y-sz*0.2],[x+sz*0.4,y+sz*0.6]],pick(['#b0a698','#8e8478','#6e665e'],r()),INK,0.4);}
+    if(hot)ellp(ctx,cx,cy-1,16,9.5,null,'rgba(255,230,160,0.95)',1.2);return;}
+  const wv=reduced?0:Math.sin(now/260+cx)*0.9;line(ctx,cx+10.5,cy-1,cx+10.5,cy-12,'#4a2e16',1.1);
+  ctx.beginPath();ctx.moveTo(cx+11,cy-12);ctx.quadraticCurveTo(cx+13.5,cy-11.6+wv,cx+16,cy-10.6+wv);ctx.lineTo(cx+11,cy-8.6);ctx.closePath();ctx.fillStyle=lg(ctx,cx+11,0,cx+16,0,['#ff9a3a','#d8561e']);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=0.6;ctx.stroke();
+  if(night||hot){ctx.save();ctx.globalCompositeOperation='lighter';const pl=hot?0.55:0.24+Math.sin(now/400+cx)*0.08;ctx.fillStyle=rgr(ctx,cx,cy-2,0,16,['rgba(255,220,140,'+pl.toFixed(3)+')','rgba(255,200,120,0)']);ctx.beginPath();ctx.ellipse(cx,cy-2,16,9.5,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+  if(hot)ellp(ctx,cx,cy-1,16,9.5,null,'rgba(255,230,160,0.95)',1.2);
 }
 function clearing(ctx,p,M){
   const cx=p.x*T+16,cy=p.y*T+17,r=rng(p.x*101+p.y*7+M.id),snow=M.theme.fol==='crystal';
@@ -2733,10 +2730,17 @@ function updateDock(){const M=MAPS[S.map],list=squadsFor(M);document.querySelect
   $('gtop').innerHTML='<span class="gchip">'+(S.mode==='night'?ICON.moon:ICON.sun)+'Ngày 1/'+M.days+' '+ICON.skull+'</span><span class="gwall" title="Máu tường thành"><i style="--w:100%"></i></span>';}
 /* ---------- build plots: cleared dirt pads with a flag, spread along the whole road ---------- */
 function buildCells(M){if(M.cells)return M.cells;if(M.plotSpots)return M.cells=makePlots(M).map(p=>({x:p.x,y:p.y}));const out=[];for(let y=0;y<H-1;y+=2)for(let x=0;x<W-1;x+=2){const c=[[x,y],[x+1,y],[x,y+1],[x+1,y+1]];if(c.every(([a,b])=>BUILDABLE.has(M.g[b][a])))out.push({x,y});}return M.cells=out;}
+/* where a foundation pad sits inside its 2x2 plot: as far from every road as possible (up to 11 px), never onto water, houses or props */
+function plotOffset(M,x,y){
+  const roads=[];for(let Y=Math.max(0,y-5);Y<=Math.min(H-1,y+6);Y++)for(let X=Math.max(0,x-5);X<=Math.min(W-1,x+6);X++)if(WALK.has(M.g[Y][X]))roads.push([X,Y]);
+  const gap=(cx,cy)=>{let g=99;for(const [X,Y] of roads){const dx=Math.max(X*T-cx,0,cx-(X+1)*T),dy=Math.max(Y*T-cy,0,cy-(Y+1)*T);g=Math.min(g,Math.hypot(dx,dy/0.72));}return g;};
+  const spill=(cx,cy)=>{let n=0;for(let k=0;k<24;k++)for(const f of [1,0.6]){const px=cx+Math.cos(k/24*Math.PI*2)*15*f,py=cy+3+Math.sin(k/24*Math.PI*2)*9*f,X=Math.floor(px/T),Y=Math.floor(py/T),c=(M.g[Y]||[])[X];if(c===undefined||(!BUILDABLE.has(c)&&!WALK.has(c))||(M.propAt&&M.propAt[X+','+Y]))n++;}return n;};
+  const bx=x*T+16,by=y*T+22,g0=gap(bx,by),s0=spill(bx,by);let best=[0,0],bs=Math.min(g0,30)-s0*0.6;
+  for(let r=2;r<=11;r+=1.5)for(let k=0;k<16;k++){const ox=Math.cos(k/16*Math.PI*2)*r,oy=Math.sin(k/16*Math.PI*2)*r*0.8,g=gap(bx+ox,by+oy),sp=spill(bx+ox,by+oy);if(sp>s0)continue;const sc=Math.min(g,30)-sp*0.6-r*0.05;if(sc>bs){bs=sc;best=[ox,oy];}}
+  return best;}
 function makePlots(M){
   if(M.plots)return M.plots;
-  if(M.plotSpots){const out=M.plotSpots.filter(([x,y])=>[[x,y],[x+1,y],[x,y+1],[x+1,y+1]].every(([a,b])=>BUILDABLE.has(M.g[b][a]))).map(([x,y],i)=>{let vx=0,vy=0;for(let j=-3;j<=4;j++)for(let k=-3;k<=4;k++){const X=x+k,Y=y+j;if(X<0||Y<0||X>=W||Y>=H||!WALK.has(M.g[Y][X]))continue;const dx=x+1-(X+0.5),dy=y+1-(Y+0.5),d2=dx*dx+dy*dy;vx+=dx/d2;vy+=dy/d2;}
-    const m=Math.hypot(vx,vy)||1,k=Math.min(1,m/0.35)*5.5;return {x,y,t:(M.showOrder||M.towers)[i%M.towers.length],ox:vx/m*k,oy:vy/m*k};});return M.plots=out;}
+  if(M.plotSpots){const out=M.plotSpots.filter(([x,y])=>[[x,y],[x+1,y],[x,y+1],[x+1,y+1]].every(([a,b])=>BUILDABLE.has(M.g[b][a]))).map(([x,y,cx,cy],i)=>{const o=cx===undefined?plotOffset(M,x,y):[cx*T-(x*T+16),cy*T-1-(y*T+24)];return {x,y,t:(M.showOrder||M.towers)[i%M.towers.length],ox:o[0],oy:o[1]};});return M.plots=out;}
   const cand=[];
   for(const q of buildCells(M)){const cells=[[q.x,q.y],[q.x+1,q.y],[q.x,q.y+1],[q.x+1,q.y+1]];if(Math.min(...cells.map(([a,b])=>M.rd[b][a]))>2)continue;if(q.y<2||(q.y<5&&(q.x<10||q.x>=32||(q.x>=15&&q.x<=23))))continue;cand.push({x:q.x,y:q.y});}
   const N=Math.min(12,Math.max(6,Math.round(cand.length/3))),out=[];
