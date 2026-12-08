@@ -63,6 +63,15 @@
           "impact_frame": null,
           "duration_s": 0.438,
           "note": "tan chảy 7 giai đoạn thành vũng sáp cam còn cào và khiên nắp sắt"
+        },
+        "idle": {
+          "file": "Standard/wax_standard_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, mắt liếc quanh, sáp nhỏ giọt từ mũ; lặp (lúc bị lưới, đóng băng)"
         }
       }
     },
