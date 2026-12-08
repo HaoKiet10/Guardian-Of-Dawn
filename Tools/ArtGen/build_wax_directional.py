@@ -128,6 +128,16 @@ ANIMS = {
         "idle": (3, 2, 6, 8, True, None, "đứng thở, tinh thể lóe sáng, nhìn quanh, gõ trượng; lặp (lúc bị lưới, đóng băng)"),
         "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp xanh ngọc, đầu tinh thể nhô ra trước, lúc xuất hiện"),
     },
+    "MotherTree": {
+        "walk": (4, 2, 8, 10, True, None, "đi nặng nề: 8 tư thế vẽ riêng cho mỗi hướng, chân rễ bước luân phiên, thân lắc, chuông và đèn lồng đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "ngả ra sau giơ hai tay rễ, đập mạnh xuống đất (frame 3 = lúc trúng, vụn gỗ và cánh hoa bay), thu về"),
+        "hit": (4, 1, 4, 14, False, 0, "bật ngửa, cánh hoa rơi, chuông kêu, loạng choạng, gượng lại trừng mắt"),
+        "die": (4, 2, 7, 16, False, None, "vỏ nứt, khuỵu xuống, tan chảy 7 giai đoạn thành vũng sáp nâu còn chuông vàng, đèn lồng và cánh hoa"),
+        "seed": (3, 2, 6, 8, False, 3, "Gieo hạt: frame 0-2 rung cành mạnh (cảnh báo), frame 3 thả hạt, code đặt 4–6 quả hạt"),
+        "roots": (3, 2, 6, 6, True, None, "Rễ nuôi: rễ trồi lên quanh gốc, lá hoa rung, nến bùng; lặp (vòng hồi máu do VFX vẽ)"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, liếc mắt, nến lập lòe, chuông và đèn lồng đung đưa; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp nâu: gốc rễ, tán hoa và tháp chuông nhô lên trước, lúc xuất hiện"),
+    },
 }
 
 
@@ -294,7 +304,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Tiger": 1.0, "Primordial": 0.4, "Prism": 0.4}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Tiger": 1.0, "Primordial": 0.4, "Prism": 0.4, "MotherTree": 0.4}
 
 
 def main():
