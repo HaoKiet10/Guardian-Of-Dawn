@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 7991972369564865544}
   - component: {fileID: 9091151952323692076}
   - component: {fileID: 4951453794221669217}
-  - component: {fileID: 3968773995557895077}
+  - component: {fileID: 5651820434125587992}
   m_Layer: 0
   m_Name: Fortifier
   m_TagString: Untagged
@@ -155,7 +155,7 @@ MonoBehaviour:
   wall: {fileID: 0}
   healPerSecond: 1
   damageReduction: 0.2
---- !u!114 &3968773995557895077
+--- !u!114 &5651820434125587992
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2128659467366399324
+--- !u!1 &3012778539618585115
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,8 +8,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2247365809870302795}
-  - component: {fileID: 4668629120102827947}
+  - component: {fileID: 1263186078483257090}
+  - component: {fileID: 6952542704413231302}
   m_Layer: 0
   m_Name: Head
   m_TagString: Untagged
@@ -17,13 +17,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2247365809870302795
+--- !u!4 &1263186078483257090
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2128659467366399324}
+  m_GameObject: {fileID: 3012778539618585115}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.146, z: 0}
@@ -32,14 +32,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 572180100887393711}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &4668629120102827947
+--- !u!212 &6952542704413231302
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2128659467366399324}
+  m_GameObject: {fileID: 3012778539618585115}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 572180100887393711}
   - component: {fileID: 794336834811705165}
   - component: {fileID: 9174797801590959940}
-  - component: {fileID: 598967381766838584}
+  - component: {fileID: 5091576171833662724}
   m_Layer: 0
   m_Name: Solvent Sprayer
   m_TagString: Untagged
@@ -217,7 +217,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2472342253078771485}
-  - {fileID: 2247365809870302795}
+  - {fileID: 1263186078483257090}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &794336834811705165
@@ -250,7 +250,7 @@ MonoBehaviour:
   puddleLifetime: 4
   damagePerSecond: 2
   effectDuration: 1.5
---- !u!114 &598967381766838584
+--- !u!114 &5091576171833662724
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -263,7 +263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.TowerVisual
   baseRenderer: {fileID: 7523238849690355569}
-  headRenderer: {fileID: 4668629120102827947}
+  headRenderer: {fileID: 6952542704413231302}
   tiers:
   - baseIdle:
     - {fileID: 823588210, guid: 5406f0bad98178341b2f174e97e6a945, type: 3}
