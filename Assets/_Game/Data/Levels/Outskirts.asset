@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e56bc8b66734e368eda0c20e735ba2, type: 3}
+  m_Name: Outskirts
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.LevelDefinition
+  displayName: "Ngo\u1EA1i \xF4"
+  mapFolder: Assets/Art/Maps/Outskirts
+  ground: 0
+  startResources: 200
+  dayClearBonus: 20
+  dayClearBonusPerDay: 5
+  dropScale: 0.5
+  repairCostPerHp: 0.5
+  sellRefund: 0.5
+  days:
+  - title: 
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 1
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 7
+      groupSize: 1
+      route: 0
+      startDelay: 2
+      interval: 1.6
+  - title: 
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 1.2
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 1
+      route: 0
+      startDelay: 2
+      interval: 1.3114754
+  - title: 
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 1.4
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 13
+      groupSize: 1
+      route: 0
+      startDelay: 2
+      interval: 1.111111
+  - title: "S\xE1p v\u1EE5n xu\u1EA5t hi\u1EC7n"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 1.6
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 17
+      groupSize: 1
+      route: 0
+      startDelay: 2
+      interval: 0.96385545
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 8
+      groupSize: 1
+      route: 0
+      startDelay: 10
+      interval: 1.686747
+  - title: 
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 1.8
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 21
+      groupSize: 2
+      route: 0
+      startDelay: 2
+      interval: 0.85106385
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 9
+      groupSize: 1
+      route: 0
+      startDelay: 10
+      interval: 1.4893616
+  - title: 
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 2
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 25
+      groupSize: 2
+      route: 0
+      startDelay: 2
+      interval: 0.76190484
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 13
+      groupSize: 1
+      route: 0
+      startDelay: 10
+      interval: 1.3333334
+  - title: 
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 2.2
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 30
+      groupSize: 2
+      route: 0
+      startDelay: 2
+      interval: 0.6896552
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 14
+      groupSize: 1
+      route: 0
+      startDelay: 10
+      interval: 1.2068965
+  - title: "TR\xD9M \xB7 S\xE1p Nguy\xEAn Th\u1EE7y"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 2.4
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 36
+      groupSize: 2
+      route: 0
+      startDelay: 2
+      interval: 0.62992126
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 18
+      groupSize: 1
+      route: 0
+      startDelay: 10
+      interval: 1.1023622
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 16
+      interval: 1
+  buildOptions:
+  - label: "S\xFAng m\xE1y"
+    prefab: {fileID: 8043350142656104693, guid: 369096a0f0802df459e3889fd0fb45f0, type: 3}
+    description: "B\u1EAFn nhanh m\u1ED9t con, kh\xF4ng bao gi\u1EDD tr\u01B0\u1EE3t. R\u1EBB, d\xF9ng l\xE0m x\u01B0\u01A1ng s\u1ED1ng ph\xF2ng tuy\u1EBFn. M\u1EA1nh v\u1EDBi S\xE1p ti\xEAu chu\u1EA9n v\xE0 S\xE1p h\u1ED5. Y\u1EBFu v\u1EDBi S\xE1p v\u1ECF cua: mai tr\u01B0\u1EDBc ch\u1EB7n ph\u1EA7n l\u1EDBn \u0111\u1EA1n b\u1EAFn th\u1EB3ng m\u1EB7t, n\xEAn \u0111\u1EB7t \u1EDF kh\xFAc cua \u0111\u1EC3 b\u1EAFn v\xE0o h\xF4ng."
+  - label: "S\xFAng phun l\u1EEDa"
+    prefab: {fileID: 6417348591453871231, guid: 0dd9148d58551ee40bcd792139c4e314, type: 3}
+    description: "Phun l\u1EEDa h\xECnh n\xF3n t\u1EA7m ng\u1EAFn tr\xFAng c\u1EA3 nh\xF3m v\xE0 l\xE0m ch\xFAng ch\xE1y: m\u1EA5t m\xE1u d\u1EA7n v\xE0 kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c. \u0110\u1EB7t s\xE1t \u0111\u01B0\u1EDDng, \u1EDF kh\xFAc cua n\u01A1i qu\xE1i d\u1ED3n l\u1EA1i. Y\u1EBFu v\u1EDBi S\xE1p h\u1ED5 v\xEC ch\xFAng ch\u1EA1y qua v\xF9ng l\u1EEDa qu\xE1 nhanh."
+  - label: "S\xFAng c\u1ED1i"
+    prefab: {fileID: 5874926192705775681, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+    description: "B\u1EAFn t\u1EA7m xa, \u0111\u1EA1n n\u1ED5 lan tr\xFAng m\u1ECDi con quanh \u0111i\u1EC3m r\u01A1i. B\u1EAFn t\u1EEB tr\xEAn xu\u1ED1ng n\xEAn kh\xF4ng b\u1ECB mai S\xE1p v\u1ECF cua ch\u1EB7n. \u0110\u1EB7t l\xF9i xa \u0111\u01B0\u1EDDng \u0111\u1EC3 ph\u1EE7 \u0111\u01B0\u1EE3c nhi\u1EC1u \u0111o\u1EA1n. Y\u1EBFu v\u1EDBi S\xE1p h\u1ED5 v\xEC ch\xFAng di chuy\u1EC3n nhanh."
+  - label: "Th\xE1p gia c\u1ED1"
+    prefab: {fileID: 9091151952323692076, guid: 04898b41cca9c764a97711c75d4a0f2a, type: 3}
+    description: "Kh\xF4ng b\u1EAFn. Ban ng\xE0y h\u1ED3i m\xE1u t\u01B0\u1EDDng th\xE0nh v\xE0 l\xE0m t\u01B0\u1EDDng nh\u1EADn \xEDt s\xE1t th\u01B0\u01A1ng h\u01A1n; x\xE2y nhi\u1EC1u th\xE1p th\xEC c\u1ED9ng d\u1ED3n. T\xE1c d\u1EE5ng l\xEAn c\u1EA3 b\u1EE9c t\u01B0\u1EDDng n\xEAn \u0111\u1EB7t \u1EDF n\u1EC1n m\xF3ng n\xE0o c\u0169ng \u0111\u01B0\u1EE3c, n\xEAn ch\u1ECDn n\u1EC1n xa \u0111\u01B0\u1EDDng \u0111i."
+  - label: "Th\xE1p \u0111i\u1EC7n chu\u1ED7i"
+    prefab: {fileID: 8362101397656537498, guid: cd3f0ae6319d6bd4488228eee0c0fa8f, type: 3}
+    description: "Tia \u0111i\u1EC7n n\u1EA3y qua t\u1ED1i \u0111a 4 con \u0111\u1EE9ng g\u1EA7n nhau, y\u1EBFu d\u1EA7n sau m\u1ED7i l\u1EA7n n\u1EA3y. N\xE2ng c\u1EA5p 1: tia lan r\u1ED9ng h\u01A1n, n\u1EA3y t\u1EDBi 6 con. N\xE2ng c\u1EA5p 2: tia xanh, n\u1EA3y t\u1EDBi 8 con v\xE0 \u0111\u1EA9y l\xF9i qu\xE1i. M\u1EA1nh v\u1EDBi b\u1EA7y \u0111\xF4ng \u0111i s\xE1t nhau. Y\u1EBFu khi qu\xE1i \u0111i l\u1EBB t\u1EEBng con."
+  wallLevels:
+  - label: "R\xE0o ph\u1EBF li\u1EC7u"
+    maxHp: 100
+    cost: 0
+  - label: "T\u01B0\u1EDDng b\xEA t\xF4ng"
+    maxHp: 180
+    cost: 120
+  - label: "Th\xE9p gia c\u1ED1"
+    maxHp: 280
+    cost: 200
+  - label: "T\u01B0\u1EDDng \u0111i\u1EC7n"
+    maxHp: 400
+    cost: 300
+  stormChance: 0
+  stormFreeDays: 
+  stormCooldownDays: 2
+  stormDelaySeconds: 12
+  stormWarningSeconds: 10
+  startingResearch: []
+  researchNodes: []
+  reward: 

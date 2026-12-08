@@ -50,6 +50,7 @@ Assets/
 │       └── PlayMode/              kiểm tra lối chơi
 ├── Scenes/
 │   ├── Menus/MainMenu.unity       scene mở đầu
+│   ├── Outskirts/Outskirts.unity  bản đồ 1, Ngoại ô
 │   ├── Harbor/Harbor.unity        bản đồ 2, Cầu cảng
 │   └── Sandbox/SampleScene.unity  bãi thử
 ├── Art/                           hình vẽ: Maps/, Towers/, Wax/, Squads/, VFX/ (mỗi thư mục có README riêng)

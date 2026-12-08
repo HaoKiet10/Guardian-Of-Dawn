@@ -23,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Observatory/Observatory.unity
     guid: f23ca1464863da340b3de1c7fd009f49
+  - enabled: 1
+    path: Assets/Scenes/Outskirts/Outskirts.unity
+    guid: 5b93fcc81f0053b4eb26953ffc717fec
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
