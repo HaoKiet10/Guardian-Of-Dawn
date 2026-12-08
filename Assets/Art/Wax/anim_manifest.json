@@ -72,6 +72,15 @@
           "impact_frame": null,
           "duration_s": 0.75,
           "note": "đứng thở, mắt liếc quanh, sáp nhỏ giọt từ mũ; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Standard/wax_standard_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp cam lúc xuất hiện"
         }
       }
     },
