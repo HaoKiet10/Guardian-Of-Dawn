@@ -1062,6 +1062,15 @@
           "impact_frame": null,
           "duration_s": 1.0,
           "note": "Vỏ cây: tấm vỏ che phía trước (giảm sát thương trực diện), lặp"
+        },
+        "idle": {
+          "file": "MotherTree/wax_mother_tree_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, liếc mắt, nến lập lòe, chuông và đèn lồng đung đưa; lặp (lúc bị lưới, đóng băng)"
         }
       }
     },
