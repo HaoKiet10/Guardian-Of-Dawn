@@ -1133,7 +1133,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Hội tụ đa điểm (50% máu): các tinh thể cùng sáng, lặp 5 giây"
+          "note": "Hội tụ đa điểm (50% máu): mọi tinh thể trên người và trượng cùng sáng rực; lặp 5 giây"
         },
         "open_core": {
           "file": "Prism/wax_prism_open_core.png",
