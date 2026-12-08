@@ -1043,7 +1043,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.75,
-          "note": "Gieo hạt: frame 0-2 rung cành (cảnh báo), frame 3 thả hạt, code đặt 4–6 quả hạt"
+          "note": "Gieo hạt: frame 0-2 rung cành mạnh (cảnh báo), frame 3 thả hạt, code đặt 4–6 quả hạt"
         },
         "roots": {
           "file": "MotherTree/wax_mother_tree_roots.png",
