@@ -582,6 +582,15 @@
           "impact_frame": 2,
           "duration_s": 0.6,
           "note": "Phản đạn: giơ khiên, trụ chân, mặt gương lóe sáng (frame 2 = lúc phản), hạ khiên về thế thủ"
+        },
+        "idle": {
+          "file": "Mirror/wax_mirror_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, mắt liếc quanh, pha lê lấp lánh; lặp (lúc bị lưới, đóng băng)"
         }
       }
     },
