@@ -274,6 +274,15 @@
           "impact_frame": null,
           "duration_s": 0.75,
           "note": "đứng thở bằng bốn chân, nhìn quanh, xích đung đưa, gầm gừ; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Tiger/wax_tiger_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp lúc xuất hiện"
         }
       }
     },
