@@ -228,7 +228,7 @@ const LV_DIST=[99,99,99,99]; // GDD v2.0 4.5: wall level no longer limits where 
 const LV_TOWERS=[3,5,7,9];
 const BUILDABLE=new Set([',','=']);
 const WALK=new Set(['.',':','X']);
-const BLOCKS='HCKBnbSPDAV';
+const BLOCKS='HCKBnbSPDAVG';
 
 function builder(fill){
   const g=Array.from({length:H},()=>Array(W).fill(fill));
@@ -274,24 +274,24 @@ const MAPS=[
 {id:2,name:'Cầu cảng',en:'Harbor',epi:'Nơi ánh sáng không chạm tới.',days:10,tier:'Bậc 2 – Sáp hổ',variant:'Sáp vỏ cua',dirs:2,land:'Vừa',landCls:'mid',storm:'10% mỗi ngày',boss:'Hổ Sáp Đầu Đàn',mat:'NL2 – Nước vực sâu',
  setting:'Bến cảng, cần cẩu, container.',
  purpose:'Hổ sáp buộc người chơi phủ tốc độ (súng máy, Thợ săn, bẫy). Hai hướng tấn công chia nhỏ phòng tuyến, và bão bắt đầu xảy ra ngẫu nhiên. Trùm lao thẳng vào tường và triệu hồi hổ con.',
- notes:["Hai hướng, ba nhánh. Lối bắc từ phố đi xuống, gấp khúc chữ U qua bãi container rồi đổ dốc ra dải bờ kè trước cổng tây. Lối biển đổ bộ trên cầu phao, nhảy qua các bệ neo bê tông. Tới bệ ngã ba thì tách đôi: nhánh trong leo lên bờ kè nhập với lối bắc, nhánh ngoài vòng qua bệ neo thứ hai vào cổng nam.","Không có đoạn thẳng nào dài quá 10 ô, nên sáp hổ không có đường băng để lao. Nền móng nằm bên trong các khúc cua chữ U và chữ V, để tháp bắn vào hông và lưng sáp vỏ cua.","Dải bờ kè trước cổng tây là vùng tiêu diệt chính: nhánh bắc và nhánh biển trong đi chung 8 ô cuối, ba nền móng ở đó bắn được cả hai hướng. Mất tháp ở đây vì bão là mất cả hai phía, nên cần tháp dự phòng ở phía bắc và trên các bệ neo.","11 nền móng dựng sẵn (đề xuất, thay cho đặt tự do ở GDD 4.5). Nền đầu tiên nên xây là nền nằm trong khúc chữ U phía bắc, phủ khoảng 19 ô đường."],
+ notes:["Hai hướng, ba nhánh. Lối bắc từ phố đi xuống, gấp khúc chữ U qua bãi container rồi đổ dốc ra dải bờ kè trước cổng tây. Lối biển là một cầu gỗ thẳng từ mép tây đâm thẳng vào tường thành, nền móng nằm trên bờ kè phía trên và trên các bệ neo phía dưới, cách cầu một dải nước để tháp không che đường. Giữa cầu có ngã ba: nhánh trong rẽ chéo lên bờ kè nhập với lối bắc, nhánh ngoài đi tiếp thẳng vào thành.","Lối bắc gấp khúc liên tục nên sáp hổ khó lấy đà. Cầu gỗ lối biển thì thẳng một mạch, là đường băng cho sáp hổ lao, nên các nền móng hai bên cầu phải có tháp làm chậm (súng máy, lưới). Nền móng lối bắc nằm trong các khúc cua chữ U và chữ V để bắn vào hông và lưng sáp vỏ cua.","Dải bờ kè trước thành là vùng tiêu diệt chính: lối bắc và cầu gỗ chạy song song 6 ô trước khi đâm vào tường, nền móng giữa hai đường bắn được cả hai hướng. Mất tháp ở đây vì bão là mất cả hai phía, nên cần tháp dự phòng ở góc cua phía bắc và trên bệ neo.","8 nền móng dựng sẵn (đề xuất, thay cho đặt tự do ở GDD 4.5), mỗi nền giữ một vai trò: đầu lối bắc, lòng chữ U, góc cua ngã ba, ba nền bờ kè dọc cầu gỗ và hai bệ neo dưới cầu. Các nền cách nhau ít nhất 6 ô và cách đường ít nhất 1 ô. Với tầm súng máy, phủ 71/80 ô đường. Với tầm súng cối, phủ toàn bộ đường, 70 ô có từ hai tháp trở lên. Nền đầu tiên nên xây là nền trong lòng chữ U phía bắc."],
  towers:['mg','flame','mortar','reinf','tesla','net'],tiers:[1,2],
- names:{',':'Bến bê tông','~':'Nước cảng','=':'Cầu tàu gỗ'},
+ names:{',':'Bến bê tông','~':'Nước cảng','=':'Cầu tàu gỗ','G':'Nhà kho cảng'},
  theme:{groundA:['#5c6066','#666a70','#707479','#7a7e82','#84878b'],groundB:['#5e554c','#6a6056','#766b60'],mix:0.62,seam:'#3a3d42',road:'asphalt',roadRamp:['#4e4e57','#55555e','#5c5c65'],curb:'#1c1c23',curbHi:'#74747d',dim:0.2,roadLine:'#9c8a4e',
    waterRamp:['#0f1b2d','#132238','#172a43','#1c334f'],foam:'#7f97aa',crackCol:'#2a2a30',scorch:6,cracks:45,puddles:8,debris:200,oil:true,debrisCols:['#6d6670','#8a4a2e','#b0b8c0','#3d566e']},
  props:[{t:'landmark',x:30,y:0,w:10,h:6,name:'Tàu hàng đắm',text:'Cảnh nền ở cửa cảng, chỉ để trang trí, không ảnh hưởng lối chơi.'},{t:'gantry',x:20,y:0,w:9,h:6,name:'Giàn cẩu container sập',text:'Giàn cẩu bờ gãy chân, cần cẩu gãy đôi gục xuống boong tàu đắm. Cảnh nền, không ảnh hưởng lối chơi.'},{t:'attach',x:27,y:8,w:2,h:3,name:'Cần cẩu đổ',text:'Cần cẩu bến đổ nhào xuống nước, đè bẹp một container (GDD 6.2).'}],
- plotSpots:[[9,5],[10,19,11,19],[17,12],[16,20,17,21.5],[23,13,24,14],[22,19,23,19.5],[28,16,29.5,16.8],[13,5],[28,13,29.5,14.2],[3,20,3,21.5],[19,8]], // [x,y,cx,cy]: pad centred on its pier/platform (cx,cy in tiles)
+ plotSpots:[[9,2],[9,8],[19,8],[5,14],[15,14],[27,14],[21,20],[9,20]], // [x,y,cx,cy]: pad centred on its pier/platform (cx,cy in tiles)
  build(){const m=builder(',');
-   m.rect('~',0,13,30,11).rect('~',30,0,10,6).rect('~',30,19,10,5);
-   m.rect(',',15,13,4,1).rect(',',9,17,4,4).rect(',',15,20,4,3).rect(',',21,18,4,3).rect(',',23,13,2,2).rect(',',28,13,2,5);
-   m.rect('=',1,20,4,3).rect('=',35,20,4,3);
-   m.rect('O',32,11,8,6).rect('#',31,10,9,1).rect('#',31,17,9,1).rect('#',31,10,1,8);
+   m.rect('~',0,16,30,8).rect('~',30,0,10,6).rect('~',30,20,10,4);
+   m.rect(',',8,20,4,3).rect(',',20,20,4,3);
+   m.rect('O',32,11,8,7).rect('#',31,10,9,1).rect('#',31,18,9,1).rect('#',31,10,1,9);
    m.rect('n',32,11,2,2).rect('n',38,11,2,2).rect('B',34,13,4,2).rect('b',32,15,2,2);
-   m.rect('C',16,1,3,2).rect('C',9,9,3,2).rect('C',0,8,2,2).rect('C',33,7,3,2);
+   m.rect('C',16,1,3,2).rect('C',22,6,3,2).rect('C',0,11,2,2);
+   m.rect('G',32,6,7,3);
    m.rect('K',27,8,2,3);
-   m.road([[13,0],[13,3],[5,3],[5,7],[15,7],[19,11],[30,11]]);
-   m.road([[0,17],[4,17],[8,21],[12,21],[16,17],[22,11],[30,11]]);
-   m.road([[0,17],[4,17],[8,21],[12,21],[16,17],[20,21],[24,21],[27,18],[33,18]]);
+   m.road([[13,0],[13,5],[5,5],[5,10],[15,10],[16,11],[30,11]]);
+   m.road([[0,17],[17,17],[23,11],[30,11]]);
+   m.road([[0,17],[30,17]]);
    return m;}},
 {id:3,name:'Phố cổ đổ nát',en:'Old Town Ruins',epi:'Hạt giống.',days:12,tier:'Bậc 3 – Sáp hồi phục',variant:'Sáp bào tử',dirs:2,land:'Hẹp',landCls:'narrow',storm:'12% mỗi ngày',boss:'Cây Sáp Mẹ',mat:'NL3 – Hạt giống kho lạnh',
  setting:'Phố hẹp, nhà sụp, cây sáp mọc xuyên đường.',
@@ -461,6 +461,7 @@ function blobUnion(ctx,parts,fill,stroke,lw){ // outline of a union of ellipses:
   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=(lw||LW)*2;for(const [x,y,rx,ry] of parts){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.stroke();}}
   ctx.fillStyle=fill;for(const [x,y,rx,ry] of parts){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
 }
+function onApron(M,x,y){const a=M.theme.apron;return !!a&&a.some(([x0,y0,x1,y1])=>x>=x0&&x<=x1&&y>=y0&&y<=y1);}
 function at(M,x,y){return (x<0||y<0||x>=M.w||y>=M.h)?null:M.g[y][x];}
 function edgeDist(M,tx,ty,lx,ly,pred){
   let d=99;const ok=(dx,dy)=>{const c=at(M,tx+dx,ty+dy);return c===null?true:pred(c);};
@@ -484,7 +485,10 @@ const ORG={ // tones from GDD v2.0 section 6.2
      rd:{fill:'#9c8c9a',fill2:'#857684',lip:'#5a4c5a',edge:'#22182a',peb:['#7a6c7a','#d8c8a0'],style:'steps'},fol:'pine',folC:['#3a3450','#423a5a','#4c4464'],folHi:'#e2c068',crackCol:'#2e2636',scorch:3,puddles:12,dim:0}};
 for(const [id,o] of Object.entries(ORG))Object.assign(MAPS[id-1].theme,o,{organic:true,road:'organic'});
 Object.assign(MAPS[0].theme,{folDens:0.38,folRd:3,gravel:true,road:'gravel',rd:{style:'gravel',surface:'asphalt',fill:'#4e4c52',fillX:'#6e6458',edge:'#1d1830',peb:['#8a7e70','#a29684','#4e463e','#b8ac9a','#6e6458','#5a5048'],slab:['#4a484e','#55535a','#3e3c42','#5e5c62','#8a7e70'],rock:['#8a8478','#a09a8c','#6e6860','#b4ae9e']}});
-Object.assign(MAPS[1].theme,{folDens:0.3,folRd:3,folMaxY:11,quay:true,quayDeco:true,gravel:true,road:'gravel',rd:{style:'gravel',surface:'concrete',fill:'#8c8a84',fillX:'#66686c',edge:'#1d1830',peb:['#84868c','#9ea0a6','#4a4c52','#b4b6ba','#6a6c72','#585a60'],slab:['#9a9ca2','#8a8c92','#aaacb0','#7a7c82','#b6b8bc'],rock:['#8a8c94','#a2a4aa','#6c6e76','#b8bac0']}});
+Object.assign(MAPS[1].theme,{apron:[[21,6,39,9],[20,0,29,5],[16,12,30,17],[0,14,16,15],[8,20,11,22],[20,20,23,22]],
+  fence:[[21,10,31,10],[21,6,21,10],[20,6,21,6],[20,0,20,6]],fenceBreak:[[26,9,30,11]],
+  apronMarks:[{t:'bays',x:25,y:6,n:3},{t:'hatch',x:27,y:1,w:2,h:3},{t:'hatch',x:29,y:6,w:2,h:3},{t:'hatch',x:24,y:14,w:2,h:2},{t:'lane',x0:0,y0:14,x1:16,y1:15,edgeOnly:true}],
+  folDens:0.3,folRd:3,folMaxY:11,quay:true,quayDeco:true,gravel:true,road:'gravel',rd:{style:'gravel',surface:'concrete',fill:'#8c8a84',fillX:'#66686c',edge:'#1d1830',peb:['#84868c','#9ea0a6','#4a4c52','#b4b6ba','#6a6c72','#585a60'],slab:['#9a9ca2','#8a8c92','#aaacb0','#7a7c82','#b6b8bc'],rock:['#8a8c94','#a2a4aa','#6c6e76','#b8bac0']}});
 MAPS[2].theme.rd={style:'gravel',surface:'cobble',fill:'#5e4a32',fillX:'#8a7656',edge:'#33280f',peb:['#a08a64','#b8a07a','#5e4c34','#c8b48c','#8a7656','#74603e'],slab:['#c4a478','#b8966a','#d6b88c','#ccb084','#a8885c'],rock:['#a8946e','#c0aa82','#86724e','#d2bc94']};
 MAPS[3].theme.rd={style:'gravel',surface:'dirt',fill:'#b8a486',fillX:'#a89a84',edge:'#4a4a52',peb:['#c0b49e','#d4c8b2','#7e7464','#e2d8c4','#a89a84','#948672'],slab:['#d0c4ae','#c4b8a2','#dcd2be','#b8ac96','#e6dcc8'],rock:['#b4aca0','#ccc4b8','#948c80','#ded6ca']};
 Object.assign(MAPS[2].theme,{waterRamp:['#14302c','#1a3a34','#21463e','#2a5248'],foam:'#9ab89a',quay:true,stoneBridge:true,paved:{x0:12,y0:1,x1:27,y1:13,cx:320,cy:152,stones:['#d2c2a0','#c4b290','#bca888','#cbb996']}});
@@ -1047,6 +1051,7 @@ function addFoliage(M,add,ctx){
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const onCliff=M.theme.fol==='pine'&&M.g[y][x]==='P'&&at(M,x,y+1)==='P'&&M.rd[y][x]>=2;
     if(M.g[y][x]!==','&&!onCliff)continue;
+    if(onApron(M,x,y))continue;
     if(M.clear.has(x+','+y)){if(M.theme.fol!=='crystal'&&M.wd[y][x]>9&&hash(x,y,47)<0.3){const r=rng(x*31+y*7);add(y*T+12,()=>stump(ctx,x*T+4+r()*8,y*T+11+r()*4,r,M));}continue;}if(!onCliff&&(M.wd[y][x]<=9||M.rd[y][x]<2))continue;
     let near=false;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const c=at(M,x+dx,y+dy);if(c==='Q'||c==='V')near=true;}if(near)continue;
     if(M.theme.snow){let nd=false;for(let dy=-2;dy<=3&&!nd;dy++)for(let dx=-3;dx<=3;dx++)if(at(M,x+dx,y+dy)==='D'){nd=true;break;}if(nd)continue;}
@@ -1129,6 +1134,14 @@ function paintBase(M){
         col=rampC(IN,fbm(px/18,py/18,seed+31)+(vnoise(px*0.7,py*0.25,seed+9)-0.5)*0.15);
       }else if(ch==='P'){
         col=rampC(rock,fbm(px/16,py/16,seed+51)*0.9+(vnoise(px*0.25,py*1.3,seed+52)-0.5)*0.3);
+      }else if(th.apron&&(ch===','||ch==='G'||ch==='C'||ch==='K')&&onApron(M,tx,ty)){
+        const sx=Math.floor(px/32),sy=Math.floor(py/24),fx=px-sx*32,fy=py-sy*24;
+        col=mixC([138,136,128],[170,168,160],hash(sx,sy,61));
+        const st=fbm(px/22,py/22,seed+63);if(st>0.55)col=mixC(col,[70,66,60],(st-0.55)*1.1);
+        col=mixC(col,[0,0,0],(vnoise(px*0.9,py*0.9,seed+64)-0.5)*0.08);
+        if(fx<0.9||fy<0.9)col=mixC(col,[48,46,44],0.6);else if(fx<1.8||fy<1.8)col=mixC(col,[255,252,240],0.12);
+        if(hash(sx,sy,62)<0.12&&Math.abs((fx-16)-(fy-12)*1.3)<0.6)col=mixC(col,[40,38,36],0.5);
+        for(const [ax,ay,e] of [[-1,0,lx],[1,0,16-lx],[0,-1,ly],[0,1,16-ly]]){const nc=at(M,tx+ax,ty+ay);if(nc===','&&!onApron(M,tx+ax,ty+ay)&&e<1.6)col=mixC(col,[44,42,40],0.55);}
       }else if(PV&&ch===','&&tx>=PV.x0&&tx<=PV.x1&&ty>=PV.y0&&ty<=PV.y1&&fbm(px/14,py/14,seed+61)>0.3){
         const ddx=px-PV.cx,ddy=(py-PV.cy)*1.55,d=Math.hypot(ddx,ddy),rw=5.2,ring=Math.floor(d/rw),fr=d/rw-ring,ang=Math.atan2(ddy,ddx)+Math.PI,arc=ang*Math.max(d,4)/7.5+ring*0.37,seg=Math.floor(arc),fs=arc-seg;
         if(fr<0.13||fs<0.09)col=[96,82,62];else{col=PVS[Math.floor(hash(ring,seg,7)*PVS.length)];col=mixC(col,fr<0.4?[255,248,230]:[40,30,20],fr<0.4?0.1:0.12);if(ring%6===0)col=mixC(col,[150,120,80],0.35);}
@@ -1217,7 +1230,7 @@ function drawBrokenScope(ctx,p,M){const cx=(p.x+p.w/2)*T,by=(p.y+p.h)*T-1;
 }
 function paintDecals(ctx,M){if(M.theme.city)cityDecals(ctx,M);
   const r=rng(M.id*1013+7),th=M.theme;
-  const okAt=(px,py,set)=>{const c=at(M,Math.floor(px/T),Math.floor(py/T));return c!==null&&set.includes(c);};
+  const okAt=(px,py,set)=>{const c=at(M,Math.floor(px/T),Math.floor(py/T));return c!==null&&set.includes(c)&&!(set.length===1&&set[0]===','&&onApron(M,Math.floor(px/T),Math.floor(py/T)));};
   const GR=[',','.','X','=','O'],RD=['.','X'];
   const spot=(set)=>{for(let i=0;i<40;i++){const x=r()*W*T,y=r()*H*T;if(okAt(x,y,set))return [x,y];}return null;};
   for(let i=0;i<th.scorch;i++){const p=spot([',','.','X']);if(!p)continue;const rad=7+r()*12;ctx.fillStyle=rgr(ctx,p[0],p[1],0,rad,['rgba(14,8,4,0.55)','rgba(30,16,8,0.25)','rgba(30,16,8,0)']);ctx.beginPath();ctx.ellipse(p[0],p[1],rad,rad*0.7,0,0,Math.PI*2);ctx.fill();}
@@ -1361,6 +1374,76 @@ function drawBuilding(ctx,M,b){
   // weeds at the foot
   const rr=rng(b.x*31+b.y*7);for(let k=0;k<2;k++)tuft(ctx,X+2+rr()*(Wd-4),wy1+0.5,rr,['#4c5831','#5d6b3a','#6f7f45']);
   if(at(M,b.x,b.y-1)!=='H')M.fx.perches.push({x:X+Wd/2,y:ry0+1});
+}
+// painted yard markings on the harbour apron: traffic lanes, hatched no-go boxes, parking bays, arrows
+function apronMarks(ctx,M){const YL='rgba(226,186,64,0.85)',WH='rgba(236,234,226,0.7)';ctx.save();ctx.lineCap='butt';
+  for(const m of M.theme.apronMarks){
+    if(m.t==='lane'){const x0=m.x0*T,x1=(m.x1+1)*T,y0=m.y0*T+2.5,y1=(m.y1+1)*T-2.5;
+      for(const yy of [y0,y1]){line(ctx,x0,yy,x1,yy,YL,1.4);}
+      if(!m.edgeOnly){ctx.setLineDash([7,6]);line(ctx,x0+2,(y0+y1)/2,x1,(y0+y1)/2,WH,1.2);ctx.setLineDash([]);}}
+    else if(m.t==='arrow'){const cx=m.x*T+8,cy=m.y*T+8;poly(ctx,[[cx-7,cy-1.6],[cx+2,cy-1.6],[cx+2,cy-4.2],[cx+8,cy],[cx+2,cy+4.2],[cx+2,cy+1.6],[cx-7,cy+1.6]],WH);}
+    else if(m.t==='bays'){const y0=m.y*T+1.5,y1=(m.y+2)*T-1.5;for(let i=0;i<=m.n;i++){const xx=(m.x+i)*T;line(ctx,xx,y0,xx,y1,WH,1.1);}line(ctx,m.x*T,y1,(m.x+m.n)*T,y1,WH,1.1);}
+    else if(m.t==='hatch'){const X=m.x*T+1.5,Y=m.y*T+1.5,Wd=m.w*T-3,Hd=m.h*T-3;ctx.save();ctx.beginPath();ctx.rect(X,Y,Wd,Hd);ctx.clip();
+      for(let k=-Hd;k<Wd;k+=6)line(ctx,X+k,Y+Hd,X+k+Hd,Y,YL,2.2);ctx.restore();ctx.strokeStyle=YL;ctx.lineWidth=1.2;ctx.strokeRect(X,Y,Wd,Hd);}}
+  // oil stains and tyre marks so the yard looks used
+  const r=rng(M.id*551);for(let i=0;i<26;i++){const a=M.theme.apron[Math.floor(r()*M.theme.apron.length)],x=(a[0]+r()*(a[2]-a[0]+1))*T,y=(a[1]+r()*(a[3]-a[1]+1))*T,c=at(M,Math.floor(x/T),Math.floor(y/T));if(c!==',')continue;
+    if(r()<0.6){const rx=3+r()*6;ctx.fillStyle=rgr(ctx,x,y,0,rx,['rgba(20,18,22,0.35)','rgba(20,18,22,0)']);ctx.beginPath();ctx.ellipse(x,y,rx,rx*0.6,0,0,Math.PI*2);ctx.fill();}
+    else{ctx.strokeStyle='rgba(30,28,30,0.18)';ctx.lineWidth=1.6;for(const o of [-3,3]){ctx.beginPath();ctx.moveTo(x-14,y+o);ctx.quadraticCurveTo(x,y+o-4,x+14,y+o+2);ctx.stroke();}}}
+  ctx.restore();}
+// chain-link security fence around the harbour quay, smashed through in places
+function fencePanels(M,add,ctx){const brk=M.theme.fenceBreak||[],inBrk=(x,y)=>brk.some(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d);
+  for(const [x0,y0,x1,y1] of M.theme.fence){const hz=y0===y1,n=hz?x1-x0:y1-y0;
+    for(let i=0;i<n;i++){const ax=(hz?x0+i:x0)*T,ay=(hz?y0:y0+i)*T,bx=hz?ax+T:ax,by=hz?ay:ay+T,tx=hz?x0+i:x0,ty=hz?y0:y0+i,h=hash(tx*3+(hz?1:0),ty*5,131);
+      const st=inBrk(tx,ty)?'gone':h<0.2?'gone':h<0.36?'lean':'ok',last=i===n-1;
+      add(Math.max(ay,by)+0.5,()=>fencePanel(ctx,ax,ay,bx,by,st,hz,last,h));}}}
+function fencePanel(ctx,ax,ay,bx,by,st,hz,last,h){const H0=12,POST='#3e434a',MESH='#d6dce0';
+  const post=(x,y,ht,tilt)=>{line(ctx,x+1,y+0.8,x+tilt+1,y-ht+0.8,'rgba(8,4,14,0.4)',2.2);line(ctx,x,y,x+tilt,y-ht,INK,2.4);line(ctx,x,y,x+tilt,y-ht,'#8a9098',1.3);circ(ctx,x+tilt,y-ht,1.2,'#a8aeb4',INK,0.5);};
+  if(st==='gone'){ // panel ripped off and lying flat, only a snapped stub left
+    const dx=hz?0:(h<0.1?3:-3),dy=hz?4:0;ctx.save();poly(ctx,[[ax,ay+1],[bx,by+1],[bx+dx,by+dy+1+(hz?2:0)],[ax+dx,ay+dy+1+(hz?2:0)]],'rgba(170,178,186,0.25)','rgba(20,18,26,0.6)',0.6);
+    ctx.strokeStyle='rgba(206,212,218,0.7)';ctx.lineWidth=0.4;for(let k=0;k<=6;k++){const t=k/6;ctx.beginPath();ctx.moveTo(ax+(bx-ax)*t,ay+(by-ay)*t+1);ctx.lineTo(ax+(bx-ax)*t+dx,ay+(by-ay)*t+dy+1+(hz?2:0));ctx.stroke();}ctx.restore();
+    post(ax,ay,3+h*10,0.6);if(last)post(bx,by,4,-0.6);return;}
+  const lean=st==='lean'?(hz?0:2.5):0,sag=st==='lean'?4:0,ht=st==='lean'?H0-3:H0;
+  const tA=[ax+lean,ay-ht+(st==='lean'?1:0)],tB=[bx+lean,by-ht+sag];
+  poly(ctx,[[ax,ay],[bx,by],tB,tA],'rgba(170,180,188,0.22)');
+  ctx.save();ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.lineTo(tB[0],tB[1]);ctx.lineTo(tA[0],tA[1]);ctx.closePath();ctx.clip();
+  ctx.strokeStyle='rgba(214,220,226,0.7)';ctx.lineWidth=0.5;const L=T,sp=2.4;
+  for(let k=-14;k<L+14;k+=sp){if(hz){ctx.beginPath();ctx.moveTo(ax+k,ay);ctx.lineTo(ax+k+ht,ay-ht);ctx.stroke();ctx.beginPath();ctx.moveTo(ax+k,ay);ctx.lineTo(ax+k-ht,ay-ht);ctx.stroke();}
+    else{ctx.beginPath();ctx.moveTo(ax,ay+k);ctx.lineTo(ax+lean,ay+k-ht);ctx.stroke();ctx.beginPath();ctx.moveTo(ax,ay+k-ht*0.5);ctx.lineTo(ax+lean,ay+k+ht*0.5-ht);ctx.stroke();}}
+  if(st==='lean'&&hz){ctx.fillStyle='rgba(10,8,14,0.55)';ctx.beginPath();ctx.ellipse((ax+bx)/2+1,ay-ht*0.45,3.2,2.2,0.3,0,Math.PI*2);ctx.fill();} // punched-through hole
+  ctx.restore();
+  line(ctx,tA[0],tA[1],tB[0],tB[1],INK,2);line(ctx,tA[0],tA[1],tB[0],tB[1],MESH,1);line(ctx,ax,ay-1,bx,by-1,'rgba(170,178,186,0.85)',0.8);
+  if(st==='ok'){ctx.strokeStyle='rgba(200,206,212,0.9)';ctx.lineWidth=0.6;const n=4;for(let k=0;k<n;k++){const t=(k+0.5)/n,x=tA[0]+(tB[0]-tA[0])*t,y=tA[1]+(tB[1]-tA[1])*t-1.4;ctx.beginPath();ctx.ellipse(x,y,hz?2:0.9,1.2,0,0,Math.PI*2);ctx.stroke();}}
+  post(ax,ay,ht,lean);if(last)post(bx,by,ht-(st==='lean'?sag:0),lean);}
+// harbour warehouse: corrugated metal shed with roller doors on the front
+function drawWarehouse(ctx,M,b){
+  const X=b.x*T,Y=b.y*T,Wd=b.w*T,Hd=b.h*T,f=Math.min(15,Math.max(10,Hd*0.42)),ry0=Y-4,ry1=Y+Hd-f,wy1=Y+Hd,rid=ry0+(ry1-ry0)*0.45,r=rng(b.x*37+b.y*11);
+  const WALL='#b4ae9e',ROOF='#6e8a94';
+  // front wall with vertical ribs
+  poly(ctx,[[X+1,ry1],[X+Wd-1,ry1],[X+Wd-1,wy1],[X+1,wy1]],lg(ctx,0,ry1,0,wy1,[shade(WALL,1.05),shade(WALL,0.7)]),INK,LW);
+  ctx.strokeStyle='rgba(40,36,30,0.25)';ctx.lineWidth=0.6;for(let xx=X+3;xx<X+Wd-2;xx+=2.6){ctx.beginPath();ctx.moveTo(xx,ry1+1);ctx.lineTo(xx,wy1-0.5);ctx.stroke();}
+  // roller doors
+  const nd=Math.max(1,Math.floor(Wd/30)),dw=Math.min(16,Wd/nd-8);
+  for(let i=0;i<nd;i++){const dx=X+(Wd/nd)*(i+0.5)-dw/2,dy=ry1+3.5,dh=wy1-dy-0.5,open=hash(b.x+i,b.y,5)<0.35;
+    rrect(ctx,dx-1,dy-1,dw+2,dh+1,0.8,shade(WALL,0.55));
+    if(open){rrect(ctx,dx,dy,dw,dh,0.6,'#120e16',INK,0.6);rrect(ctx,dx,dy,dw,dh*0.45,0.6,lg(ctx,0,dy,0,dy+dh*0.45,['#8e959c','#6a7178']),INK,0.6);for(let yy=dy+1.6;yy<dy+dh*0.45;yy+=1.8)line(ctx,dx+0.5,yy,dx+dw-0.5,yy,'rgba(30,30,36,0.5)',0.4);
+      rrect(ctx,dx+2,wy1-4.5,4,4,0.5,'#8a6a40',INK,0.5);}
+    else{rrect(ctx,dx,dy,dw,dh,0.6,lg(ctx,0,dy,0,dy+dh,['#9aa2a8','#6a7178']),INK,0.6);for(let yy=dy+1.6;yy<dy+dh;yy+=1.8)line(ctx,dx+0.5,yy,dx+dw-0.5,yy,'rgba(30,30,36,0.45)',0.4);}
+    for(let k=0;k<4;k++){const ys=dy+dh-1;line(ctx,dx-2+k*0,ys,dx-2,ys,'#000',0);}
+    poly(ctx,[[dx-1,wy1+0.5],[dx+dw+1,wy1+0.5],[dx+dw+1,wy1+2],[dx-1,wy1+2]],'rgba(226,186,64,0.8)');}
+  // rust streaks on the wall
+  for(let k=0;k<5;k++){const sx=X+2+r()*(Wd-4);ctx.fillStyle=lg(ctx,0,ry1,0,wy1,['rgba(130,64,26,0.5)','rgba(130,64,26,0)']);ctx.fillRect(sx,ry1,1.2,(wy1-ry1)*(0.4+r()*0.5));}
+  // low-pitched metal roof: back slope lit, front slope in shade, corrugations and skylights
+  poly(ctx,[[X-2,ry0+1],[X+Wd+2,ry0+1],[X+Wd+2.5,rid],[X-2.5,rid]],lg(ctx,0,ry0,0,rid,[shade(ROOF,1.3),shade(ROOF,1.1)]));
+  poly(ctx,[[X-2.5,rid],[X+Wd+2.5,rid],[X+Wd+3,ry1+1.5],[X-3,ry1+1.5]],lg(ctx,0,rid,0,ry1,[shade(ROOF,0.95),shade(ROOF,0.72)]));
+  ctx.strokeStyle='rgba(0,0,0,0.2)';ctx.lineWidth=0.6;for(let xx=X-1;xx<X+Wd+2;xx+=2.4){ctx.beginPath();ctx.moveTo(xx,ry0+1.5);ctx.lineTo(xx,ry1+1);ctx.stroke();}
+  for(let xx=X+6;xx<X+Wd-8;xx+=22){rrect(ctx,xx,ry0+3,8,rid-ry0-4,0.6,'rgba(190,220,228,0.55)','rgba(30,40,48,0.6)',0.5);}
+  for(let k=0;k<3;k++){const sx=X+r()*Wd,sy=ry0+3+r()*(ry1-ry0-4);ctx.fillStyle=rgr(ctx,sx,sy,0,7,['rgba(140,70,30,0.4)','rgba(0,0,0,0)']);ctx.fillRect(sx-7,sy-7,14,14);}
+  line(ctx,X-2.5,rid,X+Wd+2.5,rid,shade(ROOF,1.5),0.8);
+  poly(ctx,[[X-2,ry0+1],[X+Wd+2,ry0+1],[X+Wd+3,ry1+1.5],[X-3,ry1+1.5]],null,INK,LW);
+  // painted number on the front
+  if(Wd>=48){rrect(ctx,X+4,ry1+1,15,5.5,0.6,'#e8e2d0',INK,0.5);ctx.fillStyle='#2a2630';ctx.font='bold 4.6px sans-serif';ctx.textBaseline='middle';ctx.fillText('KHO '+(1+Math.floor(hash(b.x,b.y,2)*8)),X+5,ry1+4);}
+  if(hash(b.x,b.y,70)<0.7){const lx=X+Wd-6;line(ctx,lx,ry1,lx,ry1-3,'#3a3640',0.8);circ(ctx,lx,ry1-3.5,1.2,'#ffd27a');M.fx.lights.push({x:lx,y:ry1-3,r:18,c:'255,210,120',a:0.3});}
+  M.fx.perches.push({x:X+Wd/2,y:ry0+1});
 }
 const CONT=['#9a4a36','#35607e','#3f6a48','#b0732e','#5f4f80'];
 function drawContainer(ctx,M,b){
@@ -1895,6 +1978,8 @@ function objectPass(ctx,M,lv){
   const big=M.id===3;
   for(const b of buildRects(M,'H',big?3:5,big?2:4))add((b.y+b.h)*T,()=>M.theme.city?drawCityBlock(ctx,M,b):M.id===3?drawOldHouse(ctx,M,b):drawBuilding(ctx,M,b));
   for(const b of buildRects(M,'C',4,3))add((b.y+b.h)*T,()=>drawContainer(ctx,M,b));
+  for(const b of buildRects(M,'G',10,4))add((b.y+b.h)*T,()=>drawWarehouse(ctx,M,b));
+  if(M.theme.fence)fencePanels(M,add,ctx);
   if(M.theme.saltpans){for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(M.g[y][x]==='S')add((y+1)*T,()=>saltMound(ctx,x,y));}else for(const b of buildRects(M,'S',2,2))add((b.y+b.h)*T,()=>drawSaltRect(ctx,b));
   for(const c of M.comps){const yb=(c.y1+1)*T;
     if(c.ch==='n')add(yb,()=>drawTent(ctx,c));if(c.ch==='b')add(yb,()=>drawCrates(ctx,c));if(c.ch==='B')add(yb,()=>drawLab(ctx,M,c));
@@ -1919,9 +2004,9 @@ function renderTerrain(M,lv){
   ctx.drawImage(paintBase(M),0,0,W*T,H*T);
   // soft contact shadows under everything that stands up (sun from the upper left)
   ctx.save();ctx.fillStyle='rgba(8,4,16,0.22)';
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=M.g[y][x];if('HCSKBnbD#A'.includes(ch)){rrect(ctx,x*T+4,y*T+5,T,T,4,'rgba(8,4,16,0.16)');}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=M.g[y][x];if('HCSKBnbD#AG'.includes(ch)){rrect(ctx,x*T+4,y*T+5,T,T,4,'rgba(8,4,16,0.16)');}}
   ctx.restore();
-  paintDecals(ctx,M);if(M.theme.doom)doomGround(ctx,M);
+  paintDecals(ctx,M);if(M.theme.apronMarks)apronMarks(ctx,M);if(M.theme.doom)doomGround(ctx,M);
   if(M.theme.road==='asphalt')for(const cells of M.routes)for(let i=0;i<cells.length-1;i++){const [x0,y0]=cells[i],[x1,y1]=cells[i+1];
     for(let s=0;s<16;s+=8){if(hash(i,s,5)<0.25)continue;const px=x0*T+16+(x1-x0)*s,py=y0*T+16+(y1-y0)*s;if(at(M,Math.floor(px/T),Math.floor(py/T))!=='.')continue;rrect(ctx,px-(x1!==x0?0:0.7),py-(y1!==y0?0:0.7),x1!==x0?4:1.4,y1!==y0?4:1.4,0.6,'rgba(200,180,110,0.45)');}}
   ctx.lineCap='butt';
