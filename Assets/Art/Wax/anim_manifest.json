@@ -1152,6 +1152,15 @@
           "impact_frame": 2,
           "duration_s": 0.6,
           "note": "Da gương: toàn thân hóa gương bạc, frame 2 lóe sáng khi phản đạn, rồi dịu lại"
+        },
+        "idle": {
+          "file": "Prism/wax_prism_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, tinh thể lóe sáng, nhìn quanh, gõ trượng; lặp (lúc bị lưới, đóng băng)"
         }
       }
     },
