@@ -73,6 +73,15 @@ ANIMS = {
         "idle": (3, 2, 6, 8, True, None, "đứng thở, nhìn quanh; lặp (lúc bị lưới, đóng băng)"),
         "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp đỏ thẫm lúc xuất hiện"),
     },
+    "Lens": {
+        "walk": (4, 2, 8, 10, True, None, "đi: chân bước luân phiên dưới áo choàng, gậy và thấu kính đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "kéo gậy ra sau, giơ cao, đập xuống (frame 3 = lúc trúng), thu về"),
+        "hit": (4, 1, 4, 14, False, 0, "giật ngửa, sáp văng, loạng choạng, gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn thấu kính nứt và mề đay mỏ neo"),
+        "focus": (4, 2, 8, 8, False, 4, "Hội tụ: tháo thấu kính khỏi lưng, đưa ra trước, sáng dần, lóe sáng bắn tia (frame 4), hạ xuống, đeo lại"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, mắt liếc quanh, sáp nhỏ giọt; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp xám lúc xuất hiện"),
+    },
 }
 
 
@@ -239,7 +248,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6}
 
 
 def main():
