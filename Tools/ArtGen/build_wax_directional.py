@@ -108,6 +108,18 @@ ANIMS = {
         "idle": (3, 2, 6, 8, True, None, "đứng thở nặng, quay đầu nhìn quanh, sáp nhỏ giọt, đèn lồng chập chờn; lặp (lúc bị lưới, đóng băng)"),
         "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp đen và hổ phách lúc xuất hiện"),
     },
+    "Prism": {
+        "walk": (4, 2, 8, 10, True, None, "đi: 8 tư thế vẽ riêng cho mỗi hướng, ủng bước luân phiên, tinh thể và sáp đung đưa, trượng vung theo bước"),
+        "attack": (4, 2, 7, 12, False, 3, "giơ trượng ra sau lấy đà, đập mạnh xuống (frame 3 = lúc trúng, tinh thể vỡ tung), thu về"),
+        "hit": (4, 1, 4, 14, False, 0, "bật ngửa, tinh thể rung, loạng choạng, chống trượng gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "tinh thể nứt, khuỵu xuống, tan chảy 7 giai đoạn thành vũng sáp xanh còn trượng vàng và mảnh tinh thể"),
+        "focus": (3, 2, 6, 8, True, None, "Hội tụ: giơ trượng, đầu tinh thể gom ánh sáng cầu vồng, rung người; lặp trong 5 giây nạp tia"),
+        "multi_focus": (3, 2, 6, 8, True, None, "Hội tụ đa điểm (50% máu): mọi tinh thể trên người và trượng cùng sáng rực; lặp 5 giây"),
+        "open_core": (3, 2, 6, 8, True, None, "Mở lõi: sáp ngực tách ra lộ lõi cầu vồng phát sáng = đang nhận gấp đôi sát thương; lặp"),
+        "mirror_skin": (3, 2, 6, 10, False, 2, "Da gương: toàn thân hóa gương bạc, frame 2 lóe sáng khi phản đạn, rồi dịu lại"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, tinh thể lóe sáng, nhìn quanh, gõ trượng; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp xanh ngọc, đầu tinh thể nhô ra trước, lúc xuất hiện"),
+    },
 }
 
 
@@ -274,7 +286,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Primordial": 0.4}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Primordial": 0.4, "Prism": 0.4}
 
 
 def main():
