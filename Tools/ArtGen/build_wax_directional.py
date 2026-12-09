@@ -99,6 +99,15 @@ ANIMS = {
         "idle": (3, 2, 6, 8, True, None, "đứng thở, mắt liếc quanh, sáp nhỏ giọt từ mũ; lặp (lúc bị lưới, đóng băng)"),
         "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp cam lúc xuất hiện"),
     },
+    "Primordial": {
+        "walk": (4, 2, 8, 10, True, None, "đi dậm nặng nề: chân bước luân phiên, vai lắc, đèn lồng đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "vác gậy đèn lồng ra sau, giơ cao bằng hai tay, nện xuống (frame 3 = lúc trúng, sáp bắn), nhấc lên về thế"),
+        "hit": (4, 1, 4, 14, False, 0, "giật ngửa, sáp hổ phách văng khỏi mặt nạ, lùi chân, gầm lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn mặt nạ sừng và đèn lồng tắt"),
+        "shed": (4, 2, 8, 8, False, 4, "Bong tróc: frame 0-3 vết nứt sáng lan dần (lặp 2-3 cho đủ 3 giây cảnh báo), frame 4 mảng sáp văng ra (code thả Sáp vụn), frame 5-7 hồi lại"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở nặng, quay đầu nhìn quanh, sáp nhỏ giọt, đèn lồng chập chờn; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp đen và hổ phách lúc xuất hiện"),
+    },
 }
 
 
@@ -265,7 +274,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Primordial": 0.4}
 
 
 def main():
