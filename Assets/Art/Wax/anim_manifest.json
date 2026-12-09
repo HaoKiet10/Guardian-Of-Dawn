@@ -949,11 +949,11 @@
         "bark": {
           "file": "MotherTree/wax_mother_tree_bark.png",
           "frames": 6,
-          "fps": 6,
+          "fps": 8,
           "loop": true,
           "impact_frame": null,
-          "duration_s": 1.0,
-          "note": "Vỏ cây: tấm vỏ che phía trước (giảm sát thương trực diện), lặp"
+          "duration_s": 0.75,
+          "note": "Vỏ cây giáp: mảng vỏ dày mọc phủ phía trước thân, cứng lại, ánh vàng chạy dọc vết nứt rồi giữ yên; lặp"
         },
         "idle": {
           "file": "MotherTree/wax_mother_tree_idle.png",
