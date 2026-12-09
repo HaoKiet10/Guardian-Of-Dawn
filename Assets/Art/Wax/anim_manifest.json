@@ -962,6 +962,15 @@
           "impact_frame": null,
           "duration_s": 0.75,
           "note": "đứng thở, liếc mắt, nến lập lòe, chuông và đèn lồng đung đưa; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "MotherTree/wax_mother_tree_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp nâu: gốc rễ, tán hoa và tháp chuông nhô lên trước, lúc xuất hiện"
         }
       }
     },
