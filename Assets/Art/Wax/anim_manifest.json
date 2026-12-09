@@ -262,6 +262,7 @@
     "TigerCub": {
       "folder": "TigerCub",
       "cell": 64,
+      "stride": 1.0,
       "rows": [
         "S",
         "E",
@@ -282,7 +283,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "chạy nảy: chân trước vươn, gom chân, đạp sau, bay người; mặt neo đung đưa"
         },
         "attack": {
           "file": "TigerCub/wax_tiger_cub_attack.png",
@@ -291,7 +292,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "nhún lấy đà, lùi người, phóng tới giơ vuốt, vồ cắn (frame 3 = lúc trúng), đáp xuống, lắc đầu, về thế đứng"
         },
         "hit": {
           "file": "TigerCub/wax_tiger_cub_hit.png",
@@ -300,7 +301,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "nhắm mắt co người, bật ngửa văng vụn sáp, loạng choạng, gầm lại"
         },
         "die": {
           "file": "TigerCub/wax_tiger_cub_die.png",
@@ -309,9 +310,19 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp còn mũ giáp và mặt neo vàng"
+        },
+        "idle": {
+          "file": "TigerCub/wax_tiger_cub_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, vẫy tai, quẫy đuôi, ngáp, chớp mắt; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/TigerCub/"
     },
     "Healer": {
       "folder": "Healer",
