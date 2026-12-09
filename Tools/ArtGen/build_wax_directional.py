@@ -127,6 +127,7 @@ ANIMS = {
         "die": (4, 2, 7, 16, False, None, "vỏ nứt, khuỵu xuống, tan chảy 7 giai đoạn thành vũng sáp nâu còn chuông vàng, đèn lồng và cánh hoa"),
         "seed": (3, 2, 6, 8, False, 3, "Gieo hạt: frame 0-2 rung cành mạnh (cảnh báo), frame 3 thả hạt, code đặt 4–6 quả hạt"),
         "roots": (3, 2, 6, 6, True, None, "Rễ nuôi: rễ trồi lên quanh gốc, lá hoa rung, nến bùng; lặp (vòng hồi máu do VFX vẽ)"),
+        "bark": (3, 2, 6, 8, True, None, "Vỏ cây giáp: mảng vỏ dày mọc phủ phía trước thân, cứng lại, ánh vàng chạy dọc vết nứt rồi giữ yên; lặp"),
         "idle": (3, 2, 6, 8, True, None, "đứng thở, liếc mắt, nến lập lòe, chuông và đèn lồng đung đưa; lặp (lúc bị lưới, đóng băng)"),
         "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp nâu: gốc rễ, tán hoa và tháp chuông nhô lên trước, lúc xuất hiện"),
     },
