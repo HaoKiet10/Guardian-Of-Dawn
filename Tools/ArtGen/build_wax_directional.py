@@ -139,6 +139,17 @@ ANIMS = {
         "idle": (3, 2, 6, 8, True, None, "đứng thở bằng bốn chân, nhìn quanh, xích đung đưa, gầm gừ; lặp (lúc bị lưới, đóng băng)"),
         "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp lúc xuất hiện"),
     },
+    "Myriad": {
+        "walk": (4, 2, 8, 10, True, None, "lê bước nặng nề: 8 tư thế vẽ riêng cho mỗi hướng, khối sáp nhún co giãn, 5 cái mũ nhấp nhô lệch nhịp, nắm đấm kéo lê, ống kính lắc"),
+        "attack": (4, 2, 7, 12, False, 3, "ngả ra sau rút nắm đấm, giơ cao quá đầu (giữ), nện xuống đất (frame 3 = lúc trúng, sáp bắn tung, đất nứt), nhấc lên, về tư thế"),
+        "hit": (4, 1, 4, 14, False, 0, "giật bật ra sau, các mặt nhắm tịt, giọt sáp văng, rung như thạch rồi trừng mắt gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "nứt, các mũ sụp và chảy, mũ vòm lún, nhật thực nhỏ dần rồi mất, tan thành vũng sáp nhiều màu còn ống kính đồng và một cây nến"),
+        "absorb": (3, 2, 6, 8, True, None, "Hấp thụ: úp nắm đấm xuống đất, dòng sáp nhiều màu và 2 xác sáp nhỏ bị kéo trượt vào thân, thân phình to rồi lắng; lặp"),
+        "scream": (3, 2, 6, 8, True, None, "Vạn người (66% và 33% máu): cả 5 mặt há miệng gào sáng rực, thân rung lắc trái phải và vươn cao, nét gào bung ra; lặp, code sinh bầy"),
+        "last_heart": (3, 2, 6, 8, True, None, "Trái tim cuối cùng (10% máu): vỏ sáp hóa đá nứt, nhật thực chìm vào thân thành tim nhật thực rực vàng qua vết nứt, đập sáng tối; lặp"),
+        "charge": (3, 2, 6, 8, True, None, "Lao về phía tường sau Trái tim cuối cùng: dáng vỏ đá tim rực, chúi người như búa phá thành, nắm đấm và ống kính dẫn đầu, đá sỏi và vệt tốc độ phía sau; lặp"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở phồng xẹp, các mũ đung đưa liếc mắt, giọt sáp nhỏ, nắm đấm co duỗi, nến lập lòe; lặp"),
+    },
 }
 
 
@@ -305,7 +316,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Primordial": 0.4, "Prism": 0.4, "MotherTree": 0.4, "Tiger": 1.0}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Primordial": 0.4, "Prism": 0.4, "MotherTree": 0.4, "Tiger": 1.0, "Myriad": 0.4}
 
 
 def main():
