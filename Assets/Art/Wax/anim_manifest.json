@@ -208,6 +208,7 @@
     "Tiger": {
       "folder": "Tiger",
       "cell": 128,
+      "stride": 1.0,
       "rows": [
         "S",
         "E",
@@ -228,7 +229,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "chạy phi nước đại: chân trước vươn xa, gom chân, đạp sau; xích và mỏ neo văng theo nhịp"
         },
         "attack": {
           "file": "Tiger/wax_tiger_attack.png",
@@ -237,7 +238,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "lùi lấy đà, chồm lên giơ vuốt, cào và cắn xuống (frame 3 = lúc trúng), nảy lại, về thế đứng"
         },
         "hit": {
           "file": "Tiger/wax_tiger_hit.png",
@@ -246,7 +247,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật đầu, bật lùi, lắc mình, gầm lại"
         },
         "die": {
           "file": "Tiger/wax_tiger_die.png",
@@ -255,9 +256,28 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp còn mỏ neo vàng và vài mẩu nến"
+        },
+        "idle": {
+          "file": "Tiger/wax_tiger_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở bằng bốn chân, nhìn quanh, xích đung đưa, gầm gừ; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Tiger/wax_tiger_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Tiger/"
     },
     "TigerCub": {
       "folder": "TigerCub",
