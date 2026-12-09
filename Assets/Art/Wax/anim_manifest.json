@@ -1093,6 +1093,7 @@
     "Myriad": {
       "folder": "Myriad",
       "cell": 256,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -1113,7 +1114,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "lê bước nặng nề: 8 tư thế vẽ riêng cho mỗi hướng, khối sáp nhún co giãn, 5 cái mũ nhấp nhô lệch nhịp, nắm đấm kéo lê, ống kính lắc"
         },
         "attack": {
           "file": "Myriad/wax_myriad_attack.png",
@@ -1122,7 +1123,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "ngả ra sau rút nắm đấm, giơ cao quá đầu (giữ), nện xuống đất (frame 3 = lúc trúng, sáp bắn tung, đất nứt), nhấc lên, về tư thế"
         },
         "hit": {
           "file": "Myriad/wax_myriad_hit.png",
@@ -1131,7 +1132,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật bật ra sau, các mặt nhắm tịt, giọt sáp văng, rung như thạch rồi trừng mắt gượng lại"
         },
         "die": {
           "file": "Myriad/wax_myriad_die.png",
@@ -1140,7 +1141,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "nứt, các mũ sụp và chảy, mũ vòm lún, nhật thực nhỏ dần rồi mất, tan thành vũng sáp nhiều màu còn ống kính đồng và một cây nến"
         },
         "absorb": {
           "file": "Myriad/wax_myriad_absorb.png",
@@ -1149,16 +1150,16 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Hấp thụ: kéo xác về phía mình, lặp"
+          "note": "Hấp thụ: úp nắm đấm xuống đất, dòng sáp nhiều màu và 2 xác sáp nhỏ bị kéo trượt vào thân, thân phình to rồi lắng; lặp"
         },
         "scream": {
           "file": "Myriad/wax_myriad_scream.png",
           "frames": 6,
-          "fps": 10,
+          "fps": 8,
           "loop": true,
           "impact_frame": null,
-          "duration_s": 0.6,
-          "note": "Vạn người (66% và 33% máu): các khuôn mặt gào, rung; code sinh bầy"
+          "duration_s": 0.75,
+          "note": "Vạn người (66% và 33% máu): cả 5 mặt há miệng gào sáng rực, thân rung lắc trái phải và vươn cao, nét gào bung ra; lặp, code sinh bầy"
         },
         "last_heart": {
           "file": "Myriad/wax_myriad_last_heart.png",
@@ -1167,18 +1168,28 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Trái tim cuối cùng (10% máu): vỏ nứt hóa cứng, tim nhật thực rực sáng, lặp"
+          "note": "Trái tim cuối cùng (10% máu): vỏ sáp hóa đá nứt, nhật thực chìm vào thân thành tim nhật thực rực vàng qua vết nứt, đập sáng tối; lặp"
         },
         "charge": {
           "file": "Myriad/wax_myriad_charge.png",
-          "frames": 4,
-          "fps": 10,
+          "frames": 6,
+          "fps": 8,
           "loop": true,
           "impact_frame": null,
-          "duration_s": 0.4,
-          "note": "Lao về phía tường sau Trái tim cuối cùng, lặp"
+          "duration_s": 0.75,
+          "note": "Lao về phía tường sau Trái tim cuối cùng: dáng vỏ đá tim rực, chúi người như búa phá thành, nắm đấm và ống kính dẫn đầu, đá sỏi và vệt tốc độ phía sau; lặp"
+        },
+        "idle": {
+          "file": "Myriad/wax_myriad_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở phồng xẹp, các mũ đung đưa liếc mắt, giọt sáp nhỏ, nắm đấm co duỗi, nến lập lòe; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Myriad/"
     }
   }
 }
