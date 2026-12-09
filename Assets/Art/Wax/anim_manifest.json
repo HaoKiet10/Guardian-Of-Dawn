@@ -197,6 +197,7 @@
     "Tiger": {
       "folder": "Tiger",
       "cell": 128,
+      "stride": 1.0,
       "rows": [
         "S",
         "E",
@@ -264,7 +265,8 @@
           "duration_s": 0.6,
           "note": "trồi lên từ vũng sáp lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Tiger/"
     },
     "TigerCub": {
       "folder": "TigerCub",
