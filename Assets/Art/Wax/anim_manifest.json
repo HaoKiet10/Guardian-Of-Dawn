@@ -1276,12 +1276,12 @@
         },
         "charge": {
           "file": "Myriad/wax_myriad_charge.png",
-          "frames": 4,
-          "fps": 10,
+          "frames": 6,
+          "fps": 8,
           "loop": true,
           "impact_frame": null,
-          "duration_s": 0.4,
-          "note": "Lao về phía tường sau Trái tim cuối cùng, lặp"
+          "duration_s": 0.75,
+          "note": "Lao về phía tường sau Trái tim cuối cùng: dáng vỏ đá tim rực, chúi người như búa phá thành, nắm đấm và ống kính dẫn đầu, đá sỏi và vệt tốc độ phía sau; lặp"
         }
       }
     }
