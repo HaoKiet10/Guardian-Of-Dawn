@@ -388,6 +388,7 @@
     "Spore": {
       "folder": "Spore",
       "cell": 128,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -408,7 +409,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "bước nặng nề hai chân luân phiên, người nhún dưới sức nặng thùng gỗ, gậy chống và vung, nấm rung, nến lập lòe"
         },
         "attack": {
           "file": "Spore/wax_spore_attack.png",
@@ -417,7 +418,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "giơ gậy nấm lên cao, nện xuống phía trước tung bụi bào tử tím (frame 3 = lúc trúng), bào tử bay, rút gậy, về thế đứng"
         },
         "hit": {
           "file": "Spore/wax_spore_hit.png",
@@ -426,7 +427,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "nhắm mắt co người, bật lùi nghiêng thùng văng vụn sáp và bào tử, loạng choạng, đứng lại"
         },
         "die": {
           "file": "Spore/wax_spore_die.png",
@@ -435,9 +436,19 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây Frame cuối có 3 Sáp vụn nhỏ bên vũng (GDD: vỡ thành 3 Sáp vụn) – code sinh 3 Sáp vụn thật ở frame 4."
+          "note": "quỵ gối rồi tan chảy, thùng gỗ đổ nghiêng; frame cuối vũng sáp còn thùng và gậy nấm, bên cạnh có 3 Sáp vụn nhỏ (vỡ thành 3 Sáp vụn)"
+        },
+        "idle": {
+          "file": "Spore/wax_spore_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, xốc lại thùng, tựa gậy, nhìn quanh, nấm phun chút bào tử, nến lập lòe; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Spore/"
     },
     "Lens": {
       "folder": "Lens",
