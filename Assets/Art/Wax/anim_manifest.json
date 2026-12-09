@@ -69,6 +69,7 @@
     "Shard": {
       "folder": "Shard",
       "cell": 64,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -89,7 +90,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "bò ngang như cua: bốn chân bước từng cặp, thân nhún và nghiêng, bấc lắc lư"
         },
         "attack": {
           "file": "Shard/wax_shard_attack.png",
@@ -98,7 +99,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "ngồi thụp, ngả ra sau, nhảy tới giơ móng, húc cả thân và móng trước (frame 3 = lúc trúng), nảy lùi, lắc lư, về thế đứng"
         },
         "hit": {
           "file": "Shard/wax_shard_hit.png",
@@ -107,7 +108,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "khối sáp bẹp lại, mắt nheo, bật nghiêng văng vụn sáp, lắc lư, đứng lại"
         },
         "die": {
           "file": "Shard/wax_shard_die.png",
@@ -116,9 +117,19 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "nứt rồi tan chảy 7 giai đoạn thành vũng sáp còn sợi bấc cong"
+        },
+        "idle": {
+          "file": "Shard/wax_shard_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở trên bốn móng, gõ móng, bấc đung đưa, sáp rung, chớp mắt; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Shard/"
     },
     "Crab": {
       "folder": "Crab",
