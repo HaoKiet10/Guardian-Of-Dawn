@@ -681,6 +681,7 @@
     "Ultimate": {
       "folder": "Ultimate",
       "cell": 192,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -748,7 +749,8 @@
           "duration_s": 0.75,
           "note": "đứng thở, hai đầu liếc nhau và nhìn quanh, giơ kính viễn vọng lên nhòm rồi hạ xuống, sáp nhỏ giọt, nến lập lòe; lặp (lúc bị lưới, đóng băng)"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Ultimate/"
     },
     "Frenzy": {
       "folder": "Frenzy",
