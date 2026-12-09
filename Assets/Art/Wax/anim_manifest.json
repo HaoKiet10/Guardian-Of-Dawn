@@ -942,6 +942,7 @@
     "MotherTree": {
       "folder": "MotherTree",
       "cell": 256,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -962,7 +963,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi nặng nề: 8 tư thế vẽ riêng cho mỗi hướng, chân rễ bước luân phiên, thân lắc, chuông và đèn lồng đung đưa"
         },
         "attack": {
           "file": "MotherTree/wax_mother_tree_attack.png",
@@ -971,7 +972,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "ngả ra sau giơ hai tay rễ, đập mạnh xuống đất (frame 3 = lúc trúng, vụn gỗ và cánh hoa bay), thu về"
         },
         "hit": {
           "file": "MotherTree/wax_mother_tree_hit.png",
@@ -980,7 +981,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "bật ngửa, cánh hoa rơi, chuông kêu, loạng choạng, gượng lại trừng mắt"
         },
         "die": {
           "file": "MotherTree/wax_mother_tree_die.png",
@@ -989,7 +990,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "vỏ nứt, khuỵu xuống, tan chảy 7 giai đoạn thành vũng sáp nâu còn chuông vàng, đèn lồng và cánh hoa"
         },
         "seed": {
           "file": "MotherTree/wax_mother_tree_seed.png",
@@ -998,7 +999,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.75,
-          "note": "Gieo hạt: frame 0-2 rung cành (cảnh báo), frame 3 thả hạt, code đặt 4–6 quả hạt"
+          "note": "Gieo hạt: frame 0-2 rung cành mạnh (cảnh báo), frame 3 thả hạt, code đặt 4–6 quả hạt"
         },
         "roots": {
           "file": "MotherTree/wax_mother_tree_roots.png",
@@ -1007,18 +1008,37 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 1.0,
-          "note": "Rễ nuôi: rễ trồi lên quanh gốc, lặp (vòng hồi máu do VFX vẽ)"
+          "note": "Rễ nuôi: rễ trồi lên quanh gốc, lá hoa rung, nến bùng; lặp (vòng hồi máu do VFX vẽ)"
         },
         "bark": {
           "file": "MotherTree/wax_mother_tree_bark.png",
           "frames": 6,
-          "fps": 6,
+          "fps": 8,
           "loop": true,
           "impact_frame": null,
-          "duration_s": 1.0,
-          "note": "Vỏ cây: tấm vỏ che phía trước (giảm sát thương trực diện), lặp"
+          "duration_s": 0.75,
+          "note": "Vỏ cây giáp: mảng vỏ dày mọc phủ phía trước thân, cứng lại, ánh vàng chạy dọc vết nứt rồi giữ yên; lặp"
+        },
+        "idle": {
+          "file": "MotherTree/wax_mother_tree_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, liếc mắt, nến lập lòe, chuông và đèn lồng đung đưa; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "MotherTree/wax_mother_tree_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp nâu: gốc rễ, tán hoa và tháp chuông nhô lên trước, lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/MotherTree/"
     },
     "Prism": {
       "folder": "Prism",

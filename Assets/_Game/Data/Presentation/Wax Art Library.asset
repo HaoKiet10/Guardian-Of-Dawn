@@ -1565,14 +1565,50 @@ MonoBehaviour:
     attackImpactFrame: 3
     clawAttack: 0
     effectScale: 1.8
-    directional: 0
-    idle: []
-    spawn: []
+    directional: 1
+    idle:
+    - {fileID: 700795615, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: -592203981, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: -1281208878, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 11074248, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: -348810013, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: -2137851779, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 1776684161, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 1450914152, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 2069197106, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: -220451542, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 1573700645, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: -1909645663, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 304060997, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: -1931106932, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 1193450047, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 1812083792, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 758147319, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    - {fileID: 114096922, guid: c78dd815f0d944a2282e641bcd3d610b, type: 3}
+    spawn:
+    - {fileID: 307822755, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: -620773879, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: -1862713552, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 1730022804, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 2114958542, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: -1722310267, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 847440563, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 450673673, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 738230398, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: -2075740835, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 310403159, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 1946103586, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 6011885, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 1897041663, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: 19925177, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: -338837313, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: -1088950540, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
+    - {fileID: -96620980, guid: 163c9af507c954433b08b6af0f9b36d1, type: 3}
     idleColumns: 6
     spawnColumns: 6
     idleFps: 8
     spawnFps: 10
-    walkStride: 0
+    walkStride: 0.4
   - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
     walk:
     - {fileID: -1053715290, guid: a6ebba04dc437fe458d6330d8ce2f470, type: 3}
