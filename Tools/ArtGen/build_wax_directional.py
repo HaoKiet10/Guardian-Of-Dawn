@@ -73,6 +73,112 @@ ANIMS = {
         "idle": (3, 2, 6, 8, True, None, "đứng thở, nhìn quanh; lặp (lúc bị lưới, đóng băng)"),
         "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp đỏ thẫm lúc xuất hiện"),
     },
+    "Lens": {
+        "walk": (4, 2, 8, 10, True, None, "đi: chân bước luân phiên dưới áo choàng, gậy và thấu kính đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "kéo gậy ra sau, giơ cao, đập xuống (frame 3 = lúc trúng), thu về"),
+        "hit": (4, 1, 4, 14, False, 0, "giật ngửa, sáp văng, loạng choạng, gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn thấu kính nứt và mề đay mỏ neo"),
+        "focus": (4, 2, 8, 8, False, 4, "Hội tụ: tháo thấu kính khỏi lưng, đưa ra trước, sáng dần, lóe sáng bắn tia (frame 4), hạ xuống, đeo lại"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, mắt liếc quanh, sáp nhỏ giọt; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp xám lúc xuất hiện"),
+    },
+    "Mirror": {
+        "walk": (4, 2, 8, 10, True, None, "đi: chân bước luân phiên, khiên và kiếm đung đưa theo bước"),
+        "attack": (4, 2, 7, 12, False, 3, "giơ kiếm sau khiên, vung cao, chém xuống (frame 3 = lúc trúng), thu về thế thủ"),
+        "hit": (4, 1, 4, 14, False, 0, "giật ngửa, mảnh pha lê văng, loạng choạng, về thế thủ"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp tối còn khiên gương, kiếm và mảnh pha lê"),
+        "reflect": (3, 2, 6, 10, False, 2, "Phản đạn: giơ khiên, trụ chân, mặt gương lóe sáng (frame 2 = lúc phản), hạ khiên về thế thủ"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, mắt liếc quanh, pha lê lấp lánh; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp tối lúc xuất hiện"),
+    },
+    "Standard": {
+        "walk": (4, 2, 8, 10, True, None, "đi: ủng bước luân phiên, cào và khiên đung đưa, mũ sáp rung rinh"),
+        "attack": (4, 2, 7, 12, False, 3, "vác cào ra sau vai, giơ cao, bổ xuống (frame 3 = lúc trúng), thu về sau khiên"),
+        "hit": (4, 1, 4, 14, False, 0, "giật ngửa, sáp cam văng, loạng choạng, gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp cam còn cào và khiên nắp sắt"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, mắt liếc quanh, sáp nhỏ giọt từ mũ; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp cam lúc xuất hiện"),
+    },
+    "Primordial": {
+        "walk": (4, 2, 8, 10, True, None, "đi dậm nặng nề: chân bước luân phiên, vai lắc, đèn lồng đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "vác gậy đèn lồng ra sau, giơ cao bằng hai tay, nện xuống (frame 3 = lúc trúng, sáp bắn), nhấc lên về thế"),
+        "hit": (4, 1, 4, 14, False, 0, "giật ngửa, sáp hổ phách văng khỏi mặt nạ, lùi chân, gầm lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn mặt nạ sừng và đèn lồng tắt"),
+        "shed": (4, 2, 8, 8, False, 4, "Bong tróc: frame 0-3 vết nứt sáng lan dần (lặp 2-3 cho đủ 3 giây cảnh báo), frame 4 mảng sáp văng ra (code thả Sáp vụn), frame 5-7 hồi lại"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở nặng, quay đầu nhìn quanh, sáp nhỏ giọt, đèn lồng chập chờn; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp đen và hổ phách lúc xuất hiện"),
+    },
+    "Prism": {
+        "walk": (4, 2, 8, 10, True, None, "đi: 8 tư thế vẽ riêng cho mỗi hướng, ủng bước luân phiên, tinh thể và sáp đung đưa, trượng vung theo bước"),
+        "attack": (4, 2, 7, 12, False, 3, "giơ trượng ra sau lấy đà, đập mạnh xuống (frame 3 = lúc trúng, tinh thể vỡ tung), thu về"),
+        "hit": (4, 1, 4, 14, False, 0, "bật ngửa, tinh thể rung, loạng choạng, chống trượng gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "tinh thể nứt, khuỵu xuống, tan chảy 7 giai đoạn thành vũng sáp xanh còn trượng vàng và mảnh tinh thể"),
+        "focus": (3, 2, 6, 8, True, None, "Hội tụ: giơ trượng, đầu tinh thể gom ánh sáng cầu vồng, rung người; lặp trong 5 giây nạp tia"),
+        "multi_focus": (3, 2, 6, 8, True, None, "Hội tụ đa điểm (50% máu): mọi tinh thể trên người và trượng cùng sáng rực; lặp 5 giây"),
+        "open_core": (3, 2, 6, 8, True, None, "Mở lõi: sáp ngực tách ra lộ lõi cầu vồng phát sáng = đang nhận gấp đôi sát thương; lặp"),
+        "mirror_skin": (3, 2, 6, 10, False, 2, "Da gương: toàn thân hóa gương bạc, frame 2 lóe sáng khi phản đạn, rồi dịu lại"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, tinh thể lóe sáng, nhìn quanh, gõ trượng; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp xanh ngọc, đầu tinh thể nhô ra trước, lúc xuất hiện"),
+    },
+    "MotherTree": {
+        "walk": (4, 2, 8, 10, True, None, "đi nặng nề: 8 tư thế vẽ riêng cho mỗi hướng, chân rễ bước luân phiên, thân lắc, chuông và đèn lồng đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "ngả ra sau giơ hai tay rễ, đập mạnh xuống đất (frame 3 = lúc trúng, vụn gỗ và cánh hoa bay), thu về"),
+        "hit": (4, 1, 4, 14, False, 0, "bật ngửa, cánh hoa rơi, chuông kêu, loạng choạng, gượng lại trừng mắt"),
+        "die": (4, 2, 7, 16, False, None, "vỏ nứt, khuỵu xuống, tan chảy 7 giai đoạn thành vũng sáp nâu còn chuông vàng, đèn lồng và cánh hoa"),
+        "seed": (3, 2, 6, 8, False, 3, "Gieo hạt: frame 0-2 rung cành mạnh (cảnh báo), frame 3 thả hạt, code đặt 4–6 quả hạt"),
+        "roots": (3, 2, 6, 6, True, None, "Rễ nuôi: rễ trồi lên quanh gốc, lá hoa rung, nến bùng; lặp (vòng hồi máu do VFX vẽ)"),
+        "bark": (3, 2, 6, 8, True, None, "Vỏ cây giáp: mảng vỏ dày mọc phủ phía trước thân, cứng lại, ánh vàng chạy dọc vết nứt rồi giữ yên; lặp"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, liếc mắt, nến lập lòe, chuông và đèn lồng đung đưa; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp nâu: gốc rễ, tán hoa và tháp chuông nhô lên trước, lúc xuất hiện"),
+    },
+    "Tiger": {
+        "walk": (4, 2, 8, 10, True, None, "chạy phi nước đại: chân trước vươn xa, gom chân, đạp sau; xích và mỏ neo văng theo nhịp"),
+        "attack": (4, 2, 7, 12, False, 3, "lùi lấy đà, chồm lên giơ vuốt, cào và cắn xuống (frame 3 = lúc trúng), nảy lại, về thế đứng"),
+        "hit": (4, 1, 4, 14, False, 0, "giật đầu, bật lùi, lắc mình, gầm lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn mỏ neo vàng và vài mẩu nến"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở bằng bốn chân, nhìn quanh, xích đung đưa, gầm gừ; lặp (lúc bị lưới, đóng băng)"),
+        "spawn": (3, 2, 6, 10, False, None, "trồi lên từ vũng sáp lúc xuất hiện"),
+    },
+    "Myriad": {
+        "walk": (4, 2, 8, 10, True, None, "lê bước nặng nề: 8 tư thế vẽ riêng cho mỗi hướng, khối sáp nhún co giãn, 5 cái mũ nhấp nhô lệch nhịp, nắm đấm kéo lê, ống kính lắc"),
+        "attack": (4, 2, 7, 12, False, 3, "ngả ra sau rút nắm đấm, giơ cao quá đầu (giữ), nện xuống đất (frame 3 = lúc trúng, sáp bắn tung, đất nứt), nhấc lên, về tư thế"),
+        "hit": (4, 1, 4, 14, False, 0, "giật bật ra sau, các mặt nhắm tịt, giọt sáp văng, rung như thạch rồi trừng mắt gượng lại"),
+        "die": (4, 2, 7, 16, False, None, "nứt, các mũ sụp và chảy, mũ vòm lún, nhật thực nhỏ dần rồi mất, tan thành vũng sáp nhiều màu còn ống kính đồng và một cây nến"),
+        "absorb": (3, 2, 6, 8, True, None, "Hấp thụ: úp nắm đấm xuống đất, dòng sáp nhiều màu và 2 xác sáp nhỏ bị kéo trượt vào thân, thân phình to rồi lắng; lặp"),
+        "scream": (3, 2, 6, 8, True, None, "Vạn người (66% và 33% máu): cả 5 mặt há miệng gào sáng rực, thân rung lắc trái phải và vươn cao, nét gào bung ra; lặp, code sinh bầy"),
+        "last_heart": (3, 2, 6, 8, True, None, "Trái tim cuối cùng (10% máu): vỏ sáp hóa đá nứt, nhật thực chìm vào thân thành tim nhật thực rực vàng qua vết nứt, đập sáng tối; lặp"),
+        "charge": (3, 2, 6, 8, True, None, "Lao về phía tường sau Trái tim cuối cùng: dáng vỏ đá tim rực, chúi người như búa phá thành, nắm đấm và ống kính dẫn đầu, đá sỏi và vệt tốc độ phía sau; lặp"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở phồng xẹp, các mũ đung đưa liếc mắt, giọt sáp nhỏ, nắm đấm co duỗi, nến lập lòe; lặp"),
+    },
+    "TigerCub": {
+        "walk": (4, 2, 8, 10, True, None, "chạy nảy: chân trước vươn, gom chân, đạp sau, bay người; mặt neo đung đưa"),
+        "attack": (4, 2, 7, 12, False, 3, "nhún lấy đà, lùi người, phóng tới giơ vuốt, vồ cắn (frame 3 = lúc trúng), đáp xuống, lắc đầu, về thế đứng"),
+        "hit": (4, 1, 4, 14, False, 0, "nhắm mắt co người, bật ngửa văng vụn sáp, loạng choạng, gầm lại"),
+        "die": (4, 2, 7, 16, False, None, "tan chảy 7 giai đoạn thành vũng sáp còn mũ giáp và mặt neo vàng"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, vẫy tai, quẫy đuôi, ngáp, chớp mắt; lặp"),
+    },
+    "Shard": {
+        "walk": (4, 2, 8, 10, True, None, "bò ngang như cua: bốn chân bước từng cặp, thân nhún và nghiêng, bấc lắc lư"),
+        "attack": (4, 2, 7, 12, False, 3, "ngồi thụp, ngả ra sau, nhảy tới giơ móng, húc cả thân và móng trước (frame 3 = lúc trúng), nảy lùi, lắc lư, về thế đứng"),
+        "hit": (4, 1, 4, 14, False, 0, "khối sáp bẹp lại, mắt nheo, bật nghiêng văng vụn sáp, lắc lư, đứng lại"),
+        "die": (4, 2, 7, 16, False, None, "nứt rồi tan chảy 7 giai đoạn thành vũng sáp còn sợi bấc cong"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở trên bốn móng, gõ móng, bấc đung đưa, sáp rung, chớp mắt; lặp"),
+    },
+    "Spore": {
+        "walk": (4, 2, 8, 10, True, None, "bước nặng nề hai chân luân phiên, người nhún dưới sức nặng thùng gỗ, gậy chống và vung, nấm rung, nến lập lòe"),
+        "attack": (4, 2, 7, 12, False, 3, "giơ gậy nấm lên cao, nện xuống phía trước tung bụi bào tử tím (frame 3 = lúc trúng), bào tử bay, rút gậy, về thế đứng"),
+        "hit": (4, 1, 4, 14, False, 0, "nhắm mắt co người, bật lùi nghiêng thùng văng vụn sáp và bào tử, loạng choạng, đứng lại"),
+        "die": (4, 2, 7, 16, False, None, "quỵ gối rồi tan chảy, thùng gỗ đổ nghiêng; frame cuối vũng sáp còn thùng và gậy nấm, bên cạnh có 3 Sáp vụn nhỏ (vỡ thành 3 Sáp vụn)"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, xốc lại thùng, tựa gậy, nhìn quanh, nấm phun chút bào tử, nến lập lòe; lặp"),
+    },
+    "Ultimate": {
+        "walk": (4, 2, 8, 10, True, None, "lê bước: 8 tư thế vẽ riêng cho mỗi hướng, chân bước luân phiên dưới áo sáp, thân nhún lắc, hai đầu nhấp nhô lệch nhịp, gậy kính chống và nhấc"),
+        "attack": (4, 2, 7, 12, False, 3, "vác gậy kính ra sau vai, giơ cao, nện mạnh xuống (frame 3 = lúc trúng, bụi đồng và sáp bắn), cúi theo đà, kéo gậy về, về thế đứng"),
+        "hit": (4, 1, 4, 14, False, 0, "hai đầu bật ngửa nhắm mắt, sáp văng, lửa nến bạt ngang, lùi loạng choạng mũ vòm lệch, chao đảo, đứng lại trừng mắt"),
+        "die": (4, 2, 7, 16, False, None, "khựng lại, sụp xuống, hai đầu gục vào nhau, gậy đổ, tan chảy 7 giai đoạn thành vũng sáp nâu còn mũ vòm sắt, kính viễn vọng và thẻ đồng, nến tắt bốc khói"),
+        "selfheal": (3, 2, 6, 8, True, None, "Tự hồi phục: vết nứt sáng lên, sáp bừng vàng rực, nến bùng cao, dòng sáp chảy ngược lên vá kín vết nứt rồi dịu lại; lặp"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, hai đầu liếc nhau và nhìn quanh, giơ kính viễn vọng lên nhòm rồi hạ xuống, sáp nhỏ giọt, nến lập lòe; lặp (lúc bị lưới, đóng băng)"),
+    },
 }
 
 
@@ -239,7 +345,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Primordial": 0.4, "Prism": 0.4, "MotherTree": 0.4, "Tiger": 1.0, "Myriad": 0.4, "TigerCub": 1.0, "Shard": 0.6, "Spore": 0.6, "Ultimate": 0.4}
 
 
 def main():

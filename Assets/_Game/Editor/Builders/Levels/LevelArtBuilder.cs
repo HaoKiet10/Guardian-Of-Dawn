@@ -19,8 +19,6 @@ namespace GuardianOfDawn.Editor
         internal const string WaxLibraryPath = "Assets/_Game/Data/Presentation/Wax Art Library.asset";
         private const string WaxArt = "Assets/Art/Wax";
         private const string VfxArt = "Assets/Art/VFX";
-        // Relative to the project folder, like the Assets paths (Unity runs with it as the working directory).
-        private const string DirectionalFrames = "Tools/ArtGen/source/wax_frames";
         private const string WaxDataFolder = "Assets/_Game/Data/Wax";
         // The tower art fills about 60% of its cell; scaled up, the base covers the foundation slab.
         private const float TowerScale = 1.6f;
@@ -340,9 +338,11 @@ namespace GuardianOfDawn.Editor
                     entry.FindPropertyRelative("attackImpactFrame").intValue = 3;
                     entry.FindPropertyRelative("clawAttack").boolValue = TowerCatalog.WaxSheets[i].claw;
                     entry.FindPropertyRelative("effectScale").floatValue = TowerCatalog.WaxSheets[i].fx;
-                    // Sheets built by Tools/ArtGen/build_wax_directional.py draw every direction separately.
+                    // Sheets built by Tools/ArtGen/build_wax_directional.py draw every direction separately;
+                    // only that build writes a "stride" into the manifest. A source folder alone is not
+                    // enough: it exists as soon as the first drawings are saved, before the sheets are rebuilt.
                     entry.FindPropertyRelative("directional").boolValue =
-                        Directory.Exists(DirectionalFrames + "/" + TowerCatalog.WaxSheets[i].folder);
+                        WalkStride(TowerCatalog.WaxSheets[i].folder) > 0f;
                     Sprite[] idle = File.Exists(sheet + "_idle.png") ? Sheet(sheet + "_idle.png", out int idleColumns) : new Sprite[0];
                     Sprite[] spawn = File.Exists(sheet + "_spawn.png") ? Sheet(sheet + "_spawn.png", out int spawnColumns) : new Sprite[0];
                     SetArray(entry.FindPropertyRelative("idle"), idle);
