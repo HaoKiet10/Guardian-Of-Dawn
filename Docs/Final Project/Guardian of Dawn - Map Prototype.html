@@ -355,7 +355,7 @@ const MAPS=[
  theme:{},
  // painted background (Docs art): the tile grid below only carries gameplay (paths, plots, tooltips), the art is drawn from MAP_ART
  // the walled compound is drawn in code (FORT_LV, one style per wall level) with its gate where the bridge road ends
- art:{gate:[122,175.5],hx:130,vg:-0.46,u0:-1,mid:0.05,obsW:100,obs:[0.45,-0.12]},
+ art:{gate:[112,193],hx:108,vg:0,u0:-0.6,mid:0.25,obsW:92,obs:[0.22,0.06]},
  props:[
   {t:'mine',x:34,y:3,w:4,h:3,block:false,name:'Cửa hầm mỏ',text:'Hầm mỏ bỏ hoang trong vách núi, khung gỗ chống còn treo đèn, đường ray cũ chạy ra thung lũng. Dị Thể Sáp bò ra từ trong lòng núi.'},
   {t:'crater',x:24,y:9,block:false,name:'Hố bão mặt trời',text:'Tia bão đánh xuống giữa thung lũng, tuyết quanh hố tan thành bùn tro.'},
@@ -365,9 +365,9 @@ const MAPS=[
  // plots in unlock order (wall lv0/1/2/3 = first 3/5/7/9), [x,y,cx,cy]: centre of the painted pad in tiles
  plotSpots:[[17,9,18.06,10.16],[17,13,18.06,14.44],[21,11,22.84,12.19],[22,15,23.06,16.47],[27,12,28.47,13.38],[18,4,19.31,5.31],[23,4,24.47,5.63],[33,15,34.28,16.56],[31,21,32.4,22.1]],
  // road centrelines snapped to the middle of the painted road (canvas px, 640 x 384): north, mine, south
- paths:[[[326,-6],[328.3,5.8],[329.3,17.7],[327.5,29.5],[324.7,40.3],[314.2,46],[304,52.2],[293.3,57.8],[282.7,63.4],[273.5,71],[266.8,80.9],[265.4,92.7],[271.5,102.9],[280.3,110],[290.4,116.2],[301.3,121.1],[311.9,126.8],[321.8,133.5],[330.1,142.2],[335.5,152.8],[337,164.6],[333.1,175.8],[325.4,185.1],[317.1,193.6],[307.5,198.1],[295.7,194],[283.8,194],[271.8,194],[259.8,194],[247.9,194],[235.9,194],[223.9,194],[212,194],[200,194],[188,194],[176.1,194],[164.1,194],[152.2,194],[138,190],[130,183],[122,175.5]],
-  [[575,84],[563,93],[552,104],[544,116],[539,127],[536,136],[531,144],[521,149],[508,151],[494,151],[481,150],[459.5,147.5],[448.8,142.2],[439.9,134.2],[433.3,124.2],[431.7,112.5],[434.6,100.8],[434.6,89],[428.3,79],[418.6,72],[408,66.4],[396.3,64],[384.4,62.9],[372.5,61.7],[360.6,59.7],[349.4,55.6],[339.2,49.5],[329.2,43],[317.6,43.6],[307.7,50.1],[297.1,55.9],[286.5,61.3],[276.6,68.1],[268.8,77.1],[265.6,88.4],[269.8,99.1],[278.2,106.8],[287.2,114.6],[298.1,119.6],[308.7,125.2],[318.6,131.8],[327.7,139.6],[334.4,149.5],[337.5,161],[334.9,172.6],[327.6,182],[319.7,191],[311.3,199.1],[299.8,194],[287.9,194],[276,194],[264,194],[252.1,194],[240.1,194],[228.1,194],[216.2,194],[204.2,194],[192.2,194],[180.2,194],[168.2,194],[156.4,194],[138,190],[130,183],[122,175.5]],
-  [[465,390],[462.3,378.3],[461.2,366.4],[463.8,354.8],[470,344.5],[478.5,336.1],[488.6,329.7],[499.1,323.9],[510.1,319.2],[521.5,315.5],[533.2,312.6],[545.1,311.6],[556.6,308.5],[567.1,302.7],[576.9,295.8],[585.8,287.8],[591.5,277.4],[592.5,265.6],[587.3,255.1],[579,246.4],[569.6,239],[558.5,234.5],[546.8,232.2],[534.9,233.1],[523,234.3],[511,234.6],[499.3,237.4],[488.4,242.3],[477.7,247.7],[466.8,252.8],[457.7,260.4],[449.4,269.1],[439.9,276.3],[430,283],[419.4,288.6],[409,294.6],[398.3,299.9],[386.5,302.1],[374.6,302.3],[362.6,301.6],[350.9,299.1],[340.3,293.9],[331.6,285.7],[325.5,275.6],[324.6,263.8],[328.9,252.7],[333.7,241.7],[333.8,229.9],[327.9,219.5],[319.8,210.6],[311.5,201.9],[299.7,194],[287.8,194],[275.8,194],[263.9,194],[251.9,194],[239.9,194],[228,194],[216,194],[204.1,194],[192.1,194],[180.1,194],[168.1,194],[156.2,194],[138,190],[130,183],[122,175.5]]],
+ paths:[[[326,-6],[328.3,5.8],[329.3,17.7],[327.5,29.5],[324.7,40.3],[314.2,46],[304,52.2],[293.3,57.8],[282.7,63.4],[273.5,71],[266.8,80.9],[265.4,92.7],[271.5,102.9],[280.3,110],[290.4,116.2],[301.3,121.1],[311.9,126.8],[321.8,133.5],[330.1,142.2],[335.5,152.8],[337,164.6],[333.1,175.8],[325.4,185.1],[317.1,193.6],[307.5,198.1],[295.7,194],[283.8,194],[271.8,194],[259.8,194],[247.9,194],[235.9,194],[223.9,194],[212,194],[200,194],[188,194],[176.1,194],[164.1,194],[152.2,194],[138,194],[125,193.5],[112,193]],
+  [[575,84],[563,93],[552,104],[544,116],[539,127],[536,136],[531,144],[521,149],[508,151],[494,151],[481,150],[459.5,147.5],[448.8,142.2],[439.9,134.2],[433.3,124.2],[431.7,112.5],[434.6,100.8],[434.6,89],[428.3,79],[418.6,72],[408,66.4],[396.3,64],[384.4,62.9],[372.5,61.7],[360.6,59.7],[349.4,55.6],[339.2,49.5],[329.2,43],[317.6,43.6],[307.7,50.1],[297.1,55.9],[286.5,61.3],[276.6,68.1],[268.8,77.1],[265.6,88.4],[269.8,99.1],[278.2,106.8],[287.2,114.6],[298.1,119.6],[308.7,125.2],[318.6,131.8],[327.7,139.6],[334.4,149.5],[337.5,161],[334.9,172.6],[327.6,182],[319.7,191],[311.3,199.1],[299.8,194],[287.9,194],[276,194],[264,194],[252.1,194],[240.1,194],[228.1,194],[216.2,194],[204.2,194],[192.2,194],[180.2,194],[168.2,194],[156.4,194],[138,194],[125,193.5],[112,193]],
+  [[465,390],[462.3,378.3],[461.2,366.4],[463.8,354.8],[470,344.5],[478.5,336.1],[488.6,329.7],[499.1,323.9],[510.1,319.2],[521.5,315.5],[533.2,312.6],[545.1,311.6],[556.6,308.5],[567.1,302.7],[576.9,295.8],[585.8,287.8],[591.5,277.4],[592.5,265.6],[587.3,255.1],[579,246.4],[569.6,239],[558.5,234.5],[546.8,232.2],[534.9,233.1],[523,234.3],[511,234.6],[499.3,237.4],[488.4,242.3],[477.7,247.7],[466.8,252.8],[457.7,260.4],[449.4,269.1],[439.9,276.3],[430,283],[419.4,288.6],[409,294.6],[398.3,299.9],[386.5,302.1],[374.6,302.3],[362.6,301.6],[350.9,299.1],[340.3,293.9],[331.6,285.7],[325.5,275.6],[324.6,263.8],[328.9,252.7],[333.7,241.7],[333.8,229.9],[327.9,219.5],[319.8,210.6],[311.5,201.9],[299.7,194],[287.8,194],[275.8,194],[263.9,194],[251.9,194],[239.9,194],[228,194],[216,194],[204.1,194],[192.1,194],[180.1,194],[168.1,194],[156.2,194],[138,194],[125,193.5],[112,193]]],
  build(){const m=builder(',');
    // the chasm, so the mist and tooltips sit over it
    m.rect('v',9,0,5,11).rect('v',9,11,6,13).rect('v',15,14,1,6);
@@ -2081,8 +2081,10 @@ const FORT_LV=[
  {mat:'stone',wh:24,t:0.08,col:['#eef2f6','#cdc5b4','#9e9584'],tw:{s:0.09,h:39,roof:'flat',flag:'#4a7ac8'},gate:{w:0.2,h:33,twin:true}},
  {mat:'stone',wh:27,t:0.085,col:['#eef2f6','#c4beb4','#928c84'],band:'#5a6270',tw:{s:0.095,h:43,roof:'flat',flag:'#d84a3a'},gate:{w:0.22,h:36,twin:true,port:true}}];
 // the compound is pushed left so its west corner runs off the map; the gate sits near the east corner, where the bridge road ends
-function fortGeo(M,lv){const k=Math.max(0,Math.min(FORT_LV.length-1,lv|0)),L=FORT_LV[k],hx=M.art.hx,hy=hx*0.5,vg=M.art.vg,g=M.art.gate;
-  return {k,L,hx,hy,vg,mid:M.art.mid===undefined?0:M.art.mid,u0:M.art.u0===undefined?-1:M.art.u0,cx:g[0]-(1-vg)*hx/2,cy:g[1]-(1+vg)*hy/2};}
+function fortGeo(M,lv){const k=Math.max(0,Math.min(FORT_LV.length-1,lv|0)),hx=M.art.hx,hy=hx*0.5,vg=M.art.vg,g=M.art.gate,q=130/hx,L0=FORT_LV[k];
+  // detail sizes are authored at hx 130: rescale them so a smaller footprint keeps the same towers, gate and walls
+  const L=Object.assign({},L0,{t:L0.t*q,tw:Object.assign({},L0.tw,{s:L0.tw.s*q,r:L0.tw.r&&L0.tw.r*q}),gate:Object.assign({},L0.gate,{w:L0.gate.w*q})});
+  return {k,L,q,hx,hy,vg,mid:M.art.mid===undefined?0:M.art.mid,u0:M.art.u0===undefined?-1:M.art.u0,cx:g[0]-(1-vg)*hx/2,cy:g[1]-(1+vg)*hy/2};}
 function fP(F,u,v,h){return [F.cx+(u-v)*F.hx/2,F.cy+(u+v)*F.hy/2-(h||0)];}
 function fBox(ctx,F,u0,u1,v0,v1,h0,h1,c,lw){const P=(u,v,h)=>fP(F,u,v,h);lw=lw===undefined?0.55:lw;
   const y0=P(u0,v1,h1)[1],y1=P(u1,v1,h0)[1];
@@ -2092,27 +2094,27 @@ function fBox(ctx,F,u0,u1,v0,v1,h0,h1,c,lw){const P=(u,v,h)=>fP(F,u,v,h);lw=lw==
   if(h1-h0>3){const a=P(u0,v1,h1-0.5),b=P(u1,v1,h1-0.5),d=P(u1,v0,h1-0.5);line(ctx,a[0],a[1],b[0],b[1],'rgba(255,255,255,0.45)',0.5);line(ctx,b[0],b[1],d[0],d[1],'rgba(255,255,255,0.25)',0.5);}}
 // snow: lumps hanging over the top edge of a box, drifts piled against its foot
 function fSnow(ctx,F,u0,u1,v0,v1,h,drift,seed){const P=(u,v,hh)=>fP(F,u,v,hh),r=rng(seed|0);
-  for(const [A,B] of [[[u0,v1],[u1,v1]],[[u1,v0],[u1,v1]]]){const len=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(1,Math.round(len/0.07));
+  for(const [A,B] of [[[u0,v1],[u1,v1]],[[u1,v0],[u1,v1]]]){const len=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(1,Math.round(len/(0.07*(F.q||1))));
     for(let i=0;i<=n;i++){const t=i/n,u=A[0]+(B[0]-A[0])*t,v=A[1]+(B[1]-A[1])*t,q=P(u,v,h);if(r()<0.25)continue;const rx=2+r()*2;
       ellp(ctx,q[0],q[1]+0.6,rx,0.9+r()*0.5,'#f6f8fb','rgba(110,124,150,0.55)',0.35);if(r()<0.18){rrect(ctx,q[0]-0.5,q[1]+0.8,1,1.6+r()*2,0.5,'#eef2f8');}}
     if(drift){for(let i=0;i<=n;i++){if(r()<0.35)continue;const t=i/n,u=A[0]+(B[0]-A[0])*t,v=A[1]+(B[1]-A[1])*t,q=P(u,v,0),rx=2.4+r()*2.4;ellp(ctx,q[0],q[1]+0.4,rx,1.2+r()*0.6,'rgba(246,248,251,0.95)','rgba(140,154,180,0.45)',0.3);}}}}
 // masonry courses / palisade planks on the two faces a box shows
 function fTex(ctx,F,u0,u1,v0,v1,h0,h1,mat,band){const P=(u,v,h)=>fP(F,u,v,h);
   for(const [at,len] of [[s=>[u0+(u1-u0)*s,v1],u1-u0],[s=>[u1,v0+(v1-v0)*s],v1-v0]]){if(len<0.01)continue;const A=at(0),B=at(1);
-    if(mat==='wood'){const hb=h0+(h1-h0)*0.32,n=Math.max(2,Math.round(len/0.05));
+    if(mat==='wood'){const hb=h0+(h1-h0)*0.32,n=Math.max(2,Math.round(len/(0.05*(F.q||1))));
       poly(ctx,[P(A[0],A[1],h0),P(B[0],B[1],h0),P(B[0],B[1],hb),P(A[0],A[1],hb)],'#9c978e',INK,0.45);
       for(let i=1;i<n;i++){const [u,v]=at(i/n),a=P(u,v,hb),b=P(u,v,h1);line(ctx,a[0],a[1],b[0],b[1],'rgba(46,26,10,0.6)',0.45);if(i%2){const c1=P(u,v,h0),c2=P(u,v,hb);line(ctx,c1[0],c1[1],c2[0],c2[1],'rgba(60,56,52,0.45)',0.35);}}
       const a=P(A[0],A[1],(h0+h1)/2+1),b=P(B[0],B[1],(h0+h1)/2+1);line(ctx,a[0],a[1],b[0],b[1],'rgba(46,26,10,0.5)',0.5);continue;}
     let row=0;for(let h=h0+3.2;h<h1-0.6;h+=3.2,row++){const a=P(A[0],A[1],h),b=P(B[0],B[1],h);line(ctx,a[0],a[1],b[0],b[1],'rgba(70,58,44,0.32)',0.35);
-      const n=Math.max(1,Math.round(len/0.1));for(let i=0;i<n;i++){const t=(i+(row%2?0.5:0))/n;if(t<=0.02||t>=0.98)continue;const [u,v]=at(t),c1=P(u,v,h-3.2),c2=P(u,v,h);line(ctx,c1[0],c1[1],c2[0],c2[1],'rgba(70,58,44,0.28)',0.35);}}
+      const n=Math.max(1,Math.round(len/(0.1*(F.q||1))));for(let i=0;i<n;i++){const t=(i+(row%2?0.5:0))/n;if(t<=0.02||t>=0.98)continue;const [u,v]=at(t),c1=P(u,v,h-3.2),c2=P(u,v,h);line(ctx,c1[0],c1[1],c2[0],c2[1],'rgba(70,58,44,0.28)',0.35);}}
     if(band){const hb=h0+(h1-h0)*0.62;poly(ctx,[P(A[0],A[1],hb),P(B[0],B[1],hb),P(B[0],B[1],hb+1.3),P(A[0],A[1],hb+1.3)],band,INK,0.3);}}}
-function fMerlons(ctx,F,L,side,a,b,h){const t=L.t,d=t*0.5,m=0.055,st=0.11,c=L.col;
-  for(let x=a+0.02;x+m<=b;x+=st){
+function fMerlons(ctx,F,L,side,a,b,h){const t=L.t,d=t*0.5,q=F.q||1,m=0.055*q,st=0.11*q,c=L.col;
+  for(let x=a+0.02*q;x+m<=b;x+=st){
     if(side==='TR')fBox(ctx,F,x,x+m,-1,-1+d,h,h+5,c,0.5);else if(side==='BL')fBox(ctx,F,x,x+m,1-d,1,h,h+5,c,0.5);
     else if(side==='TL')fBox(ctx,F,F.u0,F.u0+d,x,x+m,h,h+5,c,0.5);else fBox(ctx,F,1-d,1,x,x+m,h,h+5,c,0.5);}}
 function fStakes(ctx,F,L,side,a,b){const h=L.wh,P=(u,v,hh)=>fP(F,u,v,hh);
-  for(let x=a+0.012;x<=b;x+=0.03){const [u,v]=side==='TR'?[x,-1+L.t]:side==='TL'?[F.u0+L.t,x]:side==='BR'?[1,x]:[x,1];
-    const q0=side==='TR'||side==='BL'?[u-0.02,v]:[u,v-0.02],q1=side==='TR'||side==='BL'?[u+0.02,v]:[u,v+0.02];
+  const q=F.q||1;for(let x=a+0.012*q;x<=b;x+=0.03*q){const [u,v]=side==='TR'?[x,-1+L.t]:side==='TL'?[F.u0+L.t,x]:side==='BR'?[1,x]:[x,1];
+    const q0=side==='TR'||side==='BL'?[u-0.02*q,v]:[u,v-0.02*q],q1=side==='TR'||side==='BL'?[u+0.02*q,v]:[u,v+0.02*q];
     poly(ctx,[P(q0[0],q0[1],h),P(u,v,h+5.5),P(q1[0],q1[1],h)],'#c89a62','rgba(46,26,10,0.85)',0.4);}}
 function fWall(ctx,F,L,side,a,b){const t=L.t,h=L.wh,c=L.col;let box;
   if(side==='TR')box=[a,b,-1,-1+t];else if(side==='TL')box=[F.u0,F.u0+t,a,b];else if(side==='BR')box=[1-t,1,a,b];else box=[a,b,1-t,1];
@@ -2163,7 +2165,7 @@ function fRoundTower(ctx,F,L,uc,vc,r,h,tw,M){const c=L.col,[x,y]=fP(F,uc,vc,0),r
     if(tw.flag)fFlag(ctx,x,top-1.5-rh,tw.flag);}
   else if(tw.flag)fFlag(ctx,x,top,tw.flag);}
 function fTower(ctx,F,L,uc,vc,M,sc){const tw=L.tw,k=sc||1;if(tw.shape==='round')fRoundTower(ctx,F,L,uc,vc,tw.r*k,tw.h,tw,M);else fSqTower(ctx,F,L,uc,vc,tw.s*k,tw.h,tw,M);}
-function fGate(ctx,F,L,M){const G=L.gate,t=L.t,w=G.w/2,vg=F.vg,u0=1-t-0.02,u1=1+0.02,P=(u,v,h)=>fP(F,u,v,h);
+function fGate(ctx,F,L,M){const G=L.gate,t=L.t,w=G.w/2,vg=F.vg,u0=1-t-0.02*(F.q||1),u1=1+0.02*(F.q||1),P=(u,v,h)=>fP(F,u,v,h);
   const hg=G.twin?L.wh+3:G.h;fBox(ctx,F,u0,u1,vg-w,vg+w,0,hg,L.col);fTex(ctx,F,u0,u1,vg-w,vg+w,0,hg,L.mat,L.band);
   // arched door on the outer face, stone voussoirs around it
   const dw=w*0.7,dh=hg*0.78,pts=[];for(let i=0;i<=12;i++){const v=vg-dw+2*dw*i/12,q=(v-vg)/dw;pts.push(P(u1,v,dh*0.66+Math.sqrt(Math.max(0,1-q*q))*dh*0.34));}
@@ -2174,7 +2176,7 @@ function fGate(ctx,F,L,M){const G=L.gate,t=L.t,w=G.w/2,vg=F.vg,u0=1-t-0.02,u1=1+
   for(const hh of [dh*0.25,dh*0.6]){const a=P(u1,vg-dw,hh),b=P(u1,vg+dw,hh);line(ctx,a[0],a[1],b[0],b[1],'#3a3a40',0.7);}
   if(G.port)for(let i=1;i<6;i++){const a=P(u1,vg-dw+2*dw*i/6,dh*0.35),b=P(u1,vg-dw+2*dw*i/6,dh);line(ctx,a[0],a[1],b[0],b[1],'rgba(40,40,46,0.8)',0.5);}
   if(G.roof==='pyr'){fRoofPyr(ctx,F,(u0+u1)/2,vg,w*0.9,hg,8,L.tw.roofC);}else fMerlons(ctx,F,L,'BR',vg-w,vg+w,hg);
-  for(const sg of [-1,1]){const q=P(u1,vg+sg*(dw*1.25+0.03),dh*0.75);line(ctx,q[0],q[1]+1,q[0],q[1]+3,'#3a2a1e',0.8);M.fx.fires.push({x:q[0],y:q[1]+1});M.fx.lights.push({x:q[0],y:q[1]-1,r:16,c:'255,170,80',a:0.45,f:0.35});}
+  for(const sg of [-1,1]){const q=P(u1,vg+sg*(dw*1.25+0.03*(F.q||1)),dh*0.75);line(ctx,q[0],q[1]+1,q[0],q[1]+3,'#3a2a1e',0.8);M.fx.fires.push({x:q[0],y:q[1]+1});M.fx.lights.push({x:q[0],y:q[1]-1,r:16,c:'255,170,80',a:0.45,f:0.35});}
 }
 function fGateTowers(ctx,F,L,M,front){const G=L.gate;if(!G.twin)return;const w=G.w/2,s=L.tw.s*0.95,tw=Object.assign({},L.tw,{h:G.h});
   fSqTower(ctx,F,L,1-L.t/2,F.vg+(front?w+s*0.6:-w-s*0.6),s,G.h,tw,M);}
@@ -2182,7 +2184,7 @@ function fGateTowers(ctx,F,L,M,front){const G=L.gate;if(!G.twin)return;const w=G
 function fortTops(F){const L=F.L,t=L.t,G=L.gate,w=G.w/2,s=L.tw.s*0.95,u0=F.u0,top=(u,v,h)=>fP(F,u,v,h+0.5);
   return [[1-t/2,F.vg+w+s*0.6,G.h],[1-t/2,F.vg-w-s*0.6,G.h],[1,1,L.tw.h],[1,-1,L.tw.h],[F.mid,-1,L.tw.h],[u0,-1,L.tw.h]].map(([u,v,h])=>top(u,v,h));}
 function fortGuns(F){return fortTops(F);}
-function fCrate(ctx,F,u,v,z,k){const d=0.045*k;fBox(ctx,F,u-d,u+d,v-d,v+d,z,z+4.2*k,['#c89458','#a8743e','#7a5028'],0.5);const a=fP(F,u-d,v+d,z+2.1*k),b=fP(F,u+d,v+d,z+2.1*k);line(ctx,a[0],a[1],b[0],b[1],'rgba(60,34,14,0.6)',0.4);}
+function fCrate(ctx,F,u,v,z,k){const d=0.045*k*(F.q||1);fBox(ctx,F,u-d,u+d,v-d,v+d,z,z+4.2*k,['#c89458','#a8743e','#7a5028'],0.5);const a=fP(F,u-d,v+d,z+2.1*k),b=fP(F,u+d,v+d,z+2.1*k);line(ctx,a[0],a[1],b[0],b[1],'rgba(60,34,14,0.6)',0.4);}
 function drawCompound(ctx,M,lv,I){const F=fortGeo(M,lv),L=F.L,s=L.tw.s,G=L.gate,A=M.art,vg=F.vg,w=G.w/2,u0=F.u0;
   M.fx.flags=[];FLAG_SINK=M.fx.flags;M.fx.tops=[];
   // contact shadow, the trodden yard, and a muddy track from the gate to the observatory door
