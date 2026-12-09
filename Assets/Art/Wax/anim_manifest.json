@@ -499,6 +499,15 @@
           "impact_frame": 4,
           "duration_s": 1.0,
           "note": "Hội tụ: tháo thấu kính khỏi lưng, đưa ra trước, sáng dần, lóe sáng bắn tia (frame 4), hạ xuống, đeo lại"
+        },
+        "idle": {
+          "file": "Lens/wax_lens_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, mắt liếc quanh, sáp nhỏ giọt; lặp (lúc bị lưới, đóng băng)"
         }
       }
     },
