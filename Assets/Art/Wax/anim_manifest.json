@@ -15,6 +15,7 @@
     "Standard": {
       "folder": "Standard",
       "cell": 160,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -82,7 +83,8 @@
           "duration_s": 0.6,
           "note": "trồi lên từ vũng sáp cam lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Standard/"
     },
     "Shard": {
       "folder": "Shard",
