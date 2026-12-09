@@ -137,6 +137,15 @@
           "impact_frame": null,
           "duration_s": 0.438,
           "note": "nứt rồi tan chảy 7 giai đoạn thành vũng sáp còn sợi bấc cong"
+        },
+        "idle": {
+          "file": "Shard/wax_shard_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở trên bốn móng, gõ móng, bấc đung đưa, sáp rung, chớp mắt; lặp"
         }
       }
     },
