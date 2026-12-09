@@ -339,6 +339,15 @@
           "impact_frame": null,
           "duration_s": 0.438,
           "note": "tan chảy 7 giai đoạn thành vũng sáp còn mũ giáp và mặt neo vàng"
+        },
+        "idle": {
+          "file": "TigerCub/wax_tiger_cub_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, vẫy tai, quẫy đuôi, ngáp, chớp mắt; lặp"
         }
       }
     },
