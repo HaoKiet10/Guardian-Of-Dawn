@@ -1110,11 +1110,11 @@
         "scream": {
           "file": "Myriad/wax_myriad_scream.png",
           "frames": 6,
-          "fps": 10,
+          "fps": 8,
           "loop": true,
           "impact_frame": null,
-          "duration_s": 0.6,
-          "note": "Vạn người (66% và 33% máu): các khuôn mặt gào, rung; code sinh bầy"
+          "duration_s": 0.75,
+          "note": "Vạn người (66% và 33% máu): cả 5 mặt há miệng gào sáng rực, thân rung lắc trái phải và vươn cao, nét gào bung ra; lặp, code sinh bầy"
         },
         "last_heart": {
           "file": "Myriad/wax_myriad_last_heart.png",
