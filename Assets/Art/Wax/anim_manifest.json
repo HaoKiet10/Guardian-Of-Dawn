@@ -15,6 +15,7 @@
     "Standard": {
       "folder": "Standard",
       "cell": 160,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -35,7 +36,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi: ủng bước luân phiên, cào và khiên đung đưa, mũ sáp rung rinh"
         },
         "attack": {
           "file": "Standard/wax_standard_attack.png",
@@ -44,7 +45,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "vác cào ra sau vai, giơ cao, bổ xuống (frame 3 = lúc trúng), thu về sau khiên"
         },
         "hit": {
           "file": "Standard/wax_standard_hit.png",
@@ -53,7 +54,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật ngửa, sáp cam văng, loạng choạng, gượng lại"
         },
         "die": {
           "file": "Standard/wax_standard_die.png",
@@ -62,9 +63,28 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp cam còn cào và khiên nắp sắt"
+        },
+        "idle": {
+          "file": "Standard/wax_standard_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, mắt liếc quanh, sáp nhỏ giọt từ mũ; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Standard/wax_standard_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp cam lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Standard/"
     },
     "Shard": {
       "folder": "Shard",
