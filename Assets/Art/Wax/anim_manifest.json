@@ -69,6 +69,7 @@
     "Shard": {
       "folder": "Shard",
       "cell": 64,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -127,7 +128,8 @@
           "duration_s": 0.75,
           "note": "đứng thở trên bốn móng, gõ móng, bấc đung đưa, sáp rung, chớp mắt; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Shard/"
     },
     "Crab": {
       "folder": "Crab",
