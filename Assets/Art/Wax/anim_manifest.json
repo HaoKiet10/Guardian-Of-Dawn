@@ -559,6 +559,7 @@
     "Ultimate": {
       "folder": "Ultimate",
       "cell": 192,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -579,7 +580,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "lê bước: 8 tư thế vẽ riêng cho mỗi hướng, chân bước luân phiên dưới áo sáp, thân nhún lắc, hai đầu nhấp nhô lệch nhịp, gậy kính chống và nhấc"
         },
         "attack": {
           "file": "Ultimate/wax_ultimate_attack.png",
@@ -588,7 +589,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "vác gậy kính ra sau vai, giơ cao, nện mạnh xuống (frame 3 = lúc trúng, bụi đồng và sáp bắn), cúi theo đà, kéo gậy về, về thế đứng"
         },
         "hit": {
           "file": "Ultimate/wax_ultimate_hit.png",
@@ -597,7 +598,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "hai đầu bật ngửa nhắm mắt, sáp văng, lửa nến bạt ngang, lùi loạng choạng mũ vòm lệch, chao đảo, đứng lại trừng mắt"
         },
         "die": {
           "file": "Ultimate/wax_ultimate_die.png",
@@ -606,7 +607,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "khựng lại, sụp xuống, hai đầu gục vào nhau, gậy đổ, tan chảy 7 giai đoạn thành vũng sáp nâu còn mũ vòm sắt, kính viễn vọng và thẻ đồng, nến tắt bốc khói"
         },
         "selfheal": {
           "file": "Ultimate/wax_ultimate_selfheal.png",
@@ -615,9 +616,19 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Tự hồi phục: sáp sáng lên rồi dịu lại, lặp"
+          "note": "Tự hồi phục: vết nứt sáng lên, sáp bừng vàng rực, nến bùng cao, dòng sáp chảy ngược lên vá kín vết nứt rồi dịu lại; lặp"
+        },
+        "idle": {
+          "file": "Ultimate/wax_ultimate_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, hai đầu liếc nhau và nhìn quanh, giơ kính viễn vọng lên nhòm rồi hạ xuống, sáp nhỏ giọt, nến lập lòe; lặp (lúc bị lưới, đóng băng)"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Ultimate/"
     },
     "Frenzy": {
       "folder": "Frenzy",
