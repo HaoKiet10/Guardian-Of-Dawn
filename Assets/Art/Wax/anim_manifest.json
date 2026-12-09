@@ -769,6 +769,7 @@
     "Primordial": {
       "folder": "Primordial",
       "cell": 256,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -789,7 +790,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi dậm nặng nề: chân bước luân phiên, vai lắc, đèn lồng đung đưa"
         },
         "attack": {
           "file": "Primordial/wax_primordial_attack.png",
@@ -798,7 +799,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "vác gậy đèn lồng ra sau, giơ cao bằng hai tay, nện xuống (frame 3 = lúc trúng, sáp bắn), nhấc lên về thế"
         },
         "hit": {
           "file": "Primordial/wax_primordial_hit.png",
@@ -807,7 +808,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật ngửa, sáp hổ phách văng khỏi mặt nạ, lùi chân, gầm lại"
         },
         "die": {
           "file": "Primordial/wax_primordial_die.png",
@@ -816,7 +817,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp còn mặt nạ sừng và đèn lồng tắt"
         },
         "shed": {
           "file": "Primordial/wax_primordial_shed.png",
@@ -825,9 +826,28 @@
           "loop": false,
           "impact_frame": 4,
           "duration_s": 1.0,
-          "note": "Bong tróc: frame 0-3 vết nứt sáng (lặp 2-3 cho đủ 3 giây cảnh báo), frame 4 mảng sáp văng ra, code thả Sáp vụn"
+          "note": "Bong tróc: frame 0-3 vết nứt sáng lan dần (lặp 2-3 cho đủ 3 giây cảnh báo), frame 4 mảng sáp văng ra (code thả Sáp vụn), frame 5-7 hồi lại"
+        },
+        "idle": {
+          "file": "Primordial/wax_primordial_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở nặng, quay đầu nhìn quanh, sáp nhỏ giọt, đèn lồng chập chờn; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Primordial/wax_primordial_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp đen và hổ phách lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Primordial/"
     },
     "AlphaTiger": {
       "folder": "AlphaTiger",
