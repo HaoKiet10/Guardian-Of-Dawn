@@ -1049,6 +1049,7 @@
     "Myriad": {
       "folder": "Myriad",
       "cell": 256,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -1143,7 +1144,8 @@
           "duration_s": 0.75,
           "note": "đứng thở phồng xẹp, các mũ đung đưa liếc mắt, giọt sáp nhỏ, nắm đấm co duỗi, nến lập lòe; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Myriad/"
     }
   }
 }
