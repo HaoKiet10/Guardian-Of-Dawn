@@ -705,6 +705,7 @@
     "Primordial": {
       "folder": "Primordial",
       "cell": 256,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -781,7 +782,8 @@
           "duration_s": 0.6,
           "note": "trồi lên từ vũng sáp đen và hổ phách lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Primordial/"
     },
     "AlphaTiger": {
       "folder": "AlphaTiger",
