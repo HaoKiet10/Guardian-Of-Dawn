@@ -291,6 +291,7 @@
     "TigerCub": {
       "folder": "TigerCub",
       "cell": 64,
+      "stride": 1.0,
       "rows": [
         "S",
         "E",
@@ -349,7 +350,8 @@
           "duration_s": 0.75,
           "note": "đứng thở, vẫy tai, quẫy đuôi, ngáp, chớp mắt; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/TigerCub/"
     },
     "Healer": {
       "folder": "Healer",
