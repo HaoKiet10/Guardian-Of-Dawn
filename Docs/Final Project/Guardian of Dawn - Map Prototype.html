@@ -279,7 +279,7 @@ const MAPS=[
  names:{',':'Bến bê tông','~':'Nước cảng','=':'Cầu tàu gỗ','G':'Nhà kho cảng'},
  theme:{groundA:['#5c6066','#666a70','#707479','#7a7e82','#84878b'],groundB:['#5e554c','#6a6056','#766b60'],mix:0.62,seam:'#3a3d42',road:'asphalt',roadRamp:['#4e4e57','#55555e','#5c5c65'],curb:'#1c1c23',curbHi:'#74747d',dim:0.2,roadLine:'#9c8a4e',
    waterRamp:['#0f1b2d','#132238','#172a43','#1c334f'],foam:'#7f97aa',crackCol:'#2a2a30',scorch:6,cracks:45,puddles:8,debris:200,oil:true,debrisCols:['#6d6670','#8a4a2e','#b0b8c0','#3d566e']},
- props:[{t:'landmark',x:30,y:0,w:10,h:6,name:'Tàu hàng đắm',text:'Cảnh nền ở cửa cảng, chỉ để trang trí, không ảnh hưởng lối chơi.'},{t:'gantry',x:20,y:0,w:9,h:6,name:'Giàn cẩu container sập',text:'Giàn cẩu bờ gãy chân, cần cẩu gãy đôi gục xuống boong tàu đắm. Cảnh nền, không ảnh hưởng lối chơi.'},{t:'attach',x:27,y:8,w:2,h:3,name:'Cần cẩu đổ',text:'Cần cẩu bến đổ nhào xuống nước, đè bẹp một container (GDD 6.2).'}],
+ props:[{t:'landmark',x:30,y:0,w:10,h:6,name:'Tàu hàng đắm',text:'Cảnh nền ở cửa cảng, chỉ để trang trí, không ảnh hưởng lối chơi.'},{t:'gantry',x:21,y:0,w:8,h:6,name:'Giàn cẩu container sập',text:'Giàn cẩu bờ gãy chân, cần cẩu gãy đôi gục xuống boong tàu đắm. Cảnh nền, không ảnh hưởng lối chơi.'},{t:'attach',x:27,y:8,w:2,h:3,name:'Cần cẩu đổ',text:'Cần cẩu bến đổ nhào xuống nước, đè bẹp một container (GDD 6.2).'}],
  plotSpots:[[9,2],[9,8],[19,8],[5,14],[15,14],[27,14],[21,20],[9,20]], // [x,y,cx,cy]: pad centred on its pier/platform (cx,cy in tiles)
  build(){const m=builder(',');
    m.rect('~',0,16,30,8).rect('~',30,0,10,6).rect('~',30,20,10,4);
@@ -485,8 +485,8 @@ const ORG={ // tones from GDD v2.0 section 6.2
      rd:{fill:'#9c8c9a',fill2:'#857684',lip:'#5a4c5a',edge:'#22182a',peb:['#7a6c7a','#d8c8a0'],style:'steps'},fol:'pine',folC:['#3a3450','#423a5a','#4c4464'],folHi:'#e2c068',crackCol:'#2e2636',scorch:3,puddles:12,dim:0}};
 for(const [id,o] of Object.entries(ORG))Object.assign(MAPS[id-1].theme,o,{organic:true,road:'organic'});
 Object.assign(MAPS[0].theme,{folDens:0.38,folRd:3,gravel:true,road:'gravel',rd:{style:'gravel',surface:'asphalt',fill:'#4e4c52',fillX:'#6e6458',edge:'#1d1830',peb:['#8a7e70','#a29684','#4e463e','#b8ac9a','#6e6458','#5a5048'],slab:['#4a484e','#55535a','#3e3c42','#5e5c62','#8a7e70'],rock:['#8a8478','#a09a8c','#6e6860','#b4ae9e']}});
-Object.assign(MAPS[1].theme,{apron:[[21,6,39,9],[20,0,29,5],[16,12,30,17],[0,14,16,15],[8,20,11,22],[20,20,23,22]],
-  fence:[[21,10,31,10],[21,6,21,10],[20,6,21,6],[20,0,20,6]],fenceBreak:[[26,9,30,11]],
+Object.assign(MAPS[1].theme,{apron:[[21,6,39,9],[21,0,29,5],[16,14,30,17],[30,16,39,19],[0,14,16,15],[8,20,11,22],[20,20,23,22]],
+  fence:[[21,10,31,10],[21,0,21,10]],fenceBreak:[[26,9,30,11]],
   apronMarks:[{t:'bays',x:25,y:6,n:3},{t:'hatch',x:27,y:1,w:2,h:3},{t:'hatch',x:29,y:6,w:2,h:3},{t:'hatch',x:24,y:14,w:2,h:2},{t:'lane',x0:0,y0:14,x1:16,y1:15,edgeOnly:true}],
   folDens:0.3,folRd:3,folMaxY:11,quay:true,quayDeco:true,gravel:true,road:'gravel',rd:{style:'gravel',surface:'concrete',fill:'#8c8a84',fillX:'#66686c',edge:'#1d1830',peb:['#84868c','#9ea0a6','#4a4c52','#b4b6ba','#6a6c72','#585a60'],slab:['#9a9ca2','#8a8c92','#aaacb0','#7a7c82','#b6b8bc'],rock:['#8a8c94','#a2a4aa','#6c6e76','#b8bac0']}});
 MAPS[2].theme.rd={style:'gravel',surface:'cobble',fill:'#5e4a32',fillX:'#8a7656',edge:'#33280f',peb:['#a08a64','#b8a07a','#5e4c34','#c8b48c','#8a7656','#74603e'],slab:['#c4a478','#b8966a','#d6b88c','#ccb084','#a8885c'],rock:['#a8946e','#c0aa82','#86724e','#d2bc94']};
@@ -1708,10 +1708,10 @@ function drawFountainBody(ctx,p,M,cx,cy){const r=rng(311),ST='#bcae90',SD='#7e71
 }
 function drawGantry(ctx,p,M){const X=p.x*T,r=rng(77),RED='#c0452e',RD='#7a2416',WH='#dcd6cc',WD='#8a847a';
   ellp(ctx,X+90,92,86,9,'rgba(8,4,14,0.32)');
-  poly(ctx,[[X-14,52],[X+118,68],[X+126,74],[X-14,60]],'rgba(8,4,14,0.2)');
+  poly(ctx,[[X+2,54],[X+118,68],[X+126,74],[X+2,62]],'rgba(8,4,14,0.2)');
   ctx.save();ctx.translate(X+136,84);ctx.rotate(-0.15);truss(ctx,-22,0,22,0,4.5,'#c0452e','#7a2416',6);ctx.restore();
   ctx.save();ctx.translate(X+46,90);ctx.rotate(0.08);truss(ctx,-14,0,14,0,3.5,'#dcd6cc','#8a847a',6);ctx.restore();
-  for(const y of [70,87]){line(ctx,X-4,y,X+150,y,'#2a2630',2.2);line(ctx,X-4,y-0.8,X+150,y-0.8,'#8a8794',0.7);}
+  for(const y of [70,87]){line(ctx,X+4,y,X+150,y,'#2a2630',2.2);line(ctx,X+4,y-0.8,X+150,y-0.8,'#8a8794',0.7);}
   // crushed and spilled containers at the foot
   for(const [cx,cy,a,ci] of [[X+74,84,0.25,2],[X+92,78,-0.35,4],[X+60,74,0.6,1],[X+112,88,0.1,3]]){ctx.save();ctx.translate(cx,cy);ctx.rotate(a);const c0=CONT[ci%CONT.length];rrect(ctx,-10,-5,20,10,1,lg(ctx,0,-5,0,5,[shade(c0,1.15),shade(c0,0.8)]),INK,0.8);for(let i=-7;i<9;i+=3)line(ctx,i,-4,i,4,'rgba(0,0,0,0.25)',0.6);poly(ctx,[[2,-5],[6,-1],[10,-5]],'rgba(20,12,10,0.6)');ctx.restore();}
   // land-side legs, still standing but leaning seaward
@@ -1722,11 +1722,11 @@ function drawGantry(ctx,p,M){const X=p.x*T,r=rng(77),RED='#c0452e',RD='#7a2416',
   truss(ctx,X+102,70,X+104,56,5,RED,RD,6);
   truss(ctx,X+120,58,X+100,30,5.5,RED,RD,7);
   // main girder sagging toward the sea, backreach on the land side
-  truss(ctx,X-14,22,X+118,38,8,WH,WD,8);
-  rustLine(ctx,X-10,30,X+110,46,r);
+  truss(ctx,X+2,24,X+118,38,8,WH,WD,8);
+  rustLine(ctx,X+6,32,X+110,46,r);
   // A-frame and stays
   line(ctx,X+20,22,X+36,-4,INK,3.2);line(ctx,X+20,22,X+36,-4,RED,1.6);line(ctx,X+52,25,X+36,-4,INK,3.2);line(ctx,X+52,25,X+36,-4,RED,1.6);
-  line(ctx,X+36,-4,X+118,38,'#2a2630',0.8);line(ctx,X+36,-4,X-12,24,'#2a2630',0.8);
+  line(ctx,X+36,-4,X+118,38,'#2a2630',0.8);line(ctx,X+36,-4,X+4,26,'#2a2630',0.8);
   // machinery house knocked crooked on the girder
   ctx.save();ctx.translate(X+34,20);ctx.rotate(0.2);rrect(ctx,-14,-12,30,13,1.5,lg(ctx,0,-12,0,1,[WH,WD]),INK,1);for(let i=0;i<4;i++)rrect(ctx,-11+i*7,-9,4,3,0.5,'#2a3340');rrect(ctx,-14,-12,30,2.5,1,RED);ctx.restore();
   // snapped joint, the outer boom collapsed onto the ship's deck
