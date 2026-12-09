@@ -146,7 +146,7 @@ function startAct(e,a){const w=e.w;a.t=0;a.fired={};w.act=a;w.hitT=0;return a;}
 function upAct(e,dt){const w=e.w,a=w.act;a.t+=dt;if(a.tick){a.tick(e,a,dt);if(e.dead||w.act!==a)return;}
   if(a.marks)for(let i=0;i<a.marks.length;i++){if(!a.fired[i]&&a.t>=a.marks[i][0]){a.fired[i]=1;a.marks[i][1](e,a);if(e.dead||w.act!==a)return;}}
   if(a.t>=a.dur){w.act=null;if(a.end)a.end(e,a);}}
-function actFrame(U,a){const A=U.anims[a.anim]||U.anims.walk;if(a.frame)return Math.max(0,Math.min(A.n-1,a.frame(a,A)|0));const fps=a.fps||A.fps;return a.loop?Math.floor(a.t*fps)%A.n:Math.min(A.n-1,Math.floor(a.t*fps));}
+function actFrame(U,a){const A=U.anims[a.anim]||(a.anim==='mirror_skin'&&U.anims.reflect)||U.anims.walk;if(a.frame)return Math.max(0,Math.min(A.n-1,a.frame(a,A)|0));const fps=a.fps||A.fps;return a.loop?Math.floor(a.t*fps)%A.n:Math.min(A.n-1,Math.floor(a.t*fps));}
 function allies(e,R,fn){for(const o of liveEnemies())if(o!==e&&o.w&&o.k!=='pod'&&dist(o,e)<R)fn(o);}
 function canHeal(o){return o.burn<=0&&o.sol<=0;}
 function healTick(e,R,amt,self){for(const o of liveEnemies()){if(!o.w||o.k==='pod'||(!self&&o===e)||dist(o,e)>=R||!canHeal(o))continue;if(o.hp<o.max)o.hp=Math.min(o.max,o.hp+amt);o.w.regen=Math.max(o.w.regen,0.6);}}
@@ -329,7 +329,7 @@ kill=function(e){if(!e||e.dead)return;kill0(e);if(e.w&&e.x!==undefined)onDeath(e
 const FROST={};
 function frostFrame(kind,A,f,r){r=r===undefined?A.r:r;const key=kind+r+'_'+f;if(FROST[key])return FROST[key];const U=U_(kind),im=IMG[kind],c=document.createElement('canvas');c.width=c.height=U.ce;const x=c.getContext('2d');
   x.drawImage(im,f*U.ce,r*U.ce,U.ce,U.ce,0,0,U.ce,U.ce);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(150,214,255,0.46)';x.fillRect(0,0,U.ce,U.ce);return FROST[key]=c;}
-function blit(c,kind,anim,frame,x,y,face,o){const U=U_(kind),im=IMG[kind];if(!U||!rdy(im))return false;const A=U.anims[anim]||U.anims.walk,f=Math.max(0,Math.min(A.n-1,frame|0)),w=U.cell*((o&&o.k)||WS());
+function blit(c,kind,anim,frame,x,y,face,o){const U=U_(kind),im=IMG[kind];if(!U||!rdy(im))return false;const A=U.anims[anim]||(anim==='mirror_skin'&&U.anims.reflect)||U.anims.walk,f=Math.max(0,Math.min(A.n-1,frame|0)),w=U.cell*((o&&o.k)||WS());
   const dr=U.dir&&o&&o.row?o.row:0,r=dr===1?A.re:dr===2?A.rn:A.r,flip=dr?face<0:face>0;
   c.save();c.translate(x,y);if(flip)c.scale(-1,1);if(o&&o.a!==undefined)c.globalAlpha=o.a;
   if(o&&o.frost)c.drawImage(frostFrame(kind,A,f,r),0,0,U.ce,U.ce,-w*U.px,-w*(1-U.py),w,w);
