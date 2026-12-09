@@ -498,6 +498,15 @@
           "impact_frame": null,
           "duration_s": 0.438,
           "note": "quỵ gối rồi tan chảy, thùng gỗ đổ nghiêng; frame cuối vũng sáp còn thùng và gậy nấm, bên cạnh có 3 Sáp vụn nhỏ (vỡ thành 3 Sáp vụn)"
+        },
+        "idle": {
+          "file": "Spore/wax_spore_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, xốc lại thùng, tựa gậy, nhìn quanh, nấm phun chút bào tử, nến lập lòe; lặp"
         }
       }
     },
