@@ -1043,6 +1043,7 @@
     "Prism": {
       "folder": "Prism",
       "cell": 256,
+      "stride": 0.4,
       "rows": [
         "S",
         "E",
@@ -1063,7 +1064,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi: 8 tư thế vẽ riêng cho mỗi hướng, ủng bước luân phiên, tinh thể và sáp đung đưa, trượng vung theo bước"
         },
         "attack": {
           "file": "Prism/wax_prism_attack.png",
@@ -1072,7 +1073,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "giơ trượng ra sau lấy đà, đập mạnh xuống (frame 3 = lúc trúng, tinh thể vỡ tung), thu về"
         },
         "hit": {
           "file": "Prism/wax_prism_hit.png",
@@ -1081,7 +1082,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "bật ngửa, tinh thể rung, loạng choạng, chống trượng gượng lại"
         },
         "die": {
           "file": "Prism/wax_prism_die.png",
@@ -1090,7 +1091,7 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tinh thể nứt, khuỵu xuống, tan chảy 7 giai đoạn thành vũng sáp xanh còn trượng vàng và mảnh tinh thể"
         },
         "focus": {
           "file": "Prism/wax_prism_focus.png",
@@ -1099,7 +1100,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Hội tụ: đầu trượng sáng, lặp trong 5 giây nạp tia"
+          "note": "Hội tụ: giơ trượng, đầu tinh thể gom ánh sáng cầu vồng, rung người; lặp trong 5 giây nạp tia"
         },
         "multi_focus": {
           "file": "Prism/wax_prism_multi_focus.png",
@@ -1108,7 +1109,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Hội tụ đa điểm (50% máu): các tinh thể cùng sáng, lặp 5 giây"
+          "note": "Hội tụ đa điểm (50% máu): mọi tinh thể trên người và trượng cùng sáng rực; lặp 5 giây"
         },
         "open_core": {
           "file": "Prism/wax_prism_open_core.png",
@@ -1117,7 +1118,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.75,
-          "note": "Mở lõi: lõi sáng = đang nhận gấp đôi sát thương, lặp"
+          "note": "Mở lõi: sáp ngực tách ra lộ lõi cầu vồng phát sáng = đang nhận gấp đôi sát thương; lặp"
         },
         "mirror_skin": {
           "file": "Prism/wax_prism_mirror_skin.png",
@@ -1126,9 +1127,28 @@
           "loop": false,
           "impact_frame": 2,
           "duration_s": 0.6,
-          "note": "Da gương: lóe lên khi phản đạn"
+          "note": "Da gương: toàn thân hóa gương bạc, frame 2 lóe sáng khi phản đạn, rồi dịu lại"
+        },
+        "idle": {
+          "file": "Prism/wax_prism_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, tinh thể lóe sáng, nhìn quanh, gõ trượng; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Prism/wax_prism_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp xanh ngọc, đầu tinh thể nhô ra trước, lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Prism/"
     },
     "Myriad": {
       "folder": "Myriad",
