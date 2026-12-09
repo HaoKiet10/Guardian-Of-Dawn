@@ -171,6 +171,14 @@ ANIMS = {
         "die": (4, 2, 7, 16, False, None, "quỵ gối rồi tan chảy, thùng gỗ đổ nghiêng; frame cuối vũng sáp còn thùng và gậy nấm, bên cạnh có 3 Sáp vụn nhỏ (vỡ thành 3 Sáp vụn)"),
         "idle": (3, 2, 6, 8, True, None, "đứng thở, xốc lại thùng, tựa gậy, nhìn quanh, nấm phun chút bào tử, nến lập lòe; lặp"),
     },
+    "Ultimate": {
+        "walk": (4, 2, 8, 10, True, None, "lê bước: 8 tư thế vẽ riêng cho mỗi hướng, chân bước luân phiên dưới áo sáp, thân nhún lắc, hai đầu nhấp nhô lệch nhịp, gậy kính chống và nhấc"),
+        "attack": (4, 2, 7, 12, False, 3, "vác gậy kính ra sau vai, giơ cao, nện mạnh xuống (frame 3 = lúc trúng, bụi đồng và sáp bắn), cúi theo đà, kéo gậy về, về thế đứng"),
+        "hit": (4, 1, 4, 14, False, 0, "hai đầu bật ngửa nhắm mắt, sáp văng, lửa nến bạt ngang, lùi loạng choạng mũ vòm lệch, chao đảo, đứng lại trừng mắt"),
+        "die": (4, 2, 7, 16, False, None, "khựng lại, sụp xuống, hai đầu gục vào nhau, gậy đổ, tan chảy 7 giai đoạn thành vũng sáp nâu còn mũ vòm sắt, kính viễn vọng và thẻ đồng, nến tắt bốc khói"),
+        "selfheal": (3, 2, 6, 8, True, None, "Tự hồi phục: vết nứt sáng lên, sáp bừng vàng rực, nến bùng cao, dòng sáp chảy ngược lên vá kín vết nứt rồi dịu lại; lặp"),
+        "idle": (3, 2, 6, 8, True, None, "đứng thở, hai đầu liếc nhau và nhìn quanh, giơ kính viễn vọng lên nhòm rồi hạ xuống, sáp nhỏ giọt, nến lập lòe; lặp (lúc bị lưới, đóng băng)"),
+    },
 }
 
 
@@ -337,7 +345,7 @@ def build(name, dry, preview):
 # How far the creature travels in one full walk cycle, as a fraction of its sprite cell.
 # The game plays the walk by distance walked, not by clock, so the feet stay planted:
 # a slow creature with long legs takes slow steps instead of paddling on the spot.
-STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Tiger": 1.0, "Primordial": 0.4, "Prism": 0.4, "MotherTree": 0.4, "Myriad": 0.4, "TigerCub": 1.0, "Shard": 0.6, "Spore": 0.6}
+STRIDE = {"AlphaTiger": 0.6, "Crab": 0.6, "Frenzy": 1.0, "Healer": 0.6, "Lens": 0.6, "Mirror": 0.6, "Standard": 0.6, "Tiger": 1.0, "Primordial": 0.4, "Prism": 0.4, "MotherTree": 0.4, "Myriad": 0.4, "TigerCub": 1.0, "Shard": 0.6, "Spore": 0.6, "Ultimate": 0.4}
 
 
 def main():
