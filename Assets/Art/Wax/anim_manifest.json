@@ -388,6 +388,7 @@
     "Spore": {
       "folder": "Spore",
       "cell": 128,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -446,7 +447,8 @@
           "duration_s": 0.75,
           "note": "đứng thở, xốc lại thùng, tựa gậy, nhìn quanh, nấm phun chút bào tử, nến lập lòe; lặp"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Spore/"
     },
     "Lens": {
       "folder": "Lens",
