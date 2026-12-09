@@ -578,6 +578,7 @@
     "Mirror": {
       "folder": "Mirror",
       "cell": 128,
+      "stride": 0.6,
       "rows": [
         "S",
         "E",
@@ -598,7 +599,7 @@
           "loop": true,
           "impact_frame": null,
           "duration_s": 0.8,
-          "note": "đi: 4 tư thế vẽ tay, mỗi tư thế giữ 2 frame với nhịp nhún"
+          "note": "đi: chân bước luân phiên, khiên và kiếm đung đưa theo bước"
         },
         "attack": {
           "file": "Mirror/wax_mirror_attack.png",
@@ -607,7 +608,7 @@
           "loop": false,
           "impact_frame": 3,
           "duration_s": 0.583,
-          "note": "lấy đà → giơ cao (giữ) → đánh; frame 3 = lúc trúng"
+          "note": "giơ kiếm sau khiên, vung cao, chém xuống (frame 3 = lúc trúng), thu về thế thủ"
         },
         "hit": {
           "file": "Mirror/wax_mirror_hit.png",
@@ -616,7 +617,7 @@
           "loop": false,
           "impact_frame": 0,
           "duration_s": 0.286,
-          "note": "tư thế trúng đòn (vẽ tay), nháy trắng, nảy lùi"
+          "note": "giật ngửa, mảnh pha lê văng, loạng choạng, về thế thủ"
         },
         "die": {
           "file": "Mirror/wax_mirror_die.png",
@@ -625,9 +626,37 @@
           "loop": false,
           "impact_frame": null,
           "duration_s": 0.438,
-          "note": "3 giai đoạn tan chảy (vẽ tay) rồi lún và mờ dần; 0,44 giây"
+          "note": "tan chảy 7 giai đoạn thành vũng sáp tối còn khiên gương, kiếm và mảnh pha lê"
+        },
+        "reflect": {
+          "file": "Mirror/wax_mirror_reflect.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": 2,
+          "duration_s": 0.6,
+          "note": "Phản đạn: giơ khiên, trụ chân, mặt gương lóe sáng (frame 2 = lúc phản), hạ khiên về thế thủ"
+        },
+        "idle": {
+          "file": "Mirror/wax_mirror_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở, mắt liếc quanh, pha lê lấp lánh; lặp (lúc bị lưới, đóng băng)"
+        },
+        "spawn": {
+          "file": "Mirror/wax_mirror_spawn.png",
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "impact_frame": null,
+          "duration_s": 0.6,
+          "note": "trồi lên từ vũng sáp tối lúc xuất hiện"
         }
-      }
+      },
+      "frames_source": "Tools/ArtGen/source/wax_frames/Mirror/"
     },
     "Ultimate": {
       "folder": "Ultimate",
