@@ -762,6 +762,15 @@
           "impact_frame": 4,
           "duration_s": 1.0,
           "note": "Bong tróc: frame 0-3 vết nứt sáng lan dần (lặp 2-3 cho đủ 3 giây cảnh báo), frame 4 mảng sáp văng ra (code thả Sáp vụn), frame 5-7 hồi lại"
+        },
+        "idle": {
+          "file": "Primordial/wax_primordial_idle.png",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "impact_frame": null,
+          "duration_s": 0.75,
+          "note": "đứng thở nặng, quay đầu nhìn quanh, sáp nhỏ giọt, đèn lồng chập chờn; lặp (lúc bị lưới, đóng băng)"
         }
       }
     },
