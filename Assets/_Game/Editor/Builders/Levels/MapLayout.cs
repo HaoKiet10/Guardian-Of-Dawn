@@ -37,6 +37,10 @@ namespace GuardianOfDawn.Editor
         public List<int> EnemyTiers { get; } = new List<int>();
         // Middle of the wall cells ('#') in the grid.
         public Vector2 WallCenter { get; private set; }
+        // "snow", or empty for a map with no weather.
+        public string Weather { get; private set; } = "";
+        // Open chasm ('v' in the grid) well clear of its rim, bridges and props: where mist may drift.
+        public List<Rect> MistZones { get; } = new List<Rect>();
 
         public string BackgroundPath => this.Folder + "/" + this.Prefix + "_background.png";
         public string PlotsPath => this.Folder + "/" + this.Prefix + "_plots.png";
@@ -111,7 +115,76 @@ namespace GuardianOfDawn.Editor
                 }
             }
             layout.WallCenter = count > 0 ? sum / count : layout.Size * 0.5f;
+
+            if (json.TryGetValue("weather", out object weather) && weather is string name) layout.Weather = name;
+            var covered = new List<Rect>();
+            if (json.TryGetValue("props", out object props))
+            {
+                foreach (Dictionary<string, object> prop in List(props))
+                {
+                    var rect = List(prop["rectUnits"]);
+                    // Prop art overhangs its rect, a rope bridge sags below it.
+                    const float overhang = 0.75f;
+                    covered.Add(new Rect((float)Number(rect[0]) - overhang, (float)Number(rect[1]) - overhang,
+                        (float)Number(rect[2]) + overhang * 2f, (float)Number(rect[3]) + overhang * 2f));
+                }
+            }
+            FindMistZones(layout, grid, tile, covered);
             return layout;
+        }
+
+        // Chasm cells with chasm all round them (one cell sideways, three up and down, since a bridge's arch
+        // hangs well below its deck), grouped into the rectangle each connected patch fills.
+        private static void FindMistZones(MapLayout layout, List<string> grid, float tile, List<Rect> covered)
+        {
+            int rows = grid.Count;
+            int columns = rows > 0 ? grid[0].Length : 0;
+            bool Chasm(int row, int column) =>
+                row < 0 || row >= rows || column < 0 || column >= columns || grid[row][column] == 'v';
+            Vector2 Center(int row, int column) => new Vector2((column + 0.5f) * tile, layout.Size.y - (row + 0.5f) * tile);
+
+            var open = new bool[rows, columns];
+            for (int row = 0; row < rows; row++)
+            {
+                for (int column = 0; column < columns; column++)
+                {
+                    bool clear = !covered.Any(rect => rect.Contains(Center(row, column)));
+                    for (int dy = -3; dy <= 3 && clear; dy++)
+                    {
+                        for (int dx = -1; dx <= 1 && clear; dx++) clear = Chasm(row + dy, column + dx);
+                    }
+                    open[row, column] = clear;
+                }
+            }
+
+            var seen = new bool[rows, columns];
+            for (int row = 0; row < rows; row++)
+            {
+                for (int column = 0; column < columns; column++)
+                {
+                    if (!open[row, column] || seen[row, column]) continue;
+                    int minRow = row, maxRow = row, minColumn = column, maxColumn = column;
+                    var pending = new Stack<(int row, int column)>();
+                    pending.Push((row, column));
+                    seen[row, column] = true;
+                    while (pending.Count > 0)
+                    {
+                        (int r, int c) = pending.Pop();
+                        minRow = Mathf.Min(minRow, r);
+                        maxRow = Mathf.Max(maxRow, r);
+                        minColumn = Mathf.Min(minColumn, c);
+                        maxColumn = Mathf.Max(maxColumn, c);
+                        foreach ((int nr, int nc) in new[] { (r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1) })
+                        {
+                            if (nr < 0 || nr >= rows || nc < 0 || nc >= columns || !open[nr, nc] || seen[nr, nc]) continue;
+                            seen[nr, nc] = true;
+                            pending.Push((nr, nc));
+                        }
+                    }
+                    layout.MistZones.Add(Rect.MinMaxRect(minColumn * tile, layout.Size.y - (maxRow + 1) * tile,
+                        (maxColumn + 1) * tile, layout.Size.y - minRow * tile));
+                }
+            }
         }
 
         private static List<object> List(object value) => (List<object>)value;

@@ -144,6 +144,7 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("nightTint").objectReferenceValue = nightTint;
                 SetArray(so.FindProperty("wallLayers"), wallLayers);
             });
+            BuildWeather(layout);
             PlotSelector selector = BuildSelector(levelGo, run, camera);
             LevelHudBuilder.Build(run, selector, level, camera, routes, layout.Size);
             Group(scene);
@@ -159,7 +160,7 @@ namespace GuardianOfDawn.Editor
         {
             ("Setup", new[] { "Main Camera", "Global Light 2D", "EventSystem" }),
             ("Systems", new[] { "Level" }),
-            ("World", new[] { "Map", "Wall", "Routes", "Plots", "Selection" }),
+            ("World", new[] { "Map", "Weather", "Wall", "Routes", "Plots", "Selection" }),
             ("UI", new[] { "HUD" }),
         };
 
@@ -223,6 +224,21 @@ namespace GuardianOfDawn.Editor
             nightTint.transform.position = new Vector3(layout.Size.x * 0.5f, layout.Size.y * 0.5f, 0f);
             nightTint.transform.localScale = new Vector3(layout.Size.x + 8f, layout.Size.y + 8f, 1f);
             return walls.ToArray();
+        }
+
+        // Snow over the map and mist down in its chasm, on maps whose layout says "weather": "snow".
+        private static void BuildWeather(MapLayout layout)
+        {
+            if (layout.Weather != "snow") return;
+            var weather = new GameObject("Weather").AddComponent<MapWeather>();
+            Set(weather, so =>
+            {
+                so.FindProperty("mapSize").vector2Value = layout.Size;
+                so.FindProperty("snow").boolValue = true;
+                SerializedProperty zones = so.FindProperty("mistZones");
+                zones.arraySize = layout.MistZones.Count;
+                for (int i = 0; i < layout.MistZones.Count; i++) zones.GetArrayElementAtIndex(i).rectValue = layout.MistZones[i];
+            });
         }
 
         private static SpriteRenderer Layer(string name, Transform parent, string spritePath, int order)
