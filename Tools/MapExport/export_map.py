@@ -25,8 +25,29 @@ CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 EXPORT_JS = r"""
 <script>
+// Maps drawn over a painted background (MAPS[i].art): the background is the painting alone, each wall
+// layer is the compound for that level (walls, towers, gate, the building inside, flags held still),
+// the pads are part of the painting so the plots layer stays empty, and the routes, grid, lights and
+// props come from the prototype too.
+function exportArt(M,out){const I=ART_IMG[M.id];if(!I||!I.ready)throw new Error('map art not loaded yet');
+  const real=drawCompound,flat=()=>({w:M.art.obsW,cx:0,by:0});
+  drawCompound=flat;out.background=renderArtTerrain(M,0).toDataURL('image/png');drawCompound=real;
+  for(let lv=0;lv<4;lv++){const fx=(renderArtTerrain(M,lv),M.fx);if(lv===0)out.fx={lights:fx.lights,fires:fx.fires,blinks:fx.blinks,perches:fx.perches};
+    const c=mkW(),cx=c.getContext('2d');M.fx={lights:[],fires:[],flags:[]};drawCompound(cx,M,lv,I);
+    for(const [i,f] of M.fx.flags.entries()){const {x,y,col}=f;line(cx,x,y,x,y-13,'#3a2e24',0.8);circ(cx,x,y-13.3,0.7,'#e8c060');
+      const pts=[];for(let k=0;k<=6;k++){const q=k/6;pts.push([x+q*9,y-12.6+Math.sin(i*1.7-q*3)*1.3*q+q*0.8]);}
+      poly(cx,pts.concat(pts.map(([px,py])=>[px,py+4.6]).reverse()),col,INK,0.4);}
+    out['wall_lv'+lv]=c.toDataURL('image/png');M.fx=fx;}
+  out.plots=mkW().toDataURL('image/png');
+  const plots=makePlots(M);out.plotData=plots.map(p=>({x:p.x,y:p.y,t:p.t,ox:p.ox||0,oy:p.oy||0}));
+  // enemy routes: the smoothed centreline the prototype walks, thinned to a point every 8 px
+  out.routes=M.routes.map(r=>{const P=r.sm.pts,o=[P[0]];let acc=0;for(let k=1;k<P.length;k++){acc+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);if(acc>=8||k===P.length-1){o.push(P[k]);acc=0;}}return o;});
+  out.gate=M.art.gate;out.grid=M.g.map(r=>r.join(''));
+  out.props=(M.props||[]).map(p=>({t:p.t,x:p.x,y:p.y,w:p.w||1,h:p.h||1,block:!!p.block,name:p.name,text:p.text}));
+  out.art=true;}
 setTimeout(()=>{const out={};try{
   const MI=%MAP%-1,M=MAPS[MI];S.map=MI;S.lv=0;M.cells=null;M.plots=null;
+  if(M.art){exportArt(M,out);}else{
   const realWall=drawWallP;
   // background: everything except the wall
   drawWallP=function(){};
@@ -42,11 +63,43 @@ setTimeout(()=>{const out={};try{
   const plots=makePlots(M);for(const p of plots)drawF(p,0,false,false,false);
   out.plots=pc.toDataURL('image/png');
   out.plotData=plots.map(p=>({x:p.x,y:p.y,t:p.t,ox:p.ox||0,oy:p.oy||0}));
+  }
   out.T=T;out.TWA=TWA;out.W=W;out.H=H;out.lvTowers=LV_TOWERS;
 }catch(e){out.error=String(e&&e.stack||e);}
 const ta=document.createElement('textarea');ta.id='EXPORT_OUT';ta.textContent=JSON.stringify(out);document.body.appendChild(ta);},800);
 </script>
 """
+
+
+def write_art_layout(layout, data, unit, hu, r4):
+    """Routes, grid, lights and props for a map drawn over a painted background."""
+    W, H, T = data["W"], data["H"], data["T"]
+    pt = lambda x, y: [r4(x / unit), r4(hu - y / unit)]
+    names = [r.get("name") for r in layout.get("routes", [])]
+    layout["routes"] = [{"name": names[i] if i < len(names) and names[i] else "Hướng %d" % (i + 1),
+                         "points": [pt(x, y) for x, y in route]} for i, route in enumerate(data["routes"])]
+    # the wall: the 2x2 cells around the gate, so the scene puts its Wall where the routes end
+    grid = [list(row) for row in data["grid"]]
+    gx, gy = int(data["gate"][0] // T), int(data["gate"][1] // T)
+    for y in (gy - 1, gy):
+        for x in (gx - 1, gx):
+            if 0 <= x < W and 0 <= y < H:
+                grid[y][x] = "#"
+    layout["grid"] = ["".join(r) for r in grid]
+    fx = data["fx"]
+    layout["lights"] = [{"pos": pt(l["x"], l["y"]), "radius": r4(l["r"] / unit), "color": l["c"],
+                         "intensity": l["a"], "flicker": bool(l.get("f")), "blinkMs": l.get("blink", 0)} for l in fx["lights"]]
+    layout["fires"] = [pt(f["x"], f["y"]) for f in fx["fires"]]
+    layout["lanterns"] = []
+    layout["beacons"] = [{"pos": pt(b["x"], b["y"]), "periodMs": b["p"]} for b in fx["blinks"]]
+    amb = layout.get("ambient", {})
+    for k in list(amb):
+        amb[k] = []
+    amb["crowPerches"] = [pt(p["x"], p["y"]) for p in fx["perches"]]
+    layout["ambient"] = amb
+    layout["props"] = [{"type": p["t"], "name": p["name"], "text": p["text"], "hope": False, "blocksBuilding": p["block"],
+                        "rectUnits": [r4(p["x"] / 2), r4(hu - (p["y"] + p["h"]) / 2), r4(p["w"] / 2), r4(p["h"] / 2)]}
+                       for p in data["props"]]
 
 
 def main():
@@ -97,6 +150,8 @@ def main():
         "slabCenter": [r4((p["x"] * T + 16 + p["ox"]) / unit), r4(hu - (p["y"] * T + 24 + p["oy"]) / unit)],
         "previewTower": p["t"],
     } for i, p in enumerate(plots)]
+    if data.get("art"):
+        write_art_layout(layout, data, unit, hu, r4)
     layout["previewTowersByWallLevel"] = [min(n, len(plots)) for n in data["lvTowers"]]
     mask = [["0"] * W for _ in range(H)]
     for p in plots:
