@@ -22,12 +22,6 @@ namespace GuardianOfDawn.Editor
             public Vector2 TowerPivot;
         }
 
-        public class SquadPost
-        {
-            public SquadPostKind Kind;
-            public Vector2 Position;
-        }
-
         public string Folder { get; private set; }
         // File name stem shared by every layer, e.g. "map_old_town".
         public string Prefix { get; private set; }
@@ -38,8 +32,6 @@ namespace GuardianOfDawn.Editor
         public float StructureScale { get; private set; } = 1f;
         public List<Route> Routes { get; } = new List<Route>();
         public List<Plot> Plots { get; } = new List<Plot>();
-        // Where squads stand, in the order new squads take them (optional; no posts = no squads on the map).
-        public List<SquadPost> SquadPosts { get; } = new List<SquadPost>();
         // Structure codes the map allows: mg, flame, mortar, reinf, tesla, net, cryo, solvent, decoy, pierce.
         public List<string> TowersAllowed { get; } = new List<string>();
         public List<int> EnemyTiers { get; } = new List<int>();
@@ -96,18 +88,6 @@ namespace GuardianOfDawn.Editor
             foreach (Dictionary<string, object> plot in List(json["towerPlots"]))
             {
                 layout.Plots.Add(new Plot { Slab = Point(plot["slabCenter"]), TowerPivot = Point(plot["towerPivot"]) });
-            }
-            if (json.TryGetValue("squadPosts", out object posts))
-            {
-                foreach (Dictionary<string, object> post in List(posts))
-                {
-                    string kind = (string)post["kind"];
-                    layout.SquadPosts.Add(new SquadPost
-                    {
-                        Kind = kind == "wall" ? SquadPostKind.Wall : kind == "support" ? SquadPostKind.Support : SquadPostKind.Road,
-                        Position = Point(post["pos"]),
-                    });
-                }
             }
             // Optional: how much bigger than usual structures stand on this map, to fill its painted clearings.
             if (json.TryGetValue("structureScale", out object structureScale))

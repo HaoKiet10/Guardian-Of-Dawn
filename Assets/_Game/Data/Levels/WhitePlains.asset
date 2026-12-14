@@ -494,4 +494,23 @@ MonoBehaviour:
     sampleCost: 6
     requires:
     - R02
+  squadSpots:
+  - kind: 1
+    position: {x: 9.51, y: 3.49}
+  - kind: 1
+    position: {x: 11.05, y: 3.7}
+  - kind: 0
+    position: {x: 5.4, y: 5.55}
+  - kind: 0
+    position: {x: 16.7, y: 3.6000001}
+  - kind: 0
+    position: {x: 2.4, y: 8.6}
+  - kind: 0
+    position: {x: 16.4, y: 8.95}
+  - kind: 2
+    position: {x: 3.8, y: 6.65}
+  - kind: 2
+    position: {x: 16.15, y: 6.55}
+  - kind: 2
+    position: {x: 10, y: 6.7000003}
   reward: "NL4 \xB7 L\xF5i kh\xFAc x\u1EA1"

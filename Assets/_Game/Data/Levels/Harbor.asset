@@ -299,4 +299,23 @@ MonoBehaviour:
   stormWarningSeconds: 10
   startingResearch: []
   researchNodes: []
+  squadSpots:
+  - kind: 1
+    position: {x: 16.25, y: 4.9500003}
+  - kind: 1
+    position: {x: 17.81, y: 3.96}
+  - kind: 0
+    position: {x: 6.35, y: 7.9500003}
+  - kind: 0
+    position: {x: 11.58, y: 6.03}
+  - kind: 0
+    position: {x: 5.05, y: 1.0500001}
+  - kind: 0
+    position: {x: 13.25, y: 1.8000001}
+  - kind: 2
+    position: {x: 10.15, y: 1.54}
+  - kind: 2
+    position: {x: 15.25, y: 2.6000001}
+  - kind: 2
+    position: {x: 8.69, y: 8.82}
   reward: 

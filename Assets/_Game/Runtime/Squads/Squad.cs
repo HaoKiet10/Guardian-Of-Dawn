@@ -52,12 +52,17 @@ namespace GuardianOfDawn
         public SquadPost Post { get; private set; }
         // True while the squad walks to its post; its soldiers hold fire until they get there.
         public bool IsMoving { get; private set; }
-        // Thợ săn: true while it is off its post chasing wax (it shoots as it goes).
+        // Thợ săn: true while it is off its post chasing wax.
         public bool IsHunting { get; private set; }
+        // True while the squad walks, to its post or after wax: its soldiers hold fire, so they never walk and
+        // shoot at once. A hunting squad stops to shoot whenever wax are in range.
+        public bool HoldsFire => this.IsMoving || this.huntWalking;
         // Công binh: the plot it is rebuilding in the day, or null.
         public BuildPlot Rebuilding => this.rebuilding;
 
         private Wax quarry;
+        // Thợ săn: walking after its quarry or back to its post (not shooting).
+        private bool huntWalking;
         private BuildPlot rebuilding;
         // Wall health repaired toward the next XP point.
         private float repairedTowardXp;
@@ -124,6 +129,9 @@ namespace GuardianOfDawn
         {
             if (post == null) return;
             Claim(post);
+            this.quarry = null;
+            this.huntWalking = false;
+            this.IsHunting = false;
             this.IsMoving = true;
         }
 
@@ -169,8 +177,10 @@ namespace GuardianOfDawn
 
         // ── role (GDD 4.6) ──
 
-        // Thợ săn: chases wax within its hunting radius of the post, keeping them just inside its range, and
-        // walks back to the post when none are left. Tigers, healers and lenses come first.
+        // Thợ săn: chases wax within its hunting radius of the post and walks back to the post when none are
+        // left. Tigers, healers and lenses come first. It either walks or stands and shoots: it stops as soon as
+        // any wax is in range, and once walking after its quarry it keeps going until the quarry is well inside
+        // its range, so a wax at the edge of its range doesn't make it stop and start every frame.
         private void Hunt()
         {
             Vector2 home = this.Post.Position;
@@ -178,18 +188,55 @@ namespace GuardianOfDawn
             if (!IsQuarry(this.quarry, home, reach)) this.quarry = FindQuarry(home, reach);
 
             Vector2 at = this.transform.position;
+            float range = this.definition.Range;
+            float keep = range * 0.8f;
             Vector2 goal = home;
+            bool closingIn = false;
             if (this.quarry != null)
             {
                 Vector2 wax = this.quarry.transform.position;
-                float keep = this.definition.Range * 0.8f;
+                closingIn = true;
                 goal = (wax - at).magnitude <= keep ? at : wax + (at - wax).normalized * keep;
                 Vector2 leash = goal - home;
                 if (leash.magnitude > this.definition.HuntRadius) goal = home + leash.normalized * this.definition.HuntRadius;
             }
-            bool there = StepTo(goal);
-            if (there) foreach (Soldier soldier in this.members) soldier.SetVelocity(Vector2.zero);
-            this.IsHunting = (at - home).sqrMagnitude > 1e-4f || !there;
+
+            bool waxInRange = AnyWaxWithin(at, range);
+            // Standing and shooting: stay put while there is something to shoot.
+            // Walking after the quarry: carry on until it is within keep (or the leash stops us), then shoot.
+            bool walk = (goal - at).sqrMagnitude > 1e-6f &&
+                        ((this.huntWalking && closingIn) || !waxInRange);
+            // Setting off: first let every soldier finish the shot it is playing, so none slides in its fire pose.
+            if (walk && !this.huntWalking && AnyFiring()) walk = false;
+            if (walk)
+            {
+                bool there = StepTo(goal);
+                this.huntWalking = !there;
+            }
+            else
+            {
+                this.huntWalking = false;
+                foreach (Soldier soldier in this.members) soldier.SetVelocity(Vector2.zero);
+            }
+            this.IsHunting = ((Vector2)this.transform.position - home).sqrMagnitude > 1e-4f || this.huntWalking;
+        }
+
+        private bool AnyFiring()
+        {
+            foreach (Soldier soldier in this.members)
+            {
+                if (soldier != null && soldier.IsFiring) return true;
+            }
+            return false;
+        }
+
+        private static bool AnyWaxWithin(Vector2 at, float range)
+        {
+            foreach (Wax wax in WaxRegistry.Waxes)
+            {
+                if (wax != null && wax.State != WaxState.Dead && Vector2.Distance(at, wax.transform.position) <= range) return true;
+            }
+            return false;
         }
 
         private static bool IsQuarry(Wax wax, Vector2 home, float reach) =>
@@ -263,6 +310,7 @@ namespace GuardianOfDawn
         private void ReturnToPost()
         {
             this.quarry = null;
+            this.huntWalking = false;
             this.rebuilding = null;
             this.IsHunting = false;
             if (this.Post != null) Station(this.Post);

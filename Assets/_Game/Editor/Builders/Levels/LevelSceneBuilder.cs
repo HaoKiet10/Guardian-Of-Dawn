@@ -121,7 +121,7 @@ namespace GuardianOfDawn.Editor
             Wall wall = BuildWall(level, layout.WallCenter);
             WaxPath[] routes = BuildRoutes(layout, wall);
             BuildPlot[] plots = BuildPlots(layout);
-            SquadPost[] posts = BuildSquadPosts(layout);
+            SquadPost[] posts = BuildSquadPosts(level, layout);
 
             var levelGo = new GameObject("Level");
             // Runs the day's storm on maps that have storms (LevelDefinition.StormChance); idle elsewhere.
@@ -343,27 +343,27 @@ namespace GuardianOfDawn.Editor
         private static Squad[] LoadSquadPrefabs() =>
             SquadPrefabPaths.Select(path => AssetDatabase.LoadAssetAtPath<Squad>(path)).Where(squad => squad != null).ToArray();
 
-        // Where squads stand (layout "squadPosts"). Each post has a ground ring, shown at night while a squad
-        // that could move there is selected.
-        private static SquadPost[] BuildSquadPosts(MapLayout layout)
+        // Where squads stand: one SquadPost per spot in the level asset (LevelDefinition.SquadSpots), in its order
+        // (SquadSpotHandles matches them by index). Each post has a ground ring, shown while a squad that could
+        // move there is selected.
+        private static SquadPost[] BuildSquadPosts(LevelDefinition level, MapLayout layout)
         {
-            var root = new GameObject("Squad Posts");
+            var root = new GameObject(SquadPostsRoot);
             var posts = new List<SquadPost>();
-            for (int i = 0; i < layout.SquadPosts.Count; i++)
+            LevelDefinition.SquadSpot[] spots = level.SquadSpots ?? new LevelDefinition.SquadSpot[0];
+            for (int i = 0; i < spots.Length; i++)
             {
-                MapLayout.SquadPost spec = layout.SquadPosts[i];
-                var go = new GameObject(spec.Kind + " Post " + (i + 1));
+                LevelDefinition.SquadSpot spot = spots[i];
+                var go = new GameObject(SquadPostName(spot.kind, i));
                 go.transform.SetParent(root.transform, false);
-                go.transform.position = spec.Position;
-                SpriteRenderer marker = RingLayer("Marker", go.transform, "plot_select_ring.png", SortOrder.GroundMarker + 4);
-                marker.transform.localScale = new Vector3(SquadPostRingSize.x, SquadPostRingSize.y, 1f);
-                marker.color = new Color(1f, 1f, 1f, 0.9f);
+                go.transform.position = spot.position;
+                SpriteRenderer marker = BuildSquadPostMarker(go.transform);
                 var post = go.AddComponent<SquadPost>();
                 Set(post, so =>
                 {
-                    so.FindProperty("kind").enumValueIndex = (int)spec.Kind;
+                    so.FindProperty("kind").enumValueIndex = (int)spot.kind;
                     so.FindProperty("marker").objectReferenceValue = marker;
-                    so.FindProperty("nearWall").boolValue = NearWall(layout, spec.Position);
+                    so.FindProperty("nearWall").boolValue = NearWall(layout, spot.position);
                 });
                 posts.Add(post);
             }
@@ -374,7 +374,11 @@ namespace GuardianOfDawn.Editor
         // repairs it. Generous because the grid's wall cells are coarse and sit inside the drawn wall.
         private const float NearWallDistance = 3f;
 
-        private static bool NearWall(MapLayout layout, Vector2 position)
+        internal const string SquadPostsRoot = "Squad Posts";
+
+        internal static string SquadPostName(SquadPostKind kind, int index) => kind + " Post " + (index + 1);
+
+        internal static bool NearWall(MapLayout layout, Vector2 position)
         {
             foreach (Vector2 cell in layout.WallCells)
             {
@@ -383,8 +387,29 @@ namespace GuardianOfDawn.Editor
             return false;
         }
 
-        // A squad's ring: about the width of its three soldiers.
-        private static readonly Vector2 SquadPostRingSize = new Vector2(1.1f, 0.6f);
+        // A spot's marker, shown while a squad that could move there is selected: the plot selection ring (light
+        // inside, ring, ripple, turning arcs, animated by SelectionRingFx), a little wider than the squad's three
+        // soldiers so it reads on busy ground.
+        private static SpriteRenderer BuildSquadPostMarker(Transform post)
+        {
+            SpriteRenderer ring = RingLayer("Marker", post, "plot_select_ring.png", SortOrder.GroundMarker + 5);
+            SpriteRenderer fill = RingLayer("Light", ring.transform, "plot_select_fill.png", SortOrder.GroundMarker + 3);
+            SpriteRenderer ripple = RingLayer("Ripple", ring.transform, "plot_select_ripple.png", SortOrder.GroundMarker + 5);
+            SpriteRenderer arcs = RingLayer("Arcs", ring.transform, "plot_select_arcs.png", SortOrder.GroundMarker + 6);
+            ring.transform.localScale = new Vector3(SquadPostRingSize.x, SquadPostRingSize.y, 1f);
+            var fx = ring.gameObject.AddComponent<SelectionRingFx>();
+            Set(fx, so =>
+            {
+                so.FindProperty("size").vector2Value = SquadPostRingSize;
+                so.FindProperty("arcs").objectReferenceValue = arcs.transform;
+                so.FindProperty("fill").objectReferenceValue = fill;
+                so.FindProperty("ripple").objectReferenceValue = ripple;
+            });
+            return ring;
+        }
+
+        // A squad's ring: wider than its three soldiers (about 1.3 units) so the ring shows round their feet.
+        private static readonly Vector2 SquadPostRingSize = new Vector2(1.6f, 0.9f);
 
         // Marker art drawn by Tools/ArtGen/build_plot_marker_art.py.
         private const string SharedMapArt = "Assets/Art/Maps/Shared/";

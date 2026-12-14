@@ -44,6 +44,17 @@ namespace GuardianOfDawn
             public string research = "";
         }
 
+        // Where a squad can stand (GDD 4.6). The level builder puts a SquadPost on each; drag them in the Scene
+        // view with this asset, the Level or the Squad Posts selected (SquadSpotHandles).
+        [Serializable]
+        public class SquadSpot
+        {
+            public SquadPostKind kind = SquadPostKind.Road;
+            // Where the squad's feet stand, in map units (origin bottom-left). The squad is about 1.3 wide and
+            // 1 tall above this point.
+            public Vector2 position;
+        }
+
         [Serializable]
         public class WallLevel
         {
@@ -83,6 +94,11 @@ namespace GuardianOfDawn
         [SerializeField] private string[] startingResearch = new string[0];
         [SerializeField] private ResearchNode[] researchNodes = new ResearchNode[0];
 
+        [Header("Squads (GDD 4.6): where they stand, taken in this order by new squads. None = no squads here")]
+        // At least 3 of a kind for 3 squads of that kind. Drag them in the Scene view; adding or removing one
+        // needs the scene rebuilt.
+        [SerializeField] private SquadSpot[] squadSpots = new SquadSpot[0];
+
         [Header("Reward")]
         // Cure ingredient earned by finishing the map (GDD 5.3), shown on the win screen.
         [SerializeField] private string reward = "";
@@ -105,6 +121,7 @@ namespace GuardianOfDawn
         public string[] StartingResearch => this.startingResearch;
         public ResearchNode[] ResearchNodes => this.researchNodes;
         public string Reward => this.reward;
+        public SquadSpot[] SquadSpots => this.squadSpots;
 
         public int ClearBonus(int day) => this.dayClearBonus + this.dayClearBonusPerDay * day;
     }
