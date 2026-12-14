@@ -69,6 +69,12 @@ namespace GuardianOfDawn
             Vector2 direction = ((Vector2)(target.transform.position - this.transform.position)).normalized;
             float damage = this.squad != null ? this.squad.Damage : this.definition.Damage;
             target.TakeHit(new Hit(damage, this.definition.DamageType, direction));
+            if (this.definition.HealBlockSeconds > 0f && target.State != WaxState.Dead)
+            {
+                // Dung môi chống sáp (R11) makes the solvent last twice as long.
+                float seconds = this.definition.HealBlockSeconds * (ResearchState.Active.Has(ResearchState.AntiWaxSolvent) ? 2f : 1f);
+                target.AddEffect(new HealBlocked(seconds));
+            }
             // The target is marked dead before it goes away, so a kill is known right here.
             if (target.State == WaxState.Dead && this.squad != null) this.squad.RegisterKill();
             if (this.animator != null) this.animator.PlayFire(direction);

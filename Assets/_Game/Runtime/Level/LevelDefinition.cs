@@ -40,6 +40,8 @@ namespace GuardianOfDawn
             public Structure prefab;
             // What it does and when to build it, shown when the pointer is on its build button.
             [TextArea(2, 5)] public string description = "";
+            // Research node that unlocks it (GDD 4.9), e.g. "R22". Empty: always available.
+            public string research = "";
         }
 
         [Serializable]

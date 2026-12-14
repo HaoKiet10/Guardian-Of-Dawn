@@ -15,6 +15,8 @@ MonoBehaviour:
   displayName: "Th\u1EE3 s\u0103n"
   trainCost: 60
   memberCount: 3
+  postKind: 0
+  moveSpeed: 1.6
   maxHp: 90
   range: 3.5
   tba: 0.8
@@ -23,6 +25,10 @@ MonoBehaviour:
   spacing: 0.35
   rowDepth: 0.25
   sprite: {fileID: 804302999, guid: 05dbc3db0e74bea4aab862387cf59c08, type: 3}
+  healBlockSeconds: 2.5
+  huntRadius: 2.5
+  wallRepairPerSecond: 0
+  rebuildSeconds: 0
   poses:
     idle:
     - {fileID: 804302999, guid: 05dbc3db0e74bea4aab862387cf59c08, type: 3}
@@ -92,3 +98,5 @@ MonoBehaviour:
   xpPerKill: 1
   xpPerWave: 0
   xpFlawlessWave: 0
+  wallHpPerXp: 0
+  xpPerRebuild: 0

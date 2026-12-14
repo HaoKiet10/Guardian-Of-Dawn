@@ -66,6 +66,8 @@ namespace GuardianOfDawn
 
                 wax.TakeHit(new Hit(damageThisFrame, this.structure.Definition.DamageType, toWax));
                 wax.AddEffect(new Burning(this.burnDamagePerSecond, this.burnDuration));
+                // Dung môi chống sáp (R11, GDD 4.9): the flame keeps the wax from healing twice as long.
+                if (ResearchState.Active.Has(ResearchState.AntiWaxSolvent)) wax.AddEffect(new HealBlocked(this.burnDuration * 2f));
             }
 
             DrawCone(origin, range);

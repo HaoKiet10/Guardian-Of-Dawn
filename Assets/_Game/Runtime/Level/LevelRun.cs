@@ -288,10 +288,13 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float buildSeconds = 1.2f;
         [SerializeField, Min(0f)] private float upgradeSeconds = 1f;
 
+        // False until the research the option needs is done (GDD 4.9: structures unlocked by research).
+        public bool IsUnlocked(LevelDefinition.BuildOption option) => option != null && this.Research.Has(option.research);
+
         public bool Build(BuildPlot plot, LevelDefinition.BuildOption option)
         {
             int cost = option.prefab.Definition.BuildCost;
-            if (!this.CanBuild || !plot.IsEmpty || !CanAfford(cost)) return false;
+            if (!this.CanBuild || !IsUnlocked(option) || !plot.IsEmpty || !CanAfford(cost)) return false;
 
             this.Resources -= cost;
             Structure structure = Instantiate(option.prefab, plot.TowerPivot, Quaternion.identity);
@@ -336,6 +339,20 @@ namespace GuardianOfDawn
             this.Resources -= cost;
             structure.Rebuild();
             structure.StartConstruction(this.buildSeconds);
+            return true;
+        }
+
+        // Công binh rebuilding rubble during the day (GDD 4.6): same price as at night, but slow.
+        public bool RebuildInDay(BuildPlot plot, float seconds)
+        {
+            Structure structure = plot != null ? plot.Occupant : null;
+            if (this.Phase != LevelPhase.Day || structure == null || structure.State != StructureState.Rubble) return false;
+            int cost = RebuildCost(plot);
+            if (!CanAfford(cost)) return false;
+
+            this.Resources -= cost;
+            structure.Rebuild();
+            structure.StartConstruction(seconds);
             return true;
         }
 

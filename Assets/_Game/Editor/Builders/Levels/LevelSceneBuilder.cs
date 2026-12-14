@@ -363,10 +363,24 @@ namespace GuardianOfDawn.Editor
                 {
                     so.FindProperty("kind").enumValueIndex = (int)spec.Kind;
                     so.FindProperty("marker").objectReferenceValue = marker;
+                    so.FindProperty("nearWall").boolValue = NearWall(layout, spec.Position);
                 });
                 posts.Add(post);
             }
             return posts.ToArray();
+        }
+
+        // A wall cell within this distance of a post's feet puts the post next to the wall: a Công binh there
+        // repairs it. Generous because the grid's wall cells are coarse and sit inside the drawn wall.
+        private const float NearWallDistance = 3f;
+
+        private static bool NearWall(MapLayout layout, Vector2 position)
+        {
+            foreach (Vector2 cell in layout.WallCells)
+            {
+                if (Vector2.Distance(cell, position) <= NearWallDistance) return true;
+            }
+            return false;
         }
 
         // A squad's ring: about the width of its three soldiers.

@@ -11,6 +11,9 @@ namespace GuardianOfDawn
     {
         public const string SunRod = "R07";
         public const string CryoTower = "R10";
+        public const string AntiWaxSolvent = "R11";
+        public const string SolventSprayer = "R22";
+        public const string HeatDecoy = "R23";
         public const string ReflectivePlating = "R14";
         public const string FieldWorkshop = "R17";
         public const string PiercingCannon = "R24";

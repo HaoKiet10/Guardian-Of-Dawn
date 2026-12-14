@@ -52,6 +52,15 @@ namespace GuardianOfDawn
         public SquadPost Post { get; private set; }
         // True while the squad walks to its post; its soldiers hold fire until they get there.
         public bool IsMoving { get; private set; }
+        // Thợ săn: true while it is off its post chasing wax (it shoots as it goes).
+        public bool IsHunting { get; private set; }
+        // Công binh: the plot it is rebuilding in the day, or null.
+        public BuildPlot Rebuilding => this.rebuilding;
+
+        private Wax quarry;
+        private BuildPlot rebuilding;
+        // Wall health repaired toward the next XP point.
+        private float repairedTowardXp;
 
         // Raised when the squad gains or loses a rank.
         public event System.Action<Squad> RankChanged;
@@ -127,20 +136,136 @@ namespace GuardianOfDawn
 
         private void Update()
         {
-            if (!this.IsMoving || this.Post == null) return;
+            if (this.definition == null || this.Post == null) return;
             if (IsWiped)
             {
                 StopMoving();
                 return;
             }
+            if (this.IsMoving)
+            {
+                if (StepTo(this.Post.Position)) StopMoving();
+                return;
+            }
+            if (!InDayFight) return;
+            if (this.definition.HuntRadius > 0f) Hunt();
+            if (this.definition.WallRepairPerSecond > 0f) RepairWall();
+            if (this.definition.RebuildSeconds > 0f) RebuildRuins();
+        }
+
+        // The day's fight is on and the squad belongs to a level.
+        private bool InDayFight => this.run != null && this.run.Phase == LevelPhase.Day && !this.run.IsOver;
+
+        // Walks one frame toward `to`; true once there.
+        private bool StepTo(Vector2 to)
+        {
             Vector2 at = this.transform.position;
-            Vector2 to = this.Post.Position;
-            float step = this.definition.MoveSpeed * Time.deltaTime;
-            Vector2 next = Vector2.MoveTowards(at, to, step);
+            Vector2 next = Vector2.MoveTowards(at, to, this.definition.MoveSpeed * Time.deltaTime);
             this.transform.position = next;
             Vector2 velocity = Time.deltaTime > 0f ? (next - at) / Time.deltaTime : Vector2.zero;
             foreach (Soldier soldier in this.members) soldier.SetVelocity(velocity);
-            if ((to - next).sqrMagnitude < 1e-6f) StopMoving();
+            return (to - next).sqrMagnitude < 1e-6f;
+        }
+
+        // ── role (GDD 4.6) ──
+
+        // Thợ săn: chases wax within its hunting radius of the post, keeping them just inside its range, and
+        // walks back to the post when none are left. Tigers, healers and lenses come first.
+        private void Hunt()
+        {
+            Vector2 home = this.Post.Position;
+            float reach = this.definition.HuntRadius + this.definition.Range;
+            if (!IsQuarry(this.quarry, home, reach)) this.quarry = FindQuarry(home, reach);
+
+            Vector2 at = this.transform.position;
+            Vector2 goal = home;
+            if (this.quarry != null)
+            {
+                Vector2 wax = this.quarry.transform.position;
+                float keep = this.definition.Range * 0.8f;
+                goal = (wax - at).magnitude <= keep ? at : wax + (at - wax).normalized * keep;
+                Vector2 leash = goal - home;
+                if (leash.magnitude > this.definition.HuntRadius) goal = home + leash.normalized * this.definition.HuntRadius;
+            }
+            bool there = StepTo(goal);
+            if (there) foreach (Soldier soldier in this.members) soldier.SetVelocity(Vector2.zero);
+            this.IsHunting = (at - home).sqrMagnitude > 1e-4f || !there;
+        }
+
+        private static bool IsQuarry(Wax wax, Vector2 home, float reach) =>
+            wax != null && wax.State != WaxState.Dead && Vector2.Distance(home, wax.transform.position) <= reach;
+
+        // The wax to chase: a priority one if any (GDD 4.6), else the one closest to the wall.
+        private static Wax FindQuarry(Vector2 home, float reach)
+        {
+            Wax best = null;
+            bool bestPriority = false;
+            foreach (Wax wax in WaxRegistry.Waxes)
+            {
+                if (!IsQuarry(wax, home, reach)) continue;
+                bool priority = IsPriority(wax);
+                if (best == null || (priority && !bestPriority) || (priority == bestPriority && wax.DistanceTraveled > best.DistanceTraveled))
+                {
+                    best = wax;
+                    bestPriority = priority;
+                }
+            }
+            return best;
+        }
+
+        // Tigers (tier 2), healers (tier 3) and lenses (tier 4), and anything that heals.
+        private static bool IsPriority(Wax wax)
+        {
+            int tier = wax.Definition != null ? wax.Definition.SampleTier : 0;
+            return (tier >= 2 && tier <= 4) || wax.HasTrait<HealAura>() || wax.HasTrait<SelfRegen>();
+        }
+
+        // Công binh: mends the wall while it stands at a post next to it.
+        private void RepairWall()
+        {
+            Wall wall = this.run.Wall;
+            if (!this.Post.NearWall || wall == null || wall.IsDestroyed || wall.Hp >= wall.MaxHp) return;
+            float before = wall.Hp;
+            wall.Heal(this.definition.WallRepairPerSecond * Time.deltaTime);
+            if (this.definition.WallHpPerXp <= 0f) return;
+            this.repairedTowardXp += wall.Hp - before;
+            int earned = Mathf.FloorToInt(this.repairedTowardXp / this.definition.WallHpPerXp);
+            if (earned <= 0) return;
+            this.repairedTowardXp -= earned * this.definition.WallHpPerXp;
+            AddXp(earned);
+        }
+
+        // Công binh: puts up ruined structures within its range, one at a time, slowly and at the rebuild price.
+        private void RebuildRuins()
+        {
+            if (this.rebuilding != null)
+            {
+                Structure structure = this.rebuilding.Occupant;
+                if (structure != null && structure.IsBuilding) return;
+                this.rebuilding = null;
+                AddXp(this.definition.XpPerRebuild);
+                return;
+            }
+            Vector2 at = this.transform.position;
+            foreach (BuildPlot plot in this.run.Plots)
+            {
+                if (plot == null || plot.Occupant == null || plot.Occupant.State != StructureState.Rubble) continue;
+                if (Vector2.Distance(at, plot.Occupant.transform.position) > this.definition.Range) continue;
+                if (this.run.RebuildInDay(plot, this.definition.RebuildSeconds))
+                {
+                    this.rebuilding = plot;
+                    return;
+                }
+            }
+        }
+
+        // At dusk a squad that chased or walked off is back on its post (GDD 4.6: posts are set at night).
+        private void ReturnToPost()
+        {
+            this.quarry = null;
+            this.rebuilding = null;
+            this.IsHunting = false;
+            if (this.Post != null) Station(this.Post);
         }
 
         private void StopMoving()
@@ -163,7 +288,11 @@ namespace GuardianOfDawn
         private void OnPhaseChanged(LevelPhase phase)
         {
             if (phase == LevelPhase.Day) BeginWave();
-            else if (phase == LevelPhase.Night || phase == LevelPhase.Won) EndWave();
+            else if (phase == LevelPhase.Night || phase == LevelPhase.Won)
+            {
+                EndWave();
+                ReturnToPost();
+            }
         }
 
         // ── rank ──

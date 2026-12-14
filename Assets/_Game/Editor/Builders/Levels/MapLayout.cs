@@ -45,6 +45,8 @@ namespace GuardianOfDawn.Editor
         public List<int> EnemyTiers { get; } = new List<int>();
         // Middle of the wall cells ('#') in the grid.
         public Vector2 WallCenter { get; private set; }
+        // Centre of every wall cell ('#').
+        public List<Vector2> WallCells { get; } = new List<Vector2>();
         // "snow", or empty for a map with no weather.
         public string Weather { get; private set; } = "";
         // Open chasm ('v' in the grid) well clear of its rim, bridges and props: where mist may drift.
@@ -130,7 +132,9 @@ namespace GuardianOfDawn.Editor
                 for (int column = 0; column < grid[row].Length; column++)
                 {
                     if (grid[row][column] != '#') continue;
-                    sum += new Vector2((column + 0.5f) * tile, layout.Size.y - (row + 0.5f) * tile);
+                    var cell = new Vector2((column + 0.5f) * tile, layout.Size.y - (row + 0.5f) * tile);
+                    layout.WallCells.Add(cell);
+                    sum += cell;
                     count++;
                 }
             }

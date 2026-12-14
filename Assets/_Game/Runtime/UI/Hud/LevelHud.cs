@@ -273,10 +273,12 @@ namespace GuardianOfDawn.UI
                 RefreshBuildPage();
                 for (int i = 0; i < this.buildButtons.Length; i++)
                 {
+                    bool unlocked = i < options.Length && this.run.IsUnlocked(options[i]);
                     bool affordable = i < options.Length && this.run.CanAfford(options[i].prefab.Definition.BuildCost);
                     // Too expensive: still clearly visible so the player can tell what it is, price in red.
-                    this.buildButtons[i].interactable = affordable;
-                    this.buildGroups[i].alpha = affordable ? 1f : 0.7f;
+                    // Not researched yet: faded further; its hint says which node unlocks it.
+                    this.buildButtons[i].interactable = affordable && unlocked;
+                    this.buildGroups[i].alpha = !unlocked ? 0.35f : affordable ? 1f : 0.7f;
                     if (this.buildLabels[i] != null)
                     {
                         string text = affordable ? this.buildTexts[i] : this.buildTexts[i].Replace("<size=135%>", "<size=135%><color=#ff6a4a>");
@@ -348,11 +350,24 @@ namespace GuardianOfDawn.UI
             StructureDefinition definition = option.prefab.Definition;
             this.buildHintTitle.text = option.label.ToUpperInvariant() + "  ·  " + definition.BuildCost + " TÀI NGUYÊN";
             this.buildHintBody.text = option.description + "\n<color=#8d8a86>" + Describe(option.prefab) + "</color>";
+            if (!this.run.IsUnlocked(option))
+            {
+                this.buildHintTitle.text += "  ·  <color=#ff8a6a>CẦN NGHIÊN CỨU " + ResearchName(option.research).ToUpperInvariant() + "</color>";
+            }
         }
 
         public void HideBuildHint(int index)
         {
             if (this.hintIndex == index) this.hintIndex = -1;
+        }
+
+        private string ResearchName(string id)
+        {
+            foreach (ResearchNode node in this.run.Definition.ResearchNodes)
+            {
+                if (node != null && node.Id == id) return node.DisplayName + " (" + id + ")";
+            }
+            return id;
         }
 
         private static string Describe(Structure structure)

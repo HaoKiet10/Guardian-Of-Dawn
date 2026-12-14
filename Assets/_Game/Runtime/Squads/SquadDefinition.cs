@@ -39,6 +39,17 @@ namespace GuardianOfDawn
         // Icon and fallback look (idle, facing the camera).
         [SerializeField] private Sprite sprite;
 
+        [Header("Role (GDD 4.6)")]
+        // Thợ săn: each hit stops the wax healing for this long (solvent-dipped rounds). 0 = no effect.
+        [SerializeField, Min(0f)] private float healBlockSeconds;
+        // Thợ săn: leaves its post to chase wax up to this far from it, then walks back. 0 = holds its post.
+        [SerializeField, Min(0f)] private float huntRadius;
+        // Công binh: wall health repaired a second while it stands at a post next to the wall in the day.
+        [SerializeField, Min(0f)] private float wallRepairPerSecond;
+        // Công binh: how long it takes to put up a ruined structure within its range in the day (it still
+        // pays the rebuild price). 0 = does not rebuild.
+        [SerializeField, Min(0f)] private float rebuildSeconds;
+
         [Header("Look")]
         [SerializeField] private SoldierPoses poses = new SoldierPoses();
         // Plays the poses as clips (built from them by Guardian Of Dawn > Art > Build Squad Animations).
@@ -57,10 +68,13 @@ namespace GuardianOfDawn
         [SerializeField, Range(0f, 1f)] private float rankHpBonus = 0.15f;
         [SerializeField, Range(0f, 1f)] private float rankDamageBonus = 0.15f;
         // How the squad earns XP, by its role: the Hunter per kill, the Warden per wave it lives through
-        // (plus a bonus when nobody fell). The Engineer earns from repairs, which are not in yet.
+        // (plus a bonus when nobody fell), the Engineer per repair: wall health mended and structures rebuilt.
         [SerializeField, Min(0)] private int xpPerKill;
         [SerializeField, Min(0)] private int xpPerWave;
         [SerializeField, Min(0)] private int xpFlawlessWave;
+        // Công binh: 1 XP for every this much wall health repaired (0 = none), and XP per structure rebuilt.
+        [SerializeField, Min(0f)] private float wallHpPerXp;
+        [SerializeField, Min(0)] private int xpPerRebuild;
 
         public const int MaxRank = 3;
 
@@ -82,6 +96,12 @@ namespace GuardianOfDawn
         public SoldierPoses Poses => this.poses;
         public RuntimeAnimatorController Animator => this.animator;
         public Sprite MuzzleFlash => this.muzzleFlash;
+        public float HealBlockSeconds => this.healBlockSeconds;
+        public float HuntRadius => this.huntRadius;
+        public float WallRepairPerSecond => this.wallRepairPerSecond;
+        public float RebuildSeconds => this.rebuildSeconds;
+        public float WallHpPerXp => this.wallHpPerXp;
+        public int XpPerRebuild => this.xpPerRebuild;
         public int XpPerKill => this.xpPerKill;
         public int XpPerWave => this.xpPerWave;
         public int XpFlawlessWave => this.xpFlawlessWave;

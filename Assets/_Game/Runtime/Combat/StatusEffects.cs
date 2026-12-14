@@ -49,6 +49,15 @@ namespace GuardianOfDawn
         }
     }
 
+    // Thợ săn's solvent-dipped rounds (GDD 4.6), and the flamethrower's lingering heat with Dung môi chống
+    // sáp (R11): the wax cannot heal or regenerate for a while. No damage of its own.
+    public class HealBlocked : StatusEffect
+    {
+        public HealBlocked(float duration) : base(duration) { }
+
+        public override bool BlocksHealing => true;
+    }
+
     // Cryo tower, or a net on a large wax. Keeps the strongest slow.
     public class Slowed : StatusEffect
     {

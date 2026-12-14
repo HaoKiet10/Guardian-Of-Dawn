@@ -25,6 +25,10 @@ MonoBehaviour:
   spacing: 0.35
   rowDepth: 0.25
   sprite: {fileID: 633377311, guid: 68cc16a59bc36f840954ae7c05a8648b, type: 3}
+  healBlockSeconds: 0
+  huntRadius: 0
+  wallRepairPerSecond: 1.5
+  rebuildSeconds: 8
   poses:
     idle:
     - {fileID: 633377311, guid: 68cc16a59bc36f840954ae7c05a8648b, type: 3}
@@ -94,3 +98,5 @@ MonoBehaviour:
   xpPerKill: 0
   xpPerWave: 0
   xpFlawlessWave: 0
+  wallHpPerXp: 10
+  xpPerRebuild: 3
