@@ -44,6 +44,15 @@ namespace GuardianOfDawn
         [SerializeField, Range(0f, 1f)] private float rebuildShare = 0.5f;
         [SerializeField, Range(0f, 1f)] private float fieldWorkshopRebuildShare = 0.25f;
 
+        [Header("Squads (GDD 4.6): trained at night, standing on posts, carried to the next map")]
+        // One prefab per squad type the player can train here.
+        [SerializeField] private Squad[] squadPrefabs = new Squad[0];
+        [SerializeField] private SquadPost[] squadPosts = new SquadPost[0];
+        [SerializeField, Min(0)] private int maxSquads = 3;
+        // Loads the squads saved by the last won map, and saves them when this one is won. The level builder
+        // turns it on; off (tests, hand-made scenes) the map leaves the saved squads alone.
+        [SerializeField] private bool useRoster;
+
         private readonly List<Spawn> pending = new List<Spawn>();
         private int[] spawnedOnRoute = new int[0];
         private readonly int[] samples = new int[6]; // index = sample tier 1..5
@@ -54,6 +63,7 @@ namespace GuardianOfDawn
         private System.Random random;
         private StormScheduler stormSchedule;
         private bool researchedTonight;
+        private readonly List<Squad> squads = new List<Squad>();
 
         public LevelDefinition Definition => this.definition;
         public Wall Wall => this.wall;
@@ -89,7 +99,14 @@ namespace GuardianOfDawn
         public bool CanResearchTonight => this.Phase == LevelPhase.Night && !this.researchedTonight;
         public bool IsBossDay => this.Day == this.DayCount;
 
+        public IReadOnlyList<Squad> SquadPrefabs => this.squadPrefabs;
+        public IReadOnlyList<SquadPost> SquadPosts => this.squadPosts;
+        // The player's squads on this map, in the order they joined.
+        public IReadOnlyList<Squad> Squads => this.squads;
+        public int MaxSquads => this.maxSquads;
+
         public event Action<LevelPhase> PhaseChanged;
+        public event Action<Squad> SquadJoined;
         public event Action<int> WallLevelChanged;
 
         private void Awake()
@@ -109,6 +126,7 @@ namespace GuardianOfDawn
             this.wall.Destroyed += OnWallDestroyed;
             // The first night: day 1's storm is decided now, like every later day's (GDD 4.11).
             this.stormSchedule.Decide(this.Day, this.random);
+            if (this.useRoster) BringSquads();
         }
 
         private void OnDestroy()
@@ -210,6 +228,8 @@ namespace GuardianOfDawn
             this.Resources += this.definition.ClearBonus(this.Day);
             if (this.Day >= this.DayCount)
             {
+                // The squads that made it go on to the next map (GDD 4.9).
+                if (this.useRoster) SquadRoster.Save(this.squads);
                 SetPhase(LevelPhase.Won);
                 return;
             }
@@ -221,6 +241,7 @@ namespace GuardianOfDawn
                 if (plot.Occupant != null) plot.Occupant.CoolDown();
             }
             this.stormSchedule.Decide(this.Day, this.random);
+            DismissWipedSquads();
             SetPhase(LevelPhase.Night);
         }
 
@@ -349,6 +370,92 @@ namespace GuardianOfDawn
             this.Resources += SellValue(plot);
             plot.Clear();
             return true;
+        }
+
+        // ---------- squads (night only, GDD 4.6) ----------
+
+        public bool HasSquadRoom => this.squads.Count < this.maxSquads;
+
+        // A free post a squad of `type` could stand on, in the layout's order, or null.
+        public SquadPost FreePostFor(SquadDefinition type)
+        {
+            foreach (SquadPost post in this.squadPosts)
+            {
+                if (post != null && post.IsFree && type != null && post.Kind == type.PostKind) return post;
+            }
+            return null;
+        }
+
+        public bool CanTrain(Squad prefab) =>
+            prefab != null && this.CanBuild && this.HasSquadRoom && CanAfford(prefab.Definition.TrainCost)
+            && FreePostFor(prefab.Definition) != null;
+
+        // Trains a new squad at rank 1 (GDD 4.5) and stands it on the first free post of its kind.
+        public Squad Train(Squad prefab)
+        {
+            if (!CanTrain(prefab)) return null;
+            this.Resources -= prefab.Definition.TrainCost;
+            return Join(prefab, FreePostFor(prefab.Definition));
+        }
+
+        // Whether `squad` can be sent to another post now: any time at night; in the day only the squads
+        // that move in the day (not Lính trấn thủ, GDD 4.6).
+        public bool CanMoveSquad(Squad squad) =>
+            squad != null && !squad.IsWiped && this.squads.Contains(squad) && !this.IsOver
+            && (this.Phase == LevelPhase.Night || (this.Phase == LevelPhase.Day && squad.Definition.MovesInDay));
+
+        // Moves a squad to another free post of its kind: at once at night, walking in the day.
+        public bool MoveSquad(Squad squad, SquadPost post)
+        {
+            if (!CanMoveSquad(squad) || post == null || !post.IsFree || !post.Accepts(squad)) return false;
+            if (this.Phase == LevelPhase.Night) squad.Station(post);
+            else squad.WalkTo(post);
+            return true;
+        }
+
+        private Squad Join(Squad prefab, SquadPost post)
+        {
+            Squad squad = Instantiate(prefab, post != null ? (Vector3)post.Position : Vector3.zero, Quaternion.identity);
+            squad.name = prefab.Definition.DisplayName;
+            squad.Station(post);
+            this.squads.Add(squad);
+            SquadJoined?.Invoke(squad);
+            return squad;
+        }
+
+        // The squads saved when the last map was won, standing on free posts. A type with no prefab here,
+        // or with no free post left, stays behind (and is gone from the roster once this map is won).
+        private void BringSquads()
+        {
+            foreach (SquadRoster.Entry entry in SquadRoster.Load())
+            {
+                if (!this.HasSquadRoom) break;
+                Squad prefab = System.Array.Find(this.squadPrefabs, p => p != null && p.Definition != null && p.Definition.name == entry.type);
+                SquadPost post = prefab != null ? FreePostFor(prefab.Definition) : null;
+                if (post == null)
+                {
+                    Debug.LogWarning("LevelRun: no place for the saved " + entry.type + " squad on this map", this);
+                    continue;
+                }
+                Squad squad = Join(prefab, post);
+                squad.Restore(entry.xp);
+            }
+        }
+
+        // A squad that lost every soldier leaves at dusk, freeing its post and its place (GDD 4.9: its rank is lost).
+        private void DismissWipedSquads()
+        {
+            for (int i = this.squads.Count - 1; i >= 0; i--)
+            {
+                Squad squad = this.squads[i];
+                if (squad != null && !squad.IsWiped) continue;
+                this.squads.RemoveAt(i);
+                if (squad != null)
+                {
+                    squad.Station(null);
+                    Destroy(squad.gameObject);
+                }
+            }
         }
 
         // ---------- wall ----------

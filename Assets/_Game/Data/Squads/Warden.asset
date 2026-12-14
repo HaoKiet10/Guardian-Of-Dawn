@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: "L\xEDnh tr\u1EA5n th\u1EE7"
   trainCost: 60
   memberCount: 3
+  postKind: 1
   maxHp: 120
   range: 3
   tba: 0.6

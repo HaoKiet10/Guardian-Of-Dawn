@@ -18,6 +18,23 @@ namespace GuardianOfDawn.Tests
         private readonly List<Object> created = new List<Object>();
         private WaxPath parkPath;
 
+        // The player's saved squads, kept aside while a test runs (a scene test or a won level could change them).
+        private string savedRoster;
+
+        [SetUp]
+        public void StashRoster()
+        {
+            this.savedRoster = PlayerPrefs.GetString(SquadRoster.SaveKey, null);
+            SquadRoster.Clear();
+        }
+
+        [TearDown]
+        public void RestoreRoster()
+        {
+            if (this.savedRoster != null) PlayerPrefs.SetString(SquadRoster.SaveKey, this.savedRoster);
+            else SquadRoster.Clear();
+        }
+
         [UnityTearDown]
         public IEnumerator TearDownWorld()
         {

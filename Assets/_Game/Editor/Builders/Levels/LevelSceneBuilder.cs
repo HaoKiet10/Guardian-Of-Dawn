@@ -121,6 +121,7 @@ namespace GuardianOfDawn.Editor
             Wall wall = BuildWall(level, layout.WallCenter);
             WaxPath[] routes = BuildRoutes(layout, wall);
             BuildPlot[] plots = BuildPlots(layout);
+            SquadPost[] posts = BuildSquadPosts(layout);
 
             var levelGo = new GameObject("Level");
             // Runs the day's storm on maps that have storms (LevelDefinition.StormChance); idle elsewhere.
@@ -134,6 +135,9 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("wall").objectReferenceValue = wall;
                 SetArray(so.FindProperty("routes"), routes);
                 SetArray(so.FindProperty("plots"), plots);
+                SetArray(so.FindProperty("squadPosts"), posts);
+                so.FindProperty("useRoster").boolValue = true;
+                SetArray(so.FindProperty("squadPrefabs"), posts.Length > 0 ? LoadSquadPrefabs() : new Squad[0]);
             });
             var view = levelGo.AddComponent<MapView>();
             Set(view, so =>
@@ -146,6 +150,15 @@ namespace GuardianOfDawn.Editor
             });
             BuildWeather(layout);
             PlotSelector selector = BuildSelector(levelGo, run, camera);
+            var command = levelGo.AddComponent<SquadCommand>();
+            LineRenderer squadRange = RangeLine("Squad Range", GameObject.Find("Selection").transform, new Color(0.55f, 0.85f, 1f, 0.9f));
+            Set(command, so =>
+            {
+                so.FindProperty("run").objectReferenceValue = run;
+                so.FindProperty("plots").objectReferenceValue = selector;
+                so.FindProperty("rangeLine").objectReferenceValue = squadRange;
+            });
+            Set(selector, so => so.FindProperty("squads").objectReferenceValue = command);
             LevelHudBuilder.Build(run, selector, level, camera, routes, layout.Size);
             Group(scene);
 
@@ -160,7 +173,7 @@ namespace GuardianOfDawn.Editor
         {
             ("Setup", new[] { "Main Camera", "Global Light 2D", "EventSystem" }),
             ("Systems", new[] { "Level" }),
-            ("World", new[] { "Map", "Weather", "Wall", "Routes", "Plots", "Selection" }),
+            ("World", new[] { "Map", "Weather", "Wall", "Routes", "Plots", "Squad Posts", "Selection" }),
             ("UI", new[] { "HUD" }),
         };
 
@@ -319,6 +332,46 @@ namespace GuardianOfDawn.Editor
             return plots.ToArray();
         }
 
+        // The squad types a player can train, in the order the training menu lists them.
+        private static readonly string[] SquadPrefabPaths =
+        {
+            "Assets/_Game/Prefabs/Squads/Warden Squad.prefab",
+            "Assets/_Game/Prefabs/Squads/Hunter Squad.prefab",
+            "Assets/_Game/Prefabs/Squads/Engineer Squad.prefab",
+        };
+
+        private static Squad[] LoadSquadPrefabs() =>
+            SquadPrefabPaths.Select(path => AssetDatabase.LoadAssetAtPath<Squad>(path)).Where(squad => squad != null).ToArray();
+
+        // Where squads stand (layout "squadPosts"). Each post has a ground ring, shown at night while a squad
+        // that could move there is selected.
+        private static SquadPost[] BuildSquadPosts(MapLayout layout)
+        {
+            var root = new GameObject("Squad Posts");
+            var posts = new List<SquadPost>();
+            for (int i = 0; i < layout.SquadPosts.Count; i++)
+            {
+                MapLayout.SquadPost spec = layout.SquadPosts[i];
+                var go = new GameObject(spec.Kind + " Post " + (i + 1));
+                go.transform.SetParent(root.transform, false);
+                go.transform.position = spec.Position;
+                SpriteRenderer marker = RingLayer("Marker", go.transform, "plot_select_ring.png", SortOrder.GroundMarker + 4);
+                marker.transform.localScale = new Vector3(SquadPostRingSize.x, SquadPostRingSize.y, 1f);
+                marker.color = new Color(1f, 1f, 1f, 0.9f);
+                var post = go.AddComponent<SquadPost>();
+                Set(post, so =>
+                {
+                    so.FindProperty("kind").enumValueIndex = (int)spec.Kind;
+                    so.FindProperty("marker").objectReferenceValue = marker;
+                });
+                posts.Add(post);
+            }
+            return posts.ToArray();
+        }
+
+        // A squad's ring: about the width of its three soldiers.
+        private static readonly Vector2 SquadPostRingSize = new Vector2(1.1f, 0.6f);
+
         // Marker art drawn by Tools/ArtGen/build_plot_marker_art.py.
         private const string SharedMapArt = "Assets/Art/Maps/Shared/";
         // The selection ring is squashed into this ellipse (in units) so it hugs the painted dirt clearing.
@@ -386,16 +439,7 @@ namespace GuardianOfDawn.Editor
             });
             ring.gameObject.SetActive(false);
 
-            var rangeGo = new GameObject("Range");
-            rangeGo.transform.SetParent(root.transform, false);
-            var range = rangeGo.AddComponent<LineRenderer>();
-            range.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
-            range.useWorldSpace = true;
-            range.startWidth = 0.045f;
-            range.endWidth = 0.045f;
-            range.startColor = new Color(Amber.r, Amber.g, Amber.b, 0.9f);
-            range.endColor = range.startColor;
-            range.sortingOrder = SortOrder.GroundMarker + 3;
+            LineRenderer range = RangeLine("Range", root.transform, new Color(Amber.r, Amber.g, Amber.b, 0.9f));
 
             var selector = levelGo.AddComponent<PlotSelector>();
             Set(selector, so =>
@@ -406,6 +450,23 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("rangeLine").objectReferenceValue = range;
             });
             return selector;
+        }
+
+        // A thin ring on the ground for an attack range (drawn by PlotSelector and SquadCommand).
+        private static LineRenderer RangeLine(string name, Transform parent, Color color)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var line = go.AddComponent<LineRenderer>();
+            line.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            line.useWorldSpace = true;
+            line.startWidth = 0.045f;
+            line.endWidth = 0.045f;
+            line.startColor = color;
+            line.endColor = color;
+            line.sortingOrder = SortOrder.GroundMarker + 3;
+            line.enabled = false;
+            return line;
         }
     }
 }

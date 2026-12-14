@@ -48,6 +48,10 @@ namespace GuardianOfDawn
         public int Xp => this.xp;
         public int Rank => this.rank;
         public bool IsMaxRank => this.rank >= SquadDefinition.MaxRank;
+        // Where the squad stands (or is walking to), or null (a squad placed by hand, as in tests).
+        public SquadPost Post { get; private set; }
+        // True while the squad walks to its post; its soldiers hold fire until they get there.
+        public bool IsMoving { get; private set; }
 
         // Raised when the squad gains or loses a rank.
         public event System.Action<Squad> RankChanged;
@@ -94,6 +98,66 @@ namespace GuardianOfDawn
         private void OnDestroy()
         {
             if (this.run != null) this.run.PhaseChanged -= OnPhaseChanged;
+            if (this.Post != null && this.Post.Occupant == this) this.Post.SetOccupant(null);
+        }
+
+        // Stands the squad on `post` at once (null leaves it where it is, off any post), freeing the post it had.
+        public void Station(SquadPost post)
+        {
+            Claim(post);
+            StopMoving();
+            if (post != null) this.transform.position = post.Position;
+        }
+
+        // Sends the squad walking to `post` (GDD 4.6, moving in the day). The post is taken now, so no other
+        // squad heads there meanwhile.
+        public void WalkTo(SquadPost post)
+        {
+            if (post == null) return;
+            Claim(post);
+            this.IsMoving = true;
+        }
+
+        private void Claim(SquadPost post)
+        {
+            if (this.Post != null && this.Post.Occupant == this) this.Post.SetOccupant(null);
+            this.Post = post;
+            if (post != null) post.SetOccupant(this);
+        }
+
+        private void Update()
+        {
+            if (!this.IsMoving || this.Post == null) return;
+            if (IsWiped)
+            {
+                StopMoving();
+                return;
+            }
+            Vector2 at = this.transform.position;
+            Vector2 to = this.Post.Position;
+            float step = this.definition.MoveSpeed * Time.deltaTime;
+            Vector2 next = Vector2.MoveTowards(at, to, step);
+            this.transform.position = next;
+            Vector2 velocity = Time.deltaTime > 0f ? (next - at) / Time.deltaTime : Vector2.zero;
+            foreach (Soldier soldier in this.members) soldier.SetVelocity(velocity);
+            if ((to - next).sqrMagnitude < 1e-6f) StopMoving();
+        }
+
+        private void StopMoving()
+        {
+            if (!this.IsMoving) return;
+            this.IsMoving = false;
+            foreach (Soldier soldier in this.members) soldier.SetVelocity(Vector2.zero);
+        }
+
+        // Brings back a squad's experience from an earlier map (GDD 4.9: rank carries over), at full health.
+        public void Restore(int savedXp)
+        {
+            if (this.definition == null) return;
+            this.xp = Mathf.Max(0, savedXp);
+            SetRank(this.definition.RankFor(this.xp));
+            this.hp = MaxHp;
+            HealthChanged?.Invoke(this);
         }
 
         private void OnPhaseChanged(LevelPhase phase)

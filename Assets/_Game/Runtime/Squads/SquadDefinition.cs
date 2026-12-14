@@ -2,6 +2,15 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
+    // Where a squad of a type stands (GDD 4.6): Lính trấn thủ on the wall, Thợ săn along the roads,
+    // Công binh beside the structures and the wall.
+    public enum SquadPostKind
+    {
+        Road,
+        Wall,
+        Support,
+    }
+
     // One type of soldier squad (GDD 4.6): Lính trấn thủ, Thợ săn, Công binh.
     // A squad is three soldiers standing close together. They share the squad's health: one soldier
     // falls for every third of it lost. Range, attack speed and damage are per soldier.
@@ -11,6 +20,9 @@ namespace GuardianOfDawn
         [SerializeField] private string displayName = "Squad";
         [SerializeField, Min(1)] private int trainCost = 60;
         [SerializeField, Min(1)] private int memberCount = 3;
+        [SerializeField] private SquadPostKind postKind = SquadPostKind.Road;
+        // Walking speed when sent to another post in the day, in units a second.
+        [SerializeField, Min(0.1f)] private float moveSpeed = 1.6f;
 
         // Health of the whole squad, shared by its soldiers.
         [SerializeField, Min(1f)] private float maxHp = 90f;
@@ -55,6 +67,10 @@ namespace GuardianOfDawn
         public string DisplayName => this.displayName;
         public int TrainCost => this.trainCost;
         public int MemberCount => this.memberCount;
+        public SquadPostKind PostKind => this.postKind;
+        public float MoveSpeed => this.moveSpeed;
+        // GDD 4.6: Lính trấn thủ hold their place on the wall in the day; the others can be moved any time.
+        public bool MovesInDay => this.postKind != SquadPostKind.Wall;
         public float MaxHp => this.maxHp;
         public float Range => this.range;
         public float TBA => this.tba;

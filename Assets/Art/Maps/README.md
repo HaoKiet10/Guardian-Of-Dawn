@@ -28,6 +28,7 @@ Thứ tự vẽ: ảnh nền → lớp nền móng → lớp tường → tháp,
 - `grid`: 24 dòng × 40 ký tự, dòng đầu là hàng trên cùng. Nghĩa từng ký tự nằm trong `gridLegend`
 - `routes`: điểm giữa đường đi theo thứ tự quái đi, từ điểm xuất hiện tới tường
 - `towerPlots`: nền móng dựng sẵn, chỉ xây tháp trên các nền này (đề xuất, khác đặt tự do ở GDD 4.5). Mỗi nền có `order` (độ ưu tiên, bản mẫu đặt 3/5/7/9 tháp lên các nền đầu tiên theo cấp tường), `cell` (ô lưới trên trái), `rectUnits`, `towerPivot` (chỗ đặt pivot Base của tháp, đã đẩy xa đường) và `previewTower` (tháp bản mẫu đặt lên)
+- `squadPosts` (tùy chọn): chỗ đứng của đội lính. Mỗi chỗ có `kind` (`"wall"`: trên tường, cho Lính trấn thủ; `"road"`: trên đường, cho Thợ săn; `"support"`: cạnh tháp và tường, cho Công binh) và `pos` (đơn vị, là chỗ chân đội đứng; đội cao khoảng 1 đơn vị và rộng khoảng 1,3). Đội mới lấy chỗ trống đầu tiên cùng loại theo thứ tự trong danh sách. Cần ít nhất 3 chỗ mỗi loại để có thể đủ 3 đội cùng loại. Bản đồ không có `squadPosts` thì không huấn luyện được đội
 - `buildZone.masksByWallLevel[cấp]`: 24 dòng chuỗi `0/1`, `1` là ô nhỏ thuộc một nền móng, giống nhau ở mọi cấp tường
 - `props`: đạo cụ có tên (tên, ghi chú hiện khi rê chuột, `blocksBuilding`)
 - `lights`, `fires`, `lanterns`, `beacons`: dùng cho Light 2D ban đêm (màu `r,g,b`, bán kính tính bằng unit)

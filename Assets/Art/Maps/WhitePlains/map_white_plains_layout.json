@@ -1369,5 +1369,17 @@
     "neonSigns": [],
     "holograms": []
   },
-  "weather": "clear"
+  "weather": "clear",
+  "squadPosts": [
+    {"kind": "wall", "pos": [8.75, 4.55]},
+    {"kind": "wall", "pos": [11.45, 4.55]},
+    {"kind": "wall", "pos": [10.1, 5.3]},
+    {"kind": "road", "pos": [5.2, 5.25]},
+    {"kind": "road", "pos": [14.3, 5.25]},
+    {"kind": "road", "pos": [0.8, 6.5]},
+    {"kind": "road", "pos": [19.2, 6.5]},
+    {"kind": "support", "pos": [2.6, 4.2]},
+    {"kind": "support", "pos": [16.8, 4.1]},
+    {"kind": "support", "pos": [10.0, 6.55]}
+  ]
 }

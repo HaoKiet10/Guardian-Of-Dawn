@@ -17,6 +17,8 @@ namespace GuardianOfDawn
         [SerializeField] private SpriteRenderer ring;
         [SerializeField] private LineRenderer rangeLine;
         [SerializeField, Min(0.1f)] private float pickRadius = 0.6f;
+        // Squads get first look at map clicks (selecting or moving a squad). Optional.
+        [SerializeField] private SquadCommand squads;
 
         public BuildPlot Selected { get; private set; }
         public event Action<BuildPlot> SelectionChanged;
@@ -36,11 +38,12 @@ namespace GuardianOfDawn
             if (mouse.rightButton.wasPressedThisFrame)
             {
                 Select(null);
+                if (this.squads != null) this.squads.Select(null);
             }
             else if (mouse.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
             {
                 Vector2 point = this.mapCamera.ScreenToWorldPoint(mouse.position.ReadValue());
-                Select(PlotAt(point));
+                if (this.squads == null || !this.squads.HandleClick(point)) Select(PlotAt(point));
             }
             Refresh();
         }
@@ -50,6 +53,7 @@ namespace GuardianOfDawn
             if (this.Selected == plot) return;
             bool wasShowing = this.Selected != null;
             this.Selected = plot;
+            if (plot != null && this.squads != null) this.squads.Select(null);
             // Moving the ring to another foundation plays its pop-in again (enabling it does so by itself).
             if (plot != null && wasShowing && this.ring.TryGetComponent(out SelectionRingFx fx)) fx.Restart();
             SelectionChanged?.Invoke(plot);

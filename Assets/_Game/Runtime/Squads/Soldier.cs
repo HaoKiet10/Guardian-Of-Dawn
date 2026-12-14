@@ -59,6 +59,8 @@ namespace GuardianOfDawn
             if (this.definition == null || !IsAlive) return;
 
             this.cooldown -= Time.deltaTime;
+            // On the march to another post: no shooting until the squad gets there.
+            if (this.squad != null && this.squad.IsMoving) return;
             if (this.cooldown > 0f) return;
 
             Wax target = TargetSelector.ClosestToWall(this.transform.position, this.definition.Range);
@@ -78,6 +80,12 @@ namespace GuardianOfDawn
         {
             if (!IsAlive || amount <= 0f || this.squad == null) return;
             this.squad.TakeDamage(amount, this);
+        }
+
+        // The squad's walking velocity (zero when it stands): plays the walk and turns the soldier.
+        public void SetVelocity(Vector2 velocity)
+        {
+            if (this.animator != null) this.animator.SetVelocity(velocity);
         }
 
         // Called by the Squad when a hit landed on this soldier.

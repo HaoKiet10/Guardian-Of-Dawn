@@ -43,10 +43,12 @@ namespace GuardianOfDawn.UI
         public SquadSkill Skill => this.skill;
         public Button SkillButton => this.skillButton;
         public bool Selected => this.selected;
+        // A click on the card that did not fire the skill (it is not ready, or it is night): select the squad.
+        public event System.Action Clicked;
 
         private void Awake()
         {
-            if (this.skillButton != null) this.skillButton.onClick.AddListener(UseSkill);
+            if (this.skillButton != null) this.skillButton.onClick.AddListener(OnPortraitClicked);
             ShowDetails();
         }
 
@@ -63,7 +65,7 @@ namespace GuardianOfDawn.UI
             this.portrait.sprite = definition.Sprite;
             if (this.skillIcon != null) this.skillIcon.sprite = definition.Poses.Get(SoldierPose.Skill, Facing.S, out _) ?? definition.Sprite;
             this.skillLabel.text = this.skill != null ? this.skill.DisplayName.ToUpperInvariant() : "";
-            this.skillButton.gameObject.SetActive(this.skill != null);
+            this.skillButton.gameObject.SetActive(true);
             Refresh();
         }
 
@@ -96,6 +98,12 @@ namespace GuardianOfDawn.UI
         public void UseSkill()
         {
             if (this.skill != null) this.skill.TryUse();
+        }
+
+        private void OnPortraitClicked()
+        {
+            if (this.skill != null && this.skill.CanUse) this.skill.TryUse();
+            else Clicked?.Invoke();
         }
 
         private void LateUpdate()
@@ -145,7 +153,8 @@ namespace GuardianOfDawn.UI
             this.cooldownLabel.text = left > 0f ? Mathf.CeilToInt(left).ToString() : "";
             // The portrait stays readable while the skill can't be used (all night long).
             this.skillGroup.alpha = usable ? 1f : 0.7f;
-            this.skillButton.interactable = usable;
+            // Always clickable: a click selects the squad when the skill can't fire.
+            this.skillButton.interactable = true;
             // A soft pulse while the skill is ready to use.
             Color glow = this.readyGlow.color;
             glow.a = usable ? 0.55f + 0.35f * Mathf.Sin(Time.unscaledTime * 5f) : 0f;
