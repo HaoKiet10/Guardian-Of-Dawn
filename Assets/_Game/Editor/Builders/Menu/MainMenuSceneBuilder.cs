@@ -385,9 +385,16 @@ namespace GuardianOfDawn.Editor
             shadowColor.a = 0.7f;
             RectTransform shadow = Child("Shadow", card);
             Place(shadow, Centre, Centre, new Vector2(8f, -10f), new Vector2(width, height));
-            NewImage(shadow, null, shadowColor, false);
+            // The frame has cut corners, so the shadow and the photo take the same shape; square ones poke out past it.
+            NewImage(shadow, frameFill, shadowColor, true);
 
-            RectTransform photo = Child("Photo", card);
+            RectTransform clip = Child("Photo", card);
+            Stretch(clip);
+            UnityEngine.UI.Image clipImage = NewImage(clip, frameFill, Color.white, true);
+            clipImage.raycastTarget = true;
+            clip.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic = false;
+
+            RectTransform photo = Child("Art", clip);
             Stretch(photo);
             Sprite art = AssetDatabase.LoadAssetAtPath<Sprite>(map.artPath);
             UnityEngine.UI.Image photoImage = NewImage(photo, art, art != null ? Color.white : Steel, false);
