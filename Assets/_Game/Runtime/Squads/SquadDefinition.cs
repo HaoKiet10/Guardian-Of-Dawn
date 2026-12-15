@@ -18,6 +18,9 @@ namespace GuardianOfDawn
     public class SquadDefinition : ScriptableObject
     {
         [SerializeField] private string displayName = "Squad";
+        // The research node that unlocks this type (GDD 4.6: Lính trấn thủ R03, Thợ săn R04, Công binh R08).
+        // Empty = always available.
+        [SerializeField] private string research = "";
         [SerializeField, Min(1)] private int trainCost = 60;
         [SerializeField, Min(1)] private int memberCount = 3;
         [SerializeField] private SquadPostKind postKind = SquadPostKind.Road;
@@ -79,6 +82,7 @@ namespace GuardianOfDawn
         public const int MaxRank = 3;
 
         public string DisplayName => this.displayName;
+        public string Research => this.research;
         public int TrainCost => this.trainCost;
         public int MemberCount => this.memberCount;
         public SquadPostKind PostKind => this.postKind;

@@ -54,6 +54,7 @@ namespace GuardianOfDawn
             {
                 for (int i = 0; i < this.boostedTiers && target.CanUpgrade; i++) target.Upgrade();
             }
+            PlayBeams(target.transform.position);
             PlayEffect(target.transform.position);
             return true;
         }

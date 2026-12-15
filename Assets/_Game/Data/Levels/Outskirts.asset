@@ -142,18 +142,23 @@ MonoBehaviour:
   - label: "S\xFAng m\xE1y"
     prefab: {fileID: 8043350142656104693, guid: 634d8bd38b65645d08ec96a6c69ff0a1, type: 3}
     description: "B\u1EAFn nhanh m\u1ED9t con, kh\xF4ng bao gi\u1EDD tr\u01B0\u1EE3t. R\u1EBB, d\xF9ng l\xE0m x\u01B0\u01A1ng s\u1ED1ng ph\xF2ng tuy\u1EBFn. M\u1EA1nh v\u1EDBi S\xE1p ti\xEAu chu\u1EA9n v\xE0 S\xE1p h\u1ED5. Y\u1EBFu v\u1EDBi S\xE1p v\u1ECF cua: mai tr\u01B0\u1EDBc ch\u1EB7n ph\u1EA7n l\u1EDBn \u0111\u1EA1n b\u1EAFn th\u1EB3ng m\u1EB7t, n\xEAn \u0111\u1EB7t \u1EDF kh\xFAc cua \u0111\u1EC3 b\u1EAFn v\xE0o h\xF4ng."
+    research: 
   - label: "S\xFAng phun l\u1EEDa"
     prefab: {fileID: 6417348591453871231, guid: 8b89733fb1c564288a33e74d6e0df201, type: 3}
     description: "Phun l\u1EEDa h\xECnh n\xF3n t\u1EA7m ng\u1EAFn tr\xFAng c\u1EA3 nh\xF3m v\xE0 l\xE0m ch\xFAng ch\xE1y: m\u1EA5t m\xE1u d\u1EA7n v\xE0 kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c. \u0110\u1EB7t s\xE1t \u0111\u01B0\u1EDDng, \u1EDF kh\xFAc cua n\u01A1i qu\xE1i d\u1ED3n l\u1EA1i. Y\u1EBFu v\u1EDBi S\xE1p h\u1ED5 v\xEC ch\xFAng ch\u1EA1y qua v\xF9ng l\u1EEDa qu\xE1 nhanh."
+    research: 
   - label: "S\xFAng c\u1ED1i"
     prefab: {fileID: 5874926192705775681, guid: b37aeb511f83649cc9a283bb1d48649e, type: 3}
     description: "B\u1EAFn t\u1EA7m xa, \u0111\u1EA1n n\u1ED5 lan tr\xFAng m\u1ECDi con quanh \u0111i\u1EC3m r\u01A1i. B\u1EAFn t\u1EEB tr\xEAn xu\u1ED1ng n\xEAn kh\xF4ng b\u1ECB mai S\xE1p v\u1ECF cua ch\u1EB7n. \u0110\u1EB7t l\xF9i xa \u0111\u01B0\u1EDDng \u0111\u1EC3 ph\u1EE7 \u0111\u01B0\u1EE3c nhi\u1EC1u \u0111o\u1EA1n. Y\u1EBFu v\u1EDBi S\xE1p h\u1ED5 v\xEC ch\xFAng di chuy\u1EC3n nhanh."
+    research: 
   - label: "Th\xE1p gia c\u1ED1"
     prefab: {fileID: 9091151952323692076, guid: 52954346c49154ea28c3999cafdbd629, type: 3}
     description: "Kh\xF4ng b\u1EAFn. Ban ng\xE0y h\u1ED3i m\xE1u t\u01B0\u1EDDng th\xE0nh v\xE0 l\xE0m t\u01B0\u1EDDng nh\u1EADn \xEDt s\xE1t th\u01B0\u01A1ng h\u01A1n; x\xE2y nhi\u1EC1u th\xE1p th\xEC c\u1ED9ng d\u1ED3n. T\xE1c d\u1EE5ng l\xEAn c\u1EA3 b\u1EE9c t\u01B0\u1EDDng n\xEAn \u0111\u1EB7t \u1EDF n\u1EC1n m\xF3ng n\xE0o c\u0169ng \u0111\u01B0\u1EE3c, n\xEAn ch\u1ECDn n\u1EC1n xa \u0111\u01B0\u1EDDng \u0111i."
+    research: 
   - label: "Th\xE1p \u0111i\u1EC7n chu\u1ED7i"
     prefab: {fileID: 8362101397656537498, guid: 7418817c2eadd4173b91742103d80c92, type: 3}
     description: "Tia \u0111i\u1EC7n n\u1EA3y qua t\u1ED1i \u0111a 4 con \u0111\u1EE9ng g\u1EA7n nhau, y\u1EBFu d\u1EA7n sau m\u1ED7i l\u1EA7n n\u1EA3y. N\xE2ng c\u1EA5p 1: tia lan r\u1ED9ng h\u01A1n, n\u1EA3y t\u1EDBi 6 con. N\xE2ng c\u1EA5p 2: tia xanh, n\u1EA3y t\u1EDBi 8 con v\xE0 \u0111\u1EA9y l\xF9i qu\xE1i. M\u1EA1nh v\u1EDBi b\u1EA7y \u0111\xF4ng \u0111i s\xE1t nhau. Y\u1EBFu khi qu\xE1i \u0111i l\u1EBB t\u1EEBng con."
+    research: 
   wallLevels:
   - label: "R\xE0o ph\u1EBF li\u1EC7u"
     maxHp: 100
@@ -174,4 +179,10 @@ MonoBehaviour:
   stormWarningSeconds: 10
   startingResearch: []
   researchNodes: []
+  squadSpots: []
+  wallShields:
+  - position: {x: 14.7, y: 1.5}
+    faceRight: 1
+    angle: 0
+    scale: 1
   reward: 

@@ -234,12 +234,26 @@ namespace GuardianOfDawn.Editor
             // Engineer is support: repairs and rebuilds; her pistol is only a weak sidearm (GDD 4.6).
             Squad("Engineer", "Công binh", 3, 75f, 2.5f, 1f, 2f, "Assets/Art/Squads/Engineer/squad_engineer_", "skill_build");
 
+            // No squads at the campaign's start: each type is unlocked by research (GDD 4.6).
+            SquadResearch("Warden", ResearchState.LightSurvival);
+            SquadResearch("Hunter", ResearchState.HunterTraining);
+            SquadResearch("Engineer", ResearchState.EngineerTraining);
+
             // Rank XP by role (GDD 4.9): XP for rank 2 and 3, XP per kill, per wave survived, bonus if nobody fell.
             // A Hunter reaches rank 2 after ~15 kills; a Warden after 2 waves (sooner if nobody falls).
             SquadRank("Warden", new[] { 10, 30 }, 0, 5, 3);
             SquadRank("Hunter", new[] { 15, 40 }, 1, 0, 0);
             // Engineer earns from repairs, which are not in yet.
             SquadRank("Engineer", new[] { 10, 30 }, 0, 0, 0);
+        }
+
+        private static void SquadResearch(string fileName, string research)
+        {
+            var definition = AssetDatabase.LoadAssetAtPath<SquadDefinition>($"{SquadFolder}/{fileName}.asset");
+            if (definition == null) return;
+            var so = new SerializedObject(definition);
+            so.FindProperty("research").stringValue = research;
+            if (so.ApplyModifiedPropertiesWithoutUndo()) EditorUtility.SetDirty(definition);
         }
 
         private static void SquadRank(string fileName, int[] rankXp, int perKill, int perWave, int flawless)
@@ -369,6 +383,7 @@ namespace GuardianOfDawn.Editor
                 SerializedProperty array = so.FindProperty("effectFrames");
                 array.arraySize = frames.Length;
                 for (int i = 0; i < frames.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+                SetSkillLook(so, fileName);
                 so.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
                 Debug.Log($"RosterAssetBuilder: put the {name} skill ({frames.Length} effect frames) into {prefabPath}");
@@ -376,6 +391,33 @@ namespace GuardianOfDawn.Editor
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        // How big each skill's effect plays, its beam from the soldiers, and the card hint when it has
+        // nothing to act on.
+        internal static void SetSkillLook(SerializedObject so, string fileName)
+        {
+            switch (fileName)
+            {
+                case "Warden":
+                    // One shield stands on each road where the wax reach the wall.
+                    so.FindProperty("effectScale").floatValue = 2.2f;
+                    break;
+                case "Hunter":
+                    so.FindProperty("effectScale").floatValue = 2f;
+                    so.FindProperty("beamColor").colorValue = new Color(0.65f, 1f, 0.3f, 1f);
+                    so.FindProperty("beamWidth").floatValue = 0.18f;
+                    so.FindProperty("beamSeconds").floatValue = 0.35f;
+                    so.FindProperty("noTargetHint").stringValue = "KHÔNG CÓ SÁP TRONG TẦM";
+                    break;
+                case "Engineer":
+                    so.FindProperty("effectScale").floatValue = 2.2f;
+                    so.FindProperty("beamColor").colorValue = new Color(0.45f, 0.95f, 1f, 1f);
+                    so.FindProperty("beamWidth").floatValue = 0.12f;
+                    so.FindProperty("beamSeconds").floatValue = 0.6f;
+                    so.FindProperty("noTargetHint").stringValue = "CHƯA CÓ ĐỔ NÁT";
+                    break;
             }
         }
 

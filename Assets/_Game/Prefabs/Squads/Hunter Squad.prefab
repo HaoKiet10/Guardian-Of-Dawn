@@ -103,7 +103,11 @@ MonoBehaviour:
   - {fileID: -1592130562, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
   - {fileID: 73691674, guid: 1985964e26dff034bb6d8e2ec326fd77, type: 3}
   effectFps: 10
-  effectScale: 1
+  effectScale: 2
+  beamColor: {r: 0.65, g: 1, b: 0.3, a: 1}
+  beamWidth: 0.18
+  beamSeconds: 0.35
+  noTargetHint: "KH\xD4NG C\xD3 S\xC1P TRONG T\u1EA6M"
   shotMultiplier: 10
   healerMultiplier: 2
   boostedMultiplier: 1.5

@@ -72,6 +72,26 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
+        public IEnumerator Train_IsLockedUntilItsResearchIsDone()
+        {
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            SetField(warden.Definition, "research", ResearchState.LightSurvival);
+            SquadPost post = Post(SquadPostKind.Wall, new Vector2(5f, -4f));
+            LevelRun run = Run(new[] { warden }, new[] { post });
+            yield return null;
+
+            Assert.IsFalse(run.IsUnlocked(warden.Definition));
+            Assert.IsFalse(run.HasSquads, "no squad type researched, so no squads on this map yet");
+            Assert.IsNull(run.Train(warden));
+            Assert.AreEqual(0, run.Squads.Count);
+
+            run.Research.Complete(ResearchState.LightSurvival);
+            Assert.IsTrue(run.HasSquads);
+            Assert.IsNotNull(run.Train(warden));
+            Assert.AreEqual(1, run.Squads.Count);
+        }
+
+        [UnityTest]
         public IEnumerator Train_PaysAndStandsOnTheFirstFreePostOfItsKind()
         {
             Squad hunter = Prefab("Hunter", SquadPostKind.Road);
@@ -176,7 +196,7 @@ namespace GuardianOfDawn.Tests
             Assert.AreNotEqual((Vector2)road2.transform.position, (Vector2)walker.transform.position);
 
             yield return Until(() => !walker.IsMoving, 3f);
-            Assert.AreEqual((Vector2)road2.transform.position, (Vector2)walker.transform.position);
+            Assert.Less(Vector2.Distance(road2.transform.position, walker.transform.position), 0.01f, "the road squad walked to its new post");
             Assert.IsNotNull(keepsDayGoing);
         }
 

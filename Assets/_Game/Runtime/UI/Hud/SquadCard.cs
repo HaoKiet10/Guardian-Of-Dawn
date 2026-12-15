@@ -151,6 +151,10 @@ namespace GuardianOfDawn.UI
             bool usable = this.skill.CanUse;
             this.cooldownSweep.fillAmount = this.skill.CooldownShare;
             this.cooldownLabel.text = left > 0f ? Mathf.CeilToInt(left).ToString() : "";
+            // Ready but nothing to act on (no ruin to rebuild, no wax in range): say so.
+            string blocker = this.skill.Blocker;
+            string label = string.IsNullOrEmpty(blocker) ? this.skill.DisplayName.ToUpperInvariant() : blocker;
+            if (this.skillLabel.text != label) this.skillLabel.text = label;
             // The portrait stays readable while the skill can't be used (all night long).
             this.skillGroup.alpha = usable ? 1f : 0.7f;
             // Always clickable: a click selects the squad when the skill can't fire.

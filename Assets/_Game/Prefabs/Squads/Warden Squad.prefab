@@ -728,7 +728,11 @@ MonoBehaviour:
   - {fileID: 226385263, guid: 655d417848031b34bb09ec42088d8c86, type: 3}
   - {fileID: -444767947, guid: 655d417848031b34bb09ec42088d8c86, type: 3}
   effectFps: 10
-  effectScale: 1
+  effectScale: 2.2
+  beamColor: {r: 1, g: 1, b: 1, a: 1}
+  beamWidth: 0
+  beamSeconds: 0.35
+  noTargetHint: 
   seconds: 4
   boostedSeconds: 6
 --- !u!1 &5710705413004931743

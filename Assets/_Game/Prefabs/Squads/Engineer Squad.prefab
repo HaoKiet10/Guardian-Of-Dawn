@@ -1004,7 +1004,11 @@ MonoBehaviour:
   - {fileID: -1725582956, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
   - {fileID: 1932702162, guid: 943f8349b70dee641a8d298d0297e38e, type: 3}
   effectFps: 10
-  effectScale: 1
+  effectScale: 2.2
+  beamColor: {r: 0.45, g: 0.95, b: 1, a: 1}
+  beamWidth: 0.12
+  beamSeconds: 0.6
+  noTargetHint: "CH\u01AFA C\xD3 \u0110\u1ED4 N\xC1T"
   boostedTiers: 1
 --- !u!1 &8009694383654412406
 GameObject:

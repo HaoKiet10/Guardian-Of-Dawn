@@ -17,6 +17,12 @@ namespace GuardianOfDawn
         [SerializeField] protected Sprite[] effectFrames = new Sprite[0];
         [SerializeField, Min(1f)] protected float effectFps = 10f;
         [SerializeField, Min(0.1f)] protected float effectScale = 1f;
+        [Header("Beam from each soldier to where the skill lands (width 0 = none)")]
+        [SerializeField] protected Color beamColor = Color.white;
+        [SerializeField, Min(0f)] protected float beamWidth = 0f;
+        [SerializeField, Min(0.01f)] protected float beamSeconds = 0.35f;
+        // Shown on the squad card in the day while the skill is ready but has nothing to act on.
+        [SerializeField] private string noTargetHint = "";
 
         private float readyAt;
 
@@ -33,6 +39,8 @@ namespace GuardianOfDawn
         public bool HasTarget => FindTarget();
         public bool IsReady => Squad != null && !Squad.IsWiped && IsDaytime && CooldownLeft <= 0f;
         public bool CanUse => IsReady && HasTarget;
+        // Why a ready skill can't be used right now, or "" if it can (or isn't ready).
+        public string Blocker => IsReady && !HasTarget ? this.noTargetHint : "";
 
         public event System.Action<SquadSkill> Used;
 
@@ -61,20 +69,33 @@ namespace GuardianOfDawn
         // Does the skill; false if it could not.
         protected abstract bool Activate();
 
-        protected void PlayEffect(Vector3 position, float seconds = 0f)
+        // A line from every standing soldier to `target` (the hunters' shot, the engineers' rebuild).
+        protected void PlayBeams(Vector3 target)
         {
-            if (this.effectFrames == null || this.effectFrames.Length == 0) return;
-            if (seconds <= 0f) OneShotSprite.Play(this.effectFrames, this.effectFps, position, false, SortOrder.Tracer, this.effectScale);
-            else StartCoroutine(Loop(position, seconds));
+            if (this.beamWidth <= 0f) return;
+            foreach (Soldier soldier in Squad.Members)
+            {
+                if (soldier == null || !soldier.IsAlive) continue;
+                ShotTracer.Draw(soldier.Muzzle(target), target, this.beamColor, this.beamWidth, this.beamSeconds);
+            }
         }
 
-        // Replays the sheet until `seconds` are over (a lasting effect such as Hold).
-        private IEnumerator Loop(Vector3 position, float seconds)
+        // Plays the effect sheet at `position`, turned by `angle` degrees and mirrored if `flipX`; with
+        // `seconds`, replays it until they are over (a lasting effect such as Hold).
+        protected void PlayEffect(Vector3 position, float seconds = 0f, float angle = 0f, bool flipX = false, float sizeTimes = 1f)
+        {
+            if (this.effectFrames == null || this.effectFrames.Length == 0) return;
+            float scale = this.effectScale * sizeTimes;
+            if (seconds <= 0f) OneShotSprite.Play(this.effectFrames, this.effectFps, position, flipX, SortOrder.Tracer, scale, angle);
+            else StartCoroutine(Loop(position, seconds, angle, flipX, scale));
+        }
+
+        private IEnumerator Loop(Vector3 position, float seconds, float angle, bool flipX, float scale)
         {
             float cycle = this.effectFrames.Length / this.effectFps;
             for (float t = 0f; t < seconds; t += cycle)
             {
-                OneShotSprite.Play(this.effectFrames, this.effectFps, position, false, SortOrder.Tracer, this.effectScale);
+                OneShotSprite.Play(this.effectFrames, this.effectFps, position, flipX, SortOrder.Tracer, scale, angle);
                 yield return new WaitForSeconds(cycle);
             }
         }

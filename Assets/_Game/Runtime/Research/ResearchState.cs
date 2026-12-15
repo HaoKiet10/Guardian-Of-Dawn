@@ -9,6 +9,10 @@ namespace GuardianOfDawn
     /// </summary>
     public class ResearchState
     {
+        // Squads (GDD 4.6): none at the start of the campaign.
+        public const string LightSurvival = "R03";      // Lính trấn thủ
+        public const string HunterTraining = "R04";     // Thợ săn
+        public const string EngineerTraining = "R08";   // Công binh
         public const string SunRod = "R07";
         public const string CryoTower = "R10";
         public const string AntiWaxSolvent = "R11";

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Engineer
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SquadDefinition
   displayName: "C\xF4ng binh"
+  research: R08
   trainCost: 60
   memberCount: 3
   postKind: 2

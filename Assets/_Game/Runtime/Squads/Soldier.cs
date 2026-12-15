@@ -95,15 +95,17 @@ namespace GuardianOfDawn
         // A hit on this soldier: the damage comes off the squad's shared health.
         private void DrawTracer(Wax target, Vector2 direction)
         {
-            Vector2 muzzle = this.transform.position;
-            if (this.spriteRenderer != null)
-            {
-                Bounds body = this.spriteRenderer.bounds;
-                muzzle = new Vector2(body.center.x + Mathf.Sign(direction.x) * body.extents.x * this.muzzleReach,
-                                     body.min.y + body.size.y * this.muzzleHeight);
-            }
             Color color = this.definition.HealBlockSeconds > 0f ? this.solventTracerColor : this.tracerColor;
-            ShotTracer.Draw(muzzle, target.transform.position, color);
+            ShotTracer.Draw(Muzzle(target.transform.position), target.transform.position, color);
+        }
+
+        // Where this soldier's gun is when aiming at `target`.
+        public Vector2 Muzzle(Vector2 target)
+        {
+            if (this.spriteRenderer == null) return this.transform.position;
+            Bounds body = this.spriteRenderer.bounds;
+            float side = Mathf.Sign(target.x - body.center.x);
+            return new Vector2(body.center.x + side * body.extents.x * this.muzzleReach, body.min.y + body.size.y * this.muzzleHeight);
         }
 
         public void TakeDamage(float amount)

@@ -6,11 +6,12 @@ using UnityEngine.UI;
 
 namespace GuardianOfDawn.UI
 {
-    // Training squads at night (GDD 4.5, 9.4). The squad bar always shows its three slots: a slot without a
-    // squad holds a "+" tile, which at night opens a small menu of the squad types with their cost (in the day
-    // the tiles are dimmed). A type is greyed out when the player can't pay for it or its kind of post is
-    // full. The new squad takes the first free card and is selected, so its posts light up and it can be
-    // moved straight away.
+    // Training squads at night (GDD 4.5, 4.6, 9.4). On a map with squad posts, once a squad type is researched,
+    // the squad bar shows its three slots: a slot without a squad holds a "+" tile, which at night opens a small
+    // menu of the squad types with their cost (in the day the tiles are dimmed). A type is greyed out when it
+    // isn't researched yet, the player can't pay for it or its kind of post is full, with a note saying which.
+    // The new squad takes the first free card and is selected, so its posts light up and it can be moved
+    // straight away.
     public class SquadTrainPanel : MonoBehaviour
     {
         [Serializable]
@@ -77,15 +78,17 @@ namespace GuardianOfDawn.UI
             this.chooser.anchoredPosition = new Vector2(Mathf.Clamp(index, 0, this.slots.Length - 1) * this.slotStep, at.y);
         }
 
-        private bool CanTrainNow() => this.run.Phase == LevelPhase.Night && !this.run.IsOver && this.run.HasSquadRoom;
+        private bool CanTrainNow() =>
+            this.run.Phase == LevelPhase.Night && !this.run.IsOver && this.run.HasSquadRoom && this.run.HasSquads;
 
         private void Update()
         {
             bool night = CanTrainNow();
             int squads = this.run.Squads.Count;
+            bool hasSquads = this.run.HasSquads;
             for (int i = 0; i < this.slots.Length; i++)
             {
-                bool empty = i >= squads && i < this.run.MaxSquads && !this.run.IsOver;
+                bool empty = hasSquads && i >= squads && i < this.run.MaxSquads && !this.run.IsOver;
                 Slot slot = this.slots[i];
                 if (slot.button.gameObject.activeSelf != empty) slot.button.gameObject.SetActive(empty);
                 if (!empty) continue;
@@ -102,12 +105,13 @@ namespace GuardianOfDawn.UI
             foreach (Option option in this.options)
             {
                 SquadDefinition type = option.prefab.Definition;
-                bool hasPost = this.run.FreePostFor(type) != null;
+                bool unlocked = this.run.IsUnlocked(type);
                 bool usable = this.run.CanTrain(option.prefab);
                 option.button.interactable = usable;
-                option.group.alpha = usable ? 1f : 0.5f;
+                option.group.alpha = !unlocked ? 0.35f : usable ? 1f : 0.5f;
                 option.cost.color = this.run.CanAfford(type.TrainCost) ? this.costOk : this.costShort;
-                option.note.text = hasPost ? "" : "HẾT CHỖ ĐỨNG";
+                option.note.text = !unlocked ? "CẦN NGHIÊN CỨU " + type.Research
+                    : this.run.FreePostFor(type) == null ? "HẾT CHỖ ĐỨNG" : "";
             }
         }
 

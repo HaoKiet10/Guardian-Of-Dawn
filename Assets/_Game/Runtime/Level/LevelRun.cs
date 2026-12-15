@@ -395,6 +395,23 @@ namespace GuardianOfDawn
 
         public bool HasSquadRoom => this.squads.Count < this.maxSquads;
 
+        // A squad type can be trained once its research is done (GDD 4.6: no squads at the campaign's start).
+        public bool IsUnlocked(SquadDefinition type) => type != null && this.Research.Has(type.Research);
+
+        // This map has squad posts and at least one type is researched.
+        public bool HasSquads
+        {
+            get
+            {
+                if (this.squadPosts.Length == 0) return false;
+                foreach (Squad prefab in this.squadPrefabs)
+                {
+                    if (prefab != null && IsUnlocked(prefab.Definition)) return true;
+                }
+                return false;
+            }
+        }
+
         // A free post a squad of `type` could stand on, in the layout's order, or null.
         public SquadPost FreePostFor(SquadDefinition type)
         {
@@ -406,7 +423,7 @@ namespace GuardianOfDawn
         }
 
         public bool CanTrain(Squad prefab) =>
-            prefab != null && this.CanBuild && this.HasSquadRoom && CanAfford(prefab.Definition.TrainCost)
+            prefab != null && IsUnlocked(prefab.Definition) && this.CanBuild && this.HasSquadRoom && CanAfford(prefab.Definition.TrainCost)
             && FreePostFor(prefab.Definition) != null;
 
         // Trains a new squad at rank 1 (GDD 4.5) and stands it on the first free post of its kind.
@@ -450,6 +467,7 @@ namespace GuardianOfDawn
             {
                 if (!this.HasSquadRoom) break;
                 Squad prefab = System.Array.Find(this.squadPrefabs, p => p != null && p.Definition != null && p.Definition.name == entry.type);
+                if (prefab != null && !IsUnlocked(prefab.Definition)) continue;
                 SquadPost post = prefab != null ? FreePostFor(prefab.Definition) : null;
                 if (post == null)
                 {

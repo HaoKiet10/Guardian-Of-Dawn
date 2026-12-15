@@ -55,6 +55,21 @@ namespace GuardianOfDawn
             public Vector2 position;
         }
 
+        // Where the Warden's Hold (Giữ vững) puts up a shield on this map, set by hand: usually one on each road
+        // into the wall. Drag them in the Scene view with this asset or the Level selected (WallShieldHandles).
+        [Serializable]
+        public class WallShield
+        {
+            // Where the shield's stand touches the ground, in map units.
+            public Vector2 position;
+            // The panel art faces left; tick for wax arriving from the left (it is mirrored).
+            public bool faceRight;
+            // Degrees, counter-clockwise. The art is drawn upright, so keep it small.
+            [Range(-90f, 90f)] public float angle;
+            // Times the skill's effect size.
+            [Min(0.1f)] public float scale = 1f;
+        }
+
         [Serializable]
         public class WallLevel
         {
@@ -98,6 +113,8 @@ namespace GuardianOfDawn
         // At least 3 of a kind for 3 squads of that kind. Drag them in the Scene view; adding or removing one
         // needs the scene rebuilt.
         [SerializeField] private SquadSpot[] squadSpots = new SquadSpot[0];
+        // The Warden's shields. None = one at the wall's centre.
+        [SerializeField] private WallShield[] wallShields = new WallShield[0];
 
         [Header("Reward")]
         // Cure ingredient earned by finishing the map (GDD 5.3), shown on the win screen.
@@ -122,6 +139,7 @@ namespace GuardianOfDawn
         public ResearchNode[] ResearchNodes => this.researchNodes;
         public string Reward => this.reward;
         public SquadSpot[] SquadSpots => this.squadSpots;
+        public WallShield[] WallShields => this.wallShields;
 
         public int ClearBonus(int day) => this.dayClearBonus + this.dayClearBonusPerDay * day;
     }

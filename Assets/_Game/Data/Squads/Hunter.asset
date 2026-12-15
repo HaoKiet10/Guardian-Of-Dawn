@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Hunter
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SquadDefinition
   displayName: "Th\u1EE3 s\u0103n"
+  research: R04
   trainCost: 60
   memberCount: 3
   postKind: 0

@@ -29,6 +29,7 @@ namespace GuardianOfDawn
             Wax target = Target;
             if (target == null) return false;
             Vector3 at = target.transform.position;
+            PlayBeams(at);
             Vector2 direction = ((Vector2)(at - Squad.transform.position)).normalized;
             target.TakeHit(new Hit(DamageTo(target), Squad.Definition.DamageType, direction));
             if (target.State == WaxState.Dead) Squad.RegisterKill();
