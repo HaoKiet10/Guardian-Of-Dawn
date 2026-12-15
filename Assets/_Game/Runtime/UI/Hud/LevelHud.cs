@@ -93,6 +93,24 @@ namespace GuardianOfDawn.UI
 
         public void ToMenu() => Leave(this.menuScene);
 
+        // The campaign map after this one, if it is in the build; empty on the last map and outside the campaign.
+        public string NextMapScene
+        {
+            get
+            {
+                string next = CampaignSave.NextAfter(SceneManager.GetActiveScene().name);
+                return !string.IsNullOrEmpty(next) && Application.CanStreamedLevelBeLoaded(next) ? next : "";
+            }
+        }
+
+        // After a win: straight on to the next campaign map (LevelRun already saved the progress and the squads).
+        public void NextMap()
+        {
+            string next = this.NextMapScene;
+            if (string.IsNullOrEmpty(next)) Restart();
+            else Leave(next);
+        }
+
         private void Leave(string scene)
         {
             if (this.leaving) return;
@@ -128,8 +146,12 @@ namespace GuardianOfDawn.UI
                     break;
                 case LevelPhase.Won:
                     string reward = level.Definition.Reward;
+                    bool campaign = CampaignSave.IsCampaignMap(SceneManager.GetActiveScene().name);
+                    string next = this.NextMapScene;
+                    // The win is the checkpoint (LevelRun wrote it before this event), so the player is told it is safe.
+                    string saved = !campaign ? "" : string.IsNullOrEmpty(next) ? "\nĐã lưu tiến trình · Chiến dịch hoàn tất." : "\nĐã lưu tiến trình · Bản đồ tiếp theo đã mở.";
                     ShowEnd("BÌNH MINH ĐÃ QUA", level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
-                        + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward));
+                        + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward) + saved, !string.IsNullOrEmpty(next));
                     break;
                 case LevelPhase.Lost:
                     ShowEnd("DAWNHOLD ĐÃ THẤT THỦ", "Tường thành sụp đổ ở ngày " + level.Day + " / " + level.DayCount + ".\nĐã hạ " + level.Kills + " Dị Thể Sáp.");
@@ -137,11 +159,11 @@ namespace GuardianOfDawn.UI
             }
         }
 
-        private void ShowEnd(string title, string body)
+        private void ShowEnd(string title, string body, bool offerNextMap = false)
         {
             this.Selector.Select(null);
             if (this.pauseMenu != null) this.pauseMenu.Show(false);
-            if (this.endScreen != null) this.endScreen.Show(title, body);
+            if (this.endScreen != null) this.endScreen.Show(title, body, offerNextMap);
         }
 
         private void OnStormMarked(System.Collections.Generic.IReadOnlyList<Structure> targets)

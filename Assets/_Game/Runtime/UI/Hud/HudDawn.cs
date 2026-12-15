@@ -12,6 +12,9 @@ namespace GuardianOfDawn.UI
 
         private bool warnedUndefended;
 
+        // The dawn button, for the tutorial to point at (TutorialDirector).
+        public RectTransform ButtonRect => this.dawnButton != null ? this.dawnButton.transform as RectTransform : null;
+
         private void Awake()
         {
             this.dawnButton.onClick.AddListener(TryBeginDay);

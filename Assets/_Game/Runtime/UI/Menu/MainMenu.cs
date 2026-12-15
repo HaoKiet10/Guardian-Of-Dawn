@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,12 +16,14 @@ namespace GuardianOfDawn.UI
     }
 
     // The main menu (GDD 9.2): Tiếp tục, Chiến dịch mới, Cài đặt, Thoát. "Chiến dịch mới" opens the campaign map (UI-02).
-    // "Tiếp tục" only shows when a save exists. Every screen change crosses a short fade,
+    // "Tiếp tục" only shows when a campaign save exists (CampaignSave) and goes to the map the campaign is at.
+    // On the campaign map, cleared maps read "ĐÃ QUA" and the next map is open; picking map 1 again while a
+    // campaign is saved starts a new one (its card says so). Every screen change crosses a short fade,
     // and all timing runs on unscaled time so the menu still works when the game is paused.
     public class MainMenu : MonoBehaviour
     {
-        // A save system sets this key when it writes a campaign. Nothing writes it yet.
-        public const string SaveKey = "GuardianOfDawn.Save";
+        // CampaignSave writes this key when a campaign map starts or is won.
+        public const string SaveKey = CampaignSave.SaveKey;
         public const string VolumeKey = "GuardianOfDawn.MasterVolume";
 
         // One map pinned on the campaign map. The scene builder fills these from Assets/Art/Maps.
@@ -56,8 +59,8 @@ namespace GuardianOfDawn.UI
         [SerializeField] private CanvasGroup campaignGroup;
         [SerializeField] private UnityEngine.UI.Button campaignBackButton;
         [SerializeField] private LevelEntry[] levels = new LevelEntry[0];
-        // Development: every built map is open. Turn off once the campaign saves which maps were cleared;
-        // then only the first map is open until that progress exists.
+        // Development: every built map is open. Off (the real build), the cleared maps and the first map not
+        // cleared yet are open, in campaign order (CampaignSave).
         [SerializeField] private bool unlockAllLevels = true;
 
         [Header("Transitions")]
@@ -66,23 +69,25 @@ namespace GuardianOfDawn.UI
         [SerializeField, Min(0f)] private float panelSeconds = 0.12f;
 
         [Header("Flow")]
-        // The scene "Tiếp tục" opens, and "Chiến dịch mới" when there is no campaign map. Replace with the saved map once saves exist.
+        // Fallback only: the scene "Tiếp tục" and "Chiến dịch mới" open when the saved or first campaign map isn't in the build.
         [SerializeField] private string gameplayScene = "Harbor";
 
         private bool busy;
 
         public MenuScreen Screen { get; private set; } = MenuScreen.Main;
-        public static bool HasSave => PlayerPrefs.HasKey(SaveKey);
+        public static bool HasSave => CampaignSave.HasSave;
 
         private void Awake()
         {
             this.continueButton.gameObject.SetActive(HasSave);
-            this.progressLabel.gameObject.SetActive(!HasSave);
+            this.progressLabel.gameObject.SetActive(true);
+            // Without a save the label keeps the builder's "no campaign saved" line; with one it shows how far it got.
+            if (HasSave) this.progressLabel.text = "CHIẾN DỊCH ĐÃ LƯU · ĐÃ QUA " + this.ClearedInOrder() + " / " + this.CampaignOrder().Count + " BẢN ĐỒ";
             this.versionLabel.text = "v" + Application.version;
 
             this.continueButton.onClick.AddListener(this.StartGame);
             if (this.campaignGroup != null) this.newCampaignButton.onClick.AddListener(this.OpenCampaignMap);
-            else this.newCampaignButton.onClick.AddListener(this.StartGame);
+            else this.newCampaignButton.onClick.AddListener(this.StartNewCampaign);
             this.settingsButton.onClick.AddListener(this.OpenSettings);
             this.quitButton.onClick.AddListener(this.Quit);
             this.backButton.onClick.AddListener(this.CloseSettings);
@@ -107,26 +112,87 @@ namespace GuardianOfDawn.UI
             }
         }
 
-        // A map is playable when it has a scene that is in the build list; locked maps stay visible but dimmed.
+        // A map is playable when it has a scene that is in the build list and the campaign has reached it: every
+        // cleared map, plus the first built map not cleared yet (all of them with unlockAllLevels). Locked maps
+        // stay visible but dimmed. A card that isn't cleared keeps the builder's day count as its status.
         private void SetUpLevels()
         {
-            bool firstOpen = true;
+            CampaignSave.Progress progress = CampaignSave.Load();
+            bool hasSave = HasSave;
+            string firstMap = this.FirstCampaignMap();
+            bool reached = true;
             foreach (LevelEntry entry in this.levels)
             {
                 if (entry.button == null) continue;
                 bool built = !string.IsNullOrEmpty(entry.scene) && Application.CanStreamedLevelBeLoaded(entry.scene);
-                bool open = built && (this.unlockAllLevels || firstOpen);
-                if (built) firstOpen = false;
+                bool cleared = progress.IsCleared(entry.scene);
+                bool open = built && (this.unlockAllLevels || reached || cleared);
+                if (built && !cleared) reached = false;
 
                 entry.button.interactable = open;
                 var group = entry.button.GetComponent<CanvasGroup>();
                 if (group != null) group.alpha = open ? 1f : 0.45f;
-                if (entry.status != null && !open) entry.status.text = built ? "CHƯA MỞ KHÓA" : "CHƯA DỰNG";
+                if (entry.status != null)
+                {
+                    if (!open) entry.status.text = built ? "CHƯA MỞ KHÓA" : "CHƯA DỰNG";
+                    // Picking map 1 with a campaign saved wipes it (PickLevel), so the card warns before the click.
+                    else if (hasSave && entry.scene == firstMap) entry.status.text = "BẮT ĐẦU LẠI";
+                    else if (cleared) entry.status.text = "ĐÃ QUA";
+                }
 
                 string scene = entry.scene;
-                entry.button.onClick.AddListener(() => this.StartLevel(scene));
+                entry.button.onClick.AddListener(() => this.PickLevel(scene));
             }
         }
+
+        // A card on the campaign map was clicked. Map 1 starts a new campaign (progress and squads forgotten);
+        // any other open map is played inside the saved campaign, so replaying a cleared map never wipes anything.
+        private void PickLevel(string scene)
+        {
+            if (this.busy || string.IsNullOrEmpty(scene)) return;
+            if (scene == this.FirstCampaignMap()) CampaignSave.StartNew();
+            this.StartLevel(scene);
+        }
+
+        // "Chiến dịch mới" when the scene has no campaign map screen: a fresh campaign from the first map.
+        public void StartNewCampaign()
+        {
+            if (this.busy) return;
+            CampaignSave.StartNew();
+            this.StartLevel(Loadable(this.FirstCampaignMap(), this.gameplayScene));
+        }
+
+        // The campaign's scenes in order: the cards' scenes when the menu has them (the builder writes them
+        // in campaign order), otherwise CampaignSave's list.
+        private IReadOnlyList<string> CampaignOrder()
+        {
+            var order = new List<string>();
+            foreach (LevelEntry entry in this.levels)
+            {
+                if (entry != null && !string.IsNullOrEmpty(entry.scene)) order.Add(entry.scene);
+            }
+            return order.Count > 0 ? order : CampaignSave.Campaign;
+        }
+
+        private string FirstCampaignMap()
+        {
+            IReadOnlyList<string> order = this.CampaignOrder();
+            return order.Count > 0 ? order[0] : "";
+        }
+
+        private int ClearedInOrder()
+        {
+            CampaignSave.Progress progress = CampaignSave.Load();
+            int count = 0;
+            foreach (string scene in this.CampaignOrder())
+            {
+                if (progress.IsCleared(scene)) count++;
+            }
+            return count;
+        }
+
+        private static string Loadable(string scene, string fallback) =>
+            !string.IsNullOrEmpty(scene) && Application.CanStreamedLevelBeLoaded(scene) ? scene : fallback;
 
         private IEnumerator Start()
         {
@@ -146,9 +212,10 @@ namespace GuardianOfDawn.UI
             else if (this.Screen == MenuScreen.CampaignMap) this.CloseCampaignMap();
         }
 
+        // "Tiếp tục": the map the saved campaign is at (CampaignSave.ContinueScene).
         public void StartGame()
         {
-            this.StartLevel(this.gameplayScene);
+            this.StartLevel(Loadable(CampaignSave.ContinueScene(this.CampaignOrder()), this.gameplayScene));
         }
 
         public void StartLevel(string scene)
