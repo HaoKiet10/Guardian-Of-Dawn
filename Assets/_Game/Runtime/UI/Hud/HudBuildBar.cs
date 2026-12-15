@@ -30,6 +30,9 @@ namespace GuardianOfDawn.UI
         private int page;
         private int hintIndex = -1;
 
+        // The bar's panel, for the tutorial to point at (TutorialDirector).
+        public RectTransform PanelRect => this.panel != null ? this.panel.transform as RectTransform : null;
+
         private void Awake()
         {
             this.template.gameObject.SetActive(false);
