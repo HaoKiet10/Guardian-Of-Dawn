@@ -1,0 +1,47 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace GuardianOfDawn.UI
+{
+    // Bottom right at night: the button that starts the day, and tomorrow's forecast above it.
+    public class HudDawn : HudPart
+    {
+        [SerializeField] private Button dawnButton;
+        [SerializeField] private TMP_Text forecastLabel;
+
+        private bool warnedUndefended;
+
+        private void Awake()
+        {
+            this.dawnButton.onClick.AddListener(TryBeginDay);
+        }
+
+        private void Update()
+        {
+            bool night = this.Night;
+            SetActive(this.dawnButton.gameObject, night);
+            SetActive(this.forecastLabel.gameObject, night);
+            if (!night) return;
+
+            LevelRun run = this.Run;
+            string forecast = run.Definition.Days[run.Day - 1].forecast;
+            // GDD 5.3: the night before the boss warns that it is coming.
+            if (run.Day == run.DayCount) forecast += "\n<color=#ff8a6a>TRÙM xuất hiện vào ngày mai</color>";
+            SetText(this.forecastLabel, forecast);
+        }
+
+        // Structures can only be built at night, so starting a day with none is almost always a mistake.
+        // The first press warns; pressing again goes ahead.
+        public void TryBeginDay()
+        {
+            if (!this.Run.HasStructures && !this.warnedUndefended)
+            {
+                this.warnedUndefended = true;
+                this.Hud.ShowBanner("CHƯA CÓ CÔNG TRÌNH", "Bấm vào một nền móng có cắm cờ để xây · Ban ngày không xây được");
+                return;
+            }
+            this.Run.BeginDay();
+        }
+    }
+}

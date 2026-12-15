@@ -19,6 +19,9 @@ namespace GuardianOfDawn
 
         private float tint = 1f;
 
+        public Camera MapCamera => this.mapCamera;
+        public Vector2 MapSize => this.mapSize;
+
         private void OnEnable()
         {
             this.run.WallLevelChanged += ShowWall;

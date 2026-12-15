@@ -39,6 +39,19 @@ namespace GuardianOfDawn.UI
 
         private void Awake()
         {
+            // In the Level HUD prefab the level, the routes and the map camera come from the scene.
+            LevelHud hud = GetComponentInParent<LevelHud>(true);
+            if (this.run == null && hud != null) this.run = hud.Run;
+            if (this.run != null && (this.routes == null || this.routes.Length == 0)) this.routes = new List<WaxPath>(this.run.Routes).ToArray();
+            if (this.mapCamera == null)
+            {
+                MapView view = FindAnyObjectByType<MapView>();
+                if (view != null)
+                {
+                    this.mapCamera = view.MapCamera;
+                    this.mapSize = view.MapSize;
+                }
+            }
             this.area = (RectTransform)this.transform;
             if (this.template != null) this.template.gameObject.SetActive(false);
         }

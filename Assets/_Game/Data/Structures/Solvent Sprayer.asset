@@ -27,3 +27,6 @@ MonoBehaviour:
     range: 5.5
     tba: 2.4
     damage: 2.2
+  icon: {fileID: 823588210, guid: 5406f0bad98178341b2f174e97e6a945, type: 3}
+  iconHead: {fileID: -1746614198, guid: 2c6c587e04dd39c41a00ca76a583671d, type: 3}
+  iconHeadHeight: 0.521

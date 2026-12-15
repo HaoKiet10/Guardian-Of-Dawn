@@ -101,6 +101,8 @@ namespace GuardianOfDawn
 
         public IReadOnlyList<Squad> SquadPrefabs => this.squadPrefabs;
         public IReadOnlyList<SquadPost> SquadPosts => this.squadPosts;
+        // The wax routes, in the order the days' spawns name them.
+        public IReadOnlyList<WaxPath> Routes => this.routes;
         // The player's squads on this map, in the order they joined.
         public IReadOnlyList<Squad> Squads => this.squads;
         public int MaxSquads => this.maxSquads;

@@ -159,7 +159,7 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("rangeLine").objectReferenceValue = squadRange;
             });
             Set(selector, so => so.FindProperty("squads").objectReferenceValue = command);
-            LevelHudBuilder.Build(run, selector, level, camera, routes, layout.Size);
+            LevelHudBuilder.PlaceInScene(run);
             Group(scene);
 
             SaveAndReopen(scene, scenePath);
@@ -339,6 +339,9 @@ namespace GuardianOfDawn.Editor
             "Assets/_Game/Prefabs/Squads/Hunter Squad.prefab",
             "Assets/_Game/Prefabs/Squads/Engineer Squad.prefab",
         };
+
+        // The squad types the HUD's training menu offers (the same on every level).
+        internal static Squad[] SquadPrefabsForHud() => LoadSquadPrefabs();
 
         private static Squad[] LoadSquadPrefabs() =>
             SquadPrefabPaths.Select(path => AssetDatabase.LoadAssetAtPath<Squad>(path)).Where(squad => squad != null).ToArray();

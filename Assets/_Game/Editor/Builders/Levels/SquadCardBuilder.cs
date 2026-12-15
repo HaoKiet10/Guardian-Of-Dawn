@@ -11,8 +11,7 @@ namespace GuardianOfDawn.Editor
     // The squad cards on the level HUD (GDD 9.1, item 6): up to three small tiles in a row at the bottom
     // left, above the research button. Each tile's portrait is the squad's skill button, with its rank stars,
     // its health split by soldier and its XP; the name and numbers show in a tag on hover. LevelHudBuilder adds
-    // them to new levels; the menu item (re)builds them in the level scenes already built, without rebuilding
-    // those scenes.
+    // them to the Level HUD prefab.
     internal static class SquadCardBuilder
     {
         private const int MaxCards = 3;
@@ -24,34 +23,12 @@ namespace GuardianOfDawn.Editor
         private const float FirstCardY = 258f;
         private const string StarSprite = "Assets/_Game/UI/Squads/squad_rank_star.png";
 
-        [MenuItem("Guardian Of Dawn/Levels/Rebuild Squad Cards In Level Scenes")]
-        private static void AddToLevelScenes()
-        {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            string start = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path;
-            foreach (EditorBuildSettingsScene entry in EditorBuildSettings.scenes)
-            {
-                var scene = EditorSceneManager.OpenScene(entry.path, OpenSceneMode.Single);
-                LevelHud hud = Object.FindAnyObjectByType<LevelHud>(FindObjectsInactive.Include);
-                if (hud == null) continue;
-                // Replaces cards built by an older layout.
-                SquadCardPanel old = hud.GetComponentInChildren<SquadCardPanel>(true);
-                if (old != null) Object.DestroyImmediate(old.gameObject);
-                PrepareUi();
-                Build(hud.transform, Object.FindAnyObjectByType<LevelRun>());
-                EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
-                Debug.Log("SquadCardBuilder: added the squad cards to " + entry.path);
-            }
-            if (!string.IsNullOrEmpty(start)) EditorSceneManager.OpenScene(start, OpenSceneMode.Single);
-        }
-
         // Call after PrepareUi (fonts and sprites).
-        internal static SquadCardPanel Build(Transform hudRoot, LevelRun run)
+        // The panels find the level through the HUD when it starts, so nothing here links to a scene.
+        internal static SquadCardPanel Build(Transform hudRoot, IReadOnlyList<Squad> squadPrefabs)
         {
             Sprite solid = NewSprite("ui_solid", 4, 4, 0, (x, y) => 1f);
             Sprite star = AssetDatabase.LoadAssetAtPath<Sprite>(StarSprite);
-            SquadCommand command = run != null ? run.GetComponent<SquadCommand>() : null;
 
             RectTransform panelRect = Child("SquadCards", hudRoot);
             Place(panelRect, Vector2.zero, Vector2.zero, new Vector2(60f, FirstCardY),
@@ -65,19 +42,14 @@ namespace GuardianOfDawn.Editor
                 // Hidden until a squad takes the card.
                 cards[i].gameObject.SetActive(false);
             }
-            Set(panel, so =>
-            {
-                SetArray(so.FindProperty("cards"), cards);
-                so.FindProperty("run").objectReferenceValue = run;
-                so.FindProperty("command").objectReferenceValue = command;
-            });
-            if (run != null) TrainTile(panelRect, run, command);
+            Set(panel, so => SetArray(so.FindProperty("cards"), cards));
+            TrainTile(panelRect, squadPrefabs);
             return panel;
         }
 
         // A "+" tile in every card slot, shown while the slot has no squad, and the menu of squad types it
         // opens (SquadTrainPanel).
-        private static void TrainTile(RectTransform panelRect, LevelRun run, SquadCommand command)
+        private static void TrainTile(RectTransform panelRect, IReadOnlyList<Squad> prefabs)
         {
             var bottomLeft = Vector2.zero;
             Color quiet = TextLight;
@@ -113,7 +85,6 @@ namespace GuardianOfDawn.Editor
             for (int i = MaxCards - 1; i >= 0; i--) slots[i].button.transform.SetAsFirstSibling();
 
             // The menu stands above the tile: one row per squad type, the first type on top.
-            IReadOnlyList<Squad> prefabs = run.SquadPrefabs;
             const float rowHeight = 68f;
             const float rowGap = 6f;
             const float rowWidth = 300f;
@@ -174,8 +145,6 @@ namespace GuardianOfDawn.Editor
             var train = panelRect.gameObject.AddComponent<SquadTrainPanel>();
             Set(train, so =>
             {
-                so.FindProperty("run").objectReferenceValue = run;
-                so.FindProperty("command").objectReferenceValue = command;
                 so.FindProperty("chooser").objectReferenceValue = chooser;
                 SerializedProperty slotList = so.FindProperty("slots");
                 slotList.arraySize = slots.Length;

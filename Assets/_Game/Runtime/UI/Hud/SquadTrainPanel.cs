@@ -51,6 +51,10 @@ namespace GuardianOfDawn.UI
 
         private void Awake()
         {
+            // In the Level HUD prefab the level comes from the HUD.
+            LevelHud hud = GetComponentInParent<LevelHud>(true);
+            if (this.run == null && hud != null) this.run = hud.Run;
+            if (this.command == null && hud != null) this.command = hud.Squads;
             for (int i = 0; i < this.slots.Length; i++)
             {
                 int index = i;

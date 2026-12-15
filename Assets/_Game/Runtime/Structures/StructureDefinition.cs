@@ -19,6 +19,16 @@ namespace GuardianOfDawn
         // Tier 1, tier 2 (GDD 4.9: each structure has its own upgrade tree, lost when a storm destroys it)
         [SerializeField] private StructureUpgrade[] upgrades = new StructureUpgrade[0];
 
+        [Header("Build bar icon (HUD): the tier 0 base, and the head drawn on it if the tower has one")]
+        [SerializeField] private Sprite icon;
+        [SerializeField] private Sprite iconHead;
+        // How far up the cell the head sits, as a share of the cell height from the bottom.
+        [SerializeField] private float iconHeadHeight = 0.375f;
+
+        public Sprite Icon => this.icon;
+        public Sprite IconHead => this.iconHead;
+        public float IconHeadHeight => this.iconHeadHeight;
+
         public string DisplayName => displayName;
         public int BuildCost => buildCost;
         public float Range => range;
