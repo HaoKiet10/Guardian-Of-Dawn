@@ -28,6 +28,8 @@ namespace GuardianOfDawn
         public Squad Squad => this.squad;
         public bool IsAlive => this.alive;
         public event System.Action<Soldier> Died;
+        // Raised by every soldier's shot (sound hooks one handler here rather than one per soldier).
+        public static event System.Action<Soldier> Shot;
 
         public void Init(Squad squad, SquadDefinition definition)
         {
@@ -89,6 +91,7 @@ namespace GuardianOfDawn
             if (target.State == WaxState.Dead && this.squad != null) this.squad.RegisterKill();
             if (this.animator != null) this.animator.PlayFire(direction);
             if (this.tracer) DrawTracer(target, direction);
+            Shot?.Invoke(this);
             this.cooldown = this.definition.TBA;
         }
 
