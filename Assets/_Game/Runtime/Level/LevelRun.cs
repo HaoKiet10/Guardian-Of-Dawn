@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GuardianOfDawn
 {
@@ -129,6 +130,9 @@ namespace GuardianOfDawn
             // The first night: day 1's storm is decided now, like every later day's (GDD 4.11).
             this.stormSchedule.Decide(this.Day, this.random);
             if (this.useRoster) BringSquads();
+            // The campaign has begun (or this map is being retried): the menu now offers "Tiếp tục" back to it.
+            // The active scene, not this object's: tests load a map scene additively next to their own.
+            CampaignSave.RecordStarted(SceneManager.GetActiveScene().name);
         }
 
         private void OnDestroy()
@@ -232,6 +236,9 @@ namespace GuardianOfDawn
             {
                 // The squads that made it go on to the next map (GDD 4.9).
                 if (this.useRoster) SquadRoster.Save(this.squads);
+                // The checkpoint: the map stays cleared and the next one opens. Losing writes nothing, so a lost
+                // map is simply played again with the squads saved when the previous one was won.
+                CampaignSave.RecordCleared(SceneManager.GetActiveScene().name);
                 SetPhase(LevelPhase.Won);
                 return;
             }
