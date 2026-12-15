@@ -5656,7 +5656,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.LevelRun
   definition: {fileID: 11400000, guid: 425bf99ea34c749b69e946c586bf45b5, type: 2}
-  waxPrefab: {fileID: 8640894580161342451, guid: b15bb1a581b8649cc81d383f87880f37, type: 3}
+  waxPrefab: {fileID: 8640894580161342451, guid: 24bd2b150b62a2d4faf19060666ba5cb, type: 3}
   routes:
   - {fileID: 930042450}
   - {fileID: 1699218608}
