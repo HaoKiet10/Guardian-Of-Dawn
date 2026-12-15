@@ -15,6 +15,16 @@ namespace GuardianOfDawn
         private SpriteRenderer spriteRenderer;
         private SoldierAnimator animator;
 
+        [Header("Shot line (like the Machine Gun's), so the player sees which wax is shot")]
+        [SerializeField] private bool tracer = true;
+        [SerializeField] private Color tracerColor = new Color(1f, 0.9f, 0.5f, 0.9f);
+        // Squads whose shots stop healing (the Engineer's solvent) draw this colour instead.
+        [SerializeField] private Color solventTracerColor = new Color(0.65f, 1f, 0.3f, 0.9f);
+        // Where the gun is, as a share of the body sprite: height from its feet, and reach from its middle
+        // toward the target.
+        [SerializeField, Range(0f, 1f)] private float muzzleHeight = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float muzzleReach = 0.35f;
+
         public Squad Squad => this.squad;
         public bool IsAlive => this.alive;
         public event System.Action<Soldier> Died;
@@ -78,10 +88,24 @@ namespace GuardianOfDawn
             // The target is marked dead before it goes away, so a kill is known right here.
             if (target.State == WaxState.Dead && this.squad != null) this.squad.RegisterKill();
             if (this.animator != null) this.animator.PlayFire(direction);
+            if (this.tracer) DrawTracer(target, direction);
             this.cooldown = this.definition.TBA;
         }
 
         // A hit on this soldier: the damage comes off the squad's shared health.
+        private void DrawTracer(Wax target, Vector2 direction)
+        {
+            Vector2 muzzle = this.transform.position;
+            if (this.spriteRenderer != null)
+            {
+                Bounds body = this.spriteRenderer.bounds;
+                muzzle = new Vector2(body.center.x + Mathf.Sign(direction.x) * body.extents.x * this.muzzleReach,
+                                     body.min.y + body.size.y * this.muzzleHeight);
+            }
+            Color color = this.definition.HealBlockSeconds > 0f ? this.solventTracerColor : this.tracerColor;
+            ShotTracer.Draw(muzzle, target.transform.position, color);
+        }
+
         public void TakeDamage(float amount)
         {
             if (!IsAlive || amount <= 0f || this.squad == null) return;
