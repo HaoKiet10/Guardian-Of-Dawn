@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Renders one tower's idle look at every tier, base and head together (head turned SE, the 3/4
+     view), at 4x the sprite cell, and prints "tier|dataURL" lines into #out. Used by
+     Tools/ArtGen/build_collection_portraits.py for the main menu's "Bộ sưu tập" pictures,
+     so they are drawn sharp at their own size instead of blown up from the 128 px map sprites. -->
+<html><head><meta charset="utf-8"><title>portrait</title></head><body>
+<pre id="out"></pre>
+<script src="lib/draw.js"></script><script src="lib/anim.js"></script><script src="lib/sheet.js"></script><script src="lib/destroy_fx.js"></script>
+<script>
+const q=new URLSearchParams(location.search), id=q.get('t'), scale=+(q.get('s')||4);
+const s=document.createElement('script');s.src='towers/'+id+'.js';
+s.onload=()=>{const tw=TOWERS[id];const lines=[];
+  const tiers=Math.max(...tw.sheets.map(d=>d.tier))+1;
+  for(let t=0;t<tiers;t++) lines.push(t+'|'+SH.still(tw,t,null,scale).toDataURL('image/png'));
+  document.getElementById('out').textContent=lines.join('\n');};
+s.onerror=()=>{document.getElementById('out').textContent='ERROR missing towers/'+id+'.js'};
+document.body.appendChild(s);
+</script></body></html>

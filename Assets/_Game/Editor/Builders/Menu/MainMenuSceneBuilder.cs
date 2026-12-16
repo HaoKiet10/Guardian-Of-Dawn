@@ -190,9 +190,9 @@ namespace GuardianOfDawn.Editor
             Place(tagline.rectTransform, titleAnchor, new Vector2(0f, 0.5f), new Vector2(154f, -86f), new Vector2(1200f, 44f));
 
             RectTransform column = Child("Buttons", main);
-            Place(column, titleAnchor, new Vector2(0f, 1f), new Vector2(150f, -156f), new Vector2(440f, 322f));
+            Place(column, titleAnchor, new Vector2(0f, 1f), new Vector2(150f, -156f), new Vector2(440f, 330f));
             var layout = column.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
-            layout.spacing = 14f;
+            layout.spacing = 10f;
             layout.childAlignment = TextAnchor.UpperLeft;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
@@ -201,10 +201,18 @@ namespace GuardianOfDawn.Editor
 
             UnityEngine.UI.Button continueButton = MenuButton("ContinueButton", column, "TIẾP TỤC");
             UnityEngine.UI.Button newCampaignButton = MenuButton("NewCampaignButton", column, "CHIẾN DỊCH MỚI");
+            UnityEngine.UI.Button collectionButton = MenuButton("CollectionButton", column, "BỘ SƯU TẬP");
             UnityEngine.UI.Button settingsButton = MenuButton("SettingsButton", column, "CÀI ĐẶT");
             UnityEngine.UI.Button quitButton = MenuButton("QuitButton", column, "THOÁT");
+            // Five buttons share the room four had, so they are a little shorter than the usual menu button.
+            foreach (var element in column.GetComponentsInChildren<UnityEngine.UI.LayoutElement>())
+            {
+                element.preferredHeight = 58f;
+                element.minHeight = 58f;
+            }
             AddSound(continueButton, UiCue.SelectLevel);
             AddSound(newCampaignButton, UiCue.Click);
+            AddSound(collectionButton, UiCue.Click);
             AddSound(settingsButton, UiCue.Click);
             AddSound(quitButton, UiCue.Click);
 
@@ -300,6 +308,9 @@ namespace GuardianOfDawn.Editor
             Place((RectTransform)campaignBackButton.transform, Vector2.zero, Vector2.zero, new Vector2(150f, 50f), new Vector2(260f, 64f));
             AddSound(campaignBackButton, UiCue.Click);
 
+            // ----- collection screen: every structure and squad with its stats by level -----
+            CanvasGroup collectionGroup = CollectionScreenBuilder.Build(root, out UnityEngine.UI.Button collectionBackButton);
+
             // ----- fade -----
             RectTransform fade = Child("Fade", root);
             Stretch(fade);
@@ -328,6 +339,9 @@ namespace GuardianOfDawn.Editor
                 entry.FindPropertyRelative("status").objectReferenceValue = levelStatus[i];
             }
             so.FindProperty("settingsButton").objectReferenceValue = settingsButton;
+            so.FindProperty("collectionButton").objectReferenceValue = collectionButton;
+            so.FindProperty("collectionGroup").objectReferenceValue = collectionGroup;
+            so.FindProperty("collectionBackButton").objectReferenceValue = collectionBackButton;
             so.FindProperty("quitButton").objectReferenceValue = quitButton;
             so.FindProperty("progressLabel").objectReferenceValue = progress;
             so.FindProperty("versionLabel").objectReferenceValue = version;
@@ -342,6 +356,7 @@ namespace GuardianOfDawn.Editor
 
             settings.gameObject.SetActive(false);
             campaign.gameObject.SetActive(false);
+            collectionGroup.gameObject.SetActive(false);
         }
 
         private struct MapEntry
@@ -381,7 +396,7 @@ namespace GuardianOfDawn.Editor
         private static readonly Vector2 Centre = new Vector2(0.5f, 0.5f);
 
         // The planning table: night-blue paper, a faint blueprint grid and a warm lamp pool on the left.
-        private static void BuildCampaignBoard(RectTransform campaign)
+        internal static void BuildCampaignBoard(RectTransform campaign)
         {
             RectTransform board = Child("Board", campaign);
             Stretch(board);

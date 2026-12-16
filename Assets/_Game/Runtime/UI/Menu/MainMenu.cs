@@ -14,9 +14,10 @@ namespace GuardianOfDawn.UI
         Main,
         Settings,
         CampaignMap,
+        Collection,
     }
 
-    // The main menu (GDD 9.2): Tiếp tục, Chiến dịch mới, Hướng dẫn, Cài đặt, Thoát. "Chiến dịch mới" opens the campaign map (UI-02).
+    // The main menu (GDD 9.2): Tiếp tục, Chiến dịch mới, Bộ sưu tập, Hướng dẫn, Cài đặt, Thoát. "Chiến dịch mới" opens the campaign map (UI-02).
     // "Tiếp tục" only shows when a campaign save exists (CampaignSave) and goes to the map the campaign is at.
     // On the campaign map, cleared maps read "ĐÃ QUA" and the next map is open; picking map 1 again while a
     // campaign is saved starts a new one (its card says so). Every screen change crosses a short fade,
@@ -44,6 +45,7 @@ namespace GuardianOfDawn.UI
         [SerializeField] private CanvasGroup mainGroup;
         [SerializeField] private UnityEngine.UI.Button continueButton;
         [SerializeField] private UnityEngine.UI.Button newCampaignButton;
+        [SerializeField] private UnityEngine.UI.Button collectionButton;
         [SerializeField] private UnityEngine.UI.Button settingsButton;
         [SerializeField] private UnityEngine.UI.Button quitButton;
         [SerializeField] private TMP_Text progressLabel;
@@ -63,6 +65,11 @@ namespace GuardianOfDawn.UI
         // Development: every built map is open. Off (the real build), the cleared maps and the first map not
         // cleared yet are open, in campaign order (CampaignSave).
         [SerializeField] private bool unlockAllLevels = true;
+
+        [Header("Collection screen")]
+        // Every structure and squad with its stats by level (CollectionScreen). Empty: the button is hidden.
+        [SerializeField] private CanvasGroup collectionGroup;
+        [SerializeField] private UnityEngine.UI.Button collectionBackButton;
 
         [Header("Transitions")]
         [SerializeField] private CanvasGroup fade;
@@ -96,6 +103,12 @@ namespace GuardianOfDawn.UI
             else this.newCampaignButton.onClick.AddListener(this.StartNewCampaign);
             this.settingsButton.onClick.AddListener(this.OpenSettings);
             this.AddTutorialButton();
+            if (this.collectionButton != null)
+            {
+                this.collectionButton.gameObject.SetActive(this.collectionGroup != null);
+                this.collectionButton.onClick.AddListener(this.OpenCollection);
+            }
+            if (this.collectionBackButton != null) this.collectionBackButton.onClick.AddListener(this.CloseCollection);
             this.quitButton.onClick.AddListener(this.Quit);
             this.backButton.onClick.AddListener(this.CloseSettings);
             if (this.campaignBackButton != null) this.campaignBackButton.onClick.AddListener(this.CloseCampaignMap);
@@ -116,6 +129,11 @@ namespace GuardianOfDawn.UI
             {
                 SetGroup(this.campaignGroup, 0f, false);
                 this.campaignGroup.gameObject.SetActive(false);
+            }
+            if (this.collectionGroup != null)
+            {
+                SetGroup(this.collectionGroup, 0f, false);
+                this.collectionGroup.gameObject.SetActive(false);
             }
         }
 
@@ -161,7 +179,7 @@ namespace GuardianOfDawn.UI
             this.StartLevel(scene);
         }
 
-        // "HƯỚNG DẪN" under "Chiến dịch mới": a copy of the settings button made here, so the menu scene needs no
+        // "HƯỚNG DẪN" just above "Cài đặt": a copy of the settings button made here, so the menu scene needs no
         // rebuild. The column it sits in grows by one row.
         private void AddTutorialButton()
         {
@@ -250,6 +268,7 @@ namespace GuardianOfDawn.UI
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
             if (this.Screen == MenuScreen.Settings) this.CloseSettings();
             else if (this.Screen == MenuScreen.CampaignMap) this.CloseCampaignMap();
+            else if (this.Screen == MenuScreen.Collection) this.CloseCollection();
         }
 
         // "Tiếp tục": the map the saved campaign is at (CampaignSave.ContinueScene).
@@ -285,6 +304,26 @@ namespace GuardianOfDawn.UI
             }
             this.Screen = MenuScreen.Main;
             this.StartCoroutine(this.Swap(this.campaignGroup, this.mainGroup));
+        }
+
+        public void OpenCollection()
+        {
+            if (this.busy || this.Screen != MenuScreen.Main || this.collectionGroup == null)
+            {
+                return;
+            }
+            this.Screen = MenuScreen.Collection;
+            this.StartCoroutine(this.Swap(this.mainGroup, this.collectionGroup));
+        }
+
+        public void CloseCollection()
+        {
+            if (this.busy || this.Screen != MenuScreen.Collection)
+            {
+                return;
+            }
+            this.Screen = MenuScreen.Main;
+            this.StartCoroutine(this.Swap(this.collectionGroup, this.mainGroup));
         }
 
         public void OpenSettings()
