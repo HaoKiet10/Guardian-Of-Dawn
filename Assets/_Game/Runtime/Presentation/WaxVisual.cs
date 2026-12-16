@@ -42,6 +42,8 @@ namespace GuardianOfDawn
         private Wax wax;
         private WaxArtLibrary.Entry entry;
         private bool facingRight;
+        // Turned toward the wall since it last walked.
+        private bool facingWall;
         private float walkClock;
         private float attackClock;
         private float flinchLeft;
@@ -165,6 +167,7 @@ namespace GuardianOfDawn
 
         private void Walk(float delta, int order)
         {
+            this.facingWall = false;
             Vector2 direction = this.wax.MoveDirection;
             if (direction.sqrMagnitude > 0.01f)
             {
@@ -195,6 +198,7 @@ namespace GuardianOfDawn
 
         private void Attack(float delta, int order)
         {
+            if (!this.facingWall) FaceWall();
             if (this.entry.attack.Length == 0)
             {
                 Show(this.entry.walk, this.entry.walkColumns, 0);
@@ -312,6 +316,23 @@ namespace GuardianOfDawn
             if (!show) return;
             target.sprite = effect.frames[Mathf.FloorToInt(Time.time * effect.fps) % effect.frames.Length];
             target.sortingOrder = order;
+        }
+
+        // The walking heading is smoothed and only updates on the move, so a wax that stops right after a bend, or
+        // a row back from the wall behind the others, can arrive still facing the way it came. It turns at once to
+        // face along the path's last leg, the way it strikes the wall.
+        private void FaceWall()
+        {
+            this.facingWall = true;
+            Vector2 toWall = this.wax.WallDirection;
+            if (toWall == Vector2.zero) return;
+            this.sideways = toWall.x;
+            this.upward = toWall.y;
+            if (Mathf.Abs(toWall.x) > 0.05f) this.facingRight = toWall.x > 0f;
+            if (this.entry.directional)
+            {
+                this.row = Mathf.Abs(toWall.y) > FaceVerticalAbove ? (toWall.y > 0f ? RowN : RowS) : RowE;
+            }
         }
 
         // Keeps the current row unless the smoothed heading clearly calls for another.

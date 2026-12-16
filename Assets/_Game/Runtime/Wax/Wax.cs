@@ -47,6 +47,18 @@ namespace GuardianOfDawn
         public int NextWayPoint => nextWayPoint;
         // Direction of the last step; zero while standing still. FrontShell uses it to tell front from back.
         public Vector2 MoveDirection => moveDirection;
+
+        // The way the path's last leg runs into the wall: where a wax at the wall strikes. Zero for a path of one point.
+        public Vector2 WallDirection
+        {
+            get
+            {
+                if (this.path == null || this.path.Count < 2) return Vector2.zero;
+                Vector2 leg = this.path.GetPoint(this.path.Count - 1) - this.path.GetPoint(this.path.Count - 2);
+                return leg.sqrMagnitude > 0.000001f ? leg.normalized : Vector2.zero;
+            }
+        }
+
         public event System.Action<Wax> Died;
 
         public bool IsHealingBlocked
