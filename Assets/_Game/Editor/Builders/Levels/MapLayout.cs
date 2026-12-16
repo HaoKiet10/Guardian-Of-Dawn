@@ -39,12 +39,14 @@ namespace GuardianOfDawn.Editor
         public Vector2 WallCenter { get; private set; }
         // Centre of every wall cell ('#').
         public List<Vector2> WallCells { get; } = new List<Vector2>();
-        // "snow", or empty for a map with no weather.
+        // "snow", "breeze", or empty for a map with no weather.
         public string Weather { get; private set; } = "";
         // Open chasm ('v' in the grid) well clear of its rim, bridges and props: where mist may drift.
         public List<Rect> MistZones { get; } = new List<Rect>();
 
         public string BackgroundPath => this.Folder + "/" + this.Prefix + "_background.png";
+        // Optional mask, white over the painted tree canopies, that lets them sway in the wind.
+        public string SwayMaskPath => this.Folder + "/" + this.Prefix + "_sway_mask.png";
         public string PlotsPath => this.Folder + "/" + this.Prefix + "_plots.png";
         public string WallPath(int level) => this.Folder + "/" + this.Prefix + "_wall_lv" + level + ".png";
 

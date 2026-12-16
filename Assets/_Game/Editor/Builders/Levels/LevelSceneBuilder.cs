@@ -222,7 +222,8 @@ namespace GuardianOfDawn.Editor
         private static SpriteRenderer[] BuildMap(MapLayout layout, out SpriteRenderer nightTint)
         {
             var map = new GameObject("Map");
-            Layer("Background", map.transform, layout.BackgroundPath, SortOrder.Background);
+            SpriteRenderer background = Layer("Background", map.transform, layout.BackgroundPath, SortOrder.Background);
+            if (File.Exists(layout.SwayMaskPath)) AddCanopySway(background, layout);
             Layer("Plot Art", map.transform, layout.PlotsPath, SortOrder.Plots);
 
             var walls = new List<SpriteRenderer>();
@@ -239,15 +240,45 @@ namespace GuardianOfDawn.Editor
             return walls.ToArray();
         }
 
-        // Snow over the map and mist down in its chasm, on maps whose layout says "weather": "snow".
+        // The painted tree canopies sway in the wind: the background gets the CanopySway material and the map's mask.
+        private static void AddCanopySway(SpriteRenderer background, MapLayout layout)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(layout.SwayMaskPath);
+            if (importer.sRGBTexture || importer.mipmapEnabled || importer.wrapMode != TextureWrapMode.Clamp)
+            {
+                importer.sRGBTexture = false;
+                importer.mipmapEnabled = false;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.SaveAndReimport();
+            }
+
+            const string materialPath = "Assets/Art/Maps/CanopySway.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("GuardianOfDawn/CanopySway"));
+                AssetDatabase.CreateAsset(material, materialPath);
+            }
+            background.sharedMaterial = material;
+            var sway = background.gameObject.AddComponent<CanopySway>();
+            Set(sway, so =>
+            {
+                so.FindProperty("mask").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(layout.SwayMaskPath);
+                so.FindProperty("mapSize").vector2Value = layout.Size;
+            });
+        }
+
+        // Snow over the map and mist down in its chasm ("weather": "snow"), or a gentle breeze with cloud
+        // shadows, leaves and pollen ("weather": "breeze").
         private static void BuildWeather(MapLayout layout)
         {
-            if (layout.Weather != "snow") return;
+            if (layout.Weather != "snow" && layout.Weather != "breeze") return;
             var weather = new GameObject("Weather").AddComponent<MapWeather>();
             Set(weather, so =>
             {
                 so.FindProperty("mapSize").vector2Value = layout.Size;
-                so.FindProperty("snow").boolValue = true;
+                so.FindProperty("snow").boolValue = layout.Weather == "snow";
+                so.FindProperty("breeze").boolValue = layout.Weather == "breeze";
                 SerializedProperty zones = so.FindProperty("mistZones");
                 zones.arraySize = layout.MistZones.Count;
                 for (int i = 0; i < layout.MistZones.Count; i++) zones.GetArrayElementAtIndex(i).rectValue = layout.MistZones[i];

@@ -9,6 +9,8 @@ namespace GuardianOfDawn
         public const int Plots = -9990;
         // Mist down in a chasm: over the painted ground, under the wall art and the night tint.
         public const int Mist = -9985;
+        // Cloud shadows sliding over the ground: over the painted plots, under the mist.
+        public const int CloudShadow = -9986;
         public const int Wall = -9980;
         public const int NightTint = -9970;
         public const int GroundMarker = -9960;
