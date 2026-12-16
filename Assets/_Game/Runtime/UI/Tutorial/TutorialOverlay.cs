@@ -9,8 +9,9 @@ namespace GuardianOfDawn.UI
     // The tutorial's look (GDD 9.5): one framed panel at the side of the screen with the step's text and its
     // buttons, an amber frame that pulses around the HUD element the step asks for with an arrow at it, and
     // breathing rings over foundations on the map. Built in code at runtime from the HUD's own fonts and
-    // sprites, so the HUD prefab and the level scenes stay untouched. Only the panel catches the mouse: the
-    // frame, arrow and rings are raycast-transparent, so the tutorial never blocks the click it asks for.
+    // sprites, so the HUD prefab and the level scenes stay untouched. The panel and its buttons catch the mouse; the
+    // frame, arrow and rings are raycast-transparent. Under them a dimmer (TutorialSpotlight) darkens the screen
+    // around what the step points at and takes every click outside it, so only the asked-for control works.
     // Every animation runs on unscaled time, so x2 speed does not rush it and a pause does not freeze it half-way.
     public class TutorialOverlay : MonoBehaviour
     {
@@ -21,6 +22,8 @@ namespace GuardianOfDawn.UI
         private static readonly Color AmberHover = new Color32(0xff, 0xf1, 0xc4, 0xff);
         private static readonly Color Steel = new Color32(0x55, 0x52, 0x4f, 0xff);
         private static readonly Color TextLight = new Color32(0xe9, 0xe4, 0xda, 0xff);
+        // The dimmer's colour: the night ink, so the darkened map reads as night, not as a grey film.
+        private static readonly Color Veil = new Color32(0x03, 0x04, 0x0b, 0xff);
 
         private const float PanelWidth = 580f;
         private const float EdgeMargin = 48f;
@@ -28,6 +31,7 @@ namespace GuardianOfDawn.UI
         private const float FadeSeconds = 0.22f;
         private const float RootFadeSeconds = 0.18f;
         private const float RingSize = 132f;
+        private const string SkipText = "BỎ QUA";
 
         private struct Content
         {
@@ -36,6 +40,7 @@ namespace GuardianOfDawn.UI
             public string title;
             public string body;
             public string next;
+            public string skip;
             public bool right;
         }
 
@@ -52,9 +57,11 @@ namespace GuardianOfDawn.UI
         private TMP_Text bodyText;
         private TutorialButton nextButton;
         private TMP_Text nextLabel;
+        private TMP_Text skipLabel;
         private RectTransform frame;
         private RectTransform arrow;
         private RectTransform ringLayer;
+        private TutorialSpotlight spotlight;
         private readonly List<RectTransform> rings = new List<RectTransform>();
         private int ringsUsed;
         private readonly Vector3[] corners = new Vector3[4];
@@ -92,6 +99,13 @@ namespace GuardianOfDawn.UI
 
             TakeStyle(hud);
 
+            // First child: under the rings, frame, arrow and panel, over the rest of the HUD and the map.
+            RectTransform veil = Child("Spotlight", this.root);
+            Stretch(veil);
+            veil.gameObject.AddComponent<RawImage>();
+            this.spotlight = veil.gameObject.AddComponent<TutorialSpotlight>();
+            this.spotlight.Setup(Veil);
+
             this.ringLayer = Child("PlotRings", this.root);
             Stretch(this.ringLayer);
 
@@ -112,10 +126,11 @@ namespace GuardianOfDawn.UI
             BuildPanel();
         }
 
-        // Shows a step's panel. If another panel is up it fades out first, then this one slides in.
-        public void Show(string counter, string title, string body, string next, bool right)
+        // Shows a step's panel. If another panel is up it fades out first, then this one slides in. `skip` relabels
+        // the left button (null: "BỎ QUA"); `next` null hides the right one, for steps the player finishes by acting.
+        public void Show(string counter, string title, string body, string next, bool right, string skip = null)
         {
-            Content content = new Content { has = true, counter = counter, title = title, body = body, next = next, right = right };
+            Content content = new Content { has = true, counter = counter, title = title, body = body, next = next, skip = skip ?? SkipText, right = right };
             if (this.shown.has && !this.hasPending && Same(this.shown, content)) return;
             this.pending = content;
             this.hasPending = true;
@@ -158,6 +173,66 @@ namespace GuardianOfDawn.UI
             if (!at.gameObject.activeSelf) at.gameObject.SetActive(true);
             this.ringsUsed++;
         }
+
+        // ---------- the dimmer: what stays lit and clickable this frame ----------
+
+        public void BeginSpots() => this.spotlight.Begin();
+
+        // Lights a HUD element (null or inactive: nothing). `usable`: clicks on it go through.
+        public void SpotElement(RectTransform element, bool usable, float pad = 12f, float radius = 16f)
+        {
+            if (element == null || !element.gameObject.activeInHierarchy) return;
+            LocalBounds(element, out Vector2 min, out Vector2 max);
+            this.spotlight.Add(Rect.MinMaxRect(min.x - pad, min.y - pad, max.x + pad, max.y + pad), radius, usable);
+        }
+
+        // Lights the printed text of a label only, not its whole box (a wide right-aligned label would light empty
+        // space). Empty or hidden label: nothing.
+        public void SpotText(TMP_Text text, bool usable, float pad = 10f)
+        {
+            if (text == null || !text.gameObject.activeInHierarchy || string.IsNullOrEmpty(text.text)) return;
+            Bounds bounds = text.textBounds;
+            if (bounds.size.x <= 0f || bounds.size.y <= 0f) return;
+            Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
+            Vector2 max = new Vector2(float.MinValue, float.MinValue);
+            Camera uiCamera = UiCamera();
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 corner = new Vector3(i % 2 == 0 ? bounds.min.x : bounds.max.x, i < 2 ? bounds.min.y : bounds.max.y, 0f);
+                Vector2 screen = RectTransformUtility.WorldToScreenPoint(uiCamera, text.rectTransform.TransformPoint(corner));
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(this.root, screen, uiCamera, out Vector2 local);
+                min = Vector2.Min(min, local);
+                max = Vector2.Max(max, local);
+            }
+            this.spotlight.Add(Rect.MinMaxRect(min.x - pad, min.y - pad, max.x + pad, max.y + pad), 12f, usable);
+        }
+
+        // Lights a round spot of `radius` canvas pixels around an element's centre, ignoring its scale (for
+        // pulsing badges, so the hole does not redraw every frame).
+        public void SpotRound(RectTransform element, float radius, bool usable)
+        {
+            if (element == null || !element.gameObject.activeInHierarchy) return;
+            Vector2 screen = RectTransformUtility.WorldToScreenPoint(UiCamera(), element.position);
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(this.root, screen, UiCamera(), out Vector2 local)) return;
+            this.spotlight.Add(new Rect(local - Vector2.one * radius, Vector2.one * radius * 2f), radius, usable);
+        }
+
+        // Lights a round spot on the map, e.g. a foundation.
+        public void SpotWorld(Vector3 world, Camera mapCamera, float radius, bool usable)
+        {
+            if (mapCamera == null) return;
+            Vector3 screen = mapCamera.WorldToScreenPoint(world);
+            if (screen.z < 0f) return;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(this.root, screen, UiCamera(), out Vector2 local)) return;
+            this.spotlight.Add(new Rect(local - Vector2.one * radius, Vector2.one * radius * 2f), radius, usable);
+        }
+
+        // `dim` 0: no veil, every click goes through.
+        public void EndSpots(float dim) => this.spotlight.End(dim);
+
+        public bool HasUsableSpot => this.spotlight.HasUsableHole;
+
+        public const float FoundationSpot = RingSize * 0.5f + 6f;
 
         public void EndRings()
         {
@@ -209,17 +284,7 @@ namespace GuardianOfDawn.UI
             if (this.arrow.gameObject.activeSelf != on) this.arrow.gameObject.SetActive(on);
             if (!on) return;
 
-            Camera uiCamera = UiCamera();
-            this.target.GetWorldCorners(this.corners);
-            Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
-            Vector2 max = new Vector2(float.MinValue, float.MinValue);
-            foreach (Vector3 corner in this.corners)
-            {
-                Vector2 screen = RectTransformUtility.WorldToScreenPoint(uiCamera, corner);
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(this.root, screen, uiCamera, out Vector2 local);
-                min = Vector2.Min(min, local);
-                max = Vector2.Max(max, local);
-            }
+            LocalBounds(this.target, out Vector2 min, out Vector2 max);
 
             float pulse = Mathf.Sin(Time.unscaledTime * 5f) * 0.5f + 0.5f;
             float pad = 10f + 8f * pulse;
@@ -232,11 +297,38 @@ namespace GuardianOfDawn.UI
             // one in the upper half gets it below pointing up, so the arrow always sits over open map.
             float bob = 10f * Mathf.Sin(Time.unscaledTime * 6f);
             bool below = center.y < 0f;
-            float edge = below ? max.y + pad : min.y - pad;
-            this.arrow.anchoredPosition = new Vector2(center.x, edge + (below ? 1f : -1f) * (44f + bob));
-            float angle = below ? -90f : 90f;
+            float angle;
+            // In the bottom-right corner (the dawn button, with the forecast above it) the arrow comes from the
+            // left, pointing right, so it never covers the text over the target.
+            if (below && center.x > this.root.rect.width * 0.25f)
+            {
+                this.arrow.anchoredPosition = new Vector2(min.x - pad - 44f - bob, center.y);
+                angle = 0f;
+            }
+            else
+            {
+                float edge = below ? max.y + pad : min.y - pad;
+                this.arrow.anchoredPosition = new Vector2(center.x, edge + (below ? 1f : -1f) * (44f + bob));
+                angle = below ? -90f : 90f;
+            }
             if (this.pointerSprite == null) angle += 45f;
             this.arrow.localRotation = Quaternion.Euler(0f, 0f, angle);
+        }
+
+        // An element's corners in the overlay's local space.
+        private void LocalBounds(RectTransform element, out Vector2 min, out Vector2 max)
+        {
+            Camera uiCamera = UiCamera();
+            element.GetWorldCorners(this.corners);
+            min = new Vector2(float.MaxValue, float.MaxValue);
+            max = new Vector2(float.MinValue, float.MinValue);
+            foreach (Vector3 corner in this.corners)
+            {
+                Vector2 screen = RectTransformUtility.WorldToScreenPoint(uiCamera, corner);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(this.root, screen, uiCamera, out Vector2 local);
+                min = Vector2.Min(min, local);
+                max = Vector2.Max(max, local);
+            }
         }
 
         // ---------- panel ----------
@@ -290,7 +382,7 @@ namespace GuardianOfDawn.UI
             skipFill.a = 0.9f;
             Color skipLabel = TextLight;
             skipLabel.a = 0.75f;
-            TutorialButton skip = NewButton("SkipButton", row, "BỎ QUA", skipFill, Steel, skipLabel, TextLight, out _);
+            TutorialButton skip = NewButton("SkipButton", row, SkipText, skipFill, Steel, skipLabel, TextLight, out this.skipLabel);
             skip.Button.onClick.AddListener(() => SkipPressed?.Invoke());
             this.nextButton = NewButton("NextButton", row, "TIẾP", Amber, AmberHover, Night, Night, out this.nextLabel);
             this.nextButton.Button.onClick.AddListener(() => NextPressed?.Invoke());
@@ -312,6 +404,7 @@ namespace GuardianOfDawn.UI
             bool hasNext = !string.IsNullOrEmpty(content.next);
             this.nextButton.gameObject.SetActive(hasNext);
             if (hasNext) this.nextLabel.text = content.next;
+            this.skipLabel.text = content.skip;
             LayoutRebuilder.ForceRebuildLayoutImmediate(this.panel);
         }
 
@@ -382,7 +475,7 @@ namespace GuardianOfDawn.UI
             this.canvas == null || this.canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : this.canvas.worldCamera;
 
         private static bool Same(Content a, Content b) =>
-            a.has == b.has && a.right == b.right && a.counter == b.counter && a.title == b.title && a.body == b.body && a.next == b.next;
+            a.has == b.has && a.right == b.right && a.counter == b.counter && a.title == b.title && a.body == b.body && a.next == b.next && a.skip == b.skip;
 
         private static RectTransform Child(string name, Transform parent)
         {

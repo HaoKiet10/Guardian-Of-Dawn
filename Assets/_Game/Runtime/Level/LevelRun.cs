@@ -65,14 +65,28 @@ namespace GuardianOfDawn
         private StormScheduler stormSchedule;
         private bool researchedTonight;
         private readonly List<Squad> squads = new List<Squad>();
+        private bool definitionResolved;
 
-        public LevelDefinition Definition => this.definition;
+        // The level being played. On a map with a tutorial (LevelDefinition.TutorialLevel) that the player has not
+        // finished yet, the guided version takes the map's place: same scene and art, its own days and numbers.
+        // Decided once, the first time anything asks (a HUD part's Awake can come before this one's).
+        public LevelDefinition Definition
+        {
+            get
+            {
+                ResolveDefinition();
+                return this.definition;
+            }
+        }
+        // The guided first play of a map: TutorialDirector walks it, and a win neither clears the campaign map
+        // nor saves squads; the end screen leads on to the real map instead.
+        public bool IsTutorial => this.Definition != null && this.Definition.IsGuided;
         public Wall Wall => this.wall;
         public IReadOnlyList<BuildPlot> Plots => this.plots;
         public LevelPhase Phase { get; private set; } = LevelPhase.Night;
         // 1-based. During the night it is the day about to start.
         public int Day { get; private set; } = 1;
-        public int DayCount => this.definition.Days.Length;
+        public int DayCount => this.Definition.Days.Length;
         public int Resources { get; private set; }
         public int WallLevel { get; private set; }
         public int Kills { get; private set; }
@@ -114,17 +128,18 @@ namespace GuardianOfDawn
 
         private void Awake()
         {
-            this.Resources = this.definition.StartResources;
+            ResolveDefinition();
+            this.Resources = this.Definition.StartResources;
             this.random = this.seed != 0 ? new System.Random(this.seed) : new System.Random();
-            this.Research = new ResearchState(this.definition.StartingResearch);
+            this.Research = new ResearchState(this.Definition.StartingResearch);
             ResearchState.Active = this.Research;
-            this.stormSchedule = new StormScheduler(this.definition.StormChance, this.definition.StormFreeDays, this.definition.StormCooldownDays);
+            this.stormSchedule = new StormScheduler(this.Definition.StormChance, this.Definition.StormFreeDays, this.Definition.StormCooldownDays);
             ApplyTimeScale();
         }
 
         private void Start()
         {
-            this.wall.Reinforce(this.definition.WallLevels[0].maxHp);
+            this.wall.Reinforce(this.Definition.WallLevels[0].maxHp);
             this.wall.StructureRepairAllowed = false;
             this.wall.Destroyed += OnWallDestroyed;
             // The first night: day 1's storm is decided now, like every later day's (GDD 4.11).
@@ -132,7 +147,16 @@ namespace GuardianOfDawn
             if (this.useRoster) BringSquads();
             // The campaign has begun (or this map is being retried): the menu now offers "Tiếp tục" back to it.
             // The active scene, not this object's: tests load a map scene additively next to their own.
-            CampaignSave.RecordStarted(SceneManager.GetActiveScene().name);
+            // The tutorial is left out, so replaying it from the menu never moves "Tiếp tục" off the campaign.
+            if (!this.IsTutorial) CampaignSave.RecordStarted(SceneManager.GetActiveScene().name);
+        }
+
+        private void ResolveDefinition()
+        {
+            if (this.definitionResolved || this.definition == null) return;
+            this.definitionResolved = true;
+            LevelDefinition tutorial = this.definition.TutorialLevel;
+            if (tutorial != null && tutorial != this.definition && !UI.TutorialProgress.IsDone) this.definition = tutorial;
         }
 
         private void OnDestroy()
@@ -152,12 +176,12 @@ namespace GuardianOfDawn
                 this.pending.RemoveAt(0);
                 Wax wax = Instantiate(this.waxPrefab);
                 wax.Init(spawn.wax, this.routes[spawn.route]);
-                wax.ScaleHealth(this.definition.Days[this.Day - 1].healthScale);
+                wax.ScaleHealth(this.Definition.Days[this.Day - 1].healthScale);
                 wax.ScaleSpeed(this.waxSpeedScale);
                 // Per route, so wax that follow each other on one road take the lanes in turn.
                 wax.SetLane(Lanes[this.spawnedOnRoute[spawn.route]++ % Lanes.Length]);
                 WaxVisual visual = wax.GetComponent<WaxVisual>();
-                if (visual != null) visual.SetGround(this.definition.Ground);
+                if (visual != null) visual.SetGround(this.Definition.Ground);
                 wax.Died += OnWaxDied;
             }
 
@@ -173,7 +197,7 @@ namespace GuardianOfDawn
             if (this.Phase != LevelPhase.Night) return;
 
             this.pending.Clear();
-            foreach (LevelDefinition.WaveEntry entry in this.definition.Days[this.Day - 1].entries)
+            foreach (LevelDefinition.WaveEntry entry in this.Definition.Days[this.Day - 1].entries)
             {
                 if (entry.wax == null) continue;
                 int groupSize = Mathf.Max(1, entry.groupSize);
@@ -194,7 +218,7 @@ namespace GuardianOfDawn
             SetPhase(LevelPhase.Day);
             if (this.storm != null && this.StormToday)
             {
-                this.storm.Begin(this.definition.StormDelaySeconds, this.definition.StormWarningSeconds, this.random);
+                this.storm.Begin(this.Definition.StormDelaySeconds, this.Definition.StormWarningSeconds, this.random);
             }
         }
 
@@ -231,14 +255,18 @@ namespace GuardianOfDawn
         private void EndDay()
         {
             if (this.storm != null) this.storm.Stop();
-            this.Resources += this.definition.ClearBonus(this.Day);
+            this.Resources += this.Definition.ClearBonus(this.Day);
             if (this.Day >= this.DayCount)
             {
-                // The squads that made it go on to the next map (GDD 4.9).
-                if (this.useRoster) SquadRoster.Save(this.squads);
-                // The checkpoint: the map stays cleared and the next one opens. Losing writes nothing, so a lost
-                // map is simply played again with the squads saved when the previous one was won.
-                CampaignSave.RecordCleared(SceneManager.GetActiveScene().name);
+                // The tutorial is practice: the real map still has to be won, and the tutorial saves no squads.
+                if (!this.IsTutorial)
+                {
+                    // The squads that made it go on to the next map (GDD 4.9).
+                    if (this.useRoster) SquadRoster.Save(this.squads);
+                    // The checkpoint: the map stays cleared and the next one opens. Losing writes nothing, so a lost
+                    // map is simply played again with the squads saved when the previous one was won.
+                    CampaignSave.RecordCleared(SceneManager.GetActiveScene().name);
+                }
                 SetPhase(LevelPhase.Won);
                 return;
             }
@@ -260,7 +288,7 @@ namespace GuardianOfDawn
             if (sampleTier >= 1 && sampleTier <= 5) this.samples[sampleTier]++;
             this.Kills++;
             // Scaled drops are rarely whole numbers, so the fraction carries over to the next kill.
-            this.dropRemainder += wax.Definition.ResourceDrop * this.definition.DropScale;
+            this.dropRemainder += wax.Definition.ResourceDrop * this.Definition.DropScale;
             int whole = Mathf.FloorToInt(this.dropRemainder);
             this.dropRemainder -= whole;
             this.Resources += whole;
@@ -329,7 +357,7 @@ namespace GuardianOfDawn
 
         // Rubble is cleared for free and gives nothing back (GDD 4.5).
         public int SellValue(BuildPlot plot) =>
-            plot.Occupant != null && plot.Occupant.State == StructureState.Rubble ? 0 : Mathf.RoundToInt(plot.BuildCost * this.definition.SellRefund);
+            plot.Occupant != null && plot.Occupant.State == StructureState.Rubble ? 0 : Mathf.RoundToInt(plot.BuildCost * this.Definition.SellRefund);
 
         public int RebuildCost(BuildPlot plot)
         {
@@ -504,9 +532,9 @@ namespace GuardianOfDawn
 
         // ---------- wall ----------
 
-        public int RepairCost => Mathf.CeilToInt((this.wall.MaxHp - this.wall.Hp) * this.definition.RepairCostPerHp);
-        public bool CanUpgradeWall => this.WallLevel < this.definition.WallLevels.Length - 1;
-        public int WallUpgradeCost => this.CanUpgradeWall ? this.definition.WallLevels[this.WallLevel + 1].cost : 0;
+        public int RepairCost => Mathf.CeilToInt((this.wall.MaxHp - this.wall.Hp) * this.Definition.RepairCostPerHp);
+        public bool CanUpgradeWall => this.WallLevel < this.Definition.WallLevels.Length - 1;
+        public int WallUpgradeCost => this.CanUpgradeWall ? this.Definition.WallLevels[this.WallLevel + 1].cost : 0;
 
         public bool RepairWall()
         {
@@ -524,7 +552,7 @@ namespace GuardianOfDawn
 
             this.Resources -= this.WallUpgradeCost;
             this.WallLevel++;
-            this.wall.Reinforce(this.definition.WallLevels[this.WallLevel].maxHp);
+            this.wall.Reinforce(this.Definition.WallLevels[this.WallLevel].maxHp);
             WallLevelChanged?.Invoke(this.WallLevel);
             return true;
         }

@@ -29,6 +29,8 @@ namespace GuardianOfDawn.UI
         public PlotSelector Selector => this.selector != null ? this.selector : (this.selector = FindAnyObjectByType<PlotSelector>());
         public SquadCommand Squads => this.squads != null ? this.squads : (this.squads = FindAnyObjectByType<SquadCommand>());
         public bool IsLeaving => this.leaving;
+        // Set by the tutorial while a step asks for something else: Enter does not start the day.
+        public bool DawnKeyLocked { get; set; }
 
         private void Awake()
         {
@@ -55,7 +57,9 @@ namespace GuardianOfDawn.UI
         private IEnumerator Start()
         {
             if (this.fade != null) yield return this.fade.FadeIn();
-            ShowBanner(this.Run.Definition.DisplayName.ToUpperInvariant(), "Đêm đầu tiên · Xây phòng tuyến rồi đón bình minh");
+            ShowBanner(this.Run.Definition.DisplayName.ToUpperInvariant(), this.Run.IsTutorial
+                ? "Huấn luyện · Làm theo bảng hướng dẫn"
+                : "Đêm đầu tiên · Xây phòng tuyến rồi đón bình minh");
         }
 
         private void Update()
@@ -67,7 +71,7 @@ namespace GuardianOfDawn.UI
                 {
                     SetPaused(!this.Run.IsPaused);
                 }
-                else if (keyboard.enterKey.wasPressedThisFrame && this.Run.CanBuild && !this.Run.IsPaused && this.dawn != null)
+                else if (keyboard.enterKey.wasPressedThisFrame && !this.DawnKeyLocked && this.Run.CanBuild && !this.Run.IsPaused && this.dawn != null)
                 {
                     this.dawn.TryBeginDay();
                 }
@@ -92,6 +96,14 @@ namespace GuardianOfDawn.UI
         public void Restart() => Leave(SceneManager.GetActiveScene().name);
 
         public void ToMenu() => Leave(this.menuScene);
+
+        // Ends the tutorial (finished or skipped) and loads the same map again: LevelRun now plays the real level.
+        public void PlayRealMap()
+        {
+            if (this.leaving) return;
+            TutorialProgress.MarkDone();
+            Restart();
+        }
 
         // The campaign map after this one, if it is in the build; empty on the last map and outside the campaign.
         public string NextMapScene
@@ -144,6 +156,14 @@ namespace GuardianOfDawn.UI
                     level.SetSpeed(1f);
                     ShowBanner("ĐÊM XUỐNG", "Đã giữ được ngày " + (level.Day - 1) + " · Thưởng " + level.Definition.ClearBonus(level.Day - 1) + " tài nguyên");
                     break;
+                case LevelPhase.Won when level.IsTutorial:
+                    // The tutorial counts as seen once won, even if the player leaves from here for the menu.
+                    TutorialProgress.MarkDone();
+                    string preview = level.Definition.RealMapPreview;
+                    ShowEnd("HUẤN LUYỆN HOÀN TẤT", "Bạn đã giữ vững " + level.DayCount + " ngày huấn luyện và hạ " + level.Kills + " Dị Thể Sáp.\n"
+                        + (string.IsNullOrEmpty(preview) ? "Trận thật bắt đầu ngay sau đây." : "Trận thật: " + preview),
+                        "VÀO TRẬN THẬT", PlayRealMap);
+                    break;
                 case LevelPhase.Won:
                     string reward = level.Definition.Reward;
                     bool campaign = CampaignSave.IsCampaignMap(SceneManager.GetActiveScene().name);
@@ -154,7 +174,8 @@ namespace GuardianOfDawn.UI
                         + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward) + saved, !string.IsNullOrEmpty(next));
                     break;
                 case LevelPhase.Lost:
-                    ShowEnd("DAWNHOLD ĐÃ THẤT THỦ", "Tường thành sụp đổ ở ngày " + level.Day + " / " + level.DayCount + ".\nĐã hạ " + level.Kills + " Dị Thể Sáp.");
+                    ShowEnd("DAWNHOLD ĐÃ THẤT THỦ", "Tường thành sụp đổ ở ngày " + level.Day + " / " + level.DayCount + ".\nĐã hạ " + level.Kills + " Dị Thể Sáp."
+                        + (level.IsTutorial ? "\nChơi lại để hoàn tất huấn luyện." : ""));
                     break;
             }
         }
@@ -164,6 +185,13 @@ namespace GuardianOfDawn.UI
             this.Selector.Select(null);
             if (this.pauseMenu != null) this.pauseMenu.Show(false);
             if (this.endScreen != null) this.endScreen.Show(title, body, offerNextMap);
+        }
+
+        private void ShowEnd(string title, string body, string actionLabel, System.Action action)
+        {
+            this.Selector.Select(null);
+            if (this.pauseMenu != null) this.pauseMenu.Show(false);
+            if (this.endScreen != null) this.endScreen.ShowWithAction(title, body, actionLabel, action);
         }
 
         private void OnStormMarked(System.Collections.Generic.IReadOnlyList<Structure> targets)

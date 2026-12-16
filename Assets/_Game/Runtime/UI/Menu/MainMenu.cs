@@ -15,7 +15,7 @@ namespace GuardianOfDawn.UI
         CampaignMap,
     }
 
-    // The main menu (GDD 9.2): Tiếp tục, Chiến dịch mới, Cài đặt, Thoát. "Chiến dịch mới" opens the campaign map (UI-02).
+    // The main menu (GDD 9.2): Tiếp tục, Chiến dịch mới, Hướng dẫn, Cài đặt, Thoát. "Chiến dịch mới" opens the campaign map (UI-02).
     // "Tiếp tục" only shows when a campaign save exists (CampaignSave) and goes to the map the campaign is at.
     // On the campaign map, cleared maps read "ĐÃ QUA" and the next map is open; picking map 1 again while a
     // campaign is saved starts a new one (its card says so). Every screen change crosses a short fade,
@@ -89,6 +89,7 @@ namespace GuardianOfDawn.UI
             if (this.campaignGroup != null) this.newCampaignButton.onClick.AddListener(this.OpenCampaignMap);
             else this.newCampaignButton.onClick.AddListener(this.StartNewCampaign);
             this.settingsButton.onClick.AddListener(this.OpenSettings);
+            this.AddTutorialButton();
             this.quitButton.onClick.AddListener(this.Quit);
             this.backButton.onClick.AddListener(this.CloseSettings);
             if (this.campaignBackButton != null) this.campaignBackButton.onClick.AddListener(this.CloseCampaignMap);
@@ -152,6 +153,39 @@ namespace GuardianOfDawn.UI
             if (this.busy || string.IsNullOrEmpty(scene)) return;
             if (scene == this.FirstCampaignMap()) CampaignSave.StartNew();
             this.StartLevel(scene);
+        }
+
+        // "HƯỚNG DẪN" under "Chiến dịch mới": a copy of the settings button made here, so the menu scene needs no
+        // rebuild. The column it sits in grows by one row.
+        private void AddTutorialButton()
+        {
+            Transform column = this.settingsButton.transform.parent;
+            UnityEngine.UI.Button tutorial = Instantiate(this.settingsButton, column);
+            tutorial.name = "TutorialButton";
+            tutorial.onClick.RemoveAllListeners();
+            tutorial.transform.SetSiblingIndex(this.settingsButton.transform.GetSiblingIndex());
+            TMP_Text label = tutorial.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = "HƯỚNG DẪN";
+            tutorial.onClick.AddListener(this.PlayTutorial);
+
+            if (column is RectTransform columnRect && column.TryGetComponent(out UnityEngine.UI.VerticalLayoutGroup layout))
+            {
+                float row = ((RectTransform)this.settingsButton.transform).rect.height;
+                var element = this.settingsButton.GetComponent<UnityEngine.UI.LayoutElement>();
+                if (element != null && element.preferredHeight > 0f) row = element.preferredHeight;
+                columnRect.sizeDelta += new Vector2(0f, row + layout.spacing);
+            }
+        }
+
+        // "HƯỚNG DẪN": the tutorial level on map 1, whether or not it was done before. The campaign save is not
+        // touched; finishing it leads on to map 1's real level.
+        public void PlayTutorial()
+        {
+            if (this.busy) return;
+            string first = this.FirstCampaignMap();
+            if (string.IsNullOrEmpty(first) || !Application.CanStreamedLevelBeLoaded(first)) return;
+            TutorialProgress.ResetTutorial();
+            this.StartLevel(first);
         }
 
         // "Chiến dịch mới" when the scene has no campaign map screen: a fresh campaign from the first map.

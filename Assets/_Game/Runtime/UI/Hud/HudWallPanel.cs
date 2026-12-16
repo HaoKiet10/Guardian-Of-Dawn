@@ -15,6 +15,9 @@ namespace GuardianOfDawn.UI
         [SerializeField] private TMP_Text upgradeLabel;
         [SerializeField] private CanvasGroup upgradeGroup;
 
+        // The repair and upgrade panel, for the tutorial to point at (TutorialDirector).
+        public RectTransform PanelRect => this.panel != null ? this.panel.transform as RectTransform : null;
+
         private void Awake()
         {
             this.repairButton.onClick.AddListener(() => this.Run.RepairWall());

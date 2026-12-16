@@ -89,6 +89,13 @@ namespace GuardianOfDawn.Editor
 
         public static void Build(LevelDefinition level)
         {
+            // A tutorial shares its map's scene: LevelRun swaps it in at runtime (LevelDefinition.TutorialLevel).
+            // Building it would overwrite the real map's scene with the tutorial's numbers.
+            if (level != null && level.IsGuided)
+            {
+                Debug.Log("LevelSceneBuilder: " + level.name + " is a tutorial; it plays in its map's scene, so build that map instead", level);
+                return;
+            }
             if (!EnsureTextMeshPro("LevelSceneBuilder")) return;
             if (string.IsNullOrEmpty(level.MapFolder) || !AssetDatabase.IsValidFolder(level.MapFolder))
             {

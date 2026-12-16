@@ -14,6 +14,8 @@ namespace GuardianOfDawn.UI
 
         // The dawn button, for the tutorial to point at (TutorialDirector).
         public RectTransform ButtonRect => this.dawnButton != null ? this.dawnButton.transform as RectTransform : null;
+        public RectTransform ForecastRect => this.forecastLabel != null ? this.forecastLabel.rectTransform : null;
+        public TMP_Text ForecastLabel => this.forecastLabel;
 
         private void Awake()
         {
@@ -30,7 +32,8 @@ namespace GuardianOfDawn.UI
             LevelRun run = this.Run;
             string forecast = run.Definition.Days[run.Day - 1].forecast;
             // GDD 5.3: the night before the boss warns that it is coming.
-            if (run.Day == run.DayCount) forecast += "\n<color=#ff8a6a>TRÙM xuất hiện vào ngày mai</color>";
+            // The tutorial's last day has no boss.
+            if (run.Day == run.DayCount && !run.IsTutorial) forecast += "\n<color=#ff8a6a>TRÙM xuất hiện vào ngày mai</color>";
             SetText(this.forecastLabel, forecast);
         }
 

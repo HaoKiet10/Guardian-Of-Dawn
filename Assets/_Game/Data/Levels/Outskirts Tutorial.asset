@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93e56bc8b66734e368eda0c20e735ba2, type: 3}
+  m_Name: Outskirts Tutorial
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.LevelDefinition
+  displayName: "Hu\u1EA5n luy\u1EC7n \xB7 Ngo\u1EA1i \xF4"
+  mapFolder: Assets/Art/Maps/Outskirts
+  ground: 0
+  startResources: 250
+  dayClearBonus: 60
+  dayClearBonusPerDay: 0
+  dropScale: 1
+  repairCostPerHp: 0.5
+  sellRefund: 0.5
+  days:
+  - title: 
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 0.8
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 5
+      groupSize: 1
+      route: 0
+      startDelay: 2
+      interval: 2.6
+  - title: "Ng\xE0y cu\u1ED1i hu\u1EA5n luy\u1EC7n"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
+    healthScale: 1
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 12
+      groupSize: 2
+      route: 0
+      startDelay: 2
+      interval: 2.2
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 6
+      groupSize: 2
+      route: 0
+      startDelay: 9
+      interval: 2.4
+  buildOptions:
+  - label: "S\xFAng m\xE1y"
+    prefab: {fileID: 8043350142656104693, guid: 369096a0f0802df459e3889fd0fb45f0, type: 3}
+    description: "B\u1EAFn nhanh m\u1ED9t con, kh\xF4ng bao gi\u1EDD tr\u01B0\u1EE3t. R\u1EBB, d\xF9ng l\xE0m x\u01B0\u01A1ng s\u1ED1ng ph\xF2ng tuy\u1EBFn. M\u1EA1nh v\u1EDBi S\xE1p ti\xEAu chu\u1EA9n v\xE0 S\xE1p h\u1ED5. Y\u1EBFu v\u1EDBi S\xE1p v\u1ECF cua: mai tr\u01B0\u1EDBc ch\u1EB7n ph\u1EA7n l\u1EDBn \u0111\u1EA1n b\u1EAFn th\u1EB3ng m\u1EB7t, n\xEAn \u0111\u1EB7t \u1EDF kh\xFAc cua \u0111\u1EC3 b\u1EAFn v\xE0o h\xF4ng."
+    research: 
+  - label: "S\xFAng phun l\u1EEDa"
+    prefab: {fileID: 6417348591453871231, guid: 0dd9148d58551ee40bcd792139c4e314, type: 3}
+    description: "Phun l\u1EEDa h\xECnh n\xF3n t\u1EA7m ng\u1EAFn tr\xFAng c\u1EA3 nh\xF3m v\xE0 l\xE0m ch\xFAng ch\xE1y: m\u1EA5t m\xE1u d\u1EA7n v\xE0 kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c. \u0110\u1EB7t s\xE1t \u0111\u01B0\u1EDDng, \u1EDF kh\xFAc cua n\u01A1i qu\xE1i d\u1ED3n l\u1EA1i. Y\u1EBFu v\u1EDBi S\xE1p h\u1ED5 v\xEC ch\xFAng ch\u1EA1y qua v\xF9ng l\u1EEDa qu\xE1 nhanh."
+    research: 
+  - label: "S\xFAng c\u1ED1i"
+    prefab: {fileID: 5874926192705775681, guid: cea55d0021a61d6419d7af3cec081113, type: 3}
+    description: "B\u1EAFn t\u1EA7m xa, \u0111\u1EA1n n\u1ED5 lan tr\xFAng m\u1ECDi con quanh \u0111i\u1EC3m r\u01A1i. B\u1EAFn t\u1EEB tr\xEAn xu\u1ED1ng n\xEAn kh\xF4ng b\u1ECB mai S\xE1p v\u1ECF cua ch\u1EB7n. \u0110\u1EB7t l\xF9i xa \u0111\u01B0\u1EDDng \u0111\u1EC3 ph\u1EE7 \u0111\u01B0\u1EE3c nhi\u1EC1u \u0111o\u1EA1n. Y\u1EBFu v\u1EDBi S\xE1p h\u1ED5 v\xEC ch\xFAng di chuy\u1EC3n nhanh."
+    research: 
+  wallLevels:
+  - label: "R\xE0o ph\u1EBF li\u1EC7u"
+    maxHp: 100
+    cost: 0
+  - label: "T\u01B0\u1EDDng b\xEA t\xF4ng"
+    maxHp: 180
+    cost: 120
+  - label: "Th\xE9p gia c\u1ED1"
+    maxHp: 280
+    cost: 200
+  stormChance: 0
+  stormFreeDays: 
+  stormCooldownDays: 2
+  stormDelaySeconds: 12
+  stormWarningSeconds: 10
+  startingResearch: []
+  researchNodes: []
+  squadSpots: []
+  wallShields:
+  - position: {x: 14.7, y: 1.5}
+    faceRight: 1
+    angle: 0
+    scale: 1
+  reward: 
+  tutorialLevel: {fileID: 0}
+  guided: 1
+  realMapPreview: "8 ng\xE0y, D\u1ECB Th\u1EC3 S\xE1p \u0111\xF4ng v\xE0 kh\u1ECFe h\u01A1n m\u1ED7i ng\xE0y, ch\u1EC9 200 t\xE0i nguy\xEAn kh\u1EDFi \u0111\u1EA7u, th\u01B0\u1EDFng m\u1ED7i ng\xE0y \xEDt h\u01A1n v\xE0 c\xF3 TR\xD9M \u1EDF ng\xE0y cu\u1ED1i."

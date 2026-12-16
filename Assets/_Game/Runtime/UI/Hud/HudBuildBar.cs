@@ -32,6 +32,7 @@ namespace GuardianOfDawn.UI
 
         // The bar's panel, for the tutorial to point at (TutorialDirector).
         public RectTransform PanelRect => this.panel != null ? this.panel.transform as RectTransform : null;
+        public RectTransform HintRect => this.hint != null ? this.hint.transform as RectTransform : null;
 
         private void Awake()
         {

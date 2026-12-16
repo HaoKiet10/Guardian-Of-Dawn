@@ -18,6 +18,11 @@ namespace GuardianOfDawn.UI
         [SerializeField] private TMP_Text sellLabel;
         [SerializeField] private CanvasGroup sellGroup;
 
+        // The upgrade button, for the tutorial to point at (TutorialDirector).
+        public RectTransform UpgradeRect => this.upgradeButton != null ? this.upgradeButton.transform as RectTransform : null;
+        public RectTransform NameRect => this.nameLabel != null ? this.nameLabel.rectTransform : null;
+        public RectTransform StatsRect => this.statsLabel != null ? this.statsLabel.rectTransform : null;
+
         private void Awake()
         {
             // On rubble the same button rebuilds it (GDD 4.4).

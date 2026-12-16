@@ -27,6 +27,12 @@ namespace GuardianOfDawn.UI
         private int shownWallHp = -1;
         private int shownWallMax = -1;
 
+        // For the tutorial to point at (TutorialDirector).
+        public RectTransform SpeedRect => this.speedButton != null ? this.speedButton.transform as RectTransform : null;
+        public RectTransform PauseRect => this.pauseButton != null ? this.pauseButton.transform as RectTransform : null;
+        public RectTransform ResourcesRect => this.resourcesLabel != null ? this.resourcesLabel.rectTransform : null;
+        public RectTransform WallBarRect => this.wallFill != null ? this.wallFill.parent as RectTransform : null;
+
         private void Awake()
         {
             this.speedButton.onClick.AddListener(ToggleSpeed);

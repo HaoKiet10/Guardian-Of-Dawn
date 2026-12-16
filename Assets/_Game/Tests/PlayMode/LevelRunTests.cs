@@ -285,5 +285,72 @@ namespace GuardianOfDawn.Tests
             CollectionAssert.AreEqual(new[] { (standard, 7), (tiger, 2) }, counts[1]);
             CollectionAssert.AreEqual(new[] { (tiger, 2), (standard, 1) }, counts[2]);
         }
+
+        // ── tutorial level (TutorialDirector) ──
+
+        private LevelDefinition WithTutorial(out LevelDefinition tutorial)
+        {
+            LevelDefinition real = Level(days: 4);
+            tutorial = Level(days: 2);
+            SetField(tutorial, "startResources", 300);
+            SetField(tutorial, "guided", true);
+            SetField(real, "tutorialLevel", tutorial);
+            return real;
+        }
+
+        [UnityTest]
+        public IEnumerator Tutorial_PlaysInTheMapsPlace_UntilItIsDone()
+        {
+            bool wasDone = UI.TutorialProgress.IsDone;
+            try
+            {
+                UI.TutorialProgress.ResetTutorial();
+                LevelRun first = Run(WithTutorial(out LevelDefinition tutorial), out BuildPlot _);
+                yield return null;
+
+                Assert.IsTrue(first.IsTutorial);
+                Assert.AreSame(tutorial, first.Definition);
+                Assert.AreEqual(2, first.DayCount);
+                Assert.AreEqual(300, first.Resources);
+
+                UI.TutorialProgress.MarkDone();
+                LevelRun real = Run(WithTutorial(out LevelDefinition _), out BuildPlot _);
+                yield return null;
+
+                Assert.IsFalse(real.IsTutorial);
+                Assert.AreEqual(4, real.DayCount);
+                Assert.AreEqual(200, real.Resources);
+            }
+            finally
+            {
+                if (wasDone) UI.TutorialProgress.MarkDone();
+                else UI.TutorialProgress.ResetTutorial();
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Tutorial_IsWonAfterItsOwnDays()
+        {
+            bool wasDone = UI.TutorialProgress.IsDone;
+            try
+            {
+                UI.TutorialProgress.ResetTutorial();
+                LevelRun run = Run(WithTutorial(out LevelDefinition _), out BuildPlot _);
+                yield return null;
+
+                // Days without wax end on the next frame.
+                run.BeginDay();
+                yield return null;
+                run.BeginDay();
+                yield return null;
+
+                Assert.AreEqual(LevelPhase.Won, run.Phase);
+            }
+            finally
+            {
+                if (wasDone) UI.TutorialProgress.MarkDone();
+                else UI.TutorialProgress.ResetTutorial();
+            }
+        }
     }
 }

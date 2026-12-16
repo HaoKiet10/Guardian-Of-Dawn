@@ -120,6 +120,16 @@ namespace GuardianOfDawn
         // Cure ingredient earned by finishing the map (GDD 5.3), shown on the win screen.
         [SerializeField] private string reward = "";
 
+        [Header("Tutorial (GDD 5.2, 9.5)")]
+        // The guided version of this map (same map folder, its own days and numbers), played in this level's
+        // place until the player finishes or skips it (TutorialProgress). Empty: this map has no tutorial.
+        [SerializeField] private LevelDefinition tutorialLevel;
+        // Tick on the guided version itself: TutorialDirector walks the player through it, and winning it opens
+        // the real map instead of clearing the campaign map.
+        [SerializeField] private bool guided;
+        // Shown on the tutorial's last panel and win screen: how the real map differs, e.g. "8 ngày, ...".
+        [SerializeField, TextArea(1, 3)] private string realMapPreview = "";
+
         public string DisplayName => this.displayName;
         public string MapFolder => this.mapFolder;
         public GroundType Ground => this.ground;
@@ -140,6 +150,9 @@ namespace GuardianOfDawn
         public string Reward => this.reward;
         public SquadSpot[] SquadSpots => this.squadSpots;
         public WallShield[] WallShields => this.wallShields;
+        public LevelDefinition TutorialLevel => this.tutorialLevel;
+        public bool IsGuided => this.guided;
+        public string RealMapPreview => this.realMapPreview;
 
         public int ClearBonus(int day) => this.dayClearBonus + this.dayClearBonusPerDay * day;
     }

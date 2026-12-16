@@ -186,3 +186,6 @@ MonoBehaviour:
     angle: 0
     scale: 1
   reward: 
+  tutorialLevel: {fileID: 11400000, guid: 3de3efe7d9ac4a6ea5d3b2aa8167cb84, type: 2}
+  guided: 0
+  realMapPreview: 
