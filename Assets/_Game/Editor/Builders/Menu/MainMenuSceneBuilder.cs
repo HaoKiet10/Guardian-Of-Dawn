@@ -205,10 +205,10 @@ namespace GuardianOfDawn.Editor
             UnityEngine.UI.Button continueButton = MenuButton("ContinueButton", column, "TIẾP TỤC");
             UnityEngine.UI.Button newCampaignButton = MenuButton("NewCampaignButton", column, "CHIẾN DỊCH MỚI");
             UnityEngine.UI.Button collectionButton = MenuButton("CollectionButton", column, "BỘ SƯU TẬP");
+            UnityEngine.UI.Button tutorialButton = MenuButton("TutorialButton", column, "HƯỚNG DẪN");
             UnityEngine.UI.Button settingsButton = MenuButton("SettingsButton", column, "CÀI ĐẶT");
             UnityEngine.UI.Button quitButton = MenuButton("QuitButton", column, "THOÁT");
-            // Five buttons here plus "Hướng dẫn", which MainMenu adds at runtime and grows the column for: six in
-            // all, so they are shorter than the usual menu button to stay on a wide screen.
+            // Six buttons: shorter than the usual menu button to stay on a wide screen.
             foreach (var element in column.GetComponentsInChildren<UnityEngine.UI.LayoutElement>())
             {
                 element.preferredHeight = 52f;
@@ -217,19 +217,20 @@ namespace GuardianOfDawn.Editor
             AddSound(continueButton, UiCue.SelectLevel);
             AddSound(newCampaignButton, UiCue.Click);
             AddSound(collectionButton, UiCue.Click);
+            AddSound(tutorialButton, UiCue.Click);
             AddSound(settingsButton, UiCue.Click);
             AddSound(quitButton, UiCue.Click);
 
             Color quiet = TextLight;
             quiet.a = 0.7f;
-            // Hangs under the last button, outside the layout, so it moves down with the column when the menu adds
-            // a button at runtime instead of sitting at the screen edge where the column could cover it.
+            // Hangs under the last button, outside the layout, so it moves with the column (Tiếp tục hides without
+            // a save) instead of sitting at the screen edge where the column could cover it.
             TMP_Text progress = NewText("ProgressLabel", column, "CHƯA CÓ CHIẾN DỊCH NÀO ĐƯỢC LƯU", bodyFont, 20f, quiet);
             progress.characterSpacing = 6f;
             progress.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
             Place(progress.rectTransform, Vector2.zero, new Vector2(0f, 1f), new Vector2(4f, -14f), new Vector2(900f, 28f));
 
-            TMP_Text version = NewText("VersionLabel", main, "v0.1", bodyFont, 18f, quiet);
+            TMP_Text version = NewText("VersionLabel", main, "v" + PlayerSettings.bundleVersion, bodyFont, 18f, quiet);
             version.alignment = TextAlignmentOptions.MidlineRight;
             Place(version.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-60f, 56f), new Vector2(300f, 28f));
 
@@ -345,6 +346,7 @@ namespace GuardianOfDawn.Editor
                 entry.FindPropertyRelative("button").objectReferenceValue = levelButtons[i];
                 entry.FindPropertyRelative("status").objectReferenceValue = levelStatus[i];
             }
+            so.FindProperty("tutorialButton").objectReferenceValue = tutorialButton;
             so.FindProperty("settingsButton").objectReferenceValue = settingsButton;
             so.FindProperty("collectionButton").objectReferenceValue = collectionButton;
             so.FindProperty("collectionGroup").objectReferenceValue = collectionGroup;

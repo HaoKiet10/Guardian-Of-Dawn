@@ -46,6 +46,7 @@ namespace GuardianOfDawn.UI
         [SerializeField] private UnityEngine.UI.Button continueButton;
         [SerializeField] private UnityEngine.UI.Button newCampaignButton;
         [SerializeField] private UnityEngine.UI.Button collectionButton;
+        [SerializeField] private UnityEngine.UI.Button tutorialButton;
         [SerializeField] private UnityEngine.UI.Button settingsButton;
         [SerializeField] private UnityEngine.UI.Button quitButton;
         [SerializeField] private TMP_Text progressLabel;
@@ -102,7 +103,7 @@ namespace GuardianOfDawn.UI
             if (this.campaignGroup != null) this.newCampaignButton.onClick.AddListener(this.OpenCampaignMap);
             else this.newCampaignButton.onClick.AddListener(this.StartNewCampaign);
             this.settingsButton.onClick.AddListener(this.OpenSettings);
-            this.AddTutorialButton();
+            if (this.tutorialButton != null) this.tutorialButton.onClick.AddListener(this.PlayTutorial);
             if (this.collectionButton != null)
             {
                 this.collectionButton.gameObject.SetActive(this.collectionGroup != null);
@@ -177,28 +178,6 @@ namespace GuardianOfDawn.UI
             if (this.busy || string.IsNullOrEmpty(scene)) return;
             if (scene == this.FirstCampaignMap()) CampaignSave.StartNew();
             this.StartLevel(scene);
-        }
-
-        // "HƯỚNG DẪN" just above "Cài đặt": a copy of the settings button made here, so the menu scene needs no
-        // rebuild. The column it sits in grows by one row.
-        private void AddTutorialButton()
-        {
-            Transform column = this.settingsButton.transform.parent;
-            UnityEngine.UI.Button tutorial = Instantiate(this.settingsButton, column);
-            tutorial.name = "TutorialButton";
-            tutorial.onClick.RemoveAllListeners();
-            tutorial.transform.SetSiblingIndex(this.settingsButton.transform.GetSiblingIndex());
-            TMP_Text label = tutorial.GetComponentInChildren<TMP_Text>(true);
-            if (label != null) label.text = "HƯỚNG DẪN";
-            tutorial.onClick.AddListener(this.PlayTutorial);
-
-            if (column is RectTransform columnRect && column.TryGetComponent(out UnityEngine.UI.VerticalLayoutGroup layout))
-            {
-                float row = ((RectTransform)this.settingsButton.transform).rect.height;
-                var element = this.settingsButton.GetComponent<UnityEngine.UI.LayoutElement>();
-                if (element != null && element.preferredHeight > 0f) row = element.preferredHeight;
-                columnRect.sizeDelta += new Vector2(0f, row + layout.spacing);
-            }
         }
 
         // "HƯỚNG DẪN": the tutorial level on map 1, whether or not it was done before. The campaign save is not
