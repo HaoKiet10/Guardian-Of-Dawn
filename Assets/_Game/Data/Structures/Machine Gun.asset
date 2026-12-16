@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GuardianOfDawn.StructureDefinition
   displayName: "S\xFAng m\xE1y"
   buildCost: 50
-  range: 5
+  range: 3
   tba: 0.2
   damage: 3
   damageType: 0
   upgrades:
   - cost: 38
-    range: 5.5
+    range: 3.3
     tba: 0.17999999
     damage: 4.5
   - cost: 62
-    range: 6
+    range: 3.6
     tba: 0.16000001
     damage: 6.6000004
   icon: {fileID: 416458214, guid: b1dd81bf392c691469de3190dca175a1, type: 3}

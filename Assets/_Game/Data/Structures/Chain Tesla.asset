@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.StructureDefinition
   displayName: "Th\xE1p \u0111i\u1EC7n chu\u1ED7i"
   buildCost: 50
-  range: 4
+  range: 3
   tba: 1.5
   damage: 6
   damageType: 3
   upgrades:
   - cost: 38
-    range: 4.5
+    range: 3.4
     tba: 1.3499999
     damage: 9
   - cost: 62
-    range: 5
+    range: 3.75
     tba: 1.2
     damage: 13.200001
   icon: {fileID: -695189181, guid: 5cf8fd242bbaf644d8afe40f8b615baf, type: 3}

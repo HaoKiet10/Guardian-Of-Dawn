@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.StructureDefinition
   displayName: "Th\xE1p phun dung m\xF4i"
   buildCost: 50
-  range: 4.5
+  range: 3.4
   tba: 3
   damage: 1
   damageType: 5
   upgrades:
   - cost: 38
-    range: 5
+    range: 3.75
     tba: 2.6999998
     damage: 1.5
   - cost: 62
-    range: 5.5
+    range: 4.1
     tba: 2.4
     damage: 2.2
   icon: {fileID: 823588210, guid: 5406f0bad98178341b2f174e97e6a945, type: 3}
