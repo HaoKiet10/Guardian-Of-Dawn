@@ -1,0 +1,1055 @@
+fileFormatVersion: 2
+guid: e344d188c7e72494e83527fc3ab65161
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2328300852631165022
+    second: air_ca_voi_fly_e_0
+  - first:
+      213: 5347814973661511999
+    second: air_ca_voi_fly_e_1
+  - first:
+      213: -3328408947549543387
+    second: air_ca_voi_fly_e_2
+  - first:
+      213: 6607108136821603472
+    second: air_ca_voi_fly_e_3
+  - first:
+      213: -6191334834641214835
+    second: air_ca_voi_fly_e_4
+  - first:
+      213: -7529513151147703246
+    second: air_ca_voi_fly_e_5
+  - first:
+      213: 7274537120411325955
+    second: air_ca_voi_fly_e_6
+  - first:
+      213: 2665400050780960625
+    second: air_ca_voi_fly_e_7
+  - first:
+      213: -2735773259979371563
+    second: air_ca_voi_fly_e_8
+  - first:
+      213: -2328816609042660316
+    second: air_ca_voi_fly_e_9
+  - first:
+      213: -8296957889180328629
+    second: air_ca_voi_fly_e_10
+  - first:
+      213: -2256088798286069535
+    second: air_ca_voi_fly_e_11
+  - first:
+      213: 7223689785004355016
+    second: air_ca_voi_fly_e_12
+  - first:
+      213: -7774127268853869217
+    second: air_ca_voi_fly_e_13
+  - first:
+      213: 7364094051973010290
+    second: air_ca_voi_fly_e_14
+  - first:
+      213: 4990107296937761574
+    second: air_ca_voi_fly_e_15
+  - first:
+      213: 7664899665439352108
+    second: air_ca_voi_fly_e_16
+  - first:
+      213: 4720582404200414369
+    second: air_ca_voi_fly_e_17
+  - first:
+      213: -566397540889885946
+    second: air_ca_voi_fly_e_18
+  - first:
+      213: -6887622833341749347
+    second: air_ca_voi_fly_e_19
+  - first:
+      213: -6552449499627308912
+    second: air_ca_voi_fly_e_20
+  - first:
+      213: 4931652298887606466
+    second: air_ca_voi_fly_e_21
+  - first:
+      213: -2044150900453729382
+    second: air_ca_voi_fly_e_22
+  - first:
+      213: 8589588382241039334
+    second: air_ca_voi_fly_e_23
+  - first:
+      213: 9147020856841590368
+    second: air_ca_voi_fly_e_24
+  - first:
+      213: 5462871904378362906
+    second: air_ca_voi_fly_e_25
+  - first:
+      213: -1150599010849305424
+    second: air_ca_voi_fly_e_26
+  - first:
+      213: 2301066693151579999
+    second: air_ca_voi_fly_e_27
+  - first:
+      213: 4396606268532521457
+    second: air_ca_voi_fly_e_28
+  - first:
+      213: -8616844191291274494
+    second: air_ca_voi_fly_e_29
+  - first:
+      213: -154453689005466487
+    second: air_ca_voi_fly_e_30
+  - first:
+      213: 8276191128642473
+    second: air_ca_voi_fly_e_31
+  - first:
+      213: -2820988892898508614
+    second: air_ca_voi_fly_e_32
+  - first:
+      213: -6660385159639899634
+    second: air_ca_voi_fly_e_33
+  - first:
+      213: 4663945667614255757
+    second: air_ca_voi_fly_e_34
+  - first:
+      213: -3722858742761759908
+    second: air_ca_voi_fly_e_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 1846
+        width: 202
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58d1532a49cf4020800000000000000
+      internalID: 2328300852631165022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_1
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 1846
+        width: 202
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f310c957261473a40800000000000000
+      internalID: 5347814973661511999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_2
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 1846
+        width: 202
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524e31662bd1fc1d0800000000000000
+      internalID: -3328408947549543387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_3
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 1846
+        width: 202
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c38df28d921bb50800000000000000
+      internalID: 6607108136821603472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_4
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1625
+        width: 192
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8265bf55c5f31aa0800000000000000
+      internalID: -6191334834641214835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_5
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 1625
+        width: 192
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 234853e9eabc18790800000000000000
+      internalID: -7529513151147703246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_6
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1625
+        width: 192
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306928708f854f460800000000000000
+      internalID: 7274537120411325955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_7
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1625
+        width: 192
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1777b1b69376df420800000000000000
+      internalID: 2665400050780960625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_8
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 1393
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbcaecf6b4980ad0800000000000000
+      internalID: -2735773259979371563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_9
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 1393
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4248bf6f1a16eafd0800000000000000
+      internalID: -2328816609042660316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_10
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 1393
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d180b42c84bdc80800000000000000
+      internalID: -8296957889180328629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_11
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 1393
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0cb64f033c0b0e0800000000000000
+      internalID: -2256088798286069535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_12
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1168
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd6dc23693bf3460800000000000000
+      internalID: 7223689785004355016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_13
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 1168
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5599452070cc1490800000000000000
+      internalID: -7774127268853869217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_14
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 1168
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2731b6c0684823660800000000000000
+      internalID: 7364094051973010290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_15
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 1168
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62b5f09d52c604540800000000000000
+      internalID: 4990107296937761574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_16
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 942
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25e585a2a13f5a60800000000000000
+      internalID: 7664899665439352108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_17
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 942
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac33579fa0e28140800000000000000
+      internalID: 4720582404200414369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_18
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 942
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6038a9dff60c328f0800000000000000
+      internalID: -566397540889885946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_19
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 942
+        width: 171
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97abc7768f3a60a0800000000000000
+      internalID: -6887622833341749347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_20
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 722
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098370e75e50115a0800000000000000
+      internalID: -6552449499627308912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_21
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 722
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c03fe603afb07440800000000000000
+      internalID: 4931652298887606466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_22
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 722
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b192f1697b1a3e0800000000000000
+      internalID: -2044150900453729382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_23
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 722
+        width: 169
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3ac42cf19543770800000000000000
+      internalID: 8589588382241039334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_24
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 507
+        width: 171
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066d12d910fb0fe70800000000000000
+      internalID: 9147020856841590368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_25
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 507
+        width: 171
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c1fe1bd0500db40800000000000000
+      internalID: 5462871904378362906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_26
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 507
+        width: 171
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc4967bb404800f0800000000000000
+      internalID: -1150599010849305424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_27
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 507
+        width: 171
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f58c147f70fef10800000000000000
+      internalID: 2301066693151579999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_28
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 281
+        width: 192
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9f2256b12e30d30800000000000000
+      internalID: 4396606268532521457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_29
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 281
+        width: 192
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b023dacd1da6880800000000000000
+      internalID: -8616844191291274494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_30
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 281
+        width: 192
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c949c20354bddf0800000000000000
+      internalID: -154453689005466487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_31
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 281
+        width: 192
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a3e058e6276d1000800000000000000
+      internalID: 8276191128642473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_32
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 60
+        width: 202
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab046735c85d9d8d0800000000000000
+      internalID: -2820988892898508614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_33
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 60
+        width: 202
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02616c4cfe8193a0800000000000000
+      internalID: -6660385159639899634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_34
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 60
+        width: 202
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8aaed1cfd9a9b040800000000000000
+      internalID: 4663945667614255757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air_ca_voi_fly_e_35
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 60
+        width: 202
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b5ab0b2bfb55cc0800000000000000
+      internalID: -3722858742761759908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      air_ca_voi_fly_e_0: 2328300852631165022
+      air_ca_voi_fly_e_1: 5347814973661511999
+      air_ca_voi_fly_e_10: -8296957889180328629
+      air_ca_voi_fly_e_11: -2256088798286069535
+      air_ca_voi_fly_e_12: 7223689785004355016
+      air_ca_voi_fly_e_13: -7774127268853869217
+      air_ca_voi_fly_e_14: 7364094051973010290
+      air_ca_voi_fly_e_15: 4990107296937761574
+      air_ca_voi_fly_e_16: 7664899665439352108
+      air_ca_voi_fly_e_17: 4720582404200414369
+      air_ca_voi_fly_e_18: -566397540889885946
+      air_ca_voi_fly_e_19: -6887622833341749347
+      air_ca_voi_fly_e_2: -3328408947549543387
+      air_ca_voi_fly_e_20: -6552449499627308912
+      air_ca_voi_fly_e_21: 4931652298887606466
+      air_ca_voi_fly_e_22: -2044150900453729382
+      air_ca_voi_fly_e_23: 8589588382241039334
+      air_ca_voi_fly_e_24: 9147020856841590368
+      air_ca_voi_fly_e_25: 5462871904378362906
+      air_ca_voi_fly_e_26: -1150599010849305424
+      air_ca_voi_fly_e_27: 2301066693151579999
+      air_ca_voi_fly_e_28: 4396606268532521457
+      air_ca_voi_fly_e_29: -8616844191291274494
+      air_ca_voi_fly_e_3: 6607108136821603472
+      air_ca_voi_fly_e_30: -154453689005466487
+      air_ca_voi_fly_e_31: 8276191128642473
+      air_ca_voi_fly_e_32: -2820988892898508614
+      air_ca_voi_fly_e_33: -6660385159639899634
+      air_ca_voi_fly_e_34: 4663945667614255757
+      air_ca_voi_fly_e_35: -3722858742761759908
+      air_ca_voi_fly_e_4: -6191334834641214835
+      air_ca_voi_fly_e_5: -7529513151147703246
+      air_ca_voi_fly_e_6: 7274537120411325955
+      air_ca_voi_fly_e_7: 2665400050780960625
+      air_ca_voi_fly_e_8: -2735773259979371563
+      air_ca_voi_fly_e_9: -2328816609042660316
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
