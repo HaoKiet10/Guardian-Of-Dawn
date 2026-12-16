@@ -8,7 +8,7 @@ namespace GuardianOfDawn
         private static readonly List<Soldier> soldiers = new List<Soldier>();
         public static IReadOnlyList<Soldier> Soldiers => soldiers;
         // Raised when one joins (in its OnEnable, so a new soldier is announced before its Init/Start).
-        // Lets listeners such as the AudioDirector hook its events without scanning every frame.
+        // Lets listeners hook its events without scanning every frame.
         public static event System.Action<Soldier> Registered;
 
         public static void Register(Soldier soldier)
