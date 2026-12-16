@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using GuardianOfDawn.Audio;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -67,6 +68,11 @@ namespace GuardianOfDawn.UI
         [SerializeField] private CanvasGroup fade;
         [SerializeField, Min(0f)] private float fadeSeconds = 0.3f;
         [SerializeField, Min(0f)] private float panelSeconds = 0.12f;
+
+        [Header("Music")]
+        // The menu theme. Leaving the menu fades it out; the scene changes once both fades are done.
+        [SerializeField] private MusicPlayer music;
+        [SerializeField, Min(0f)] private float musicFadeOutSeconds = 0.8f;
 
         [Header("Flow")]
         // Fallback only: the scene "Tiếp tục" and "Chiến dịch mới" open when the saved or first campaign map isn't in the build.
@@ -341,7 +347,15 @@ namespace GuardianOfDawn.UI
         {
             this.busy = true;
             SetGroup(this.fade, 0f, true);
+            float musicSeconds = 0f;
+            if (this.music != null && this.music.IsPlaying)
+            {
+                musicSeconds = this.musicFadeOutSeconds;
+                this.music.FadeOut(musicSeconds);
+            }
             yield return this.Tween(this.fade, 0f, 1f, this.fadeSeconds);
+            float wait = musicSeconds - this.fadeSeconds;
+            if (wait > 0f) yield return new WaitForSecondsRealtime(wait);
             action();
         }
 

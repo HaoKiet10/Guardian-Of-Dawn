@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using GuardianOfDawn.Audio;
 using GuardianOfDawn.UI;
 using TMPro;
 using UnityEditor;
@@ -24,6 +25,11 @@ namespace GuardianOfDawn.Editor
     {
         private const string ScenePath = "Assets/Scenes/Menus/MainMenu.unity";
         private const string BackdropPath = "Assets/_Game/UI/Backgrounds/title_background.png";
+        // Made by Tools/Audio/compose_menu_theme.py; the menu stays silent if it is missing.
+        private const string MusicPath = "Assets/_Game/Audio/Music/menu_theme.wav";
+        // Made by Tools/Audio/compose_ui_sounds.py; buttons stay silent if these are missing.
+        private const string ClickSoundPath = "Assets/_Game/Audio/UI/ui_click.wav";
+        private const string SelectLevelSoundPath = "Assets/_Game/Audio/UI/level_select.wav";
 
         [MenuItem("Guardian Of Dawn/Build Main Menu Scene")]
         public static void Build()
@@ -40,7 +46,9 @@ namespace GuardianOfDawn.Editor
             PrepareUi();
             BuildCamera();
             BuildEventSystem();
-            BuildCanvas();
+            MusicPlayer music = BuildMusic();
+            BuildUiAudio();
+            BuildCanvas(music);
 
             SaveAndReopen(scene, ScenePath);
             AddSceneToBuild(ScenePath, true);
@@ -60,7 +68,88 @@ namespace GuardianOfDawn.Editor
             go.AddComponent<AudioListener>();
         }
 
-        private static void BuildCanvas()
+        // The menu theme on its own object: a 2D looping AudioSource driven by MusicPlayer.
+        private static MusicPlayer BuildMusic()
+        {
+            AudioClip clip = MusicClip();
+            if (clip == null)
+            {
+                Debug.LogWarning("MainMenuSceneBuilder: no menu music at " + MusicPath + "; run Tools/Audio/compose_menu_theme.py");
+                return null;
+            }
+
+            var go = new GameObject("Music");
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = true;
+            source.spatialBlend = 0f;
+            source.volume = 0f;
+            var player = go.AddComponent<MusicPlayer>();
+            var so = new SerializedObject(player);
+            so.FindProperty("track").objectReferenceValue = clip;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return player;
+        }
+
+        // The UI sound player every ButtonSound in the scene asks for its cues.
+        private static void BuildUiAudio()
+        {
+            var go = new GameObject("UiAudio");
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            var so = new SerializedObject(go.AddComponent<UiAudio>());
+            so.FindProperty("click").objectReferenceValue = SoundClip(ClickSoundPath);
+            so.FindProperty("selectLevel").objectReferenceValue = SoundClip(SelectLevelSoundPath);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void AddSound(Component button, UiCue cue)
+        {
+            var so = new SerializedObject(button.gameObject.AddComponent<ButtonSound>());
+            so.FindProperty("cue").intValue = (int)cue;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Short UI sounds are decoded once when loaded, so they play with no delay.
+        private static AudioClip SoundClip(string path)
+        {
+            var importer = AssetImporter.GetAtPath(path) as AudioImporter;
+            if (importer == null)
+            {
+                Debug.LogWarning("MainMenuSceneBuilder: no UI sound at " + path + "; run Tools/Audio/compose_ui_sounds.py");
+                return null;
+            }
+            AudioImporterSampleSettings settings = importer.defaultSampleSettings;
+            if (settings.loadType != AudioClipLoadType.DecompressOnLoad || settings.compressionFormat != AudioCompressionFormat.ADPCM)
+            {
+                settings.loadType = AudioClipLoadType.DecompressOnLoad;
+                settings.compressionFormat = AudioCompressionFormat.ADPCM;
+                importer.defaultSampleSettings = settings;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+        }
+
+        // Music streams from disk as Vorbis instead of sitting decoded in memory.
+        private static AudioClip MusicClip()
+        {
+            var importer = AssetImporter.GetAtPath(MusicPath) as AudioImporter;
+            if (importer == null) return null;
+            AudioImporterSampleSettings settings = importer.defaultSampleSettings;
+            if (settings.loadType != AudioClipLoadType.Streaming || settings.compressionFormat != AudioCompressionFormat.Vorbis)
+            {
+                settings.loadType = AudioClipLoadType.Streaming;
+                settings.compressionFormat = AudioCompressionFormat.Vorbis;
+                settings.quality = 0.6f;
+                importer.defaultSampleSettings = settings;
+                importer.loadInBackground = true;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(MusicPath);
+        }
+
+        private static void BuildCanvas(MusicPlayer music)
         {
             var canvasGo = new GameObject("MainMenu", typeof(RectTransform));
             var canvas = canvasGo.AddComponent<Canvas>();
@@ -114,6 +203,10 @@ namespace GuardianOfDawn.Editor
             UnityEngine.UI.Button newCampaignButton = MenuButton("NewCampaignButton", column, "CHIẾN DỊCH MỚI");
             UnityEngine.UI.Button settingsButton = MenuButton("SettingsButton", column, "CÀI ĐẶT");
             UnityEngine.UI.Button quitButton = MenuButton("QuitButton", column, "THOÁT");
+            AddSound(continueButton, UiCue.SelectLevel);
+            AddSound(newCampaignButton, UiCue.Click);
+            AddSound(settingsButton, UiCue.Click);
+            AddSound(quitButton, UiCue.Click);
 
             Color quiet = TextLight;
             quiet.a = 0.7f;
@@ -161,6 +254,7 @@ namespace GuardianOfDawn.Editor
             UnityEngine.UI.Button backButton = MenuButton("BackButton", panel, "QUAY LẠI");
             Object.DestroyImmediate(backButton.GetComponent<UnityEngine.UI.LayoutElement>());
             Place((RectTransform)backButton.transform, Vector2.zero, Vector2.zero, new Vector2(44f, 40f), new Vector2(260f, 64f));
+            AddSound(backButton, UiCue.Click);
 
             // ----- campaign map screen (GDD 5.4, UI-02; art bible: Dawnhold at night, blueprint, pins, desk lamp) -----
             MapEntry[] maps = Maps();
@@ -198,11 +292,13 @@ namespace GuardianOfDawn.Editor
             {
                 Vector2 spot = i < spots.Length ? spots[i] : new Vector2(-700f + 300f * i, 300f);
                 levelButtons[i] = CampaignCard(campaign, maps[i], spot, out levelStatus[i]);
+                AddSound(levelButtons[i], UiCue.SelectLevel);
             }
 
             UnityEngine.UI.Button campaignBackButton = MenuButton("BackButton", campaign, "QUAY LẠI");
             Object.DestroyImmediate(campaignBackButton.GetComponent<UnityEngine.UI.LayoutElement>());
             Place((RectTransform)campaignBackButton.transform, Vector2.zero, Vector2.zero, new Vector2(150f, 50f), new Vector2(260f, 64f));
+            AddSound(campaignBackButton, UiCue.Click);
 
             // ----- fade -----
             RectTransform fade = Child("Fade", root);
@@ -241,6 +337,7 @@ namespace GuardianOfDawn.Editor
             so.FindProperty("fullscreenToggle").objectReferenceValue = toggle;
             so.FindProperty("backButton").objectReferenceValue = backButton;
             so.FindProperty("fade").objectReferenceValue = fadeGroup;
+            so.FindProperty("music").objectReferenceValue = music;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             settings.gameObject.SetActive(false);

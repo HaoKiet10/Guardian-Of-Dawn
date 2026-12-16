@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GuardianOfDawn.Audio;
 using UnityEngine;
 
 namespace GuardianOfDawn
@@ -18,6 +19,7 @@ namespace GuardianOfDawn
             public float landsAt;
             public float damage;
             public DamageType type;
+            public StructureDefinition definition;
         }
 
         private readonly List<Shell> inFlight = new List<Shell>();
@@ -39,6 +41,7 @@ namespace GuardianOfDawn
                 landsAt = Time.time + this.flightSeconds,
                 damage = structure.Damage,
                 type = structure.Definition.DamageType,
+                definition = structure.Definition,
             };
             Fired?.Invoke(this, shell.impact);
             if (this.flightSeconds <= 0f) Land(shell);
@@ -64,6 +67,7 @@ namespace GuardianOfDawn
                 Vector2 direction = ((Vector2)wax.transform.position - shell.impact).normalized;
                 wax.TakeHit(new Hit(shell.damage, shell.type, direction));
             }
+            Sfx.PlayAt(shell.definition.ImpactSound, shell.impact, shell.definition.ImpactVolume);
             Landed?.Invoke(this, shell.impact);
         }
     }

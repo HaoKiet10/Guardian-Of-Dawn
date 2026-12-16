@@ -30,3 +30,7 @@ MonoBehaviour:
   icon: {fileID: 1293743525, guid: ba2bbd5a9454176408629c9b4d4ebce9, type: 3}
   iconHead: {fileID: -1874329117, guid: 6fafa29252c4b8347aeef1d9cb05738c, type: 3}
   iconHeadHeight: 0.521
+  attackSound: {fileID: 8300000, guid: 201a6245871620f42a56603902d61d9c, type: 3}
+  attackVolume: 0.9
+  impactSound: {fileID: 0}
+  impactVolume: 0.8

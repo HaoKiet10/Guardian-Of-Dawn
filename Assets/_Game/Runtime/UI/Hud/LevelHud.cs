@@ -1,4 +1,5 @@
 using System.Collections;
+using GuardianOfDawn.Audio;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -39,6 +40,13 @@ namespace GuardianOfDawn.UI
             this.endScreen = GetComponentInChildren<HudEndScreen>(true);
             this.dawn = GetComponentInChildren<HudDawn>(true);
             this.fade = GetComponentInChildren<ScreenFade>(true);
+
+            // Every HUD button clicks. Buttons copied from a template later (build bar, research rows)
+            // carry the component over from it.
+            foreach (UnityEngine.UI.Button button in GetComponentsInChildren<UnityEngine.UI.Button>(true))
+            {
+                if (button.GetComponent<ButtonSound>() == null) button.gameObject.AddComponent<ButtonSound>();
+            }
         }
 
         private void OnEnable()
@@ -165,6 +173,7 @@ namespace GuardianOfDawn.UI
                         "VÀO TRẬN THẬT", PlayRealMap);
                     break;
                 case LevelPhase.Won:
+                    UiAudio.Play(UiCue.Victory);
                     string reward = level.Definition.Reward;
                     bool campaign = CampaignSave.IsCampaignMap(SceneManager.GetActiveScene().name);
                     string next = this.NextMapScene;
@@ -174,6 +183,7 @@ namespace GuardianOfDawn.UI
                         + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward) + saved, !string.IsNullOrEmpty(next));
                     break;
                 case LevelPhase.Lost:
+                    UiAudio.Play(UiCue.Defeat);
                     ShowEnd("DAWNHOLD ĐÃ THẤT THỦ", "Tường thành sụp đổ ở ngày " + level.Day + " / " + level.DayCount + ".\nĐã hạ " + level.Kills + " Dị Thể Sáp."
                         + (level.IsTutorial ? "\nChơi lại để hoàn tất huấn luyện." : ""));
                     break;

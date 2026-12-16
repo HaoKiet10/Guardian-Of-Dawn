@@ -1,3 +1,4 @@
+using GuardianOfDawn.Audio;
 using UnityEngine;
 
 namespace GuardianOfDawn
@@ -75,6 +76,8 @@ namespace GuardianOfDawn
         {
             this.buildSeconds = Mathf.Max(0f, seconds);
             this.buildTime = 0f;
+            AudioLibrary sounds = AudioLibrary.Instance;
+            if (seconds > 0f && sounds != null) Sfx.PlayAt(sounds.BuildStart, this.transform.position, sounds.BuildVolume);
         }
 
         private void Update()
@@ -82,7 +85,12 @@ namespace GuardianOfDawn
             if (this.IsBuilding)
             {
                 this.buildTime += Time.deltaTime;
-                if (!this.IsBuilding) Built?.Invoke(this);
+                if (!this.IsBuilding)
+                {
+                    AudioLibrary sounds = AudioLibrary.Instance;
+                    if (sounds != null) Sfx.PlayAt(sounds.BuildDone, this.transform.position, sounds.BuildVolume);
+                    Built?.Invoke(this);
+                }
                 return;
             }
             if (this.state != StructureState.Active) return;
@@ -95,11 +103,14 @@ namespace GuardianOfDawn
                 Wax target = TargetSelector.ClosestToWall(this.transform.position, this.Range);
                 if (target == null) return;
                 this.action.Act(this, target);
+                PlayAttackSound();
                 Acted?.Invoke(this, target);
             }
             else
             {
                 this.action.Act(this, null);
+                // Auras pulse on a timer whether or not anything is near; they only sound when a wax is in range.
+                if (TargetSelector.ClosestToWall(this.transform.position, this.Range) != null) PlayAttackSound();
                 Acted?.Invoke(this, null);
             }
             this.cooldown = this.TBA;
@@ -116,6 +127,8 @@ namespace GuardianOfDawn
             this.tier = 0;
             SetColorMultiplier(0.3f);
             Debug.Log(this.definition.DisplayName + " was shattered", this);
+            AudioLibrary sounds = AudioLibrary.Instance;
+            if (sounds != null) Sfx.PlayAt(sounds.Destroyed, this.transform.position, sounds.DestroyedVolume);
             Shattered?.Invoke(this);
         }
 
@@ -163,6 +176,11 @@ namespace GuardianOfDawn
             this.tier++;
             Upgraded?.Invoke(this);
             return true;
+        }
+
+        private void PlayAttackSound()
+        {
+            Sfx.PlayAt(this.definition.AttackSound, this.transform.position, this.definition.AttackVolume);
         }
 
         private void SetColorMultiplier(float brightness) => SetColor(new Color(brightness, brightness, brightness));

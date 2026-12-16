@@ -25,6 +25,19 @@ namespace GuardianOfDawn
         // How far up the cell the head sits, as a share of the cell height from the bottom.
         [SerializeField] private float iconHeadHeight = 0.375f;
 
+        [Header("Sounds (filled by Guardian Of Dawn > Audio > Set Up Game Audio)")]
+        // Played each time the structure fires; empty for structures that never attack (Fortifier, Sun Rod).
+        [SerializeField] private AudioClip attackSound;
+        [SerializeField, Range(0f, 1f)] private float attackVolume = 0.6f;
+        // Played where a shot lands, for structures whose shots fly (the mortar's shell exploding).
+        [SerializeField] private AudioClip impactSound;
+        [SerializeField, Range(0f, 1f)] private float impactVolume = 0.8f;
+
+        public AudioClip AttackSound => this.attackSound;
+        public float AttackVolume => this.attackVolume;
+        public AudioClip ImpactSound => this.impactSound;
+        public float ImpactVolume => this.impactVolume;
+
         public Sprite Icon => this.icon;
         public Sprite IconHead => this.iconHead;
         public float IconHeadHeight => this.iconHeadHeight;
