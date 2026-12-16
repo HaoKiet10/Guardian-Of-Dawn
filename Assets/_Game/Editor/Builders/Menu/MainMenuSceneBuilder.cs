@@ -186,30 +186,33 @@ namespace GuardianOfDawn.Editor
 
             Color taglineColor = TextLight;
             taglineColor.a = 0.85f;
-            TMP_Text tagline = NewText("Tagline", main, "Hằng tinh đã phản bội. Bóng tối là tuyến phòng thủ cuối cùng.", bodyFont, 30f, taglineColor);
+            TMP_Text tagline = NewText("Tagline", main, "Mặt trời đã quay lưng với nhân loại. Giữ vững bức tường cho đến bình minh cuối cùng.", bodyFont, 30f, taglineColor);
             Place(tagline.rectTransform, titleAnchor, new Vector2(0f, 0.5f), new Vector2(154f, -86f), new Vector2(1200f, 44f));
 
             RectTransform column = Child("Buttons", main);
-            Place(column, titleAnchor, new Vector2(0f, 1f), new Vector2(150f, -156f), new Vector2(440f, 310f));
+            Place(column, titleAnchor, new Vector2(0f, 1f), new Vector2(150f, -140f), new Vector2(440f, 292f));
             var layout = column.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
-            layout.spacing = 10f;
+            layout.spacing = 8f;
             layout.childAlignment = TextAnchor.UpperLeft;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
+            // The column is as tall as the buttons it shows (Tiếp tục hides without a save), so the progress label
+            // under it always sits just below the last one.
+            column.gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>().verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
 
             UnityEngine.UI.Button continueButton = MenuButton("ContinueButton", column, "TIẾP TỤC");
             UnityEngine.UI.Button newCampaignButton = MenuButton("NewCampaignButton", column, "CHIẾN DỊCH MỚI");
             UnityEngine.UI.Button collectionButton = MenuButton("CollectionButton", column, "BỘ SƯU TẬP");
             UnityEngine.UI.Button settingsButton = MenuButton("SettingsButton", column, "CÀI ĐẶT");
             UnityEngine.UI.Button quitButton = MenuButton("QuitButton", column, "THOÁT");
-            // Five buttons here plus "Hướng dẫn", which MainMenu adds at runtime and grows the column for, share the
-            // room above the progress label, so they are shorter than the usual menu button.
+            // Five buttons here plus "Hướng dẫn", which MainMenu adds at runtime and grows the column for: six in
+            // all, so they are shorter than the usual menu button to stay on a wide screen.
             foreach (var element in column.GetComponentsInChildren<UnityEngine.UI.LayoutElement>())
             {
-                element.preferredHeight = 54f;
-                element.minHeight = 54f;
+                element.preferredHeight = 52f;
+                element.minHeight = 52f;
             }
             AddSound(continueButton, UiCue.SelectLevel);
             AddSound(newCampaignButton, UiCue.Click);
@@ -219,9 +222,12 @@ namespace GuardianOfDawn.Editor
 
             Color quiet = TextLight;
             quiet.a = 0.7f;
-            TMP_Text progress = NewText("ProgressLabel", main, "CHƯA CÓ CHIẾN DỊCH NÀO ĐƯỢC LƯU", bodyFont, 20f, quiet);
+            // Hangs under the last button, outside the layout, so it moves down with the column when the menu adds
+            // a button at runtime instead of sitting at the screen edge where the column could cover it.
+            TMP_Text progress = NewText("ProgressLabel", column, "CHƯA CÓ CHIẾN DỊCH NÀO ĐƯỢC LƯU", bodyFont, 20f, quiet);
             progress.characterSpacing = 6f;
-            Place(progress.rectTransform, Vector2.zero, Vector2.zero, new Vector2(154f, 56f), new Vector2(900f, 28f));
+            progress.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
+            Place(progress.rectTransform, Vector2.zero, new Vector2(0f, 1f), new Vector2(4f, -14f), new Vector2(900f, 28f));
 
             TMP_Text version = NewText("VersionLabel", main, "v0.1", bodyFont, 18f, quiet);
             version.alignment = TextAlignmentOptions.MidlineRight;
