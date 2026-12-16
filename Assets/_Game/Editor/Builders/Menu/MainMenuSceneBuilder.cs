@@ -190,7 +190,7 @@ namespace GuardianOfDawn.Editor
             Place(tagline.rectTransform, titleAnchor, new Vector2(0f, 0.5f), new Vector2(154f, -86f), new Vector2(1200f, 44f));
 
             RectTransform column = Child("Buttons", main);
-            Place(column, titleAnchor, new Vector2(0f, 1f), new Vector2(150f, -156f), new Vector2(440f, 330f));
+            Place(column, titleAnchor, new Vector2(0f, 1f), new Vector2(150f, -156f), new Vector2(440f, 310f));
             var layout = column.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
             layout.spacing = 10f;
             layout.childAlignment = TextAnchor.UpperLeft;
@@ -204,11 +204,12 @@ namespace GuardianOfDawn.Editor
             UnityEngine.UI.Button collectionButton = MenuButton("CollectionButton", column, "BỘ SƯU TẬP");
             UnityEngine.UI.Button settingsButton = MenuButton("SettingsButton", column, "CÀI ĐẶT");
             UnityEngine.UI.Button quitButton = MenuButton("QuitButton", column, "THOÁT");
-            // Five buttons share the room four had, so they are a little shorter than the usual menu button.
+            // Five buttons here plus "Hướng dẫn", which MainMenu adds at runtime and grows the column for, share the
+            // room above the progress label, so they are shorter than the usual menu button.
             foreach (var element in column.GetComponentsInChildren<UnityEngine.UI.LayoutElement>())
             {
-                element.preferredHeight = 58f;
-                element.minHeight = 58f;
+                element.preferredHeight = 54f;
+                element.minHeight = 54f;
             }
             AddSound(continueButton, UiCue.SelectLevel);
             AddSound(newCampaignButton, UiCue.Click);
