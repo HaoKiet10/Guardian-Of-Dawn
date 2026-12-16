@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GuardianOfDawn
 {
@@ -11,6 +12,9 @@ namespace GuardianOfDawn
     // press point; each bomb lands FallSeconds after it is dropped and hurts every wax within BombRadius. It
     // reaches places no tower covers, such as wax beating on the gate. One call per Cooldown, ready again at
     // each dawn.
+    //
+    // A level gets one at load (Bootstrap) with its aim and its visual, so neither the level scenes nor the
+    // Level HUD prefab need to be rebuilt; one placed in a scene by hand is used as it is.
     public class Airstrike : MonoBehaviour
     {
         [SerializeField] private LevelRun run;
@@ -145,5 +149,37 @@ namespace GuardianOfDawn
             BombLanded?.Invoke(this, point);
         }
 
+        // ---- one per level, added when a scene with a LevelRun loads ----
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Bootstrap()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            AddToLevel();
+        }
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => AddToLevel();
+
+        private static void AddToLevel()
+        {
+            LevelRun level = FindAnyObjectByType<LevelRun>();
+            if (level == null || FindAnyObjectByType<Airstrike>() != null) return;
+            var go = new GameObject("Airstrike");
+            go.SetActive(false);
+            Airstrike strike = go.AddComponent<Airstrike>();
+            strike.run = level;
+            go.AddComponent<AirstrikeAim>();
+            go.AddComponent<AirstrikeVisual>();
+            go.SetActive(true);
+
+            UI.LevelHud hud = FindAnyObjectByType<UI.LevelHud>();
+            if (hud != null && hud.GetComponentInChildren<UI.HudAirstrike>(true) == null)
+            {
+                var part = new GameObject("Airstrike", typeof(RectTransform));
+                part.transform.SetParent(hud.transform, false);
+                part.AddComponent<UI.HudAirstrike>();
+            }
+        }
     }
 }
