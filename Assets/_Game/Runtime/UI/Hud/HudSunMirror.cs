@@ -18,7 +18,7 @@ namespace GuardianOfDawn.UI
         protected override string Description =>
             "Bẻ ánh mặt trời thành một tia khổng lồ quét ngang chiến trường, thiêu đốt Dị Thể Sáp và để lại đất nóng chảy. Dùng chính thứ đã hủy diệt thế giới để chống lại nó.";
         protected override string Instructions =>
-            "Rê chuột tới đoạn đường muốn thiêu (dải vàng trên bản đồ) rồi bấm chuột trái: tia sẽ quét từ trái sang phải.";
+            "Nhấn giữ ở điểm bắt đầu, kéo tới điểm kết thúc rồi thả tay: tia quét theo đường vàng. Bấm một cái thì tia quét ngang qua chỗ đó.";
 
         // While aiming the sun turns slowly and its glow throbs.
         protected override void AnimatePicture(RectTransform picture, float aimed, float t)

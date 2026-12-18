@@ -5,8 +5,8 @@ namespace GuardianOfDawn
 {
     // Draws the lightning storm the way the map prototype does (strike(), drawStormClouds(), drawCracks(),
     // drawBolt() in Docs/Final Project/Guardian of Dawn - Map Prototype.html): the screen dims, a row of
-    // storm clouds hangs high over it, slanted rain falls, and every strike is a forked bolt out of a cloud
-    // in three layers (blue glow, pale core, white thread) with a flash, a cold shock ring, sparks
+    // storm clouds hangs high over it, slanted rain falls, and every strike is a StormBolt out of a cloud
+    // (a branching bolt that grows down, flashes and flickers) with a flash, a cold shock ring, sparks
     // and debris, a cloud lighting up overhead, glowing cracks that cool to a dark scar, and a camera shake.
     // Chain arcs jump between the wax it hit. The final bolt is the same, thicker, with a second, wider ring.
     // Display only; LightningStorm does the damage.
@@ -28,8 +28,6 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float shakeDecay = 2.2f;
         [SerializeField, Min(0f)] private float scarSeconds = 6f;
 
-        private static readonly Color BoltGlow = new Color(0.35f, 0.55f, 1f, 0.55f);
-        private static readonly Color BoltCore = new Color(0.6f, 0.8f, 1f, 1f);
         private static readonly Color DimColor = new Color32(0x0e, 0x10, 0x24, 0xff);
         // Storm grey-blue, lighter than the prototype's navy so the clouds read over the dark roads, with a
         // paler top lit from above.
@@ -265,21 +263,11 @@ namespace GuardianOfDawn
             this.flashCloud = CloudOver(point);
             Cloud source = this.clouds[this.flashCloud];
             Vector2 top = CloudAt(this.storm.Center, source, Time.time) + new Vector2(Random.Range(-0.15f, 0.15f), -source.size * 0.12f);
-            Vector2 mid = Vector2.Lerp(top, point, 0.55f) + new Vector2(Random.Range(-0.3f, 0.3f), 0f);
-            var bolt = new[] { top, mid, point };
-            if (big)
-            {
-                LightningBolt.Strike(bolt, 0.4f, BoltGlow, BoltCore, 2.8f);
-                LightningBolt.Strike(bolt, 0.55f, BoltGlow, BoltCore, 1.3f);
-            }
-            else
-            {
-                LightningBolt.Strike(bolt, 0.3f, BoltGlow, BoltCore, 1.5f);
-            }
+            StormBolt.Strike(top, point, big);
             for (int i = 0; i + 1 < arcs.Count; i += 2)
             {
                 Vector2 from = arcs[i] + Vector2.up * 0.1f, to = arcs[i + 1] + Vector2.up * 0.1f;
-                LightningBolt.Strike(new[] { from, to }, 0.12f, BoltGlow, BoltCore, 0.8f);
+                StormBolt.Arc(from, to);
                 Sparks(to, 5, ArcSparkColor, 2f);
             }
 

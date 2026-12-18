@@ -7,9 +7,10 @@ using UnityEngine.SceneManagement;
 namespace GuardianOfDawn
 {
     // Gương hội tụ, ported from the map prototype (Docs/Final Project/Guardian of Dawn - Map Prototype.html,
-    // AB[3], sunBeamUpdate() / updateLava()): the mirrors bend the sun into one huge beam. The player picks a
-    // point (SunMirrorAim); the light gathers on it for `charge` seconds, then the beam lands at the left end
-    // of a line through the point and sweeps across it, easing in and out, burning every wax it passes over
+    // AB[3], sunBeamUpdate() / updateLava()): the mirrors bend the sun into one huge beam. The player drags a
+    // path on the map (SunMirrorAim), or clicks for a level one through the point; the light gathers on it for
+    // `charge` seconds, then the beam lands at the path's start and sweeps to its end, easing in and out,
+    // burning every wax it passes over
     // and setting it alight. Behind it the ground melts into pools that keep burning wax that walks through
     // while they are hot, then cool to scorch marks. The very thing that ended the world, turned against it.
     //
@@ -31,8 +32,10 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float charge = 0.6f;
         // Whole call, charge included.
         [SerializeField, Min(0.5f)] private float duration = 3.4f;
-        // The sweep runs from this far left of the point to this far right.
+        // A click sweeps from this far left of the point to this far right; a dragged path is at most twice
+        // this long and at least minLength.
         [SerializeField, Min(0.2f)] private float halfLength = 2.1f;
+        [SerializeField, Min(0.1f)] private float minLength = 1.2f;
         // Ground radius of the hot spot under the beam; the ellipse is `squash` as tall.
         [SerializeField, Min(0.05f)] private float beamRadius = 0.42f;
         [SerializeField, Range(0.3f, 1f)] private float squash = 0.7f;
@@ -59,6 +62,8 @@ namespace GuardianOfDawn
         public float Charge => this.charge;
         public float Duration => this.duration;
         public float HalfLength => this.halfLength;
+        public float MinLength => this.minLength;
+        public float MaxLength => this.halfLength * 2f;
         public float BeamRadius => this.beamRadius;
         public float Squash => this.squash;
         public float PoolHotSeconds => this.poolHotSeconds;
@@ -68,7 +73,10 @@ namespace GuardianOfDawn
         public bool Active { get; private set; }
         // The beam is down (after the charge).
         public bool Lit { get; private set; }
-        public Vector2 Center { get; private set; }
+        public Vector2 Center => (Start + End) * 0.5f;
+        // Where the sweep starts and ends.
+        public Vector2 Start { get; private set; }
+        public Vector2 End { get; private set; }
         public float Elapsed { get; private set; }
         // Where the beam meets the ground now.
         public Vector2 BeamPoint { get; private set; }
@@ -90,22 +98,39 @@ namespace GuardianOfDawn
             base.OnDisable();
         }
 
-        // Focuses the sun on `center`. False if it is not ready.
-        public bool Call(Vector2 center)
+        // Focuses the sun on a level path through `center`. False if it is not ready.
+        public bool Call(Vector2 center) =>
+            Call(center - new Vector2(this.halfLength, 0f), center + new Vector2(this.halfLength, 0f));
+
+        // Focuses the sun on the path from `start` to `end` (kept between MinLength and MaxLength long,
+        // measured from `start`). False if it is not ready.
+        public bool Call(Vector2 start, Vector2 end)
         {
+            end = ClampPath(start, end);
             if (!Pay()) return false;
-            Center = center;
-            BeamPoint = center;
-            StartCoroutine(Focus(center));
+            Start = start;
+            End = end;
+            BeamPoint = start;
+            StartCoroutine(Focus(start, end));
             return true;
         }
 
-        private IEnumerator Focus(Vector2 center)
+        // `end` moved along its way from `start` so the path is between MinLength and MaxLength long.
+        public Vector2 ClampPath(Vector2 start, Vector2 end)
+        {
+            Vector2 way = end - start;
+            float length = way.magnitude;
+            Vector2 dir = length > 1e-4f ? way / length : Vector2.right;
+            return start + dir * Mathf.Clamp(length, this.minLength, MaxLength);
+        }
+
+        private IEnumerator Focus(Vector2 start, Vector2 end)
         {
             Active = true;
             Lit = false;
             Elapsed = 0f;
-            Started?.Invoke(this, center);
+            Vector2 dir = (end - start).normalized, side = new Vector2(-dir.y, dir.x);
+            Started?.Invoke(this, Center);
             float drop = 0f;
             while (Elapsed < this.duration)
             {
@@ -115,7 +140,7 @@ namespace GuardianOfDawn
                 {
                     float p = Mathf.Clamp01(t / Mathf.Max(0.01f, this.duration - this.charge));
                     float ease = p < 0.5f ? 2f * p * p : 1f - Mathf.Pow(-2f * p + 2f, 2f) / 2f;
-                    BeamPoint = center + new Vector2((ease * 2f - 1f) * this.halfLength, Mathf.Sin(p * Mathf.PI * 2f) * 0.08f);
+                    BeamPoint = Vector2.Lerp(start, end, ease) + side * (Mathf.Sin(p * Mathf.PI * 2f) * 0.08f);
                     if (!Lit)
                     {
                         Lit = true;

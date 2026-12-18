@@ -199,8 +199,11 @@ namespace GuardianOfDawn
             Vector2 corner = view + new Vector2(w, h);
             Vector2 sun = corner + this.sunOffset;
             Vector2 center = this.mirror.Center;
+            Vector2 pathStart = this.mirror.Start, pathEnd = this.mirror.End;
+            Vector2 pathDir = (pathEnd - pathStart).normalized;
+            float pathAngle = Mathf.Atan2(pathDir.y, pathDir.x);
             float t = this.mirror.Elapsed - this.mirror.Charge;
-            float half = this.mirror.HalfLength;
+            float half = Vector2.Distance(pathStart, pathEnd) * 0.5f;
             float screen = ScreenSize(camera);
 
             // The sun's halo in the top right corner, strongest while the light is gathered.
@@ -220,14 +223,14 @@ namespace GuardianOfDawn
                     LineRenderer ray = this.rays[i];
                     ray.enabled = true;
                     ray.SetPosition(0, sun + new Vector2(k * 14f * u, 0f));
-                    ray.SetPosition(1, center + new Vector2(k * (1f - q) * half * 0.7f / (ChargeRays / 2), 0f));
+                    ray.SetPosition(1, center + pathDir * (k * (1f - q) * half * 0.7f / (ChargeRays / 2)));
                     ray.widthMultiplier = (0.6f + q) * u * 1.5f;
                     Tint(ray, RayColor, 0.15f + q * 0.45f);
                 }
                 float rx = half * (1f - q * 0.85f) + 0.08f;
-                Ellipse(this.chargeRing, center, rx, rx * 0.55f, 1.2f * u * 1.5f, RingGold, 0.4f + q * 0.5f);
+                Ellipse(this.chargeRing, center, rx, rx * 0.55f, 1.2f * u * 1.5f, RingGold, 0.4f + q * 0.5f, pathAngle);
                 Place(this.chargeGlow, center, 36f * u * 1.4f, 1f, SpotWarm, q * 0.7f);
-                Particles(center, half, true);
+                Particles(pathStart, pathEnd, true);
                 foreach (LineRenderer band in this.bands) band.enabled = false;
                 foreach (LineRenderer ring in this.pulses) ring.enabled = false;
                 foreach (LineRenderer line in this.shimmer) line.enabled = false;
@@ -279,7 +282,7 @@ namespace GuardianOfDawn
             }
             Place(this.cast, view, screen, 1f, Cast, 0.07f * a);
             this.trauma = Mathf.Max(this.trauma, 0.3f);
-            Particles(spot, 0f, false);
+            Particles(spot, spot, false);
         }
 
         private static float ScreenSize(Camera camera) =>
@@ -297,7 +300,7 @@ namespace GuardianOfDawn
         }
 
         // Embers rising along the strip while charging; molten drops, embers and smoke off the beam's spot.
-        private void Particles(Vector2 at, float half, bool charging)
+        private void Particles(Vector2 at, Vector2 to, bool charging)
         {
             this.particleClock += Time.deltaTime * (charging ? 40f : 45f);
             while (this.particleClock >= 1f)
@@ -305,7 +308,7 @@ namespace GuardianOfDawn
                 this.particleClock -= 1f;
                 if (charging)
                 {
-                    Vector2 p = at + new Vector2(Random.Range(-half, half) * 0.8f, Random.Range(-0.17f, 0.17f));
+                    Vector2 p = Vector2.Lerp(at, to, Random.Range(0.1f, 0.9f)) + new Vector2(0f, Random.Range(-0.17f, 0.17f));
                     EmberAt(p, new Vector2(Random.Range(-0.04f, 0.04f), Random.Range(0.2f, 0.34f)), 0.7f);
                     continue;
                 }
@@ -409,7 +412,7 @@ namespace GuardianOfDawn
             line.endColor = color;
         }
 
-        private static void Ellipse(LineRenderer line, Vector2 center, float rx, float ry, float width, Color color, float alpha)
+        private static void Ellipse(LineRenderer line, Vector2 center, float rx, float ry, float width, Color color, float alpha, float angle = 0f)
         {
             line.enabled = alpha > 0.002f;
             if (!line.enabled) return;
@@ -417,7 +420,8 @@ namespace GuardianOfDawn
             for (int i = 0; i < RingPoints; i++)
             {
                 float a = i * Mathf.PI * 2f / RingPoints;
-                line.SetPosition(i, new Vector3(center.x + Mathf.Cos(a) * rx, center.y + Mathf.Sin(a) * ry, 0f));
+                float ex = Mathf.Cos(a) * rx, ey = Mathf.Sin(a) * ry, c = Mathf.Cos(angle), sn = Mathf.Sin(angle);
+                line.SetPosition(i, new Vector3(center.x + ex * c - ey * sn, center.y + ex * sn + ey * c, 0f));
             }
             Tint(line, color, alpha);
         }
