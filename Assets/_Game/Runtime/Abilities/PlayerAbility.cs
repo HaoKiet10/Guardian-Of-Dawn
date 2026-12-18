@@ -1,0 +1,80 @@
+using UnityEngine;
+
+namespace GuardianOfDawn
+{
+    // What every player ability of the day's fight shares (Không kích, Bão sét, Gương hội tụ): it is used in
+    // the day only, costs resources per call (paid when it is called), runs one at a time, and can have an
+    // optional cooldown on top (0 by default: the cost is the limit). The cooldown is cleared at each dawn.
+    public abstract class PlayerAbility : MonoBehaviour
+    {
+        [SerializeField] protected LevelRun run;
+
+        private float readyAt;
+
+        public LevelRun Run => this.run;
+        // Resources one call costs.
+        public abstract int Cost { get; }
+        // Seconds after a call before the next one (0 = none).
+        public abstract float Cooldown { get; }
+        // True while a call is still playing out (the plane is out, the storm rages...).
+        public abstract bool Busy { get; }
+        // Why it can't be used on this map at all, or null when it can (e.g. no sun to focus).
+        public virtual string Unavailable => null;
+
+        public bool CanAfford => this.run == null || this.run.CanAfford(Cost);
+        public float CooldownLeft => Mathf.Max(0f, this.readyAt - Time.time);
+        // 0 = ready, 1 = just used.
+        public float CooldownShare => Cooldown > 0f ? CooldownLeft / Cooldown : 0f;
+        public bool IsDaytime => this.run == null || this.run.Phase == LevelPhase.Day;
+        public bool IsReady => IsDaytime && !Busy && Unavailable == null && CooldownLeft <= 0f && CanAfford
+            && (this.run == null || !this.run.IsOver);
+
+        protected virtual void OnEnable()
+        {
+            if (this.run == null) this.run = FindAnyObjectByType<LevelRun>();
+            if (this.run != null) this.run.PhaseChanged += OnPhaseChanged;
+        }
+
+        protected virtual void OnDisable()
+        {
+            if (this.run != null) this.run.PhaseChanged -= OnPhaseChanged;
+        }
+
+        private void OnPhaseChanged(LevelPhase phase)
+        {
+            if (phase == LevelPhase.Day) this.readyAt = 0f;
+        }
+
+        // Pays for one call and starts the cooldown. False (and nothing paid) if it is not ready.
+        protected bool Pay()
+        {
+            if (!IsReady) return false;
+            if (this.run != null && !this.run.SpendOnAbility(Cost)) return false;
+            this.readyAt = Time.time + Cooldown;
+            return true;
+        }
+    }
+
+    // The aiming part of an ability, as the HUD tile sees it.
+    public interface IAbilityAim
+    {
+        bool Aiming { get; }
+        void Toggle();
+    }
+
+    // Only one ability aims at a time: the one aiming claims the map's clicks, which cancels any other, and
+    // PlotSelector leaves map clicks alone while any is aiming.
+    public static class AbilityAiming
+    {
+        private static Object owner;
+
+        public static bool Any => owner != null;
+        public static bool Owns(Object aim) => owner != null && owner == aim;
+        public static void Claim(Object aim) => owner = aim;
+
+        public static void Release(Object aim)
+        {
+            if (owner == aim) owner = null;
+        }
+    }
+}

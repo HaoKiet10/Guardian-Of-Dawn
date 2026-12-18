@@ -15,9 +15,8 @@ namespace GuardianOfDawn
     //
     // A level gets one at load (Bootstrap) with its aim and its visual, so neither the level scenes nor the
     // Level HUD prefab need to be rebuilt; one placed in a scene by hand is used as it is.
-    public class Airstrike : MonoBehaviour
+    public class Airstrike : PlayerAbility
     {
-        [SerializeField] private LevelRun run;
         // Resources each call costs, paid when it is called.
         [SerializeField, Min(0)] private int cost = 80;
         // Optional wait after a call before the next one (0 = none: the cost is the limit).
@@ -36,19 +35,13 @@ namespace GuardianOfDawn
         [SerializeField, Min(1f)] private float approachDistance = 11f;
 
         private readonly List<Wax> hits = new List<Wax>();
-        private float readyAt;
         private int falling;
 
         public static Airstrike Current { get; private set; }
 
-        public LevelRun Run => this.run;
-        public float Cooldown => this.cooldown;
-        public int Cost => this.cost;
-        // True when the level has the resources for one call (always without a level).
-        public bool CanAfford => this.run == null || this.run.CanAfford(this.cost);
-        public float CooldownLeft => Mathf.Max(0f, this.readyAt - Time.time);
-        // 0 = ready, 1 = just used.
-        public float CooldownShare => this.cooldown > 0f ? CooldownLeft / this.cooldown : 0f;
+        public override int Cost => this.cost;
+        public override float Cooldown => this.cooldown;
+        public override bool Busy => InFlight;
         public int BombCount => this.bombCount;
         public float BombSpacing => this.bombSpacing;
         public float BombRadius => this.bombRadius;
@@ -67,10 +60,6 @@ namespace GuardianOfDawn
         // How far along the flight line the plane is, measured from StrikeTarget (negative = still coming).
         public float PlaneProgress { get; private set; }
 
-        // The day's fight only (GDD 3.2), like the squads' skills. Without a level it can always be used.
-        public bool IsDaytime => this.run == null || this.run.Phase == LevelPhase.Day;
-        public bool IsReady => IsDaytime && !InFlight && CooldownLeft <= 0f && CanAfford && (this.run == null || !this.run.IsOver);
-
         // target, direction
         public event Action<Airstrike, Vector2, Vector2> Launched;
         public event Action<Airstrike, Vector2> BombDropped;
@@ -80,33 +69,24 @@ namespace GuardianOfDawn
         // Where bomb `index` falls, as a distance from the press point along the flight line.
         public float Offset(int index) => (index - (this.bombCount - 1) * 0.5f) * this.bombSpacing;
 
-        private void OnEnable()
+        protected override void OnEnable()
         {
             Current = this;
-            if (this.run == null) this.run = FindAnyObjectByType<LevelRun>();
-            if (this.run != null) this.run.PhaseChanged += OnPhaseChanged;
+            base.OnEnable();
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
             if (Current == this) Current = null;
-            if (this.run != null) this.run.PhaseChanged -= OnPhaseChanged;
-        }
-
-        // Every day starts with the plane ready.
-        private void OnPhaseChanged(LevelPhase phase)
-        {
-            if (phase == LevelPhase.Day) this.readyAt = 0f;
+            base.OnDisable();
         }
 
         // Sends the plane over `target`, flying along `direction`. False if it is not ready.
         public bool Call(Vector2 target, Vector2 direction)
         {
-            if (!IsReady) return false;
-            if (this.run != null && !this.run.SpendOnAbility(this.cost)) return false;
+            if (!Pay()) return false;
             if (direction.sqrMagnitude < 1e-6f) direction = Vector2.right;
             direction.Normalize();
-            this.readyAt = Time.time + this.cooldown;
             StrikeTarget = target;
             StrikeDirection = direction;
             StartCoroutine(Fly(target, direction));

@@ -4,9 +4,9 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     // Draws the lightning storm the way the map prototype does (strike(), drawStormClouds(), drawCracks(),
-    // drawBolt() in Docs/Final Project/Guardian of Dawn - Map Prototype.html): the screen dims, dark blue
-    // clouds gather and drift over the storm, slanted rain falls through it, and every strike is a forked bolt
-    // from the sky in three layers (blue glow, pale core, white thread) with a flash, a cold shock ring, sparks
+    // drawBolt() in Docs/Final Project/Guardian of Dawn - Map Prototype.html): the screen dims, a row of
+    // storm clouds hangs high over it, slanted rain falls, and every strike is a forked bolt out of a cloud
+    // in three layers (blue glow, pale core, white thread) with a flash, a cold shock ring, sparks
     // and debris, a cloud lighting up overhead, glowing cracks that cool to a dark scar, and a camera shake.
     // Chain arcs jump between the wax it hit. The final bolt is the same, thicker, with a second, wider ring.
     // Display only; LightningStorm does the damage.
@@ -16,7 +16,11 @@ namespace GuardianOfDawn
         private const int CloudCount = 11;
 
         [SerializeField, Range(0f, 1f)] private float screenDim = 0.42f;
-        [SerializeField, Min(0f)] private float cloudLift = 0.28f;
+        // How high above the storm the clouds hang: the bolts come down out of them and the ground under the
+        // storm stays clear to see. Kept inside the top of the screen, never lower than minCloudLift.
+        [SerializeField, Min(0f)] private float cloudLift = 3f;
+        [SerializeField, Min(0f)] private float minCloudLift = 1.8f;
+        [SerializeField, Range(0f, 1f)] private float cloudAlpha = 0.5f;
         [SerializeField, Min(0f)] private float rainPerSecond = 140f;
         [Header("Impact")]
         [SerializeField] private bool screenShake = true;
@@ -56,6 +60,8 @@ namespace GuardianOfDawn
         private float flash;
         private float cloudFlashAmount;
         private float rainClock;
+        private float lift;
+        private int flashCloud;
         private float trauma;
         private Vector3 shakeApplied;
         private Camera shakeCamera;
@@ -115,10 +121,11 @@ namespace GuardianOfDawn
             {
                 this.clouds[i] = new Cloud
                 {
+                    // A row of clouds across the storm's width, a little ragged in height.
                     angle = Random.Range(0f, Mathf.PI * 2f),
-                    distance = Mathf.Sqrt(Random.value) * r * 1.1f,
-                    size = Random.Range(0.45f, 0.75f) * r,
-                    speed = Random.Range(-0.5f, 0.5f),
+                    distance = (i / (float)(CloudCount - 1) * 2f - 1f) * r * 1.15f + Random.Range(-0.15f, 0.15f),
+                    size = Random.Range(0.32f, 0.5f) * r,
+                    speed = Random.Range(0.4f, 0.9f),
                 };
             }
         }
@@ -151,18 +158,26 @@ namespace GuardianOfDawn
                 this.screenFlash.enabled = false;
             }
 
+            // The clouds hang high over the storm, under the top edge of the screen.
+            this.lift = this.cloudLift;
+            if (camera != null)
+            {
+                float roof = camera.transform.position.y + camera.orthographicSize - 0.6f - center.y;
+                this.lift = Mathf.Max(this.minCloudLift, Mathf.Min(this.cloudLift, roof));
+            }
             float t = Time.time;
             for (int i = 0; i < CloudCount; i++)
             {
                 Cloud c = this.clouds[i];
-                Vector2 p = CloudAt(center, c, t, squash);
-                Place(this.cloudRenderers[i], p, c.size * 2.6f, 0.65f, CloudColor, 0.88f * fade);
-                Place(this.cloudTops[i], p + new Vector2(-0.06f, c.size * 0.22f), c.size * 1.7f, 0.55f, CloudTopColor, 0.5f * fade);
+                Vector2 p = CloudAt(center, c, t);
+                Place(this.cloudRenderers[i], p, c.size * 2.6f, 0.5f, CloudColor, this.cloudAlpha * fade);
+                Place(this.cloudTops[i], p + new Vector2(-0.05f, c.size * 0.18f), c.size * 1.6f, 0.45f, CloudTopColor, this.cloudAlpha * 0.55f * fade);
             }
             if (active && this.cloudFlashAmount > 0f)
             {
-                Cloud c = this.clouds[Mathf.FloorToInt(t / 0.09f) % CloudCount];
-                Place(this.cloudFlash, CloudAt(center, c, t, squash), c.size * 2.4f, 0.7f, CloudFlashColor, 0.45f * this.cloudFlashAmount);
+                // The cloud the last bolt came out of lights up from inside.
+                Cloud c = this.clouds[this.flashCloud];
+                Place(this.cloudFlash, CloudAt(center, c, t), c.size * 2.4f, 0.55f, CloudFlashColor, 0.6f * this.cloudFlashAmount);
             }
             else this.cloudFlash.enabled = false;
 
@@ -172,10 +187,29 @@ namespace GuardianOfDawn
             if (active) Rain(center, r * 1.1f, squash);
         }
 
-        private Vector2 CloudAt(Vector2 center, Cloud c, float t, float squash)
+        // A cloud's centre: on its spot in the row over the storm, swaying slowly side to side and bobbing.
+        private Vector2 CloudAt(Vector2 center, Cloud c, float t)
         {
             float a = c.angle + t * c.speed;
-            return center + new Vector2(Mathf.Cos(a) * c.distance, this.cloudLift + Mathf.Sin(a) * c.distance * squash * 0.75f);
+            return center + new Vector2(c.distance + Mathf.Sin(a) * 0.12f, this.lift + Mathf.Cos(a * 1.3f) * 0.06f);
+        }
+
+        // The cloud nearest above a strike point (in x), whose base the bolt starts from.
+        private int CloudOver(Vector2 point)
+        {
+            Vector2 center = this.storm.Center;
+            int best = 0;
+            float gap = float.MaxValue;
+            for (int i = 0; i < CloudCount; i++)
+            {
+                float d = Mathf.Abs(CloudAt(center, this.clouds[i], Time.time).x - point.x) + Random.Range(0f, 0.2f);
+                if (d < gap)
+                {
+                    gap = d;
+                    best = i;
+                }
+            }
+            return best;
         }
 
         private static void Place(SpriteRenderer renderer, Vector2 at, float size, float squash, Color color, float alpha)
@@ -227,8 +261,10 @@ namespace GuardianOfDawn
         {
             float squash = this.storm.Squash;
 
-            // The bolt drops from above the top of the screen, slanted a little, and forks on the way down.
-            Vector2 top = point + new Vector2(Random.Range(-0.6f, 0.6f), 7f);
+            // The bolt comes down out of the base of the cloud over the strike and forks on the way down.
+            this.flashCloud = CloudOver(point);
+            Cloud source = this.clouds[this.flashCloud];
+            Vector2 top = CloudAt(this.storm.Center, source, Time.time) + new Vector2(Random.Range(-0.15f, 0.15f), -source.size * 0.12f);
             Vector2 mid = Vector2.Lerp(top, point, 0.55f) + new Vector2(Random.Range(-0.3f, 0.3f), 0f);
             var bolt = new[] { top, mid, point };
             if (big)

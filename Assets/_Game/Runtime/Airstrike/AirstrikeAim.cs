@@ -15,7 +15,7 @@ namespace GuardianOfDawn
     // once called it keeps the arc and blinks until the last bomb lands. Sizes are in board pixels times `pixel`. Map clicks are ours while
     // aiming: PlotSelector checks IsAiming and leaves them alone.
     [RequireComponent(typeof(Airstrike))]
-    public class AirstrikeAim : MonoBehaviour
+    public class AirstrikeAim : MonoBehaviour, IAbilityAim
     {
         // Board geometry, in board pixels.
         private const float Radius = 40f, DashWidth = 2.5f, RingGap = 10f, TrackWidth = 2f, ArcWidth = 6f, ArcSpan = 30f, DotSize = 7f;
@@ -81,6 +81,7 @@ namespace GuardianOfDawn
         private void OnDisable()
         {
             if (current == this) current = null;
+            AbilityAiming.Release(this);
             this.strike.Launched -= OnLaunched;
             this.strike.BombLanded -= OnBombLanded;
         }
@@ -185,6 +186,8 @@ namespace GuardianOfDawn
             this.holding = false;
             if (this.aiming == on) return;
             this.aiming = on;
+            if (on) AbilityAiming.Claim(this);
+            else AbilityAiming.Release(this);
             AimingChanged?.Invoke(on);
         }
 
@@ -196,7 +199,7 @@ namespace GuardianOfDawn
         {
             LevelRun run = this.strike.Run;
             bool blocked = run != null && (run.IsPaused || run.IsOver);
-            if (this.aiming && (!this.strike.IsReady || (run != null && run.IsOver))) SetAiming(false);
+            if (this.aiming && (!this.strike.IsReady || (run != null && run.IsOver) || !AbilityAiming.Owns(this))) SetAiming(false);
 
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && !blocked && keyboard.rKey.wasPressedThisFrame) Toggle();

@@ -34,8 +34,8 @@ namespace GuardianOfDawn
         {
             Mouse mouse = Mouse.current;
             if (mouse == null || this.run.IsPaused || this.run.IsOver) return;
-            // While the airstrike or the lightning storm is being aimed, map clicks pick where it falls.
-            if (AirstrikeAim.IsAiming || LightningStormAim.IsAiming)
+            // While an ability (airstrike, lightning storm, sun mirror) is being aimed, map clicks pick where it lands.
+            if (AbilityAiming.Any)
             {
                 Refresh();
                 return;

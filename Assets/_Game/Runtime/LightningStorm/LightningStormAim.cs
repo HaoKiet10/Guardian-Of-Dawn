@@ -10,7 +10,7 @@ namespace GuardianOfDawn
     // T or the button again cancels. Aiming the airstrike cancels this and the other way round, so a map click
     // only ever belongs to one of them. PlotSelector checks IsAiming and leaves map clicks alone.
     [RequireComponent(typeof(LightningStorm))]
-    public class LightningStormAim : MonoBehaviour
+    public class LightningStormAim : MonoBehaviour, IAbilityAim
     {
         private const int Dashes = 28, DashPoints = 3;
 
@@ -47,6 +47,7 @@ namespace GuardianOfDawn
         private void OnDisable()
         {
             if (current == this) current = null;
+            AbilityAiming.Release(this);
         }
 
         private void Build()
@@ -86,12 +87,9 @@ namespace GuardianOfDawn
             if (on && !this.storm.IsReady) on = false;
             if (this.aiming == on) return;
             this.aiming = on;
-            // Only one ability aims at a time.
-            if (on && AirstrikeAim.IsAiming && Airstrike.Current != null)
-            {
-                AirstrikeAim other = Airstrike.Current.GetComponent<AirstrikeAim>();
-                if (other != null) other.SetAiming(false);
-            }
+            // Only one ability aims at a time: claiming the clicks cancels any other.
+            if (on) AbilityAiming.Claim(this);
+            else AbilityAiming.Release(this);
             AimingChanged?.Invoke(on);
         }
 
@@ -103,7 +101,7 @@ namespace GuardianOfDawn
         {
             LevelRun run = this.storm.Run;
             bool blocked = run != null && (run.IsPaused || run.IsOver);
-            if (this.aiming && (!this.storm.IsReady || AirstrikeAim.IsAiming)) SetAiming(false);
+            if (this.aiming && (!this.storm.IsReady || !AbilityAiming.Owns(this))) SetAiming(false);
 
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && !blocked && keyboard.tKey.wasPressedThisFrame) Toggle();

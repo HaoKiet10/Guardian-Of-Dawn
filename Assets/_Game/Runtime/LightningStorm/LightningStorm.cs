@@ -13,9 +13,8 @@ namespace GuardianOfDawn
     // and chains further. Each call costs Cost resources, like the airstrike; one storm at a time.
     //
     // A level gets one at load (Bootstrap) with its aim and its visual, so no scene or prefab needs a rebuild.
-    public class LightningStorm : MonoBehaviour
+    public class LightningStorm : PlayerAbility
     {
-        [SerializeField] private LevelRun run;
         // Resources each call costs, paid when it is called.
         [SerializeField, Min(0)] private int cost = 60;
         // Optional wait after a call before the next one (0 = none: the cost is the limit).
@@ -43,17 +42,12 @@ namespace GuardianOfDawn
         private readonly List<Wax> hits = new List<Wax>();
         private readonly List<Wax> struck = new List<Wax>();
         private readonly List<Vector2> chainFrom = new List<Vector2>();
-        private float readyAt;
 
         public static LightningStorm Current { get; private set; }
 
-        public LevelRun Run => this.run;
-        public float Cooldown => this.cooldown;
-        public int Cost => this.cost;
-        // True when the level has the resources for one call (always without a level).
-        public bool CanAfford => this.run == null || this.run.CanAfford(this.cost);
-        public float CooldownLeft => Mathf.Max(0f, this.readyAt - Time.time);
-        public float CooldownShare => this.cooldown > 0f ? CooldownLeft / this.cooldown : 0f;
+        public override int Cost => this.cost;
+        public override float Cooldown => this.cooldown;
+        public override bool Busy => Active;
         public float Radius => this.radius;
         public float Squash => this.squash;
         public float Duration => this.duration;
@@ -64,38 +58,27 @@ namespace GuardianOfDawn
         // Seconds since the storm was called.
         public float Elapsed { get; private set; }
 
-        public bool IsDaytime => this.run == null || this.run.Phase == LevelPhase.Day;
-        public bool IsReady => IsDaytime && !Active && CooldownLeft <= 0f && CanAfford && (this.run == null || !this.run.IsOver);
-
         public event Action<LightningStorm, Vector2> Started;
         // point, strike radius, big (the final bolt), the chain: pairs of points (from, to) of every arc.
         public event Action<LightningStorm, Vector2, float, bool, IReadOnlyList<Vector2>> Struck;
         public event Action<LightningStorm> Finished;
 
-        private void OnEnable()
+        protected override void OnEnable()
         {
             Current = this;
-            if (this.run == null) this.run = FindAnyObjectByType<LevelRun>();
-            if (this.run != null) this.run.PhaseChanged += OnPhaseChanged;
+            base.OnEnable();
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
             if (Current == this) Current = null;
-            if (this.run != null) this.run.PhaseChanged -= OnPhaseChanged;
-        }
-
-        private void OnPhaseChanged(LevelPhase phase)
-        {
-            if (phase == LevelPhase.Day) this.readyAt = 0f;
+            base.OnDisable();
         }
 
         // Calls the storm over `center`. False if it is not ready.
         public bool Call(Vector2 center)
         {
-            if (!IsReady) return false;
-            if (this.run != null && !this.run.SpendOnAbility(this.cost)) return false;
-            this.readyAt = Time.time + this.cooldown;
+            if (!Pay()) return false;
             Center = center;
             StartCoroutine(Rage(center));
             return true;
