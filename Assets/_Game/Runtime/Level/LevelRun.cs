@@ -321,6 +321,15 @@ namespace GuardianOfDawn
 
         public bool CanAfford(int cost) => this.Resources >= cost;
 
+        // Pays for a player ability (airstrike, lightning storm) in the day's fight. False if it can't be afforded.
+        public bool SpendOnAbility(int cost)
+        {
+            if (cost <= 0) return true;
+            if (this.IsOver || !CanAfford(cost)) return false;
+            this.Resources -= cost;
+            return true;
+        }
+
         // How long a new (or rebuilt) structure, and an upgrade, take to go up before they work.
         [SerializeField, Min(0f)] private float buildSeconds = 1.2f;
         [SerializeField, Min(0f)] private float upgradeSeconds = 1f;

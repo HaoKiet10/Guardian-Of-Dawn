@@ -10,15 +10,18 @@ namespace GuardianOfDawn
     // bomber (Cá Voi): press on the map where the bombs should fall, drag to pick the way the plane flies, let
     // go (AirstrikeAim). The plane crosses the map along that line and drops a strip of bombs centred on the
     // press point; each bomb lands FallSeconds after it is dropped and hurts every wax within BombRadius. It
-    // reaches places no tower covers, such as wax beating on the gate. One call per Cooldown, ready again at
-    // each dawn.
+    // reaches places no tower covers, such as wax beating on the gate. Each call costs Cost resources,
+    // paid when it is called; one plane at a time (plus an optional Cooldown).
     //
     // A level gets one at load (Bootstrap) with its aim and its visual, so neither the level scenes nor the
     // Level HUD prefab need to be rebuilt; one placed in a scene by hand is used as it is.
     public class Airstrike : MonoBehaviour
     {
         [SerializeField] private LevelRun run;
-        [SerializeField, Min(1f)] private float cooldown = 75f;
+        // Resources each call costs, paid when it is called.
+        [SerializeField, Min(0)] private int cost = 80;
+        // Optional wait after a call before the next one (0 = none: the cost is the limit).
+        [SerializeField, Min(0f)] private float cooldown = 0f;
         [Header("Bomb strip (Cá Voi: 4 heavy bombs)")]
         [SerializeField, Range(1, 9)] private int bombCount = 4;
         [SerializeField, Min(0.05f)] private float bombSpacing = 0.6f;
@@ -40,6 +43,9 @@ namespace GuardianOfDawn
 
         public LevelRun Run => this.run;
         public float Cooldown => this.cooldown;
+        public int Cost => this.cost;
+        // True when the level has the resources for one call (always without a level).
+        public bool CanAfford => this.run == null || this.run.CanAfford(this.cost);
         public float CooldownLeft => Mathf.Max(0f, this.readyAt - Time.time);
         // 0 = ready, 1 = just used.
         public float CooldownShare => this.cooldown > 0f ? CooldownLeft / this.cooldown : 0f;
@@ -63,7 +69,7 @@ namespace GuardianOfDawn
 
         // The day's fight only (GDD 3.2), like the squads' skills. Without a level it can always be used.
         public bool IsDaytime => this.run == null || this.run.Phase == LevelPhase.Day;
-        public bool IsReady => IsDaytime && !InFlight && CooldownLeft <= 0f && (this.run == null || !this.run.IsOver);
+        public bool IsReady => IsDaytime && !InFlight && CooldownLeft <= 0f && CanAfford && (this.run == null || !this.run.IsOver);
 
         // target, direction
         public event Action<Airstrike, Vector2, Vector2> Launched;
@@ -97,6 +103,7 @@ namespace GuardianOfDawn
         public bool Call(Vector2 target, Vector2 direction)
         {
             if (!IsReady) return false;
+            if (this.run != null && !this.run.SpendOnAbility(this.cost)) return false;
             if (direction.sqrMagnitude < 1e-6f) direction = Vector2.right;
             direction.Normalize();
             this.readyAt = Time.time + this.cooldown;

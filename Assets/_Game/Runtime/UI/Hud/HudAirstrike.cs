@@ -20,6 +20,8 @@ namespace GuardianOfDawn.UI
         private static readonly Color TextLight = new Color32(0xe9, 0xe4, 0xda, 0xff);
         private static readonly Color Danger = new Color32(0xe2, 0x41, 0x2f, 0xff);
 
+        private static readonly Color CostRed = new Color32(0xe2, 0x41, 0x2f, 0xff);
+
         private const float TileSize = 132f;
         // East sheet: 9 rows top to bottom S SSE SE ESE E ENE NE NNE N, 4 frames a row; the portrait is SE.
         private const int SheetRows = 9, SheetFrames = 4, PortraitRow = 2;
@@ -33,6 +35,7 @@ namespace GuardianOfDawn.UI
         private Image sweep;
         private TMP_Text seconds;
         private TMP_Text help;
+        private TMP_Text cost;
 
         private Airstrike strike;
         private AirstrikeAim aim;
@@ -119,6 +122,13 @@ namespace GuardianOfDawn.UI
             key.alignment = TextAlignmentOptions.Center;
             Stretch(key.rectTransform, 0f);
 
+            // The price of one call, a small tag in the bottom left corner: red when it can't be paid.
+            Image costBack = NewImage("Cost", this.panel.transform, new Color(NightColor.r, NightColor.g, NightColor.b, 0.9f));
+            Place(costBack.rectTransform, new Vector2(0f, 0f), new Vector2(7f, 7f), new Vector2(54f, 28f), new Vector2(0f, 0f));
+            this.cost = NewText("Label", costBack.transform, "", labelFont, 22f, Amber);
+            this.cost.alignment = TextAlignmentOptions.Center;
+            Stretch(this.cost.rectTransform, 0f);
+
             this.help = NewText("Help", this.transform, "Không kích · nhấn giữ trên bản đồ, kéo để chọn hướng bay, thả tay để gọi · Chuột phải: huỷ", bodyFont, 24f, TextLight);
             this.help.alignment = TextAlignmentOptions.BottomRight;
             Place(this.help.rectTransform, bottomRight, new Vector2(-60f, 210f), new Vector2(900f, 32f), bottomRight);
@@ -189,11 +199,15 @@ namespace GuardianOfDawn.UI
             SetActive(this.help.gameObject, show && this.aim != null && this.aim.Aiming);
             if (!show) return;
 
+            SetText(this.cost, this.strike.Cost.ToString());
+            SetText(this.help, string.Format("Không kích ({0} tài nguyên) · nhấn giữ trên bản đồ, kéo để chọn hướng bay, thả tay để gọi · Chuột phải: huỷ", this.strike.Cost));
+            this.cost.color = this.strike.CanAfford ? Amber : CostRed;
+
             bool aiming = this.aim != null && this.aim.Aiming;
             bool recharging = !this.strike.InFlight && this.strike.CooldownLeft > 0f;
             this.frame.color = aiming ? Danger : this.strike.IsReady ? Amber : Steel;
             this.button.interactable = this.strike.IsReady || aiming;
-            this.portrait.color = this.strike.InFlight ? new Color(1f, 1f, 1f, 0.45f) : Color.white;
+            this.portrait.color = this.strike.InFlight || !this.strike.CanAfford ? new Color(1f, 1f, 1f, 0.45f) : Color.white;
             this.sweep.enabled = recharging;
             this.sweep.fillAmount = this.strike.CooldownShare;
             SetText(this.seconds, recharging ? Mathf.CeilToInt(this.strike.CooldownLeft).ToString() : "");
