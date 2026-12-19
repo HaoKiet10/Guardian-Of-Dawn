@@ -126,6 +126,8 @@ namespace GuardianOfDawn
         {
             Clear();
             SquadRoster.Clear();
+            // A new campaign introduces every wax again.
+            WaxCodex.Clear();
             PlayerPrefs.Save();
         }
 

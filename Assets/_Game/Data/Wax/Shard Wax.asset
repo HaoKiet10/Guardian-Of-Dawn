@@ -21,3 +21,11 @@ MonoBehaviour:
   isBoss: 0
   sampleTier: 1
   traits: []
+  introTrait: "R\u1ea5t nh\u1ecf, m\u00e1u r\u1ea5t th\u1ea5p, \u0111i theo b\u1ea7y 10\u201320 con."
+  counters:
+  - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}
+  - {fileID: 11400000, guid: ac4b136732c0b264aa5f1a62ce8ab030, type: 2}
+  - {fileID: 11400000, guid: 2e4d2674f97b56647a3590602ef66a0f, type: 2}
+  weakAgainst:
+  - {fileID: 11400000, guid: f1b2fd05b703267499e0e27c2e856766, type: 2}
+  - {fileID: 11400000, guid: edb16636ca439f24091dfff0e3c8c88f, type: 2}

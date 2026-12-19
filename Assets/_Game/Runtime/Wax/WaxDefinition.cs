@@ -19,6 +19,14 @@ namespace GuardianOfDawn {
         [Header("Special abilities")]
         [SerializeField] private WaxTrait[] traits = new WaxTrait[0];
 
+        // The card shown the night before this wax first comes (HudWaxIntro, WaxCodex): one line on what it
+        // does, the structures that beat it and those wasted on it. The card leaves out structures the map
+        // does not offer.
+        [Header("First sighting card")]
+        [SerializeField, TextArea(2, 4)] private string introTrait = "";
+        [SerializeField] private StructureDefinition[] counters = new StructureDefinition[0];
+        [SerializeField] private StructureDefinition[] weakAgainst = new StructureDefinition[0];
+
         public string DisplayName => displayName;
         public float MaxHp => maxHp;
         public float Speed => speed;
@@ -28,5 +36,8 @@ namespace GuardianOfDawn {
         public bool IsBoss => isBoss;
         public int SampleTier => sampleTier;
         public IReadOnlyList<WaxTrait> Traits => traits;
+        public string IntroTrait => introTrait;
+        public IReadOnlyList<StructureDefinition> Counters => counters;
+        public IReadOnlyList<StructureDefinition> WeakAgainst => weakAgainst;
     }
 }
