@@ -47,6 +47,14 @@ namespace GuardianOfDawn.UI
             {
                 if (button.GetComponent<ButtonSound>() == null) button.gameObject.AddComponent<ButtonSound>();
             }
+
+            // The new-wax card builds itself (copying the pause menu's frame and button), so the prefab is unchanged.
+            if (GetComponentInChildren<HudWaxIntro>(true) == null)
+            {
+                var intro = new GameObject("WaxIntro", typeof(RectTransform));
+                intro.transform.SetParent(this.transform, false);
+                intro.AddComponent<HudWaxIntro>();
+            }
         }
 
         private void OnEnable()
