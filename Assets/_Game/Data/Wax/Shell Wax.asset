@@ -22,3 +22,10 @@ MonoBehaviour:
   sampleTier: 2
   traits:
   - {fileID: 11400000, guid: 7816e0bb7e49b9d449bb150ee3a094d9, type: 2}
+  introTrait: "Mai c\u1ee9ng ph\u00eda tr\u01b0\u1edbc gi\u1ea3m m\u1ea1nh s\u00e1t th\u01b0\u01a1ng b\u1eafn th\u1eb3ng; \u0111i ch\u1eadm."
+  counters:
+  - {fileID: 11400000, guid: ac4b136732c0b264aa5f1a62ce8ab030, type: 2}
+  - {fileID: 11400000, guid: edb16636ca439f24091dfff0e3c8c88f, type: 2}
+  - {fileID: 11400000, guid: e0073eb54d7bdf24bae1134179cbe736, type: 2}
+  weakAgainst:
+  - {fileID: 11400000, guid: f1b2fd05b703267499e0e27c2e856766, type: 2}
