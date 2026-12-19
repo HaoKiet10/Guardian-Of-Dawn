@@ -171,3 +171,6 @@ __pycache__/
 
 # Claude Code superpowers plugin working files
 .superpowers/
+
+# Slidev presentation (kept locally, exported to PDF)
+/Docs/Presentation/
