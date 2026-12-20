@@ -5,8 +5,8 @@ Assets/Art/Maps/<Folder>/:
   map_<prefix>_background.png   ground, roads, houses, props, foundation pits (no wall)
   map_<prefix>_wall_lv0..3.png  the wall alone at each level, transparent
   map_<prefix>_plots.png        the prepared foundation slabs, transparent
-and refreshes towerPlots / buildZone / previewTowersByWallLevel in
-map_<prefix>_layout.json. Every other layout field is left as it is.
+and refreshes towerPlots / buildZone / previewTowersByWallLevel, routes (names kept), grid, lights,
+fires, beacons, crow perches and props in map_<prefix>_layout.json. Every other field is left as it is.
 
 Usage:  python tools/MapExport/export_map.py 1 Outskirts outskirts
 """
@@ -45,10 +45,13 @@ function exportArt(M,out){const I=ART_IMG[M.id];if(!I||!I.ready)throw new Error(
   out.plots=mkW().toDataURL('image/png');
   const plots=makePlots(M);out.plotData=plots.map(p=>({x:p.x,y:p.y,t:p.t,ox:p.ox||0,oy:p.oy||0}));
   // enemy routes: the smoothed centreline the prototype walks, thinned to a point every 8 px
-  out.routes=M.routes.map(r=>{const P=r.sm.pts,o=[P[0]];let acc=0;for(let k=1;k<P.length;k++){acc+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);if(acc>=8||k===P.length-1){o.push(P[k]);acc=0;}}return o;});
-  out.gate=M.art.gate;out.grid=M.g.map(r=>r.join(''));
-  out.props=(M.props||[]).map(p=>({t:p.t,x:p.x,y:p.y,w:p.w||1,h:p.h||1,block:!!p.block,name:p.name,text:p.text}));
+  exportPaths(M,out);out.gate=M.art.gate;
   out.art=true;}
+// Routes (the smoothed centreline the prototype walks, thinned to a point every 8 px), grid and props.
+function exportPaths(M,out){
+  out.routes=M.routes.map(r=>{const P=r.sm.pts,o=[P[0]];let acc=0;for(let k=1;k<P.length;k++){acc+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);if(acc>=8||k===P.length-1){o.push(P[k]);acc=0;}}return o;});
+  out.grid=M.g.map(r=>r.join(''));
+  out.props=(M.props||[]).map(p=>({t:p.t,x:p.x,y:p.y,w:p.w||1,h:p.h||1,block:p.block===undefined?true:!!p.block,name:p.name,text:p.text}));}
 setTimeout(()=>{const out={};try{
   const MI=%MAP%-1,M=MAPS[MI];S.map=MI;S.lv=0;M.cells=null;M.plots=null;
   if(M.art){exportArt(M,out);}else{
@@ -56,6 +59,7 @@ setTimeout(()=>{const out={};try{
   // background: everything except the wall
   drawWallP=function(){};
   const bg=renderTerrain(M,0);out.background=bg.toDataURL('image/png');
+  const fx=M.fx;out.fx={lights:fx.lights,fires:fx.fires,blinks:fx.blinks,perches:fx.perches};
   drawWallP=realWall;
   // wall layers: only the wall cells, drawn in the same top-to-bottom order as the terrain pass
   for(let lv=0;lv<4;lv++){const c=mkW(),cx=c.getContext('2d');
@@ -67,6 +71,7 @@ setTimeout(()=>{const out={};try{
   const plots=makePlots(M);for(const p of plots)drawF(p,0,false,false,false);
   out.plots=pc.toDataURL('image/png');
   out.plotData=plots.map(p=>({x:p.x,y:p.y,t:p.t,ox:p.ox||0,oy:p.oy||0}));
+  exportPaths(M,out);
   }
   out.T=T;out.TWA=TWA;out.W=W;out.H=H;out.lvTowers=LV_TOWERS;
 }catch(e){out.error=String(e&&e.stack||e);}
@@ -75,8 +80,9 @@ const ta=document.createElement('textarea');ta.id='EXPORT_OUT';ta.textContent=JS
 """
 
 
-def write_art_layout(layout, data, unit, hu, r4):
-    """Routes, grid, lights and props for a map drawn over a painted background."""
+def write_paths_layout(layout, data, unit, hu, r4):
+    """Routes, grid, lights and props from the prototype. A map drawn over a painted background also gets
+    its wall cells around the gate; a grid map has its wall in the grid already."""
     W, H, T = data["W"], data["H"], data["T"]
     pt = lambda x, y: [r4(x / unit), r4(hu - y / unit)]
     names = [r.get("name") for r in layout.get("routes", [])]
@@ -84,11 +90,12 @@ def write_art_layout(layout, data, unit, hu, r4):
                          "points": [pt(x, y) for x, y in route]} for i, route in enumerate(data["routes"])]
     # the wall: the 2x2 cells around the gate, so the scene puts its Wall where the routes end
     grid = [list(row) for row in data["grid"]]
-    gx, gy = int(data["gate"][0] // T), int(data["gate"][1] // T)
-    for y in (gy - 1, gy):
-        for x in (gx - 1, gx):
-            if 0 <= x < W and 0 <= y < H:
-                grid[y][x] = "#"
+    if data.get("gate"):
+        gx, gy = int(data["gate"][0] // T), int(data["gate"][1] // T)
+        for y in (gy - 1, gy):
+            for x in (gx - 1, gx):
+                if 0 <= x < W and 0 <= y < H:
+                    grid[y][x] = "#"
     layout["grid"] = ["".join(r) for r in grid]
     fx = data["fx"]
     layout["lights"] = [{"pos": pt(l["x"], l["y"]), "radius": r4(l["r"] / unit), "color": l["c"],
@@ -154,8 +161,7 @@ def main():
         "slabCenter": [r4((p["x"] * T + 16 + p["ox"]) / unit), r4(hu - (p["y"] * T + 24 + p["oy"]) / unit)],
         "previewTower": p["t"],
     } for i, p in enumerate(plots)]
-    if data.get("art"):
-        write_art_layout(layout, data, unit, hu, r4)
+    write_paths_layout(layout, data, unit, hu, r4)
     layout["previewTowersByWallLevel"] = [min(n, len(plots)) for n in data["lvTowers"]]
     mask = [["0"] * W for _ in range(H)]
     for p in plots:
