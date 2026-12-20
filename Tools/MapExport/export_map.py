@@ -14,6 +14,7 @@ import base64
 import html
 import json
 import os
+import pathlib
 import re
 import subprocess
 import sys
@@ -21,7 +22,10 @@ import tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROTO = os.path.join(ROOT, "Docs", "Final Project", "Guardian of Dawn - Map Prototype.html")
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+CHROME = {
+    "win32": r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    "darwin": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+}.get(sys.platform, "google-chrome")
 
 EXPORT_JS = r"""
 <script>
@@ -114,7 +118,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="mapexport_")
     page = os.path.join(tmp, "export.html")
     open(page, "w", encoding="utf-8").write(src)
-    url = "file:///" + page.replace("\\", "/") + "#map-%d" % map_no
+    url = pathlib.Path(page).as_uri() + "#map-%d" % map_no
     dom = subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", "--user-data-dir=" + os.path.join(tmp, "profile"),
          "--window-size=1400,1300", "--virtual-time-budget=20000", "--dump-dom", url],
