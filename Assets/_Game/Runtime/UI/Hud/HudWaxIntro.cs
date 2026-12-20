@@ -61,6 +61,10 @@ namespace GuardianOfDawn.UI
         private bool closing;
 
         public bool IsOpen => this.overlay != null && this.overlay.activeSelf;
+        // True from nightfall until the card has been read: a card is due tonight, so the day may not start
+        // (HudDawn asks), or a quick dawn would skip the card for good.
+        public bool HoldsDawn => this.IsOpen || this.due;
+        private bool due;
         public WaxDefinition Current => this.IsOpen && this.shown < this.queue.Count ? this.queue[this.shown] : null;
 
         private LevelRun listening;
@@ -75,13 +79,19 @@ namespace GuardianOfDawn.UI
             Build();
             this.listening = this.Run;
             if (this.listening != null) this.listening.PhaseChanged += OnPhaseChanged;
+            this.due = CardDue();
             yield return new WaitForSecondsRealtime(FirstNightDelay);
             TryShow();
+            this.due = false;
         }
 
         private void OnPhaseChanged(LevelPhase phase)
         {
-            if (phase == LevelPhase.Night && this.isActiveAndEnabled) StartCoroutine(ShowAfter(NightfallDelay));
+            if (phase == LevelPhase.Night && this.isActiveAndEnabled)
+            {
+                this.due = CardDue();
+                StartCoroutine(ShowAfter(NightfallDelay));
+            }
             // The day started before the card came up (dawn pressed quickly): they are here now, so they
             // count as met and the card is not shown late, on a later night.
             if (phase == LevelPhase.Day && !this.Run.IsTutorial)
@@ -94,6 +104,13 @@ namespace GuardianOfDawn.UI
         {
             yield return new WaitForSecondsRealtime(seconds);
             TryShow();
+            this.due = false;
+        }
+
+        private bool CardDue()
+        {
+            LevelRun run = this.Run;
+            return run != null && !run.IsTutorial && !run.IsOver && WaxCodex.NewOn(run.Definition, run.Day).Count > 0;
         }
 
         // Shows the cards for tomorrow's wax types that have not been introduced yet, if any.

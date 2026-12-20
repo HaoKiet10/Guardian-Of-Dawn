@@ -39,8 +39,13 @@ namespace GuardianOfDawn.UI
 
         // Structures can only be built at night, so starting a day with none is almost always a mistake.
         // The first press warns; pressing again goes ahead.
+        private HudWaxIntro intro;
+
         public void TryBeginDay()
         {
+            // A new wax is introduced tonight: its card comes first.
+            if (this.intro == null) this.intro = this.Hud.GetComponentInChildren<HudWaxIntro>(true);
+            if (this.intro != null && this.intro.HoldsDawn) return;
             if (!this.Run.HasStructures && !this.warnedUndefended)
             {
                 this.warnedUndefended = true;
