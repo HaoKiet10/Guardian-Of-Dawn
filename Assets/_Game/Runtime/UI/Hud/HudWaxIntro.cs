@@ -31,6 +31,7 @@ namespace GuardianOfDawn.UI
         private const int MaxCounters = 4;
 
         private static Sprite white;
+        private static Sprite glowSprite;
 
         private GameObject overlay;
         private CanvasGroup group;
@@ -45,6 +46,7 @@ namespace GuardianOfDawn.UI
         private TMP_Text buttonLabel;
         private Image portrait;
         private Image portraitPlate;
+        private Image portraitGlow;
         private TMP_FontAsset labelFont;
         private TMP_FontAsset bodyFont;
 
@@ -171,7 +173,7 @@ namespace GuardianOfDawn.UI
             this.kicker.color = boss ? Danger : TextDim;
             SetText(this.title, wax.DisplayName.ToUpperInvariant());
             SetText(this.trait, wax.IntroTrait);
-            this.portraitPlate.color = boss ? new Color(Danger.r, Danger.g, Danger.b, 0.22f) : new Color(Steel.r, Steel.g, Steel.b, 0.35f);
+            this.portraitGlow.color = boss ? new Color(Danger.r, Danger.g, Danger.b, 0.45f) : new Color(Amber.r, Amber.g, Amber.b, 0.22f);
 
             WaxArtLibrary library = this.Hud.GetComponentInChildren<RouteForecast>(true)?.Library;
             WaxArtLibrary.Entry entry = library != null ? library.Find(wax) : null;
@@ -319,13 +321,21 @@ namespace GuardianOfDawn.UI
             Place(this.kicker.rectTransform, topLeft, new Vector2(56f, -34f), new Vector2(BoxWidth - 112f, 30f), topLeft);
 
             // Left: the wax on a soft plate.
-            this.portraitPlate = NewImage("Plate", this.box, new Color(Steel.r, Steel.g, Steel.b, 0.35f));
+            // A dark well a shade lighter than the card, a soft glow behind the wax (amber, red for a boss)
+            // and a thin steel rim; the wax stands on it whole, never cropped.
+            Image rim = NewImage("Rim", this.box, new Color(Steel.r, Steel.g, Steel.b, 0.7f));
+            rim.sprite = White;
+            Place(rim.rectTransform, topLeft, new Vector2(54f, -82f), new Vector2(344f, 384f), topLeft);
+            this.portraitPlate = NewImage("Plate", this.box, new Color32(0x13, 0x12, 0x1b, 0xff));
             this.portraitPlate.sprite = White;
             Place(this.portraitPlate.rectTransform, topLeft, new Vector2(56f, -84f), new Vector2(340f, 380f), topLeft);
             this.portraitPlate.gameObject.AddComponent<RectMask2D>();
+            this.portraitGlow = NewImage("Glow", this.portraitPlate.transform, new Color(Amber.r, Amber.g, Amber.b, 0.22f));
+            this.portraitGlow.sprite = GlowSprite;
+            Place(this.portraitGlow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 10f), new Vector2(420f, 420f));
             this.portrait = NewImage("Portrait", this.portraitPlate.transform, Color.white);
             this.portrait.preserveAspect = true;
-            Place(this.portrait.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(440f, 440f));
+            Place(this.portrait.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(336f, 336f), new Vector2(0.5f, 0f));
 
             // Right: name, what it does, what beats it.
             const float right = 430f, column = BoxWidth - right - 56f;
@@ -401,6 +411,28 @@ namespace GuardianOfDawn.UI
                 texture.SetPixels32(pixels);
                 texture.Apply();
                 return white = Sprite.Create(texture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
+
+        // A round glow, white in the middle fading to nothing at the edge.
+        private static Sprite GlowSprite
+        {
+            get
+            {
+                if (glowSprite != null) return glowSprite;
+                const int size = 128;
+                var texture = new Texture2D(size, size) { hideFlags = HideFlags.DontSave, wrapMode = TextureWrapMode.Clamp };
+                var pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float d = new Vector2(x - size / 2f + 0.5f, y - size / 2f + 0.5f).magnitude / (size / 2f);
+                    float a = Mathf.Clamp01(1f - d);
+                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)(a * a * 255f));
+                }
+                texture.SetPixels32(pixels);
+                texture.Apply();
+                return glowSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
             }
         }
 
