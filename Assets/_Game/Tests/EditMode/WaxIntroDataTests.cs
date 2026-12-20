@@ -23,6 +23,8 @@ namespace GuardianOfDawn.Tests
             foreach (WaxDefinition wax in all)
             {
                 Assert.That(wax.IntroTrait, Is.Not.Empty, wax.name);
+                Assert.That(wax.IntroPortrait, Is.Not.Null, wax.name);
+                Assert.That(wax.IntroPortrait.width, Is.EqualTo(wax.IntroPortrait.height * 6), wax.name + ": six square frames");
                 Assert.That(wax.Counters, Is.Not.Empty, wax.name);
                 Assert.That(wax.Counters.All(c => c != null) && wax.WeakAgainst.All(c => c != null), Is.True, wax.name);
                 Assert.That(wax.Counters.Intersect(wax.WeakAgainst), Is.Empty, wax.name);
