@@ -23,6 +23,7 @@ MonoBehaviour:
   traits:
   - {fileID: 11400000, guid: 79e7ed6da84cee149969bc31e5004d07, type: 2}
   introTrait: "M\u00e1u cao, t\u1ef1 h\u1ed3i m\u00e1u, \u0111i ch\u1eadm."
+  introPortrait: {fileID: 2800000, guid: 2f66b107cc764649ab62aa15296d82cd, type: 3}
   counters:
   - {fileID: 11400000, guid: edb16636ca439f24091dfff0e3c8c88f, type: 2}
   - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}

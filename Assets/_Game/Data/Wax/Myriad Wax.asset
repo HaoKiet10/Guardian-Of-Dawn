@@ -23,6 +23,7 @@ MonoBehaviour:
   traits:
   - {fileID: 11400000, guid: 79e7ed6da84cee149969bc31e5004d07, type: 2}
   introTrait: "H\u1ea5p th\u1ee5 D\u1ecb Th\u1ec3 S\u00e1p ch\u1ebft \u0111\u1ec3 h\u1ed3i m\u00e1u, sinh c\u1ea3 b\u1ea7y; \u1edf 10% m\u00e1u ch\u1ec9 \u0111\u1ed9i l\u00ednh \u0111\u00e1nh \u0111\u01b0\u1ee3c tim."
+  introPortrait: {fileID: 2800000, guid: 5fff5c038f5748ddbb4e9b4629d7c45f, type: 3}
   counters:
   - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}
   - {fileID: 11400000, guid: e0073eb54d7bdf24bae1134179cbe736, type: 2}
