@@ -37,6 +37,9 @@ namespace GuardianOfDawn
         // The blast sheet's shockwave ring at frame 3 has this radius at scale 1 (77 px at PPU 128).
         [SerializeField, Min(0.1f)] private float blastArtRadius = 0.6f;
         [Header("Impact")]
+        // How much wider each blast is drawn than the bomb's damage radius. Display only: what it hurts is
+        // still Airstrike.BombRadius.
+        [SerializeField, Min(1f)] private float blastSpread = 1.8f;
         [SerializeField] private bool screenShake = true;
         // Trauma each blast adds (0..1); the shake is its square times maxShake, in units.
         [SerializeField, Range(0f, 1f)] private float shakePerBomb = 0.35f;
@@ -48,6 +51,7 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float wingTip = 0.75f;
         [SerializeField, Min(0.05f)] private float contrailSeconds = 0.5f;
 
+        private static readonly Color FireColor = new Color32(0xff, 0x8a, 0x2a, 0xff);
         private static readonly Color FlashColor = new Color32(0xff, 0xf3, 0xd0, 0xff);
         private static readonly Color ShockColor = new Color32(0xff, 0xe3, 0xa8, 0xff);
         private static readonly Color DustColor = new Color(0.73f, 0.69f, 0.67f, 0.8f);
@@ -248,61 +252,91 @@ namespace GuardianOfDawn
 
         private void OnBombLanded(Airstrike _, Vector2 point)
         {
-            float radius = this.strike.BombRadius;
+            // Everything below is drawn at the bomb's radius times blastSpread: wider than what it hurts.
+            float radius = this.strike.BombRadius * this.blastSpread;
+            float k = this.blastSpread;
             float squash = Mathf.Sin(this.cameraElevation * Mathf.Deg2Rad);
             OneShotSprite.Play(this.blastFrames, this.blastFps, point, false, SortOrder.Tracer, radius / this.blastArtRadius);
 
             // A flash round this bomb only, never the whole screen.
             FxParticle.Spawn(new FxParticle.Spec
             {
-                sprite = FxShapes.SoftDot, position = point + new Vector2(0f, 0.12f), lifetime = 0.16f,
+                sprite = FxShapes.SoftDot, position = point + new Vector2(0f, 0.12f * k), lifetime = 0.16f,
                 startScale = radius * 4.4f, endScale = radius * 7f, color = FlashColor, fadeOutFrom = 0.01f,
                 order = SortOrder.Tracer + 5,
             });
-            // A bright shock ring, then a slower ring of dust.
+            // A fireball that swells and burns off, under the blast sheet's flame.
+            FxParticle.Spawn(new FxParticle.Spec
+            {
+                sprite = FxShapes.SoftDot, position = point + new Vector2(0f, 0.2f * k), velocity = new Vector2(0f, 0.6f),
+                lifetime = 0.55f, startScale = radius * 1.4f, endScale = radius * 2.6f, color = FireColor,
+                fadeOutFrom = 0.25f, order = SortOrder.Tracer - 3,
+            });
+            // A bright shock ring, a slower ring of dust, and a third faint ring that runs far out.
             FxRing.Spawn(new FxRing.Spec
             {
                 center = point, startRadius = 0.1f, endRadius = radius * 1.9f, duration = 0.45f, squash = squash,
-                width = 0.07f, color = ShockColor, order = SortOrder.Tracer - 1,
+                width = 0.07f * k, color = ShockColor, order = SortOrder.Tracer - 1,
             });
             FxRing.Spawn(new FxRing.Spec
             {
                 center = point, startRadius = 0.18f, endRadius = radius * 2.5f, duration = 0.85f, delay = 0.05f,
-                squash = squash, width = 0.12f, color = DustColor, ripples = 7, rippleSize = 0.04f, order = SortOrder.Tracer - 2,
+                squash = squash, width = 0.12f * k, color = DustColor, ripples = 7, rippleSize = 0.04f * k, order = SortOrder.Tracer - 2,
             });
-            for (int i = 0; i < 11; i++)
+            FxRing.Spawn(new FxRing.Spec
             {
-                Vector2 way = Random.insideUnitCircle.normalized * Random.Range(2.1f, 4.5f);
+                center = point, startRadius = radius * 0.5f, endRadius = radius * 3.4f, duration = 0.7f, delay = 0.03f,
+                squash = squash, width = 0.05f * k, color = new Color(ShockColor.r, ShockColor.g, ShockColor.b, 0.45f),
+                order = SortOrder.Tracer - 2,
+            });
+            for (int i = 0; i < 18; i++)
+            {
+                Vector2 way = Random.insideUnitCircle.normalized * Random.Range(2.1f, 4.5f) * k;
                 FxParticle.Spawn(new FxParticle.Spec
                 {
                     sprite = FxShapes.SoftDot, position = point + new Vector2(0f, 0.1f),
-                    velocity = new Vector2(way.x, way.y * squash + 1.75f), gravity = new Vector2(0f, -7.7f), drag = 1.2f,
-                    lifetime = Random.Range(0.38f, 0.68f), startScale = 0.09f, endScale = 0.05f, stretch = new Vector2(3f, 0.7f),
+                    velocity = new Vector2(way.x, way.y * squash + 1.75f * k), gravity = new Vector2(0f, -7.7f * k), drag = 1.2f,
+                    lifetime = Random.Range(0.38f, 0.68f), startScale = 0.11f, endScale = 0.05f, stretch = new Vector2(3f, 0.7f),
                     alignToVelocity = true, color = i % 3 == 0 ? FlashColor : SparkColor, fadeOutFrom = 0.3f,
                     order = SortOrder.Tracer + 6,
                 });
             }
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 9; i++)
             {
-                Vector2 way = Random.insideUnitCircle.normalized * Random.Range(1.1f, 2.6f);
+                Vector2 way = Random.insideUnitCircle.normalized * Random.Range(1.1f, 2.6f) * k;
                 FxParticle.Spawn(new FxParticle.Spec
                 {
                     sprite = FxShapes.Square, position = point + new Vector2(0f, 0.08f),
-                    velocity = new Vector2(way.x, way.y * squash + 2.4f), gravity = new Vector2(0f, -11f),
-                    lifetime = 0.7f, startScale = 0.1f, endScale = 0.08f, angle = Random.Range(0f, 90f),
+                    velocity = new Vector2(way.x, way.y * squash + 2.4f * k), gravity = new Vector2(0f, -11f * k),
+                    lifetime = 0.7f, startScale = Random.Range(0.08f, 0.15f), endScale = 0.08f, angle = Random.Range(0f, 90f),
                     spin = Random.Range(-450f, 450f), color = DebrisColors[i % 2], fadeOutFrom = 0.65f,
                     order = SortOrder.Tracer + 4,
                 });
             }
-            for (int i = 0; i < 5; i++)
+            // A mushroom of smoke over the middle.
+            for (int i = 0; i < 8; i++)
             {
                 Vector2 off = Random.insideUnitCircle.normalized;
                 FxParticle.Spawn(new FxParticle.Spec
                 {
-                    sprite = FxShapes.SoftDot, position = point + new Vector2(off.x * 0.18f, 0.12f + off.y * 0.1f),
-                    velocity = new Vector2(off.x * 0.33f, Random.Range(0.28f, 0.5f)), drag = 1.5f,
-                    lifetime = Random.Range(1.2f, 1.7f), startScale = 0.35f, endScale = Random.Range(0.85f, 1f),
+                    sprite = FxShapes.SoftDot, position = point + new Vector2(off.x * 0.18f * k, (0.12f + off.y * 0.1f) * k),
+                    velocity = new Vector2(off.x * 0.33f * k, Random.Range(0.28f, 0.6f) * k), drag = 1.5f,
+                    lifetime = Random.Range(1.3f, 1.9f), startScale = 0.35f * k, endScale = Random.Range(0.85f, 1.05f) * k,
                     color = SmokeColor, fadeIn = 0.1f, fadeOutFrom = 0.1f, order = SortOrder.Tracer + 2,
+                });
+            }
+            // A skirt of dust rolling out along the ground to the edge of the blast.
+            for (int i = 0; i < 12; i++)
+            {
+                float a = (i + Random.Range(-0.3f, 0.3f)) * Mathf.PI * 2f / 12f;
+                Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a) * squash);
+                FxParticle.Spawn(new FxParticle.Spec
+                {
+                    sprite = FxShapes.SoftDot, position = point + dir * radius * 0.3f,
+                    velocity = dir * radius * Random.Range(2.6f, 3.4f), drag = 3.5f,
+                    lifetime = Random.Range(0.9f, 1.3f), startScale = 0.25f * k, endScale = Random.Range(0.6f, 0.8f) * k,
+                    stretch = new Vector2(1.4f, 0.7f), color = DustColor, fadeIn = 0.05f, fadeOutFrom = 0.2f,
+                    order = SortOrder.Tracer - 4,
                 });
             }
             // The scorch stays a while, then fades over its last second.

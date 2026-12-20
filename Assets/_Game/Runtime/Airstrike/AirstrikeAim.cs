@@ -9,26 +9,31 @@ namespace GuardianOfDawn
     // map where the bombs should fall, drag toward the way the plane should fly, let go to call it. A drag
     // shorter than minDrag flies west to east. Right click, R or the button again cancels.
     //
-    // Looks (design board "Hiệu ứng ngắm và thả bom"): a faint red circle with a thin dashed rim, the same style
-    // as a tower's range circle, and a small centre dot. While held an outer ring shows round it, with a thick
-    // arc on the side the plane will fly to. Faint under the cursor; on press it snaps in from a little bigger;
-    // once called it keeps the arc and blinks until the last bomb lands. Sizes are in board pixels times `pixel`. Map clicks are ours while
-    // aiming: PlotSelector checks IsAiming and leaves them alone.
+    // Looks: the same style as the lightning storm's aim, in danger red: a ground ellipse with a soft fill that
+    // fades at its edge and a turning dashed rim, breathing a little. While held an outer ring shows round it,
+    // with a thick arc on the side the plane will fly to. Faint under the cursor; on press it snaps in from a
+    // little bigger; once called it keeps the arc and blinks until the last bomb lands. The reticle is built on
+    // a unit circle and scaled to `radius` x `radius * squash`. Map clicks are ours while aiming: PlotSelector
+    // checks IsAiming and leaves them alone.
     [RequireComponent(typeof(Airstrike))]
     public class AirstrikeAim : MonoBehaviour, IAbilityAim
     {
-        // Board geometry, in board pixels.
-        private const float Radius = 40f, DashWidth = 2.5f, RingGap = 10f, TrackWidth = 2f, ArcWidth = 6f, ArcSpan = 30f, DotSize = 7f;
-        private const int Dashes = 24, DashPoints = 3, ArcPoints = 10, TrackPoints = 48;
+        // Shape, on the unit circle before scaling. Dash count and length match DroneStrikeAim and SupplyDropAim.
+        private const float RingGap = 0.25f, ArcSpan = 30f;
+        private const int Dashes = 28, DashPoints = 3, ArcPoints = 10, TrackPoints = 48;
 
         [SerializeField] private Camera mapCamera;
         [SerializeField, Min(0f)] private float minDrag = 0.35f;
-        // World units per board pixel: 0.024 makes the circle about 1.9 units across.
-        [SerializeField, Min(0.001f)] private float pixel = 0.024f;
-        [SerializeField] private float spin = 30f;
+        // Ground radius of the circle in world units, and how flat it lies (the storm's ground squash).
+        [SerializeField, Min(0.1f)] private float radius = 0.96f;
+        [SerializeField, Range(0.3f, 1f)] private float squash = 0.6f;
+        [SerializeField] private float spin = 24f;
+        [SerializeField, Min(0.005f)] private float rimWidth = 0.05f;
+        [SerializeField, Min(0.005f)] private float trackWidth = 0.04f;
+        [SerializeField, Min(0.005f)] private float arcWidth = 0.12f;
         [SerializeField, Range(0f, 1f)] private float hoverAlpha = 0.8f;
-        [SerializeField, Range(0f, 1f)] private float fillAlpha = 0.22f;
-        [SerializeField, Range(0f, 1f)] private float rimAlpha = 1f;
+        [SerializeField, Range(0f, 1f)] private float fillAlpha = 0.16f;
+        [SerializeField, Range(0f, 1f)] private float rimAlpha = 0.95f;
         [SerializeField, Range(0f, 1f)] private float trackAlpha = 0.45f;
         [SerializeField, Range(0f, 1f)] private float arcAlpha = 1f;
         // Blinks after the call: on / off this many times a second.
@@ -38,8 +43,6 @@ namespace GuardianOfDawn
         [SerializeField] private Color danger = new Color32(0xe2, 0x41, 0x2f, 0xff);
 
         private static AirstrikeAim current;
-        private static Material material;
-        private static Sprite disc;
 
         private Airstrike strike;
         private Transform reticle;
@@ -48,7 +51,6 @@ namespace GuardianOfDawn
         private readonly LineRenderer[] dashLines = new LineRenderer[Dashes];
         private LineRenderer track;
         private LineRenderer arc;
-        private SpriteRenderer centre;
 
         private bool aiming;
         private bool holding;
@@ -67,7 +69,6 @@ namespace GuardianOfDawn
         private void Awake()
         {
             this.strike = GetComponent<Airstrike>();
-            if (material == null) material = new Material(Shader.Find("Sprites/Default"));
             Build();
         }
 
@@ -106,76 +107,51 @@ namespace GuardianOfDawn
         private static LineRenderer Line(string name, Transform parent, int order, float width, int points)
         {
             LineRenderer line = Node(name, parent).gameObject.AddComponent<LineRenderer>();
-            line.sharedMaterial = material;
+            line.sharedMaterial = FxShapes.LineMaterial;
             line.useWorldSpace = false;
-            line.numCapVertices = 3;
-            line.numCornerVertices = 3;
             line.sortingOrder = order;
             line.widthMultiplier = width;
             line.positionCount = points;
             return line;
         }
 
-        private static SpriteRenderer Dot(string name, Transform parent, int order, float size)
-        {
-            SpriteRenderer renderer = Node(name, parent).gameObject.AddComponent<SpriteRenderer>();
-            renderer.sprite = Disc;
-            renderer.sortingOrder = order;
-            renderer.transform.localScale = new Vector3(size, size, 1f);
-            return renderer;
-        }
-
+        // Built like DroneStrikeAim: everything on the unit circle under a reticle scaled into a ground ellipse.
         private void Build()
         {
-            float u = this.pixel;
             int rim = SortOrder.Tracer - 13, top = SortOrder.Tracer - 12;
             this.reticle = Node("Reticle", this.transform);
-            this.fill = Dot("Fill", this.reticle, SortOrder.GroundMarker + 6, 2f * Radius * u);
 
-            // Short thin dashes round the circle, each half of its share.
+            // SoftDot is 1 unit across and fades at its edge: a little larger than the rim.
+            this.fill = Node("Fill", this.reticle).gameObject.AddComponent<SpriteRenderer>();
+            this.fill.sprite = FxShapes.SoftDot;
+            this.fill.sortingOrder = SortOrder.GroundMarker + 6;
+            this.fill.transform.localScale = Vector3.one * 2.3f;
+
             this.dashes = Node("Dashes", this.reticle);
             float share = 360f / Dashes;
             for (int i = 0; i < Dashes; i++)
             {
-                LineRenderer dash = Line("Dash", this.dashes, rim, DashWidth * u, DashPoints);
-                dash.numCapVertices = 0;
+                LineRenderer dash = Line("Dash", this.dashes, rim, this.rimWidth, DashPoints);
                 for (int k = 0; k < DashPoints; k++)
                 {
-                    float a = (i * share + share * 0.5f * k / (DashPoints - 1)) * Mathf.Deg2Rad;
-                    dash.SetPosition(k, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * Radius * u);
+                    float a = (i * share + share * 0.55f * k / (DashPoints - 1)) * Mathf.Deg2Rad;
+                    dash.SetPosition(k, new Vector3(Mathf.Cos(a), Mathf.Sin(a)));
                 }
                 this.dashLines[i] = dash;
             }
 
             // The outer layer: a faint ring a little outside, carrying the direction arc.
-            this.track = Line("Track", this.reticle, rim, TrackWidth * u, TrackPoints);
+            this.track = Line("Track", this.reticle, rim, this.trackWidth, TrackPoints);
             this.track.loop = true;
-            this.arc = Line("Arc", this.reticle, top, ArcWidth * u, ArcPoints);
-            this.centre = Dot("Centre", this.reticle, top, DotSize * u);
-            this.reticle.gameObject.SetActive(false);
-        }
-
-        // Plain white disc, 1 unit across, centred. Tinted at draw time.
-        private static Sprite Disc
-        {
-            get
+            for (int k = 0; k < TrackPoints; k++)
             {
-                if (disc != null) return disc;
-                const int size = 64;
-                var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-                var pixels = new Color32[size * size];
-                for (int y = 0; y < size; y++)
-                for (int x = 0; x < size; x++)
-                {
-                    float r = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(size / 2f, size / 2f)) / (size / 2f);
-                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01((1f - r) * size / 2f) * 255f));
-                }
-                texture.SetPixels32(pixels);
-                texture.Apply();
-                disc = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
-                disc.name = "Airstrike Disc";
-                return disc;
+                float a = k * Mathf.PI * 2f / TrackPoints;
+                this.track.SetPosition(k, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * (1f + RingGap));
             }
+            this.arc = Line("Arc", this.reticle, top, this.arcWidth, ArcPoints);
+            this.arc.numCapVertices = 3;
+            this.arc.numCornerVertices = 3;
+            this.reticle.gameObject.SetActive(false);
         }
 
         // ---- input ----
@@ -284,14 +260,14 @@ namespace GuardianOfDawn
 
         private void Reticle(Vector2 at, float alpha, float scale, Vector2? direction)
         {
-            float u = this.pixel;
+            float pulse = 1f + 0.03f * Mathf.Sin(Time.time * 5f);
+            float r = this.radius * scale * pulse;
             this.reticle.gameObject.SetActive(true);
             this.reticle.position = at;
+            this.reticle.localScale = new Vector3(r, r * this.squash, 1f);
             this.fill.color = Alpha(this.danger, this.fillAlpha * alpha);
-            this.fill.transform.localScale = Vector3.one * 2f * Radius * u * scale;
 
             this.dashes.localRotation = Quaternion.Euler(0f, 0f, -Time.time * this.spin);
-            this.dashes.localScale = new Vector3(scale, scale, 1f);
             foreach (LineRenderer dash in this.dashLines) Tint(dash, Alpha(this.danger, this.rimAlpha * alpha));
 
             bool outer = direction.HasValue;
@@ -299,25 +275,19 @@ namespace GuardianOfDawn
             this.arc.enabled = outer;
             if (outer)
             {
-                float r = (Radius * scale + RingGap) * u;
-                for (int k = 0; k < TrackPoints; k++)
-                {
-                    float a = k * Mathf.PI * 2f / TrackPoints;
-                    this.track.SetPosition(k, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * r);
-                }
                 Tint(this.track, Alpha(this.danger, this.trackAlpha * alpha));
 
-                // A thick arc on the outer ring, centred on the flight direction.
+                // A thick arc on the outer ring, centred on the flight direction. The ring is squashed, so the
+                // angle is taken before squashing to land the arc where the plane will really fly.
                 Vector2 way = direction.Value;
-                float mid = Mathf.Atan2(way.y, way.x), span = ArcSpan * Mathf.Deg2Rad;
+                float mid = Mathf.Atan2(way.y / this.squash, way.x), span = ArcSpan * Mathf.Deg2Rad;
                 for (int k = 0; k < ArcPoints; k++)
                 {
                     float a = mid - span + 2f * span * k / (ArcPoints - 1);
-                    this.arc.SetPosition(k, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * r);
+                    this.arc.SetPosition(k, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * (1f + RingGap));
                 }
                 Tint(this.arc, Alpha(this.danger, this.arcAlpha * alpha));
             }
-            this.centre.color = Alpha(this.danger, alpha);
         }
     }
 }

@@ -158,6 +158,7 @@ namespace GuardianOfDawn
             strike.run = level;
             go.AddComponent<AirstrikeAim>();
             go.AddComponent<AirstrikeVisual>();
+            go.AddComponent<AirstrikeAudio>();
             go.SetActive(true);
 
             UI.LevelHud hud = FindAnyObjectByType<UI.LevelHud>();
