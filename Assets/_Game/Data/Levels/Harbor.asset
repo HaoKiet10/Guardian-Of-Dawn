@@ -314,7 +314,7 @@ MonoBehaviour:
   - kind: 0
     position: {x: 5.05, y: 1.0500001}
   - kind: 0
-    position: {x: 13.25, y: 1.8000001}
+    position: {x: 13.25, y: 3.25}
   - kind: 2
     position: {x: 10.15, y: 1.54}
   - kind: 2
@@ -331,3 +331,6 @@ MonoBehaviour:
     angle: 0
     scale: 1.3
   reward: 
+  tutorialLevel: {fileID: 0}
+  guided: 0
+  realMapPreview: 
