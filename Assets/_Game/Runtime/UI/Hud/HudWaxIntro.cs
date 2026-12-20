@@ -32,6 +32,8 @@ namespace GuardianOfDawn.UI
 
         private static Sprite white;
         private static Sprite glowSprite;
+        // Each portrait strip cut into its frames once.
+        private static readonly Dictionary<Texture2D, Sprite[]> strips = new Dictionary<Texture2D, Sprite[]>();
 
         private GameObject overlay;
         private CanvasGroup group;
@@ -175,10 +177,18 @@ namespace GuardianOfDawn.UI
             SetText(this.trait, wax.IntroTrait);
             this.portraitGlow.color = boss ? new Color(Danger.r, Danger.g, Danger.b, 0.45f) : new Color(Amber.r, Amber.g, Amber.b, 0.22f);
 
-            WaxArtLibrary library = this.Hud.GetComponentInChildren<RouteForecast>(true)?.Library;
-            WaxArtLibrary.Entry entry = library != null ? library.Find(wax) : null;
-            this.frames = FirstRow(entry);
-            this.fps = entry == null ? 8f : entry.idle.Length > 0 ? entry.idleFps : entry.walkFps;
+            if (wax.IntroPortrait != null)
+            {
+                this.frames = Strip(wax.IntroPortrait);
+                this.fps = 8f;
+            }
+            else
+            {
+                WaxArtLibrary library = this.Hud.GetComponentInChildren<RouteForecast>(true)?.Library;
+                WaxArtLibrary.Entry entry = library != null ? library.Find(wax) : null;
+                this.frames = FirstRow(entry);
+                this.fps = entry == null ? 8f : entry.idle.Length > 0 ? entry.idleFps : entry.walkFps;
+            }
             this.clock = 0f;
             this.portrait.sprite = this.frames.Length > 0 ? this.frames[0] : null;
             this.portrait.enabled = this.portrait.sprite != null;
@@ -192,6 +202,20 @@ namespace GuardianOfDawn.UI
             bool more = this.shown + 1 < this.queue.Count;
             SetText(this.buttonLabel, more ? "TIẾP" : "ĐÃ HIỂU");
             SetText(this.page, this.queue.Count > 1 ? (this.shown + 1) + " / " + this.queue.Count : "");
+        }
+
+        // A portrait strip: square frames side by side.
+        private static Sprite[] Strip(Texture2D texture)
+        {
+            if (strips.TryGetValue(texture, out Sprite[] cut) && cut.Length > 0 && cut[0] != null) return cut;
+            int size = texture.height, count = Mathf.Max(1, texture.width / size);
+            cut = new Sprite[count];
+            for (int i = 0; i < count; i++)
+            {
+                cut[i] = Sprite.Create(texture, new Rect(i * size, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+                cut[i].name = texture.name + "_" + i;
+            }
+            return strips[texture] = cut;
         }
 
         // The S row (toward the camera): the idle loop if the wax has one, else its walk.
