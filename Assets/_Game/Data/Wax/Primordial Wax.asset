@@ -22,6 +22,7 @@ MonoBehaviour:
   sampleTier: 1
   traits: []
   introTrait: "Kh\u1ed5ng l\u1ed3, m\u00e1u r\u1ea5t cao, \u0111\u00e1nh t\u01b0\u1eddng r\u1ea5t m\u1ea1nh. \u1ede 66% v\u00e0 33% m\u00e1u r\u1ee5ng ra c\u1ea3 b\u1ea7y S\u00e1p v\u1ee5n."
+  introPortrait: {fileID: 2800000, guid: 18a7ebe534f54bcea806dba65c059016, type: 3}
   counters:
   - {fileID: 11400000, guid: f1b2fd05b703267499e0e27c2e856766, type: 2}
   - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}
