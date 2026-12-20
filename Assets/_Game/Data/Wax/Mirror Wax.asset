@@ -23,6 +23,7 @@ MonoBehaviour:
   traits:
   - {fileID: 11400000, guid: e56c6e27e3e17a34bafb39475e14a9d0, type: 2}
   introTrait: "Da tinh th\u1ec3 ph\u1ea3n l\u1ea1i m\u1ed9t ph\u1ea7n \u0111\u1ea1n b\u1eafn \u0111\u01a1n; kh\u00f4ng ph\u1ea3n l\u1eeda, \u0111i\u1ec7n hay s\u00e1t th\u01b0\u01a1ng lan."
+  introPortrait: {fileID: 2800000, guid: 9277f68486054f1a859d5fd96b6fad5f, type: 3}
   counters:
   - {fileID: 11400000, guid: 2e4d2674f97b56647a3590602ef66a0f, type: 2}
   - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}
