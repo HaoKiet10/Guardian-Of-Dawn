@@ -24,6 +24,9 @@ namespace GuardianOfDawn {
         // does not offer.
         [Header("First sighting card")]
         [SerializeField, TextArea(2, 4)] private string introTrait = "";
+        // Its idle loop facing the camera, drawn at 384 px for the card: a strip of square frames
+        // (Tools/ArtGen/build_wax_portraits.py). Without it the card shows the map sprite.
+        [SerializeField] private Texture2D introPortrait;
         [SerializeField] private StructureDefinition[] counters = new StructureDefinition[0];
         [SerializeField] private StructureDefinition[] weakAgainst = new StructureDefinition[0];
 
@@ -37,6 +40,7 @@ namespace GuardianOfDawn {
         public int SampleTier => sampleTier;
         public IReadOnlyList<WaxTrait> Traits => traits;
         public string IntroTrait => introTrait;
+        public Texture2D IntroPortrait => introPortrait;
         public IReadOnlyList<StructureDefinition> Counters => counters;
         public IReadOnlyList<StructureDefinition> WeakAgainst => weakAgainst;
     }
