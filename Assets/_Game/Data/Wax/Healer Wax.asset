@@ -22,3 +22,10 @@ MonoBehaviour:
   sampleTier: 3
   traits:
   - {fileID: 11400000, guid: 9c8551b59f488c84da2064b8bae57c51, type: 2}
+  introTrait: "H\u1ed3i m\u00e1u cho D\u1ecb Th\u1ec3 S\u00e1p xung quanh; ph\u1ea3i \u0111\u1ee9ng y\u00ean khi h\u1ed3i."
+  introPortrait: {fileID: 2800000, guid: e6bbcdbefa4c4a979827fb54aa9b7dd1, type: 3}
+  counters:
+  - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}
+  - {fileID: 11400000, guid: ac4b136732c0b264aa5f1a62ce8ab030, type: 2}
+  - {fileID: 11400000, guid: e0073eb54d7bdf24bae1134179cbe736, type: 2}
+  weakAgainst: []

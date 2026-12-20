@@ -22,3 +22,11 @@ MonoBehaviour:
   sampleTier: 3
   traits:
   - {fileID: 11400000, guid: 79e7ed6da84cee149969bc31e5004d07, type: 2}
+  introTrait: "H\u1ed3i m\u00e1u cho \u0111\u00e1m h\u1ed9 t\u1ed1ng, v\u1ecf c\u1ee9ng ph\u00eda tr\u01b0\u1edbc, gieo h\u1ea1t n\u1edf th\u00e0nh D\u1ecb Th\u1ec3 S\u00e1p h\u1ed3i ph\u1ee5c."
+  introPortrait: {fileID: 2800000, guid: 70470c0bf72b4f31b25dc2bb1d7aab06, type: 3}
+  counters:
+  - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}
+  - {fileID: 11400000, guid: e0073eb54d7bdf24bae1134179cbe736, type: 2}
+  - {fileID: 11400000, guid: ac4b136732c0b264aa5f1a62ce8ab030, type: 2}
+  - {fileID: 11400000, guid: e1dfc3357b4abff4d8f58f9ceb3e5892, type: 2}
+  weakAgainst: []

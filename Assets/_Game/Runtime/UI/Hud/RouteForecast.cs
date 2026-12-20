@@ -14,6 +14,8 @@ namespace GuardianOfDawn.UI
         [SerializeField] private WaxPath[] routes = new WaxPath[0];
         // Wax portraits come from their walk sheets.
         [SerializeField] private WaxArtLibrary library;
+        // The same pictures drawn bigger elsewhere in the HUD (HudWaxIntro).
+        public WaxArtLibrary Library => this.library;
         // Map size in units; badges sit where a route has come this far inside the map's edge.
         [SerializeField] private Vector2 mapSize = new Vector2(20f, 12f);
         [SerializeField, Min(0f)] private float edgeInset = 0.7f;

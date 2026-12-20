@@ -22,3 +22,10 @@ MonoBehaviour:
   sampleTier: 5
   traits:
   - {fileID: 11400000, guid: 1dcd84992ec5e4944aa96e947dbc4315, type: 2}
+  introTrait: "G\u00e0o l\u00ean t\u0103ng t\u1ed1c cho c\u1ea3 b\u1ea7y xung quanh; lu\u00f4n \u0111i gi\u1eefa b\u1ea7y."
+  introPortrait: {fileID: 2800000, guid: 04827141f40b489282238607bdfcb216, type: 3}
+  counters:
+  - {fileID: 11400000, guid: 9195e1c06d1acae41b39242329cd9c63, type: 2}
+  - {fileID: 11400000, guid: edb16636ca439f24091dfff0e3c8c88f, type: 2}
+  weakAgainst:
+  - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}

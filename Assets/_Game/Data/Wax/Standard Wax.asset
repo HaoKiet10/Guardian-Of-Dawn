@@ -21,3 +21,11 @@ MonoBehaviour:
   isBoss: 0
   sampleTier: 1
   traits: []
+  introTrait: "Lo\u1ea1i c\u01a1 b\u1ea3n, \u0111i v\u1eeba ph\u1ea3i. T\u1edbi t\u01b0\u1eddng l\u00e0 \u0111\u00e1nh t\u01b0\u1eddng li\u00ean t\u1ee5c."
+  introPortrait: {fileID: 2800000, guid: bd217668e56e4fb4983c763fd7da3cfc, type: 3}
+  counters:
+  - {fileID: 11400000, guid: f1b2fd05b703267499e0e27c2e856766, type: 2}
+  - {fileID: 11400000, guid: 5ae89bd458991b84d83889a66048d215, type: 2}
+  - {fileID: 11400000, guid: ac4b136732c0b264aa5f1a62ce8ab030, type: 2}
+  - {fileID: 11400000, guid: 2e4d2674f97b56647a3590602ef66a0f, type: 2}
+  weakAgainst: []
