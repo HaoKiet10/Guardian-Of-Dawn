@@ -75,6 +75,9 @@ namespace GuardianOfDawn.Tests
             yield return LoadMap();
             LevelRun run = Object.FindAnyObjectByType<LevelRun>();
             Assert.That(run.IsTutorial, Is.False);
+            // Before the card comes up, dawn waits for it.
+            Object.FindAnyObjectByType<HudDawn>().TryBeginDay();
+            Assert.That(run.Phase, Is.EqualTo(LevelPhase.Night));
             yield return Wait(CardShows);
 
             HudWaxIntro intro = Object.FindAnyObjectByType<HudWaxIntro>();
