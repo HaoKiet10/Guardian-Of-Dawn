@@ -22,6 +22,7 @@ MonoBehaviour:
   sampleTier: 2
   traits: []
   introTrait: "Nhanh nh\u1ea5t trong c\u00e1c lo\u1ea1i D\u1ecb Th\u1ec3 S\u00e1p nh\u01b0ng m\u00e1u th\u1ea5p, lao v\u1ee5t qua v\u00f9ng b\u1eafn c\u1ee7a th\u00e1p."
+  introPortrait: {fileID: 2800000, guid: 0ea834f31b94412eba8fa62de3ba041f, type: 3}
   counters:
   - {fileID: 11400000, guid: f1b2fd05b703267499e0e27c2e856766, type: 2}
   - {fileID: 11400000, guid: 9195e1c06d1acae41b39242329cd9c63, type: 2}
