@@ -64,6 +64,9 @@ namespace GuardianOfDawn
         private float moved;
         private GroundType ground;
 
+        // How high above its feet the wax's head is (where its health bar sits), or 0 before its art is set up.
+        public float BodyHeight => this.bodyHeight;
+
         private void Awake()
         {
             this.wax = GetComponent<Wax>();

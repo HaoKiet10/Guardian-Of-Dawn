@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
-    // What every player ability of the day's fight shares (Không kích, Bão sét, Gương hội tụ): it is used in
+    // What every player ability of the day's fight shares (Không kích, Drone kẹp điện, Thả tiếp tế): it is used in
     // the day only, costs resources per call (paid when it is called), runs one at a time, and can have an
     // optional cooldown on top (0 by default: the cost is the limit). The cooldown is cleared at each dawn.
     public abstract class PlayerAbility : MonoBehaviour
@@ -16,7 +16,7 @@ namespace GuardianOfDawn
         public abstract int Cost { get; }
         // Seconds after a call before the next one (0 = none).
         public abstract float Cooldown { get; }
-        // True while a call is still playing out (the plane is out, the storm rages...).
+        // True while a call is still playing out (the plane is out, the drone holds on...).
         public abstract bool Busy { get; }
         // Why it can't be used on this map at all, or null when it can (e.g. no sun to focus).
         public virtual string Unavailable => null;

@@ -282,7 +282,9 @@ namespace GuardianOfDawn
             if (target == null) return;
             this.lastTarget = target;
             if (!this.drawTracer) return;
-            ShotTracer.Draw(MuzzleToward(target.transform.position), target.transform.position, this.tracerColor);
+            // A tower boosted by a supply crate shoots green, a little thicker.
+            if (this.structure.IsBoosted) ShotTracer.Draw(MuzzleToward(target.transform.position), target.transform.position, SupplyDrop.BoostColor, 0.09f, 0.1f);
+            else ShotTracer.Draw(MuzzleToward(target.transform.position), target.transform.position, this.tracerColor);
         }
 
         // The barrel tip as drawn now (current head row), or the fixed muzzle of a tower without a head.

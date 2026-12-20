@@ -34,7 +34,21 @@ namespace GuardianOfDawn
         public int Tier => this.tier;
         public float Range => this.definition.RangeAt(this.tier);
         public float TBA => this.definition.TBAAt(this.tier);
-        public float Damage => this.definition.DamageAt(this.tier);
+        public float Damage => this.definition.DamageAt(this.tier) * (this.IsBoosted ? this.boostFactor : 1f);
+
+        // Tiếp tế (SupplyDrop): a crate beside the tower raises its damage by a factor for a while.
+        private float boostFactor = 1f;
+        private float boostUntil = float.NegativeInfinity;
+        public bool IsBoosted => Time.time < this.boostUntil;
+        public float BoostLeft => Mathf.Max(0f, this.boostUntil - Time.time);
+        public float BoostFactor => this.IsBoosted ? this.boostFactor : 1f;
+
+        // Multiplies the damage by `factor` for `seconds`; a second boost keeps the stronger factor and the later end.
+        public void Boost(float factor, float seconds)
+        {
+            this.boostFactor = this.IsBoosted ? Mathf.Max(this.boostFactor, factor) : factor;
+            this.boostUntil = Mathf.Max(this.boostUntil, Time.time + seconds);
+        }
         public bool CanUpgrade => this.IsActive && this.tier < this.definition.MaxTier;
         public int NextUpgradeCost => this.definition.UpgradeCostFrom(this.tier);
 

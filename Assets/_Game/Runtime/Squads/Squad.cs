@@ -44,7 +44,20 @@ namespace GuardianOfDawn
         public float Hp => this.hp;
         public float MaxHp => this.definition != null ? this.definition.MaxHpAt(this.rank) : 0f;
         // Damage of one soldier's shot at the squad's rank.
-        public float Damage => this.definition != null ? this.definition.DamageAt(this.rank) : 0f;
+        public float Damage => (this.definition != null ? this.definition.DamageAt(this.rank) : 0f) * (this.IsBoosted ? this.boostFactor : 1f);
+
+        // Tiếp tế (SupplyDrop): a crate dropped to the squad raises its damage by a factor for a while.
+        private float boostFactor = 1f;
+        private float boostUntil = float.NegativeInfinity;
+        public bool IsBoosted => Time.time < this.boostUntil;
+        public float BoostLeft => Mathf.Max(0f, this.boostUntil - Time.time);
+
+        // Multiplies the damage by `factor` for `seconds`; a second boost keeps the stronger factor and the later end.
+        public void Boost(float factor, float seconds)
+        {
+            this.boostFactor = this.IsBoosted ? Mathf.Max(this.boostFactor, factor) : factor;
+            this.boostUntil = Mathf.Max(this.boostUntil, Time.time + seconds);
+        }
         public int Xp => this.xp;
         public int Rank => this.rank;
         public bool IsMaxRank => this.rank >= SquadDefinition.MaxRank;
