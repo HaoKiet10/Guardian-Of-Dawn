@@ -171,6 +171,24 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(run.Wall.MaxHp, run.Wall.Hp, 0.01f);
         }
 
+        [UnityTest]
+        public IEnumerator SpeedPicked_RunsTheNightAtOne_AndComesBackNextDay()
+        {
+            LevelRun run = Run(Level(days: 3), out BuildPlot _);
+            yield return null;
+            run.BeginDay();
+            run.SetSpeed(2f);
+            Assert.AreEqual(2f, Time.timeScale);
+
+            yield return Until(() => run.Day == 2, 2f);
+            Assert.AreEqual(LevelPhase.Night, run.Phase);
+            Assert.AreEqual(1f, Time.timeScale, "the night runs at x1");
+            Assert.AreEqual(2f, run.Speed, "the pick is kept");
+
+            run.BeginDay();
+            Assert.AreEqual(2f, Time.timeScale, "the next day is x2 again without a new click");
+        }
+
         // ── storm ──
 
         [UnityTest]
