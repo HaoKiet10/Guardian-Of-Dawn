@@ -87,9 +87,16 @@ namespace GuardianOfDawn.UI
             var rect = (RectTransform)copy.transform;
             var backRect = (RectTransform)back;
             rect.anchoredPosition = backRect.anchoredPosition + new Vector2(backRect.sizeDelta.x + 24f, 0f);
-            rect.sizeDelta = new Vector2(320f, backRect.sizeDelta.y);
+            // As wide as the room left under the list, so it stops short of the detail panel.
+            rect.sizeDelta = new Vector2(236f, backRect.sizeDelta.y);
             TMP_Text label = copy.GetComponentInChildren<TMP_Text>(true);
-            if (label != null) label.text = "XEM LẠI MÀN KẾT";
+            if (label != null)
+            {
+                label.text = "XEM LẠI MÀN KẾT";
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 16f;
+                label.fontSizeMax = label.fontSize;
+            }
             this.endingButton = copy.GetComponent<Button>();
             this.endingButton.onClick.RemoveAllListeners();
             this.endingButton.onClick.AddListener(this.PlayEnding);
