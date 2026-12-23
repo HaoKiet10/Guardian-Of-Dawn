@@ -52,7 +52,8 @@ namespace GuardianOfDawn.UI
                 this.shownDay = run.Day;
                 this.dayLabel.text = "NGÀY " + this.shownDay + " / " + run.DayCount;
             }
-            SetText(this.phaseLabel, this.Night ? "ĐÊM · CHUẨN BỊ" : (this.Day ? "NGÀY · PHÒNG THỦ" : ""));
+            string waves = this.Day && run.WaveCount > 1 ? "  ·  ĐỢT " + Mathf.Max(1, run.CurrentWave) + " / " + run.WaveCount : "";
+            SetText(this.phaseLabel, this.Night ? "ĐÊM · CHUẨN BỊ" : (this.Day ? "NGÀY · PHÒNG THỦ" + waves : ""));
 
             Wall wall = run.Wall;
             int hp = Mathf.CeilToInt(wall.Hp);

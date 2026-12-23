@@ -81,6 +81,7 @@ namespace GuardianOfDawn.UI
         private void OnEnable()
         {
             this.Run.PhaseChanged += OnPhaseChanged;
+            this.Run.WaveStarted += OnWaveStarted;
             if (this.Run.Storm != null) this.Run.Storm.Marked += OnStormMarked;
         }
 
@@ -88,6 +89,7 @@ namespace GuardianOfDawn.UI
         {
             if (this.run == null) return;
             this.run.PhaseChanged -= OnPhaseChanged;
+            this.run.WaveStarted -= OnWaveStarted;
             if (this.run.Storm != null) this.run.Storm.Marked -= OnStormMarked;
         }
 
@@ -289,6 +291,13 @@ namespace GuardianOfDawn.UI
             this.Selector.Select(null);
             if (this.pauseMenu != null) this.pauseMenu.Show(false);
             if (this.endScreen != null) this.endScreen.ShowWithAction(title, body, actionLabel, action);
+        }
+
+        // Each wave after the first is announced (the first comes with the dawn banner).
+        private void OnWaveStarted(int wave)
+        {
+            if (wave < 2) return;
+            ShowBanner("ĐỢT " + wave + " / " + this.Run.WaveCount, wave == this.Run.WaveCount ? "Đợt cuối của ngày · Dị Thể Sáp đang tới" : "Dị Thể Sáp đang tới");
         }
 
         private void OnStormMarked(System.Collections.Generic.IReadOnlyList<Structure> targets)

@@ -113,6 +113,10 @@ namespace GuardianOfDawn
         public bool UpgradesNeedWorkshop { get; private set; }
         // Linh kiện this run paid when it ended (0 while it runs, and outside the campaign).
         public int PartsEarned { get; private set; }
+        // The day's waves (WaveEntry.wave): how many, and how many have started so far.
+        public int WaveCount { get; private set; } = 1;
+        public int CurrentWave { get; private set; }
+        private float[] waveStarts = new float[0];
         // Health the wall got back at the end of the last day held (0 when it was already full).
         public int LastWallHeal { get; private set; }
         private TowerWorkshop.State workshop;
@@ -140,6 +144,8 @@ namespace GuardianOfDawn
         public int MaxSquads => this.maxSquads;
 
         public event Action<LevelPhase> PhaseChanged;
+        // A wave of the day has started (1 = the first); only on days split into waves.
+        public event Action<int> WaveStarted;
         public event Action<Squad> SquadJoined;
         public event Action<int> WallLevelChanged;
 
@@ -236,6 +242,11 @@ namespace GuardianOfDawn
             if (this.Phase != LevelPhase.Day) return;
 
             this.dayClock += Time.deltaTime;
+            while (this.CurrentWave < this.WaveCount && this.waveStarts[this.CurrentWave] <= this.dayClock)
+            {
+                this.CurrentWave++;
+                WaveStarted?.Invoke(this.CurrentWave);
+            }
             while (this.pending.Count > 0 && this.pending[0].time <= this.dayClock)
             {
                 Spawn spawn = this.pending[0];
@@ -249,6 +260,30 @@ namespace GuardianOfDawn
             {
                 EndDay();
             }
+        }
+
+        // How many waves the day has, and when each starts (its earliest entry). A wave with no entry starts
+        // with the one before it.
+        private void FindWaves(LevelDefinition.WaveEntry[] entries)
+        {
+            int count = 1;
+            foreach (LevelDefinition.WaveEntry entry in entries)
+            {
+                if (entry.wax != null && entry.count > 0) count = Mathf.Max(count, entry.wave + 1);
+            }
+            this.waveStarts = new float[count];
+            for (int w = 0; w < count; w++) this.waveStarts[w] = float.PositiveInfinity;
+            foreach (LevelDefinition.WaveEntry entry in entries)
+            {
+                if (entry.wax == null || entry.count <= 0) continue;
+                this.waveStarts[entry.wave] = Mathf.Min(this.waveStarts[entry.wave], entry.startDelay);
+            }
+            for (int w = 0; w < count; w++)
+            {
+                if (float.IsPositiveInfinity(this.waveStarts[w])) this.waveStarts[w] = w > 0 ? this.waveStarts[w - 1] : 0f;
+            }
+            this.WaveCount = count;
+            this.CurrentWave = 0;
         }
 
         // Fits a new wax to this map and day. Also used for the wax it bursts into, which stay on its route.
@@ -287,6 +322,7 @@ namespace GuardianOfDawn
                 }
             }
             this.pending.Sort((a, b) => a.time.CompareTo(b.time));
+            FindWaves(this.Definition.Days[this.Day - 1].entries);
             this.spawnedOnRoute = new int[this.routes.Length];
             this.dayClock = 0f;
             SetPhase(LevelPhase.Day);

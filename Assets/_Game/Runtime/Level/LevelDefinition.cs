@@ -19,6 +19,9 @@ namespace GuardianOfDawn
             public int route;
             [Min(0f)] public float startDelay;
             [Min(0.1f)] public float interval = 1.5f;
+            // The wave of the day it belongs to (0 = the first). Only for the HUD's "ĐỢT x / y": when a wave comes
+            // is its entries' startDelay, so leave a pause before the next wave's entries.
+            [Min(0)] public int wave;
         }
 
         [Serializable]
