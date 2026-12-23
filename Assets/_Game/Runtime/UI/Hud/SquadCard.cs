@@ -7,7 +7,7 @@ namespace GuardianOfDawn.UI
 {
     // One squad on the HUD (GDD 9.1, item 6), as a small tile: the portrait is the skill button, with the rank
     // stars above it and the health (split by soldier) and XP below. The portrait sweeps while the skill
-    // recharges, glows when it is ready and fires it on click. The name and XP numbers show in a tag above the
+    // recharges, glows when it is ready and fires it on click. The name and XP numbers show in a tag beside the
     // tile while it is hovered or selected. At night a hurt squad has a button on its portrait that heals it for
     // its price. Display only, apart from the clicks: it reads the Squad and its SquadSkill.
     public class SquadCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
@@ -29,7 +29,8 @@ namespace GuardianOfDawn.UI
         [SerializeField] private TMP_Text cooldownLabel;
         [SerializeField] private TMP_Text skillLabel;
         [SerializeField] private Image readyGlow;
-        // At night, on a hurt squad: heals it and replaces its fallen soldiers.
+        // At night, on a hurt squad: heals it and replaces its fallen soldiers. On one bought this same night: gives it
+        // back for its whole price.
         [SerializeField] private Button healButton;
         [SerializeField] private TMP_Text healLabel;
 
@@ -61,20 +62,38 @@ namespace GuardianOfDawn.UI
             if (this.skillButton != null) this.skillButton.onClick.AddListener(OnPortraitClicked);
             if (this.healButton != null)
             {
-                this.healButton.onClick.AddListener(Heal);
+                this.healButton.onClick.AddListener(HealOrUndo);
                 this.healButton.gameObject.SetActive(false);
             }
             ShowDetails();
         }
 
-        private void Heal()
+        // The card comes up right where the squad was bought: a double click there must not give it straight back.
+        private const float UndoAfter = 0.5f;
+        private float boundAt;
+
+        private void HealOrUndo()
         {
-            if (this.Run != null && this.Run.HealSquad(this.squad)) RefreshHeal();
+            if (this.Run == null) return;
+            if (this.Run.CanUndoTrain(this.squad))
+            {
+                if (Time.unscaledTime - this.boundAt >= UndoAfter) this.Run.UndoTrain(this.squad);
+            }
+            else if (this.Run.HealSquad(this.squad)) RefreshHeal();
         }
 
         private void RefreshHeal()
         {
             if (this.healButton == null) return;
+            if (this.Run != null && this.Run.CanUndoTrain(this.squad))
+            {
+                if (!this.healButton.gameObject.activeSelf) this.healButton.gameObject.SetActive(true);
+                string undo = "HOÀN +" + this.squad.Definition.TrainCost;
+                if (this.healLabel.text != undo) this.healLabel.text = undo;
+                this.healLabel.color = this.costOk;
+                this.healButton.interactable = true;
+                return;
+            }
             int cost = this.Run != null && this.Run.CanBuild ? this.Run.HealCost(this.squad) : 0;
             if (this.healButton.gameObject.activeSelf != cost > 0) this.healButton.gameObject.SetActive(cost > 0);
             if (cost <= 0) return;
@@ -89,6 +108,7 @@ namespace GuardianOfDawn.UI
         public void Bind(Squad squad)
         {
             this.squad = squad;
+            this.boundAt = Time.unscaledTime;
             this.skill = squad != null ? squad.GetComponent<SquadSkill>() : null;
             gameObject.SetActive(squad != null);
             if (squad == null) return;

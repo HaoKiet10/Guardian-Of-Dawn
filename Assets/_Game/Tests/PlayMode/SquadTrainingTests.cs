@@ -267,8 +267,9 @@ namespace GuardianOfDawn.Tests
             Assert.IsNull(run.Train(hunter));
             Assert.AreEqual(Cost * 4, run.Resources, "a refused squad costs nothing");
             Assert.IsNotNull(run.Train(warden), "another type can still join");
-            Assert.IsFalse(run.CanTrain(engineer), "no post of its kind");
-            Assert.AreEqual(2, run.Squads.Count);
+            Assert.IsNull(System.Array.Find(posts, p => p.Kind == SquadPostKind.Support));
+            Assert.IsNotNull(run.Train(engineer), "with no post of its kind it takes any free one");
+            Assert.AreEqual(3, run.Squads.Count);
 
             LevelRun full = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(9f, 0f)) });
             yield return null;
@@ -312,6 +313,41 @@ namespace GuardianOfDawn.Tests
             Assert.IsNotNull(run.Train(hunter));
             Assert.AreEqual(guarded, run.Wall.MaxHp, 0.01f);
             Assert.AreEqual(3, run.Squads.Count);
+        }
+
+        [UnityTest]
+        public IEnumerator UndoTrain_SameNight_GivesAllTheMoneyBack_AndFreesThePlace()
+        {
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            SquadPost post = Post(SquadPostKind.Wall, new Vector2(0f, -4f));
+            LevelRun run = Run(new[] { warden }, new[] { post }, resources: Cost);
+            yield return null;
+            Squad squad = run.Train(warden);
+            Assert.AreEqual(0, run.Resources);
+
+            Assert.IsTrue(run.UndoTrain(squad));
+            Assert.AreEqual(Cost, run.Resources);
+            Assert.AreEqual(0, run.Squads.Count);
+            Assert.IsTrue(post.IsFree);
+            Assert.AreEqual(100f, run.Wall.MaxHp, 0.01f, "the wall loses the health it lent");
+            Assert.IsFalse(run.UndoTrain(squad), "only once");
+            Assert.AreEqual(Cost, run.Resources);
+            yield return null;
+            Assert.IsTrue(squad == null, "it left the map");
+            Assert.IsNotNull(run.Train(warden), "and can be bought again");
+        }
+
+        [UnityTest]
+        public IEnumerator UndoTrain_OnceTheDayBegan_IsRefused()
+        {
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            LevelRun run = Run(new[] { warden }, new[] { Post(SquadPostKind.Wall, new Vector2(0f, -4f)) }, resources: Cost);
+            yield return null;
+            Squad squad = run.Train(warden);
+            run.BeginDay();
+            Assert.IsFalse(run.UndoTrain(squad));
+            Assert.AreEqual(0, run.Resources);
+            Assert.AreEqual(1, run.Squads.Count);
         }
 
         // ── the buy tiles on the HUD ──

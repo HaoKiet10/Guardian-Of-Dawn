@@ -269,6 +269,7 @@ namespace GuardianOfDawn
         {
             if (this.Phase != LevelPhase.Night) return;
 
+            this.justTrained.Clear();
             this.pending.Clear();
             foreach (LevelDefinition.WaveEntry entry in this.Definition.Days[this.Day - 1].entries)
             {
@@ -559,7 +560,33 @@ namespace GuardianOfDawn
         {
             if (!CanTrain(prefab)) return null;
             this.Resources -= prefab.Definition.TrainCost;
-            return Join(prefab, FreePostFor(prefab.Definition));
+            Squad squad = Join(prefab, FreePostFor(prefab.Definition));
+            this.justTrained.Add(squad);
+            return squad;
+        }
+
+        // The squads bought this night: until the day begins a purchase can be taken back for all it cost.
+        private readonly HashSet<Squad> justTrained = new HashSet<Squad>();
+
+        public bool CanUndoTrain(Squad squad) => squad != null && this.CanBuild && this.justTrained.Contains(squad) && this.squads.Contains(squad);
+
+        // Takes back a squad bought by mistake: it leaves, its post is free again and the price comes back.
+        public bool UndoTrain(Squad squad)
+        {
+            if (!CanUndoTrain(squad)) return false;
+            this.justTrained.Remove(squad);
+            this.Resources += squad.Definition.TrainCost;
+            Dismiss(squad);
+            return true;
+        }
+
+        private void Dismiss(Squad squad)
+        {
+            this.squads.Remove(squad);
+            squad.RankChanged -= GuardWall;
+            this.wall.SetGuard(squad, 0f);
+            squad.Station(null);
+            Destroy(squad.gameObject);
         }
 
         // What it costs to heal `squad` fully and replace its fallen soldiers; 0 when it is unhurt or gone.
@@ -671,14 +698,8 @@ namespace GuardianOfDawn
             {
                 Squad squad = this.squads[i];
                 if (squad != null && !squad.IsWiped) continue;
-                this.squads.RemoveAt(i);
-                if (squad != null)
-                {
-                    squad.RankChanged -= GuardWall;
-                    this.wall.SetGuard(squad, 0f);
-                    squad.Station(null);
-                    Destroy(squad.gameObject);
-                }
+                if (squad != null) Dismiss(squad);
+                else this.squads.RemoveAt(i);
             }
         }
 
