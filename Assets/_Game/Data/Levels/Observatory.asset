@@ -31,430 +31,1558 @@ MonoBehaviour:
       route: 0
       startDelay: 2
       interval: 1.8
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 6
       groupSize: 2
       route: 1
       startDelay: 16
       interval: 2.6
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 4
       groupSize: 1
       route: 0
       startDelay: 24
       interval: 2.2
+      wave: 0
   - title: 
     forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa tr\xE1i."
     healthScale: 1.1
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 12
+      count: 10
       groupSize: 1
       route: 0
       startDelay: 2
       interval: 1.6
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 10
+      count: 9
       groupSize: 2
       route: 2
       startDelay: 8
       interval: 2.4
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 6
+      count: 5
       groupSize: 1
       route: 1
       startDelay: 18
       interval: 2
+      wave: 0
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 3
       groupSize: 1
       route: 3
       startDelay: 26
       interval: 3.5
-  - title: "D\u1ECB Th\u1EC3 S\xE1p t\u1ED1i th\u01B0\u1EE3ng xu\u1EA5t hi\u1EC7n"
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n). M\u1ED9t kh\u1ED1i s\xE1p l\u1EDBn, ch\u1EADm, t\u1EF1 h\u1ED3i m\xE1u. L\u1EEDa v\xE0 dung m\xF4i ch\u1EB7n h\u1ED3i m\xE1u."
+      wave: 0
+  - title: "D\u1ECB Th\u1EC3 S\xE1p t\u1ED1i th\u01B0\u1EE3ng xu\u1EA5t hi\u1EC7n \xB7 TR\xD9M: S\xE1p Nguy\xEAn Th\u1EE7y"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n). M\u1ED9t kh\u1ED1i s\xE1p l\u1EDBn, ch\u1EADm, t\u1EF1 h\u1ED3i m\xE1u. L\u1EEDa v\xE0 dung m\xF4i ch\u1EB7n h\u1ED3i m\xE1u. \xB7 C\u1EA3nh b\xE1o: S\xE1p Nguy\xEAn Th\u1EE7y quay l\u1EA1i"
     healthScale: 1.2
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 14
+      count: 7
       groupSize: 2
       route: 3
       startDelay: 2
       interval: 2.2
+      wave: 0
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 4
+      count: 2
       groupSize: 2
       route: 0
       startDelay: 8
       interval: 4
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 8
+      count: 4
       groupSize: 2
       route: 2
       startDelay: 14
       interval: 2
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 1
       groupSize: 1
       route: 1
       startDelay: 24
       interval: 1
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 10
+      count: 5
       groupSize: 2
       route: 0
       startDelay: 30
       interval: 2.2
-  - title: 
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. R\xECa ph\u1EA3i l\u1EA7n \u0111\u1EA7u b\u1ECB t\u1EA5n c\xF4ng."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 7
+      groupSize: 2
+      route: 3
+      startDelay: 22
+      interval: 2.2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 2
+      groupSize: 2
+      route: 0
+      startDelay: 28
+      interval: 4
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 4
+      groupSize: 2
+      route: 2
+      startDelay: 34
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 5
+      groupSize: 2
+      route: 0
+      startDelay: 50
+      interval: 2.2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 28
+      interval: 1
+      wave: 1
+  - title: "TR\xD9M C\u0168 TR\u1EDE L\u1EA0I \xB7 H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. R\xECa ph\u1EA3i l\u1EA7n \u0111\u1EA7u b\u1ECB t\u1EA5n c\xF4ng. \xB7 C\u1EA3nh b\xE1o: H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n quay l\u1EA1i"
     healthScale: 1.3
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 14
+      count: 8
       groupSize: 2
       route: 0
       startDelay: 2
       interval: 2
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 12
+      count: 7
       groupSize: 2
       route: 4
       startDelay: 6
       interval: 2.2
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 10
+      count: 6
       groupSize: 2
       route: 5
       startDelay: 14
       interval: 1.8
+      wave: 0
     - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
-      count: 3
+      count: 2
       groupSize: 1
       route: 2
       startDelay: 18
       interval: 4.5
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 2
+      count: 1
       groupSize: 1
       route: 3
       startDelay: 30
       interval: 7
-  - title: "\u0110\u1EE2T TR\xC0N \xB7 ba h\u01B0\u1EDBng c\xF9ng l\xFAc"
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. B\u1EA7y S\xE1p v\u1EE5n \u0111\xF4ng: chu\u1EA9n b\u1ECB s\xE1t th\u01B0\u01A1ng lan."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 2
+      route: 0
+      startDelay: 22
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 7
+      groupSize: 2
+      route: 4
+      startDelay: 26
+      interval: 2.2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 6
+      groupSize: 2
+      route: 5
+      startDelay: 34
+      interval: 1.8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 2
+      startDelay: 38
+      interval: 4.5
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 50
+      interval: 7
+      wave: 1
+    - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
+      count: 1
+      groupSize: 1
+      route: 2
+      startDelay: 28
+      interval: 1
+      wave: 1
+  - title: "\u0110\u1EE2T TR\xC0N \xB7 ba h\u01B0\u1EDBng c\xF9ng l\xFAc \xB7 TR\xD9M: C\xE2y S\xE1p M\u1EB9"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. B\u1EA7y S\xE1p v\u1EE5n \u0111\xF4ng: chu\u1EA9n b\u1ECB s\xE1t th\u01B0\u01A1ng lan. \xB7 C\u1EA3nh b\xE1o: C\xE2y S\xE1p M\u1EB9 quay l\u1EA1i"
     healthScale: 1.4
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 18
+      count: 7
       groupSize: 3
       route: 0
       startDelay: 2
       interval: 1.8
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 12
+      count: 4
       groupSize: 2
       route: 4
       startDelay: 6
       interval: 1.6
+      wave: 0
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 6
+      count: 2
       groupSize: 2
       route: 2
       startDelay: 10
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 3
+      count: 1
       groupSize: 1
       route: 1
       startDelay: 20
       interval: 6
+      wave: 0
     - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
-      count: 36
+      count: 13
       groupSize: 12
       route: 5
       startDelay: 26
       interval: 6
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 12
+      count: 4
       groupSize: 3
       route: 3
       startDelay: 34
       interval: 2
-  - title: 
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i. M\u1ED9t \u0111\xEAm y\xEAn h\u01A1n \u0111\u1EC3 x\xE2y l\u1EA1i."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 6
+      groupSize: 3
+      route: 0
+      startDelay: 22
+      interval: 1.8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 26
+      interval: 1.6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 2
+      groupSize: 2
+      route: 2
+      startDelay: 30
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 40
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 13
+      groupSize: 12
+      route: 5
+      startDelay: 46
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 4
+      groupSize: 3
+      route: 3
+      startDelay: 54
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 28
+      interval: 1
+      wave: 1
+  - title: "TR\xD9M C\u0168 TR\u1EDE L\u1EA0I \xB7 L\u0103ng K\xEDnh S\u1ED1ng"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i. M\u1ED9t \u0111\xEAm y\xEAn h\u01A1n \u0111\u1EC3 x\xE2y l\u1EA1i. \xB7 C\u1EA3nh b\xE1o: L\u0103ng K\xEDnh S\u1ED1ng quay l\u1EA1i"
     healthScale: 1.45
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 14
+      count: 13
       groupSize: 2
       route: 1
       startDelay: 2
       interval: 2.2
+      wave: 0
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 6
       groupSize: 2
       route: 4
       startDelay: 10
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 2
       groupSize: 1
       route: 0
       startDelay: 22
       interval: 8
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
       count: 6
       groupSize: 2
       route: 5
       startDelay: 28
       interval: 2
-  - title: 
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i."
-    healthScale: 1.55
-    entries:
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 18
-      groupSize: 3
-      route: 2
-      startDelay: 2
-      interval: 2
-    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 13
+      groupSize: 2
+      route: 1
+      startDelay: 22
+      interval: 2.2
+      wave: 1
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 30
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
       groupSize: 1
       route: 0
-      startDelay: 8
-      interval: 3.5
-    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 6
-      groupSize: 2
-      route: 4
-      startDelay: 12
-      interval: 3
-    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 4
-      groupSize: 2
-      route: 3
-      startDelay: 22
-      interval: 7
+      startDelay: 42
+      interval: 8
+      wave: 1
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 10
+      count: 5
       groupSize: 2
       route: 5
-      startDelay: 28
-      interval: 1.6
+      startDelay: 48
+      interval: 2
+      wave: 1
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 12
-      groupSize: 3
-      route: 1
-      startDelay: 36
-      interval: 2
-  - title: "N\xDAT TH\u1EAET \xB7 D\u1ECB Th\u1EC3 S\xE1p ngu\u1ED3n \u2013 b\u1EADc 4"
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa tr\xE1i, r\xECa ph\u1EA3i. M\u1ED9t D\u1ECB Th\u1EC3 S\xE1p ngu\u1ED3n t\u1EDBi t\u1EEB r\xECa tr\xE1i, c\xF3 S\xE1p h\u1ED3i ph\u1EE5c h\u1ED9 t\u1ED1ng."
-    healthScale: 1.65
-    entries:
-    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 20
-      groupSize: 3
-      route: 0
-      startDelay: 2
-      interval: 1.8
-    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 6
       groupSize: 2
-      route: 3
-      startDelay: 10
-      interval: 3.5
-    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
-      count: 6
+      route: 1
+      startDelay: 42
+      interval: 2.2
+      wave: 2
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 5
       groupSize: 2
       route: 4
-      startDelay: 12
+      startDelay: 50
       interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 62
+      interval: 8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 5
+      startDelay: 68
+      interval: 2
+      wave: 2
     - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
       count: 1
       groupSize: 1
       route: 3
-      startDelay: 22
+      startDelay: 28
       interval: 1
+      wave: 1
+  - title: "HAI TR\xD9M C\u0168 \xB7 Nguy\xEAn Th\u1EE7y + H\u1ED5 \u0110\u1EA7u \u0110\xE0n"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i. \xB7 C\u1EA3nh b\xE1o: S\xE1p Nguy\xEAn Th\u1EE7y + H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n c\xF9ng t\u1EDBi"
+    healthScale: 1.55
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 3
+      route: 2
+      startDelay: 2
+      interval: 2
+      wave: 0
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 3
+      groupSize: 1
+      route: 0
+      startDelay: 8
+      interval: 3.5
+      wave: 0
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 12
+      interval: 3
+      wave: 0
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 2
+      route: 3
+      startDelay: 22
+      interval: 7
+      wave: 0
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 6
+      groupSize: 2
+      route: 5
+      startDelay: 28
+      interval: 1.6
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 7
+      groupSize: 3
+      route: 1
+      startDelay: 36
+      interval: 2
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 3
+      route: 2
+      startDelay: 22
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 3
+      groupSize: 1
+      route: 0
+      startDelay: 28
+      interval: 3.5
+      wave: 1
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 3
+      groupSize: 2
+      route: 4
+      startDelay: 32
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 3
+      startDelay: 42
+      interval: 7
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 5
+      startDelay: 48
+      interval: 1.6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 7
+      groupSize: 3
+      route: 1
+      startDelay: 56
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 9
+      groupSize: 3
+      route: 2
+      startDelay: 42
+      interval: 2
+      wave: 2
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 48
+      interval: 3.5
+      wave: 2
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 3
+      groupSize: 2
+      route: 4
+      startDelay: 52
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 3
+      startDelay: 62
+      interval: 7
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 5
+      startDelay: 68
+      interval: 1.6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 6
+      groupSize: 3
+      route: 1
+      startDelay: 76
+      interval: 2
+      wave: 2
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 28
+      interval: 1
+      wave: 1
+    - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
+      count: 1
+      groupSize: 1
+      route: 2
+      startDelay: 48
+      interval: 1
+      wave: 2
+  - title: "N\xDAT TH\u1EAET \xB7 D\u1ECB Th\u1EC3 S\xE1p ngu\u1ED3n \u2013 b\u1EADc 4 \xB7 TR\xD9M: C\xE2y M\u1EB9 + L\u0103ng K\xEDnh"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa tr\xE1i, r\xECa ph\u1EA3i. M\u1ED9t D\u1ECB Th\u1EC3 S\xE1p ngu\u1ED3n t\u1EDBi t\u1EEB r\xECa tr\xE1i, c\xF3 S\xE1p h\u1ED3i ph\u1EE5c h\u1ED9 t\u1ED1ng. \xB7 C\u1EA3nh b\xE1o: C\xE2y S\xE1p M\u1EB9 + L\u0103ng K\xEDnh S\u1ED1ng c\xF9ng t\u1EDBi"
+    healthScale: 1.65
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 15
+      groupSize: 3
+      route: 0
+      startDelay: 2
+      interval: 1.8
+      wave: 0
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 5
+      groupSize: 2
+      route: 3
+      startDelay: 10
+      interval: 3.5
+      wave: 0
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 12
+      interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 3
       groupSize: 1
       route: 5
       startDelay: 30
       interval: 6
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 12
+      count: 9
       groupSize: 3
       route: 1
       startDelay: 36
       interval: 1.6
-  - title: "S\xE1p k\xEDch \u0111\u1ED9ng xu\u1EA5t hi\u1EC7n"
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa tr\xE1i, r\xECa ph\u1EA3i. S\xE1p k\xEDch \u0111\u1ED9ng \u0111i gi\u1EEFa b\u1EA7y v\xE0 l\xE0m c\u1EA3 b\u1EA7y ch\u1EA1y nhanh h\u01A1n. H\u1EA1 n\xF3 tr\u01B0\u1EDBc."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 15
+      groupSize: 3
+      route: 0
+      startDelay: 22
+      interval: 1.8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 4
+      groupSize: 2
+      route: 3
+      startDelay: 30
+      interval: 3.5
+      wave: 1
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 32
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 50
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 9
+      groupSize: 3
+      route: 1
+      startDelay: 56
+      interval: 1.6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 15
+      groupSize: 3
+      route: 0
+      startDelay: 42
+      interval: 1.8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 4
+      groupSize: 2
+      route: 3
+      startDelay: 50
+      interval: 3.5
+      wave: 2
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 52
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 70
+      interval: 6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 9
+      groupSize: 3
+      route: 1
+      startDelay: 76
+      interval: 1.6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 28
+      interval: 1
+      wave: 1
+    - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 48
+      interval: 1
+      wave: 2
+  - title: "S\xE1p k\xEDch \u0111\u1ED9ng xu\u1EA5t hi\u1EC7n \xB7 TR\xD9M: Nguy\xEAn Th\u1EE7y + C\xE2y M\u1EB9"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa tr\xE1i, r\xECa ph\u1EA3i. S\xE1p k\xEDch \u0111\u1ED9ng \u0111i gi\u1EEFa b\u1EA7y v\xE0 l\xE0m c\u1EA3 b\u1EA7y ch\u1EA1y nhanh h\u01A1n. H\u1EA1 n\xF3 tr\u01B0\u1EDBc. \xB7 C\u1EA3nh b\xE1o: S\xE1p Nguy\xEAn Th\u1EE7y + C\xE2y S\xE1p M\u1EB9 c\xF9ng t\u1EDBi"
     healthScale: 1.75
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 21
+      count: 18
       groupSize: 2
       route: 0
       startDelay: 2
       interval: 2
+      wave: 0
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
       count: 2
       groupSize: 1
       route: 0
       startDelay: 10
       interval: 8
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 10
+      count: 9
       groupSize: 2
       route: 2
       startDelay: 16
       interval: 2
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 2
       groupSize: 1
       route: 4
       startDelay: 26
       interval: 8
-  - title: 
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa tr\xE1i, r\xECa ph\u1EA3i."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 18
+      groupSize: 2
+      route: 0
+      startDelay: 22
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 30
+      interval: 8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 9
+      groupSize: 2
+      route: 2
+      startDelay: 36
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 4
+      startDelay: 46
+      interval: 8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 18
+      groupSize: 2
+      route: 0
+      startDelay: 42
+      interval: 2
+      wave: 2
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 50
+      interval: 8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 9
+      groupSize: 2
+      route: 2
+      startDelay: 56
+      interval: 2
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 4
+      startDelay: 66
+      interval: 8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 18
+      groupSize: 2
+      route: 0
+      startDelay: 62
+      interval: 2
+      wave: 3
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 70
+      interval: 8
+      wave: 3
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 8
+      groupSize: 2
+      route: 2
+      startDelay: 76
+      interval: 2
+      wave: 3
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 1
+      route: 4
+      startDelay: 86
+      interval: 8
+      wave: 3
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 28
+      interval: 1
+      wave: 1
+    - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 68
+      interval: 1
+      wave: 3
+  - title: "HAI TR\xD9M C\u0168 \xB7 H\u1ED5 \u0110\u1EA7u \u0110\xE0n + L\u0103ng K\xEDnh"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa tr\xE1i, r\xECa ph\u1EA3i. \xB7 C\u1EA3nh b\xE1o: H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n + L\u0103ng K\xEDnh S\u1ED1ng c\xF9ng t\u1EDBi"
     healthScale: 1.85
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 24
+      count: 9
       groupSize: 3
       route: 1
       startDelay: 2
       interval: 1.8
+      wave: 0
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
-      count: 4
+      count: 2
       groupSize: 1
       route: 1
       startDelay: 8
       interval: 7
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 14
+      count: 5
       groupSize: 2
       route: 3
       startDelay: 6
       interval: 1.6
+      wave: 0
     - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
-      count: 6
+      count: 3
       groupSize: 1
       route: 4
       startDelay: 12
       interval: 3.5
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 5
+      count: 2
       groupSize: 2
       route: 5
       startDelay: 22
       interval: 6
+      wave: 0
     - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
-      count: 43
+      count: 16
       groupSize: 12
       route: 2
       startDelay: 30
       interval: 6
-  - title: 
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 9
+      groupSize: 3
+      route: 1
+      startDelay: 22
+      interval: 1.8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 1
+      startDelay: 28
+      interval: 7
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 3
+      startDelay: 26
+      interval: 1.6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 4
+      startDelay: 32
+      interval: 3.5
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 42
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 16
+      groupSize: 12
+      route: 2
+      startDelay: 50
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 1
+      startDelay: 42
+      interval: 1.8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 48
+      interval: 7
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 3
+      startDelay: 46
+      interval: 1.6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 4
+      startDelay: 52
+      interval: 3.5
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 62
+      interval: 6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 15
+      groupSize: 12
+      route: 2
+      startDelay: 70
+      interval: 6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 1
+      startDelay: 62
+      interval: 1.8
+      wave: 3
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 68
+      interval: 7
+      wave: 3
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 3
+      startDelay: 66
+      interval: 1.6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 4
+      startDelay: 72
+      interval: 3.5
+      wave: 3
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 2
+      route: 5
+      startDelay: 82
+      interval: 6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 15
+      groupSize: 12
+      route: 2
+      startDelay: 90
+      interval: 6
+      wave: 3
+    - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
+      count: 1
+      groupSize: 1
+      route: 2
+      startDelay: 28
+      interval: 1
+      wave: 1
+    - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 68
+      interval: 1
+      wave: 3
+  - title: "BA TR\xD9M C\u0168 \xB7 Nguy\xEAn Th\u1EE7y + H\u1ED5 \u0110\u1EA7u \u0110\xE0n + C\xE2y M\u1EB9"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i. \xB7 C\u1EA3nh b\xE1o: S\xE1p Nguy\xEAn Th\u1EE7y + H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n + C\xE2y S\xE1p M\u1EB9 c\xF9ng t\u1EDBi"
     healthScale: 1.95
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 25
+      count: 13
       groupSize: 3
       route: 2
       startDelay: 2
       interval: 1.8
+      wave: 0
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
-      count: 5
+      count: 3
       groupSize: 1
       route: 2
       startDelay: 6
       interval: 6
+      wave: 0
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 9
+      count: 5
       groupSize: 2
       route: 0
       startDelay: 10
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
-      count: 9
+      count: 5
       groupSize: 2
       route: 5
       startDelay: 12
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 6
+      count: 3
       groupSize: 1
       route: 4
       startDelay: 22
       interval: 5
+      wave: 0
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 9
+      count: 5
       groupSize: 2
       route: 1
       startDelay: 30
       interval: 3
-  - title: "N\xDAT TH\u1EAET \xB7 M\u1ECDi m\u1ED1i nguy c\xF9ng l\xFAc"
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. M\u1ECDi lo\u1EA1i D\u1ECB Th\u1EC3 S\xE1p, c\u1EA3 ba h\u01B0\u1EDBng."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 13
+      groupSize: 3
+      route: 2
+      startDelay: 22
+      interval: 1.8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 3
+      groupSize: 1
+      route: 2
+      startDelay: 26
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 5
+      groupSize: 2
+      route: 0
+      startDelay: 30
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 5
+      groupSize: 2
+      route: 5
+      startDelay: 32
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 1
+      route: 4
+      startDelay: 42
+      interval: 5
+      wave: 1
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 5
+      groupSize: 2
+      route: 1
+      startDelay: 50
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 13
+      groupSize: 3
+      route: 2
+      startDelay: 42
+      interval: 1.8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 2
+      startDelay: 46
+      interval: 6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 4
+      groupSize: 2
+      route: 0
+      startDelay: 50
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 5
+      startDelay: 52
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 1
+      route: 4
+      startDelay: 62
+      interval: 5
+      wave: 2
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 1
+      startDelay: 70
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 12
+      groupSize: 3
+      route: 2
+      startDelay: 62
+      interval: 1.8
+      wave: 3
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 2
+      startDelay: 66
+      interval: 6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 4
+      groupSize: 2
+      route: 0
+      startDelay: 70
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 5
+      startDelay: 72
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 1
+      route: 4
+      startDelay: 82
+      interval: 5
+      wave: 3
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 1
+      startDelay: 90
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 12
+      groupSize: 3
+      route: 2
+      startDelay: 82
+      interval: 1.8
+      wave: 4
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 2
+      startDelay: 86
+      interval: 6
+      wave: 4
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 4
+      groupSize: 2
+      route: 0
+      startDelay: 90
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 5
+      startDelay: 92
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 1
+      route: 4
+      startDelay: 102
+      interval: 5
+      wave: 4
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 1
+      startDelay: 110
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 28
+      interval: 1
+      wave: 1
+    - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
+      count: 1
+      groupSize: 1
+      route: 2
+      startDelay: 68
+      interval: 1
+      wave: 3
+    - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 88
+      interval: 1
+      wave: 4
+  - title: "N\xDAT TH\u1EAET \xB7 M\u1ECDi m\u1ED1i nguy c\xF9ng l\xFAc \xB7 TR\xD9M: H\u1ED5 \u0110\u1EA7u \u0110\xE0n + C\xE2y M\u1EB9 + L\u0103ng K\xEDnh"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. M\u1ECDi lo\u1EA1i D\u1ECB Th\u1EC3 S\xE1p, c\u1EA3 ba h\u01B0\u1EDBng. \xB7 C\u1EA3nh b\xE1o: H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n + C\xE2y S\xE1p M\u1EB9 + L\u0103ng K\xEDnh S\u1ED1ng c\xF9ng t\u1EDBi"
     healthScale: 2.2
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 35
+      count: 7
       groupSize: 3
       route: 0
       startDelay: 2
       interval: 1.6
+      wave: 0
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 22
+      count: 4
       groupSize: 2
       route: 4
       startDelay: 4
       interval: 1.4
+      wave: 0
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
-      count: 7
+      count: 2
       groupSize: 1
       route: 4
       startDelay: 10
       interval: 5
+      wave: 0
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 11
+      count: 2
       groupSize: 2
       route: 2
       startDelay: 8
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
-      count: 8
+      count: 2
       groupSize: 1
       route: 3
       startDelay: 14
       interval: 3.5
+      wave: 0
     - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
-      count: 8
+      count: 2
       groupSize: 2
       route: 5
       startDelay: 16
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 8
+      count: 2
       groupSize: 2
       route: 1
       startDelay: 22
       interval: 5
+      wave: 0
     - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
-      count: 65
+      count: 13
       groupSize: 12
       route: 2
       startDelay: 30
       interval: 5
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 22
+      count: 4
       groupSize: 4
       route: 3
       startDelay: 40
       interval: 2
-  - title: 
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, r\xECa ph\u1EA3i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n). M\u1ED9t \u0111\xEAm y\xEAn h\u01A1n \u0111\u1EC3 x\xE2y l\u1EA1i tr\u01B0\u1EDBc tr\u1EADn cu\u1ED1i."
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 7
+      groupSize: 3
+      route: 0
+      startDelay: 22
+      interval: 1.6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 24
+      interval: 1.4
+      wave: 1
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 4
+      startDelay: 30
+      interval: 5
+      wave: 1
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 2
+      groupSize: 2
+      route: 2
+      startDelay: 28
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 34
+      interval: 3.5
+      wave: 1
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 36
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 1
+      startDelay: 42
+      interval: 5
+      wave: 1
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 13
+      groupSize: 12
+      route: 2
+      startDelay: 50
+      interval: 5
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 4
+      groupSize: 4
+      route: 3
+      startDelay: 60
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 7
+      groupSize: 3
+      route: 0
+      startDelay: 42
+      interval: 1.6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 44
+      interval: 1.4
+      wave: 2
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 4
+      startDelay: 50
+      interval: 5
+      wave: 2
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 2
+      groupSize: 2
+      route: 2
+      startDelay: 48
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 54
+      interval: 3.5
+      wave: 2
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 1
+      groupSize: 2
+      route: 5
+      startDelay: 56
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 2
+      route: 1
+      startDelay: 62
+      interval: 5
+      wave: 2
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 12
+      groupSize: 12
+      route: 2
+      startDelay: 70
+      interval: 5
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 4
+      groupSize: 4
+      route: 3
+      startDelay: 80
+      interval: 2
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 6
+      groupSize: 3
+      route: 0
+      startDelay: 62
+      interval: 1.6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 64
+      interval: 1.4
+      wave: 3
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 4
+      startDelay: 70
+      interval: 5
+      wave: 3
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 2
+      groupSize: 2
+      route: 2
+      startDelay: 68
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 74
+      interval: 3.5
+      wave: 3
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 1
+      groupSize: 2
+      route: 5
+      startDelay: 76
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 2
+      route: 1
+      startDelay: 82
+      interval: 5
+      wave: 3
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 12
+      groupSize: 12
+      route: 2
+      startDelay: 90
+      interval: 5
+      wave: 3
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 4
+      groupSize: 4
+      route: 3
+      startDelay: 100
+      interval: 2
+      wave: 3
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 6
+      groupSize: 3
+      route: 0
+      startDelay: 82
+      interval: 1.6
+      wave: 4
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 84
+      interval: 1.4
+      wave: 4
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 4
+      startDelay: 90
+      interval: 5
+      wave: 4
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 2
+      groupSize: 2
+      route: 2
+      startDelay: 88
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 94
+      interval: 3.5
+      wave: 4
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 1
+      groupSize: 2
+      route: 5
+      startDelay: 96
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 2
+      route: 1
+      startDelay: 102
+      interval: 5
+      wave: 4
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 12
+      groupSize: 12
+      route: 2
+      startDelay: 110
+      interval: 5
+      wave: 4
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 4
+      groupSize: 4
+      route: 3
+      startDelay: 120
+      interval: 2
+      wave: 4
+    - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
+      count: 1
+      groupSize: 1
+      route: 2
+      startDelay: 28
+      interval: 1
+      wave: 1
+    - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 68
+      interval: 1
+      wave: 3
+    - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 88
+      interval: 1
+      wave: 4
+  - title: "B\u1ED0N TR\xD9M C\u0168 \xB7 Nguy\xEAn Th\u1EE7y + H\u1ED5 \u0110\u1EA7u \u0110\xE0n + C\xE2y M\u1EB9 + L\u0103ng K\xEDnh"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: r\xECa tr\xE1i, r\xECa ph\u1EA3i, ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n). M\u1ED9t \u0111\xEAm y\xEAn h\u01A1n \u0111\u1EC3 x\xE2y l\u1EA1i tr\u01B0\u1EDBc tr\u1EADn cu\u1ED1i. \xB7 C\u1EA3nh b\xE1o: S\xE1p Nguy\xEAn Th\u1EE7y + H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n + C\xE2y S\xE1p M\u1EB9 + L\u0103ng K\xEDnh S\u1ED1ng c\xF9ng t\u1EDBi"
     healthScale: 2.25
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
@@ -463,116 +1591,876 @@ MonoBehaviour:
       route: 3
       startDelay: 2
       interval: 2
+      wave: 0
     - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 7
       groupSize: 2
       route: 4
       startDelay: 10
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
       count: 4
       groupSize: 1
       route: 0
       startDelay: 18
       interval: 7
+      wave: 0
     - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
       count: 2
       groupSize: 1
       route: 3
       startDelay: 24
       interval: 8
-  - title: 
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. Ng\xE0y mai tr\xF9m t\u1EDBi. H\xE3y chu\u1EA9n b\u1ECB \u0111\u1ED9i l\xEDnh."
-    healthScale: 2.35
-    entries:
+      wave: 0
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 32
-      groupSize: 3
+      count: 20
+      groupSize: 2
+      route: 3
+      startDelay: 22
+      interval: 2
+      wave: 1
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 7
+      groupSize: 2
+      route: 4
+      startDelay: 30
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 4
+      groupSize: 1
       route: 0
-      startDelay: 2
-      interval: 1.6
-    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      startDelay: 38
+      interval: 7
+      wave: 1
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 44
+      interval: 8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 19
       groupSize: 2
-      route: 5
-      startDelay: 4
-      interval: 1.4
-    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      route: 3
+      startDelay: 42
+      interval: 2
+      wave: 2
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
       count: 7
-      groupSize: 1
-      route: 5
-      startDelay: 10
-      interval: 5
-    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 11
-      groupSize: 2
-      route: 2
-      startDelay: 8
-      interval: 3
-    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
-      count: 9
-      groupSize: 1
-      route: 3
-      startDelay: 14
-      interval: 3.5
-    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 11
-      groupSize: 2
-      route: 1
-      startDelay: 18
-      interval: 3
-    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 11
       groupSize: 2
       route: 4
-      startDelay: 24
-      interval: 5
-  - title: "TR\xD9M \xB7 Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi"
-    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi t\u1EDBi t\u1EEB ph\xEDa tr\xEAn. L\u1EEDa v\xE0 dung m\xF4i ch\u1EB7n n\xF3 h\u1ED3i m\xE1u; M\u1ED3i nhi\u1EC7t k\xE9o s\xE1p nh\u1ECF ra xa n\xF3."
-    healthScale: 2.5
-    entries:
-    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 28
-      groupSize: 3
-      route: 0
-      startDelay: 2
-      interval: 1.8
-    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 17
-      groupSize: 2
-      route: 4
-      startDelay: 6
-      interval: 1.6
-    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
-      count: 6
-      groupSize: 1
-      route: 0
-      startDelay: 12
-      interval: 6
+      startDelay: 50
+      interval: 3
+      wave: 2
     - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
-      count: 6
+      count: 4
       groupSize: 1
-      route: 3
-      startDelay: 16
+      route: 0
+      startDelay: 58
       interval: 7
-    - wax: {fileID: 11400000, guid: 8a2e02aad3d04354b833bc5337218b7e, type: 2}
+      wave: 2
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 64
+      interval: 8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 19
+      groupSize: 2
+      route: 3
+      startDelay: 62
+      interval: 2
+      wave: 3
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 7
+      groupSize: 2
+      route: 4
+      startDelay: 70
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 4
+      groupSize: 1
+      route: 0
+      startDelay: 78
+      interval: 7
+      wave: 3
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 84
+      interval: 8
+      wave: 3
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 19
+      groupSize: 2
+      route: 3
+      startDelay: 82
+      interval: 2
+      wave: 4
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 7
+      groupSize: 2
+      route: 4
+      startDelay: 90
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 4
+      groupSize: 1
+      route: 0
+      startDelay: 98
+      interval: 7
+      wave: 4
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 104
+      interval: 8
+      wave: 4
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 19
+      groupSize: 2
+      route: 3
+      startDelay: 102
+      interval: 2
+      wave: 5
+    - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+      count: 6
+      groupSize: 2
+      route: 4
+      startDelay: 110
+      interval: 3
+      wave: 5
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 1
+      route: 0
+      startDelay: 118
+      interval: 7
+      wave: 5
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 124
+      interval: 8
+      wave: 5
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
       count: 1
       groupSize: 1
       route: 0
       startDelay: 28
       interval: 1
-    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      wave: 1
+    - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
+      count: 1
+      groupSize: 1
+      route: 2
+      startDelay: 48
+      interval: 1
+      wave: 2
+    - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 88
+      interval: 1
+      wave: 4
+    - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 108
+      interval: 1
+      wave: 5
+  - title: "B\u1ED0N TR\xD9M C\u0168 \xB7 Nguy\xEAn Th\u1EE7y + H\u1ED5 \u0110\u1EA7u \u0110\xE0n + C\xE2y M\u1EB9 + L\u0103ng K\xEDnh"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. Ng\xE0y mai tr\xF9m t\u1EDBi. H\xE3y chu\u1EA9n b\u1ECB \u0111\u1ED9i l\xEDnh. \xB7 C\u1EA3nh b\xE1o: S\xE1p Nguy\xEAn Th\u1EE7y + H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n + C\xE2y S\xE1p M\u1EB9 + L\u0103ng K\xEDnh S\u1ED1ng c\xF9ng t\u1EDBi"
+    healthScale: 2.35
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 3
+      route: 0
+      startDelay: 2
+      interval: 1.6
+      wave: 0
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 6
+      groupSize: 2
+      route: 5
+      startDelay: 4
+      interval: 1.4
+      wave: 0
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 3
+      groupSize: 1
+      route: 5
+      startDelay: 10
+      interval: 5
+      wave: 0
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 4
+      groupSize: 2
+      route: 2
+      startDelay: 8
+      interval: 3
+      wave: 0
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 3
+      groupSize: 1
+      route: 3
+      startDelay: 14
+      interval: 3.5
+      wave: 0
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 1
+      startDelay: 18
+      interval: 3
+      wave: 0
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 24
+      interval: 5
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 3
+      route: 0
+      startDelay: 22
+      interval: 1.6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 6
+      groupSize: 2
+      route: 5
+      startDelay: 24
+      interval: 1.4
+      wave: 1
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 30
+      interval: 5
+      wave: 1
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 4
+      groupSize: 2
+      route: 2
+      startDelay: 28
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 3
+      groupSize: 1
+      route: 3
+      startDelay: 34
+      interval: 3.5
+      wave: 1
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 4
+      groupSize: 2
+      route: 1
+      startDelay: 38
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 44
+      interval: 5
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 3
+      route: 0
+      startDelay: 42
+      interval: 1.6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 6
+      groupSize: 2
+      route: 5
+      startDelay: 44
+      interval: 1.4
+      wave: 2
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 50
+      interval: 5
+      wave: 2
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 3
+      groupSize: 2
+      route: 2
+      startDelay: 48
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 3
+      groupSize: 1
+      route: 3
+      startDelay: 54
+      interval: 3.5
+      wave: 2
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 3
+      groupSize: 2
+      route: 1
+      startDelay: 58
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 2
+      route: 4
+      startDelay: 64
+      interval: 5
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 3
+      route: 0
+      startDelay: 62
+      interval: 1.6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 6
+      groupSize: 2
+      route: 5
+      startDelay: 64
+      interval: 1.4
+      wave: 3
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 70
+      interval: 5
+      wave: 3
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 3
+      groupSize: 2
+      route: 2
+      startDelay: 68
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 3
+      groupSize: 1
+      route: 3
+      startDelay: 74
+      interval: 3.5
+      wave: 3
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 3
+      groupSize: 2
+      route: 1
+      startDelay: 78
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 2
+      route: 4
+      startDelay: 84
+      interval: 5
+      wave: 3
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 10
+      groupSize: 3
+      route: 0
+      startDelay: 82
+      interval: 1.6
+      wave: 4
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 6
+      groupSize: 2
+      route: 5
+      startDelay: 84
+      interval: 1.4
+      wave: 4
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 90
+      interval: 5
+      wave: 4
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 3
+      groupSize: 2
+      route: 2
+      startDelay: 88
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 3
+      groupSize: 1
+      route: 3
+      startDelay: 94
+      interval: 3.5
+      wave: 4
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 3
+      groupSize: 2
+      route: 1
+      startDelay: 98
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 2
+      route: 4
+      startDelay: 104
+      interval: 5
+      wave: 4
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 9
+      groupSize: 3
+      route: 0
+      startDelay: 102
+      interval: 1.6
+      wave: 5
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 5
+      startDelay: 104
+      interval: 1.4
+      wave: 5
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 110
+      interval: 5
+      wave: 5
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 3
+      groupSize: 2
+      route: 2
+      startDelay: 108
+      interval: 3
+      wave: 5
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 114
+      interval: 3.5
+      wave: 5
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 3
+      groupSize: 2
+      route: 1
+      startDelay: 118
+      interval: 3
+      wave: 5
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 2
+      route: 4
+      startDelay: 124
+      interval: 5
+      wave: 5
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 9
+      groupSize: 3
+      route: 0
+      startDelay: 122
+      interval: 1.6
+      wave: 6
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 5
+      startDelay: 124
+      interval: 1.4
+      wave: 6
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 5
+      startDelay: 130
+      interval: 5
+      wave: 6
+    - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+      count: 3
+      groupSize: 2
+      route: 2
+      startDelay: 128
+      interval: 3
+      wave: 6
+    - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 134
+      interval: 3.5
+      wave: 6
+    - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+      count: 3
+      groupSize: 2
+      route: 1
+      startDelay: 138
+      interval: 3
+      wave: 6
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 3
+      groupSize: 2
+      route: 4
+      startDelay: 144
+      interval: 5
+      wave: 6
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 28
+      interval: 1
+      wave: 1
+    - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
+      count: 1
+      groupSize: 1
+      route: 2
+      startDelay: 48
+      interval: 1
+      wave: 2
+    - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
+      count: 1
+      groupSize: 1
+      route: 1
+      startDelay: 88
+      interval: 1
+      wave: 4
+    - wax: {fileID: 11400000, guid: 2f976cacb69f8084a8b3c52a398248db, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 128
+      interval: 1
+      wave: 6
+  - title: "TR\xD9M \xB7 Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi"
+    forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: ph\xEDa tr\xEAn (\u0111\xE0i thi\xEAn v\u0103n), r\xECa ph\u1EA3i, r\xECa tr\xE1i. Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi t\u1EDBi t\u1EEB ph\xEDa tr\xEAn. L\u1EEDa v\xE0 dung m\xF4i ch\u1EB7n n\xF3 h\u1ED3i m\xE1u; M\u1ED3i nhi\u1EC7t k\xE9o s\xE1p nh\u1ECF ra xa n\xF3."
+    healthScale: 2.5
+    entries:
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 8
+      groupSize: 3
+      route: 0
+      startDelay: 2
+      interval: 1.8
+      wave: 0
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 6
+      interval: 1.6
+      wave: 0
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 12
+      interval: 6
+      wave: 0
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 16
+      interval: 7
+      wave: 0
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 3
       groupSize: 2
       route: 5
       startDelay: 20
       interval: 3
+      wave: 0
     - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
-      count: 50
+      count: 15
       groupSize: 12
       route: 2
       startDelay: 36
       interval: 6
+      wave: 0
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 0
+      startDelay: 22
+      interval: 1.8
+      wave: 1
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 26
+      interval: 1.6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 32
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 36
+      interval: 7
+      wave: 1
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 3
+      groupSize: 2
+      route: 5
+      startDelay: 40
+      interval: 3
+      wave: 1
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 15
+      groupSize: 12
+      route: 2
+      startDelay: 56
+      interval: 6
+      wave: 1
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 0
+      startDelay: 42
+      interval: 1.8
+      wave: 2
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 46
+      interval: 1.6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 52
+      interval: 6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 56
+      interval: 7
+      wave: 2
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 60
+      interval: 3
+      wave: 2
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 14
+      groupSize: 12
+      route: 2
+      startDelay: 76
+      interval: 6
+      wave: 2
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 0
+      startDelay: 62
+      interval: 1.8
+      wave: 3
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 66
+      interval: 1.6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 72
+      interval: 6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 76
+      interval: 7
+      wave: 3
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 80
+      interval: 3
+      wave: 3
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 14
+      groupSize: 12
+      route: 2
+      startDelay: 96
+      interval: 6
+      wave: 3
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 0
+      startDelay: 82
+      interval: 1.8
+      wave: 4
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 86
+      interval: 1.6
+      wave: 4
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 2
+      groupSize: 1
+      route: 0
+      startDelay: 92
+      interval: 6
+      wave: 4
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 2
+      groupSize: 1
+      route: 3
+      startDelay: 96
+      interval: 7
+      wave: 4
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 100
+      interval: 3
+      wave: 4
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 14
+      groupSize: 12
+      route: 2
+      startDelay: 116
+      interval: 6
+      wave: 4
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 0
+      startDelay: 102
+      interval: 1.8
+      wave: 5
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 5
+      groupSize: 2
+      route: 4
+      startDelay: 106
+      interval: 1.6
+      wave: 5
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 112
+      interval: 6
+      wave: 5
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 116
+      interval: 7
+      wave: 5
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 120
+      interval: 3
+      wave: 5
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 14
+      groupSize: 12
+      route: 2
+      startDelay: 136
+      interval: 6
+      wave: 5
+    - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+      count: 8
+      groupSize: 3
+      route: 0
+      startDelay: 122
+      interval: 1.8
+      wave: 6
+    - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+      count: 4
+      groupSize: 2
+      route: 4
+      startDelay: 126
+      interval: 1.6
+      wave: 6
+    - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 132
+      interval: 6
+      wave: 6
+    - wax: {fileID: 11400000, guid: 741e072c76d44fb468389f0c4ada0ff9, type: 2}
+      count: 1
+      groupSize: 1
+      route: 3
+      startDelay: 136
+      interval: 7
+      wave: 6
+    - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+      count: 2
+      groupSize: 2
+      route: 5
+      startDelay: 140
+      interval: 3
+      wave: 6
+    - wax: {fileID: 11400000, guid: 83649d73f848020499dd6c643696e6ba, type: 2}
+      count: 14
+      groupSize: 12
+      route: 2
+      startDelay: 156
+      interval: 6
+      wave: 6
+    - wax: {fileID: 11400000, guid: 8a2e02aad3d04354b833bc5337218b7e, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 130
+      interval: 1
+      wave: 6
   buildOptions:
   - label: "S\xFAng m\xE1y"
     prefab: {fileID: 8043350142656104693, guid: 369096a0f0802df459e3889fd0fb45f0, type: 3}
