@@ -19,7 +19,6 @@ namespace GuardianOfDawn.UI
         private void ShowWorkshop(Entry entry)
         {
             TowerWorkshop.State state = TowerWorkshop.Load();
-            this.ShowPartsTotal(state.parts);
             string structure = entry.structure.name;
             int maxTier = entry.structure.MaxTier;
             this.metaLabel.text += "   ·   <color=#f2a33a>LINH KIỆN " + state.parts + "</color>";
@@ -83,34 +82,8 @@ namespace GuardianOfDawn.UI
             this.Select(entry);
         }
 
-        private TMP_Text subtitle;
-        private string subtitleText;
-
-        // The screen's subtitle also carries the linh kiện total, on every tab and entry.
-        private void ShowPartsTotal(int parts)
-        {
-            if (this.subtitle == null)
-            {
-                foreach (TMP_Text text in this.GetComponentsInChildren<TMP_Text>(true))
-                {
-                    if (text.name != "Subtitle") continue;
-                    this.subtitle = text;
-                    this.subtitleText = text.text;
-                    // One line: shrinks rather than wrap under the tabs.
-                    text.enableAutoSizing = true;
-                    text.fontSizeMax = text.fontSize;
-                    text.fontSizeMin = 18f;
-                    text.textWrappingMode = TextWrappingModes.NoWrap;
-                    break;
-                }
-                if (this.subtitle == null) return;
-            }
-            this.subtitle.text = this.subtitleText + "   <color=#f2a33a>· LINH KIỆN: " + parts + "</color> <size=80%><color=#e9e4da99>(mở cấp 2, 3 cho tháp)</color></size>";
-        }
-
         private void HideBuyButtons()
         {
-            this.ShowPartsTotal(TowerWorkshop.Load().parts);
             foreach (Card card in this.cards)
             {
                 Transform found = card.root.transform.Find("Buy");

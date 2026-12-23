@@ -106,11 +106,15 @@ namespace GuardianOfDawn
             }
         }
 
+        // Raised after every save, for what shows the total (the menu's PartsBadge).
+        public static event Action Changed;
+
         public static void Save(State state)
         {
             state.version = Version;
             PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(state));
             PlayerPrefs.Save();
+            Changed?.Invoke();
         }
 
         // A campaign map was played to its end: pays its reward and returns how much it was.
