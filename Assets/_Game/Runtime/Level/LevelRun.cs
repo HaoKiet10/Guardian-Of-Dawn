@@ -50,6 +50,9 @@ namespace GuardianOfDawn
         [SerializeField] private Squad[] squadPrefabs = new Squad[0];
         [SerializeField] private SquadPost[] squadPosts = new SquadPost[0];
         [SerializeField, Min(0)] private int maxSquads = 3;
+        // Healing a squad at night costs this share of its training price when it is nearly wiped out, and less the
+        // less it is hurt (GDD 4.9).
+        [SerializeField, Range(0f, 1f)] private float squadHealShare = 0.5f;
         // Loads the squads saved by the last won map, and saves them when this one is won. The level builder
         // turns it on; off (tests, hand-made scenes) the map leaves the saved squads alone.
         [SerializeField] private bool useRoster;
@@ -483,6 +486,25 @@ namespace GuardianOfDawn
             if (!CanTrain(prefab)) return null;
             this.Resources -= prefab.Definition.TrainCost;
             return Join(prefab, FreePostFor(prefab.Definition));
+        }
+
+        // What it costs to heal `squad` fully and replace its fallen soldiers; 0 when it is unhurt or gone.
+        public int HealCost(Squad squad)
+        {
+            if (squad == null || squad.IsWiped || squad.MaxHp <= 0f) return 0;
+            float lost = 1f - Mathf.Clamp01(squad.Hp / squad.MaxHp);
+            return lost < 1e-4f ? 0 : Mathf.Max(1, Mathf.CeilToInt(squad.Definition.TrainCost * this.squadHealShare * lost - 1e-3f));
+        }
+
+        // Heals `squad` and replaces its fallen soldiers, at night (GDD 4.5). It keeps its rank.
+        public bool HealSquad(Squad squad)
+        {
+            int cost = HealCost(squad);
+            if (!this.CanBuild || cost <= 0 || !CanAfford(cost) || !this.squads.Contains(squad)) return false;
+
+            this.Resources -= cost;
+            squad.Heal();
+            return true;
         }
 
         // Whether `squad` can be sent to another post now: any time at night; in the day only the squads

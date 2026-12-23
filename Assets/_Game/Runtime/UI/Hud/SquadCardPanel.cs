@@ -24,6 +24,7 @@ namespace GuardianOfDawn.UI
             for (int i = 0; i < this.cards.Length; i++)
             {
                 int index = i;
+                this.cards[i].Run = this.run;
                 this.cards[i].Clicked += () => Select(index);
             }
         }

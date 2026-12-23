@@ -91,6 +91,72 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(1, run.Squads.Count);
         }
 
+        // ── healing at night (GDD 4.5, 4.9) ──
+
+        [UnityTest]
+        public IEnumerator Heal_CostsByHowHurtTheSquadIs_BringsBackTheFallen_AndKeepsTheRank()
+        {
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            LevelRun run = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(2f, 1f)) }, resources: 1000);
+            yield return null;
+            Squad squad = run.Train(hunter);
+            squad.AddXp(1000);
+            int rank = squad.Rank;
+            Assert.Greater(rank, 1);
+            Assert.AreEqual(0, run.HealCost(squad), "nothing to pay for a healthy squad");
+            Assert.IsFalse(run.HealSquad(squad));
+
+            var places = new System.Collections.Generic.List<Vector3>();
+            foreach (Soldier soldier in squad.Members) places.Add(soldier.transform.localPosition);
+            // The first one falls, so the replacement has to find his place rather than the end of the row.
+            squad.TakeDamage(squad.MaxHp * 0.5f, squad.Members[0]);
+            Assert.AreEqual(2, squad.AliveCount);
+            int before = run.Resources;
+            int cost = run.HealCost(squad);
+            Assert.AreEqual(Mathf.CeilToInt(Cost * 0.5f * 0.5f), cost, "half the training price for a squad all but gone, so a quarter at half health");
+
+            Assert.IsTrue(run.HealSquad(squad));
+            yield return null;
+            Assert.AreEqual(before - cost, run.Resources);
+            Assert.AreEqual(squad.MaxHp, squad.Hp, 0.01f);
+            Assert.AreEqual(3, squad.AliveCount);
+            Assert.AreEqual(rank, squad.Rank, "the rank stays");
+            foreach (Vector3 place in places)
+            {
+                Assert.IsTrue(System.Linq.Enumerable.Any(squad.Members, s => (s.transform.localPosition - place).sqrMagnitude < 1e-6f), "every place in the row is filled");
+            }
+
+            // The new soldier shares the health like the others.
+            squad.TakeDamage(squad.MaxHp * 0.4f);
+            Assert.AreEqual(2, squad.AliveCount);
+            Assert.IsTrue(run.HealSquad(squad), "and can be healed again");
+            Assert.AreEqual(3, squad.AliveCount);
+        }
+
+        [UnityTest]
+        public IEnumerator Heal_OnlyAtNight_WithEnoughResources_AndNotAWipedSquad()
+        {
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            LevelRun run = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(2f, 1f)) }, resources: Cost);
+            yield return null;
+            Squad squad = run.Train(hunter);
+            squad.TakeDamage(squad.MaxHp * 0.5f);
+            Assert.Greater(run.HealCost(squad), run.Resources);
+            Assert.IsFalse(run.HealSquad(squad), "can't pay");
+            Assert.AreEqual(2, squad.AliveCount);
+
+            LevelRun rich = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(-2f, 1f)) }, resources: 1000);
+            yield return null;
+            Squad other = rich.Train(hunter);
+            other.TakeDamage(other.MaxHp * 0.5f);
+            Assert.IsFalse(rich.HealSquad(squad), "not this level's squad");
+            Park(WaxDef(maxHp: 100000f), new Vector2(40f, 40f));
+            rich.BeginDay();
+            Assert.IsFalse(rich.HealSquad(other), "not during the day");
+            other.TakeDamage(1000f);
+            Assert.AreEqual(0, rich.HealCost(other), "a wiped squad is gone");
+        }
+
         [UnityTest]
         public IEnumerator Train_PaysAndStandsOnTheFirstFreePostOfItsKind()
         {

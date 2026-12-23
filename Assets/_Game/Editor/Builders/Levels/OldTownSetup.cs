@@ -19,7 +19,7 @@ namespace GuardianOfDawn.Editor
         private static readonly string[] StartingResearch =
             { "R01", "R02", "R03", "R04", "R05", ResearchState.SunRod, "R08", "R09", "R20", "R21" };
 
-        // Tier 3 nodes that do something in the game. R12 (wall Hồi phục branch), R13 (squad healing at night)
+        // Tier 3 nodes that do something in the game. R12 (wall Hồi phục branch), R13 (cheaper squad healing)
         // and C2 (cure milestone) wait for the systems they need. Sample costs are playtest starting points.
         private static readonly (string id, string name, string effect, int cost, string requires)[] Nodes =
         {

@@ -294,7 +294,34 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("skillLabel").objectReferenceValue = skillName;
                 so.FindProperty("readyGlow").objectReferenceValue = glow;
             });
+            HealButton(squadCard);
             return squadCard;
+        }
+
+        // A strip along the bottom of the portrait, shown at night while the squad is hurt: heals it for the price
+        // written on it. Also adds it to a card that is already in the prefab.
+        internal static void HealButton(SquadCard card)
+        {
+            RectTransform strip = Child("Heal", card.transform);
+            Place(strip, Vector2.zero, Vector2.zero, new Vector2(3f, BarsHeight + 3f), new Vector2(Tile - 6f, 28f));
+            UnityEngine.UI.Image back = NewImage(strip, NewSprite("ui_solid", 4, 4, 0, (x, y) => 1f), new Color32(0x2a, 0x6b, 0x2f, 0xf2), false);
+            back.raycastTarget = true;
+            var button = strip.gameObject.AddComponent<UnityEngine.UI.Button>();
+            button.targetGraphic = back;
+            button.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
+            // Too expensive: a dark strip, still solid, so the red price stays readable.
+            UnityEngine.UI.ColorBlock colors = button.colors;
+            colors.disabledColor = new Color(0.3f, 0.12f, 0.35f, 1f);
+            button.colors = colors;
+            TMP_Text label = NewText("Label", strip, "HỒI MÁU 30", labelFont, 16f, TextLight);
+            label.alignment = TextAlignmentOptions.Center;
+            Stretch(label.rectTransform);
+            Set(card, so =>
+            {
+                so.FindProperty("healButton").objectReferenceValue = button;
+                so.FindProperty("healLabel").objectReferenceValue = label;
+            });
+            strip.gameObject.SetActive(false);
         }
 
         private static UnityEngine.UI.Image Filled(RectTransform rt, Sprite sprite, Color color, UnityEngine.UI.Image.FillMethod method)

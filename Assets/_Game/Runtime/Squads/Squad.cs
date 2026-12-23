@@ -24,6 +24,16 @@ namespace GuardianOfDawn
 
         private readonly List<Soldier> members = new List<Soldier>();
         private int startCount;
+        // Where each soldier stands in the squad, so a replacement takes a fallen one's place.
+        private readonly List<Place> places = new List<Place>();
+
+        private class Place
+        {
+            public Soldier soldier;
+            public string name;
+            public Vector3 position;
+            public int sortingOrder;
+        }
         private float hp;
         private int xp;
         private int rank = 1;
@@ -99,6 +109,17 @@ namespace GuardianOfDawn
             GatherMembers();
             if (this.members.Count == 0) SpawnMembers();
             this.startCount = this.members.Count;
+            foreach (Soldier soldier in this.members)
+            {
+                SpriteRenderer body = soldier.GetComponentInChildren<SpriteRenderer>(true);
+                this.places.Add(new Place
+                {
+                    soldier = soldier,
+                    name = soldier.name,
+                    position = soldier.transform.localPosition,
+                    sortingOrder = body != null ? body.sortingOrder : 0,
+                });
+            }
             this.membersAtDawn = this.members.Count;
         }
 
@@ -316,6 +337,26 @@ namespace GuardianOfDawn
             HealthChanged?.Invoke(this);
         }
 
+        // Full health and a new soldier for each one that fell; the rank stays (GDD 4.9). A wiped squad is past help.
+        public void Heal()
+        {
+            if (this.definition == null || IsWiped) return;
+            foreach (Place place in this.places)
+            {
+                if (this.members.Contains(place.soldier)) continue;
+                Soldier soldier = NewSoldier();
+                soldier.name = place.name;
+                soldier.transform.localPosition = place.position;
+                SpriteRenderer body = soldier.GetComponentInChildren<SpriteRenderer>();
+                if (body != null) body.sortingOrder = place.sortingOrder;
+                place.soldier = soldier;
+                AddMember(soldier);
+            }
+            this.hp = MaxHp;
+            this.membersAtDawn = this.members.Count;
+            HealthChanged?.Invoke(this);
+        }
+
         private void OnPhaseChanged(LevelPhase phase)
         {
             if (phase == LevelPhase.Day) BeginWave();
@@ -405,9 +446,7 @@ namespace GuardianOfDawn
             int count = this.definition.MemberCount;
             for (int i = 0; i < count; i++)
             {
-                Soldier soldier = this.soldierPrefab != null
-                    ? Instantiate(this.soldierPrefab, this.transform, false)
-                    : BuildSoldier();
+                Soldier soldier = NewSoldier();
                 soldier.name = $"{this.definition.DisplayName} {i + 1}";
                 soldier.transform.localPosition = FormationOffset(i, count, this.definition);
                 // Soldiers standing lower in the row draw in front.
@@ -417,6 +456,9 @@ namespace GuardianOfDawn
                 AddMember(soldier);
             }
         }
+
+        private Soldier NewSoldier() =>
+            this.soldierPrefab != null ? Instantiate(this.soldierPrefab, this.transform, false) : BuildSoldier();
 
         private void AddMember(Soldier soldier)
         {
