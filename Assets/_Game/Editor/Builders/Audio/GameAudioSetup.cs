@@ -52,10 +52,14 @@ namespace GuardianOfDawn.Editor
                 AssetDatabase.CreateAsset(library, LibraryPath);
             }
             var so = new SerializedObject(library);
+            so.FindProperty("mixer").objectReferenceValue = AssetDatabase.LoadAssetAtPath<UnityEngine.Audio.AudioMixer>(AudioRoot + "/Game Mixer.mixer");
             so.FindProperty("click").objectReferenceValue = Clip(UiSounds + "ui_click.wav");
             so.FindProperty("selectLevel").objectReferenceValue = Clip(UiSounds + "level_select.wav");
             so.FindProperty("victory").objectReferenceValue = Clip(UiSounds + "victory.wav");
             so.FindProperty("defeat").objectReferenceValue = Clip(UiSounds + "defeat.wav");
+            so.FindProperty("dawn").objectReferenceValue = Clip(UiSounds + "dawn.wav");
+            so.FindProperty("stormWarning").objectReferenceValue = Clip(UiSounds + "storm_warning.wav");
+            so.FindProperty("dayCleared").objectReferenceValue = Clip(UiSounds + "day_cleared.wav");
             so.FindProperty("buildStart").objectReferenceValue = Clip(StructureSounds + "build_start.wav");
             so.FindProperty("buildDone").objectReferenceValue = Clip(StructureSounds + "build_done.wav");
             so.FindProperty("destroyed").objectReferenceValue = Clip(StructureSounds + "destroyed.wav");

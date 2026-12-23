@@ -25,6 +25,8 @@ namespace GuardianOfDawn.UI
         private HudVictoryRewards rewards;
         private HudDawn dawn;
         private ScreenFade fade;
+        private LevelMusic music;
+        private CampaignEnding ending;
         private bool leaving;
 
         public LevelRun Run => this.run != null ? this.run : (this.run = FindAnyObjectByType<LevelRun>());
@@ -49,6 +51,14 @@ namespace GuardianOfDawn.UI
                 if (button.GetComponent<ButtonSound>() == null) button.gameObject.AddComponent<ButtonSound>();
             }
 
+            this.music = GetComponentInChildren<LevelMusic>(true);
+            if (this.music == null)
+            {
+                var holder = new GameObject("Music");
+                holder.transform.SetParent(this.transform, false);
+                this.music = holder.AddComponent<LevelMusic>();
+            }
+
             // The new-wax card builds itself (copying the pause menu's frame and button), so the prefab is unchanged.
             if (GetComponentInChildren<HudWaxIntro>(true) == null)
             {
@@ -64,6 +74,8 @@ namespace GuardianOfDawn.UI
                 part.transform.SetParent(this.transform, false);
                 this.rewards = part.AddComponent<HudVictoryRewards>();
             }
+            // So does the campaign's ending, played when the last map is won.
+            if (CampaignSave.IsFinalMap(SceneManager.GetActiveScene().name)) this.ending = AddEnding();
         }
 
         private void OnEnable()
@@ -152,6 +164,7 @@ namespace GuardianOfDawn.UI
         {
             if (this.leaving) return;
             this.leaving = true;
+            this.music.Stop();
             StartCoroutine(LeaveRoutine(scene));
         }
 
@@ -169,6 +182,7 @@ namespace GuardianOfDawn.UI
             switch (phase)
             {
                 case LevelPhase.Day:
+                    UiAudio.Play(UiCue.Dawn);
                     string title = level.Definition.Days[level.Day - 1].title;
                     string subtitle = string.IsNullOrEmpty(title)
                         ? "Ngày " + level.Day + " / " + level.DayCount + " · Dị Thể Sáp đang tới"
@@ -178,6 +192,7 @@ namespace GuardianOfDawn.UI
                     ShowBanner("BÌNH MINH", subtitle);
                     break;
                 case LevelPhase.Night:
+                    UiAudio.Play(UiCue.DayCleared);
                     level.SetSpeed(1f);
                     ShowBanner("ĐÊM XUỐNG", "Đã giữ được ngày " + (level.Day - 1) + " · Thưởng " + level.Definition.ClearBonus(level.Day - 1) + " tài nguyên");
                     break;
@@ -188,6 +203,13 @@ namespace GuardianOfDawn.UI
                     ShowEnd("HUẤN LUYỆN HOÀN TẤT", "Bạn đã giữ vững " + level.DayCount + " ngày huấn luyện và hạ " + level.Kills + " Dị Thể Sáp.\n"
                         + (string.IsNullOrEmpty(preview) ? "Trận thật bắt đầu ngay sau đây." : "Trận thật: " + preview),
                         "VÀO TRẬN THẬT", PlayRealMap);
+                    break;
+                case LevelPhase.Won when this.ending != null:
+                    // The last map won: the campaign ends with "Bình Minh Trở Lại" (it plays its own sounds).
+                    this.Selector.Select(null);
+                    if (this.pauseMenu != null) this.pauseMenu.Show(false);
+                    this.ending.Play("CHIẾN DỊCH HOÀN TẤT  ·  TRẬN CUỐI: HẠ " + level.Kills + " DỊ THỂ SÁP"
+                        + (level.PartsEarned > 0 ? "  ·  +" + level.PartsEarned + " LINH KIỆN" : "") + "  ·  ĐÃ LƯU TIẾN TRÌNH");
                     break;
                 case LevelPhase.Won:
                     UiAudio.Play(UiCue.Victory);
@@ -218,6 +240,21 @@ namespace GuardianOfDawn.UI
             level.PartsEarned <= 0 ? "" : "\n<color=#f2a33a>+" + level.PartsEarned + " linh kiện (có " + TowerWorkshop.Load().parts
                 + ") · mở cấp tháp ở Bộ sưu tập</color>";
 
+        // The ending, over every other panel and under the screen fade (so leaving still fades to black), its
+        // buttons copied from the pause menu's.
+        private CampaignEnding AddEnding()
+        {
+            var go = new GameObject("Ending", typeof(RectTransform));
+            go.transform.SetParent(this.transform, false);
+            if (this.fade != null && this.fade.transform.parent == this.transform) go.transform.SetSiblingIndex(this.fade.transform.GetSiblingIndex());
+            var created = go.AddComponent<CampaignEnding>();
+            Transform resume = this.pauseMenu != null ? this.pauseMenu.transform.Find("Panel/Box/ResumeButton") : null;
+            created.Setup(this.transform, resume != null ? resume.GetComponent<UnityEngine.UI.Button>() : null,
+                new CampaignEnding.Choice("ReplayButton", "CHƠI LẠI BẢN ĐỒ", Restart),
+                new CampaignEnding.Choice("MenuButton", "VỀ MENU", ToMenu));
+            return created;
+        }
+
         private void ShowEnd(string title, string body, bool offerNextMap = false)
         {
             this.Selector.Select(null);
@@ -235,6 +272,7 @@ namespace GuardianOfDawn.UI
         private void OnStormMarked(System.Collections.Generic.IReadOnlyList<Structure> targets)
         {
             if (targets.Count == 0) return;
+            UiAudio.Play(UiCue.StormWarning);
             ShowBanner("BÃO MẶT TRỜI", "Tia sáng đánh xuống công trình có vòng đỏ sau "
                 + Mathf.RoundToInt(this.Run.Definition.StormWarningSeconds) + " giây · Cột thu sáng hút được tia");
         }

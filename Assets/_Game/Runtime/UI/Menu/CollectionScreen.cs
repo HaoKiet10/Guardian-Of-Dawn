@@ -75,6 +75,9 @@ namespace GuardianOfDawn.UI
 
         private bool showingSquads;
         private Entry selected;
+        // "XEM LẠI MÀN KẾT": shown once the campaign's last map is cleared; plays the ending over the menu.
+        private Button endingButton;
+        private CampaignEnding ending;
 
         private void Awake()
         {
@@ -82,6 +85,50 @@ namespace GuardianOfDawn.UI
             this.squadTab.onClick.AddListener(() => this.ShowTab(true));
             foreach (Entry entry in this.towers) Hook(entry);
             foreach (Entry entry in this.squads) Hook(entry);
+            AddEndingButton();
+        }
+
+        // A copy of the back button, next to it (the scene is unchanged).
+        private void AddEndingButton()
+        {
+            Transform back = this.transform.Find("BackButton");
+            if (back == null) return;
+            GameObject copy = Instantiate(back.gameObject, this.transform);
+            copy.name = "EndingButton";
+            var rect = (RectTransform)copy.transform;
+            var backRect = (RectTransform)back;
+            rect.anchoredPosition = backRect.anchoredPosition + new Vector2(backRect.sizeDelta.x + 24f, 0f);
+            rect.sizeDelta = new Vector2(320f, backRect.sizeDelta.y);
+            TMP_Text label = copy.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = "XEM LẠI MÀN KẾT";
+            this.endingButton = copy.GetComponent<Button>();
+            this.endingButton.onClick.RemoveAllListeners();
+            this.endingButton.onClick.AddListener(this.PlayEnding);
+        }
+
+        public static bool CampaignDone => CampaignSave.IsCleared(CampaignSave.Campaign[CampaignSave.Campaign.Length - 1]);
+
+        // Plays "Bình Minh Trở Lại" over the whole menu, with a close button; the menu music pauses meanwhile.
+        public void PlayEnding()
+        {
+            if (this.ending == null)
+            {
+                Canvas canvas = this.GetComponentInParent<Canvas>(true);
+                Transform root = canvas != null ? canvas.rootCanvas.transform : this.transform;
+                var go = new GameObject("Ending", typeof(RectTransform));
+                go.transform.SetParent(root, false);
+                this.ending = go.AddComponent<CampaignEnding>();
+                Transform back = this.transform.Find("BackButton");
+                this.ending.Setup(this.transform, back != null ? back.GetComponent<Button>() : null,
+                    new CampaignEnding.Choice("CloseButton", "ĐÓNG", () => this.ending.Close()));
+                this.ending.Closed += () =>
+                {
+                    Audio.MusicPlayer music = FindAnyObjectByType<Audio.MusicPlayer>();
+                    if (music != null) music.FadeIn(1.5f);
+                };
+            }
+            this.ending.transform.SetAsLastSibling();
+            this.ending.Play("CHIẾN DỊCH ĐÃ HOÀN TẤT  ·  CẢM ƠN BẠN ĐÃ BẢO VỆ DAWNHOLD");
         }
 
         private void Hook(Entry entry)
@@ -96,6 +143,7 @@ namespace GuardianOfDawn.UI
             foreach (Entry entry in this.towers) this.ShowLock(entry);
             this.selected = null;
             this.ShowTab(false);
+            if (this.endingButton != null) this.endingButton.gameObject.SetActive(CampaignDone);
         }
 
         private void ShowTab(bool squadsTab)

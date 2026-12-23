@@ -512,4 +512,11 @@ MonoBehaviour:
     faceRight: 0
     angle: -0
     scale: 1.3
+  music: {fileID: 8300000, guid: fe4d68e2264305d459fe65e84ad5dd41, type: 3}
+  dayDrums: {fileID: 8300000, guid: 225d88aa52959c7468102a6c3cae5252, type: 3}
+  lowWallDrums: {fileID: 8300000, guid: dcf8693edf3c92b498903f0053a50e9e, type: 3}
+  bossMusic: {fileID: 8300000, guid: 6924f13ff8c5ac84cb47c7e5d063f516, type: 3}
   reward: "NL4 \xB7 L\xF5i kh\xFAc x\u1EA1"
+  tutorialLevel: {fileID: 0}
+  guided: 0
+  realMapPreview: 

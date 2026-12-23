@@ -314,7 +314,7 @@ namespace GuardianOfDawn.Editor
 
             // ----- pause -----
             RectTransform pausePart = Part("PauseMenu", root);
-            RectTransform pausePanel = Overlay("Panel", pausePart, new Vector2(520f, 430f), out RectTransform pauseBox);
+            RectTransform pausePanel = Overlay("Panel", pausePart, new Vector2(520f, 640f), out RectTransform pauseBox);
             TMP_Text pauseTitle = NewText("Title", pauseBox, "TẠM DỪNG", titleFont, 72f, Amber);
             pauseTitle.alignment = TextAlignmentOptions.Center;
             Place(pauseTitle.rectTransform, topCenter, new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(480f, 84f));
@@ -324,6 +324,7 @@ namespace GuardianOfDawn.Editor
             Place((RectTransform)pauseRestart.transform, topCenter, new Vector2(0.5f, 1f), new Vector2(0f, -228f), new Vector2(400f, 64f));
             UnityEngine.UI.Button pauseMenu = HudButton("MenuButton", pauseBox, "VỀ MENU CHÍNH", 28f, out _, out _);
             Place((RectTransform)pauseMenu.transform, topCenter, new Vector2(0.5f, 1f), new Vector2(0f, -306f), new Vector2(400f, 64f));
+            VolumeRows(pauseBox, 60f, -394f, 400f, 54f, 24f);
             Set(pausePart.gameObject.AddComponent<HudPauseMenu>(), so =>
             {
                 so.FindProperty("panel").objectReferenceValue = pausePanel.gameObject;

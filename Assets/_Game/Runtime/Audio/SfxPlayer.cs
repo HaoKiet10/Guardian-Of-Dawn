@@ -33,6 +33,7 @@ namespace GuardianOfDawn.Audio
                 var source = this.gameObject.AddComponent<AudioSource>();
                 source.playOnAwake = false;
                 source.spatialBlend = 0f;
+                source.outputAudioMixerGroup = AudioVolumes.Group(AudioKind.Effects);
                 this.sources.Add(source);
             }
         }
@@ -51,7 +52,9 @@ namespace GuardianOfDawn.Audio
             int voices = 0;
             foreach (AudioSource source in this.sources)
             {
-                if (!source.isPlaying)
+                // A source reads as playing in the frame it is made, before it has a clip; without the first
+                // check, the first sound of every scene would find no free one and be dropped.
+                if (source.clip == null || !source.isPlaying)
                 {
                     if (free == null) free = source;
                 }

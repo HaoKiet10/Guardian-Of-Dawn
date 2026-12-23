@@ -60,6 +60,8 @@ namespace GuardianOfDawn
         }
 
         public event System.Action<Wax> Died;
+        // Raised for each wax this one bursts into, after the new one's Init and before its Start.
+        public event System.Action<Wax> Released;
 
         public bool IsHealingBlocked
         {
@@ -132,6 +134,12 @@ namespace GuardianOfDawn
             this.nextWayPoint = nextWayPoint;
             this.distanceTraveled = distanceTraveled;
             this.startPartway = true;
+        }
+
+        // A trait made a new wax out of this one. Whoever set this wax up (the level) can now set up the new one.
+        public void Release(Wax child)
+        {
+            Released?.Invoke(child);
         }
 
         private void Start()

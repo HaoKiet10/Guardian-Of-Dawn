@@ -114,6 +114,15 @@ namespace GuardianOfDawn
         // The Warden's shields. None = one at the wall's centre.
         [SerializeField] private WallShield[] wallShields = new WallShield[0];
 
+        [Header("Music (GDD 10.2)")]
+        // Loops for the whole map; bossMusic takes over while a boss is alive. Empty = silence / no change.
+        [SerializeField] private AudioClip music;
+        // Drums on top of music, exactly as long as it (Tools/Audio/compose_battle_layers.py): by day, and
+        // while the wall is nearly down. Replace them together with music.
+        [SerializeField] private AudioClip dayDrums;
+        [SerializeField] private AudioClip lowWallDrums;
+        [SerializeField] private AudioClip bossMusic;
+
         [Header("Reward")]
         // Cure ingredient earned by finishing the map (GDD 5.3), shown on the win screen.
         [SerializeField] private string reward = "";
@@ -150,6 +159,10 @@ namespace GuardianOfDawn
         public LevelDefinition TutorialLevel => this.tutorialLevel;
         public bool IsGuided => this.guided;
         public string RealMapPreview => this.realMapPreview;
+        public AudioClip Music => this.music;
+        public AudioClip DayDrums => this.dayDrums;
+        public AudioClip LowWallDrums => this.lowWallDrums;
+        public AudioClip BossMusic => this.bossMusic;
 
         public int ClearBonus(int day) => this.dayClearBonus + this.dayClearBonusPerDay * day;
     }

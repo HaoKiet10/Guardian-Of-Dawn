@@ -1531,7 +1531,15 @@ Không áp dụng – dự án không tìm nhà phát hành. Định vị sản 
 | Unity Engine và các gói Unity | Unity Technologies | Unity Terms of Service (gói Personal/Student) | Logo khởi động theo yêu cầu của Unity |
 | Sprite công trình (placeholder) | Nhóm tự tạo bằng mã | Thuộc nhóm | – |
 | Phông chữ | Chưa chọn | Cần giấy phép cho phép nhúng vào game (ví dụ SIL OFL) | Theo giấy phép |
-| Nhạc và hiệu ứng âm thanh | Chưa chọn | Cần giấy phép miễn phí bản quyền hoặc CC; ghi lại từng tệp | Theo giấy phép |
+| Nhạc Ngoại ô (`music_outskirts`): Post-Apocalyptic Morning | MintoDog, [OpenGameArt](https://opengameart.org/content/post-apocalyptic-morning-afternoon-and-night) | CC0 1.0 (đã chỉnh âm lượng, chuyển sang OGG) | Không bắt buộc |
+| Nhạc Cầu cảng (`music_harbor`): Factory ambiance | yd, [OpenGameArt](https://opengameart.org/content/factory-ambiance) | CC0 1.0 (đã chỉnh âm lượng, chuyển sang OGG) | Không bắt buộc |
+| Nhạc Phố cổ (`music_oldtown`): Town in ruins loop | Brandon Morris, [OpenGameArt](https://opengameart.org/content/town-in-ruins-loop) | CC0 1.0 (đã kéo dài bằng `extend_oldtown_music.py`, chuyển sang OGG) | Không bắt buộc |
+| Nhạc Đồng bằng trắng (`music_whiteplains`): Desert theme | yd, [OpenGameArt](https://opengameart.org/content/desert-theme) | CC0 1.0 (đã chỉnh âm lượng, chuyển sang OGG) | Không bắt buộc |
+| Nhạc Đài thiên văn (`music_observatory`): Beyond the Frozen Veil | Synth-thetic, [OpenGameArt](https://opengameart.org/content/beyond-the-frozen-veil) | CC0 1.0 (đã chỉnh âm lượng, chuyển sang OGG) | Không bắt buộc |
+| Nhạc trùm (`music_boss`): Epic Boss Battle | Juhani Junkala (SubspaceAudio), [OpenGameArt](https://opengameart.org/content/boss-battle-music) | CC0 1.0 (đã chỉnh âm lượng, chuyển sang OGG) | Không bắt buộc |
+| Lớp trống ban ngày và khi tường yếu (`music_*_day`, `music_*_low`) | Nhóm tự tạo bằng mã (`Tools/Audio/compose_battle_layers.py`) | Thuộc nhóm | – |
+| Âm báo bình minh, bão mặt trời, thắng ngày (`dawn`, `storm_warning`, `day_cleared`) | Nhóm tự tạo bằng mã (`Tools/Audio/compose_ui_sounds.py`) | Thuộc nhóm | – |
+| Nhạc và hiệu ứng âm thanh khác | Chưa chọn | Cần giấy phép miễn phí bản quyền hoặc CC; ghi lại từng tệp | Theo giấy phép |
 
 Mọi tài sản bên ngoài phải được ghi vào bảng này trước khi đưa vào dự án.
 

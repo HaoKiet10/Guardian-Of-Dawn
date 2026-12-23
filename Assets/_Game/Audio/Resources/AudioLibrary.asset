@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb77b4285473db64c9814be09f92769e, type: 3}
   m_Name: AudioLibrary
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.Audio.AudioLibrary
+  mixer: {fileID: 24100000, guid: 1199e7cb4729c7b4c8af4cd80840f421, type: 2}
   click: {fileID: 8300000, guid: c6abf812644e49d449b4f931f6e49a84, type: 3}
   selectLevel: {fileID: 8300000, guid: 77ceb1ae59db9654abf184a56db17278, type: 3}
   victory: {fileID: 8300000, guid: caa0c01f177cdd34bab9a283af94fe93, type: 3}
   defeat: {fileID: 8300000, guid: 8e66287f762f95e44aed95f6465aa968, type: 3}
+  dawn: {fileID: 8300000, guid: 8a02f6418e8e8204eaa43d399710ec83, type: 3}
+  stormWarning: {fileID: 8300000, guid: 17cf73c0b8a6dba4f806946fe2124d33, type: 3}
+  dayCleared: {fileID: 8300000, guid: 13a9942a0a8e2ff4586cef08402c3258, type: 3}
   uiVolume: 0.8
   buildStart: {fileID: 8300000, guid: 7148ce4db176695468666ed0749b3398, type: 3}
   buildDone: {fileID: 8300000, guid: 68e120efb8d2d954391ab7faef567950, type: 3}

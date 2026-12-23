@@ -6,6 +6,10 @@
     victory.wav       the map held: a timpani roll and a brass fanfare rising to a bright D major
     defeat.wav        the wall has fallen: the collapse, then a slow brass line falling in D minor
 
+    dawn.wav          a day begins: a hand-cranked siren winding up and down over a low horn
+    storm_warning.wav a solar storm is coming: three harsh two-tone alarms and a crackle
+    day_cleared.wav   a day held: a drum and two warm brass notes settling, much smaller than victory
+
     python Tools/Audio/compose_ui_sounds.py [output_dir]
 
 Default output: Assets/_Game/Audio/UI (44.1 kHz, 16-bit stereo).
@@ -199,6 +203,56 @@ def defeat():
     return finish(np.vstack([out, out]) + 0.55 * wet, 0.85, fade_seconds=1.0)
 
 
+def dawn():
+    t = seconds(4.2)
+    # The siren: speed winds up, holds, runs down; louder and brighter the faster it turns.
+    speed = np.clip(t / 1.3, 0.0, 1.0) ** 0.7 * np.where(t > 2.1, np.exp(-np.clip(t - 2.1, 0.0, None) / 1.1), 1.0)
+    phase = 2 * np.pi * np.cumsum(150.0 + 370.0 * speed) / SR
+    siren = np.zeros(len(t))
+    for k, gain in ((1, 1.0), (2, 0.45), (3, 0.35), (4, 0.12), (5, 0.1)):
+        siren += gain * speed ** (1.0 + 0.3 * k) * np.sin(k * phase)
+        siren += 0.6 * gain * speed ** (1.0 + 0.3 * k) * np.sin(k * phase * 1.189)  # the second rotor, a minor third up
+    out = 0.32 * siren
+    for midi, gain in ((38, 0.6), (45, 0.4)):
+        note = brass(midi, 2.2, swell=0.5, release=1.2)
+        out[:len(note)] += gain * note
+    out += timpani(t, 0.0, gain=0.8) + timpani(t, 1.3, gain=0.6)
+    wet = tail_reverb(out, 2.4, 0.7)  # heard across the city, so mostly echo
+    return finish(0.7 * np.vstack([out, out]) + 0.7 * wet, 0.7, fade_seconds=0.8)
+
+
+def storm_warning():
+    t = seconds(2.6)
+    out = np.zeros(len(t))
+    for i in range(3):
+        for start, freq in ((0.55 * i, 880.0), (0.55 * i + 0.2, 659.3)):
+            local = np.clip(t - start, 0.0, None)
+            gate = np.clip(local / 0.008, 0.0, 1.0) * np.clip((0.19 - local) / 0.03, 0.0, 1.0)
+            out += gate * sum(np.sin(2 * np.pi * freq * k * local) / k for k in (1, 3, 5))
+    out *= 0.6
+    # The light gathering: crackle that thickens under a rising hum.
+    crackle = highpass_noise(len(t), 3000.0) * (RNG.random(len(t)) < 0.004 + 0.01 * t / t[-1])
+    crackle = np.convolve(crackle, np.exp(-seconds(0.004) / 0.0008))[:len(t)]
+    hum = np.sin(2 * np.pi * np.cumsum(90.0 + 50.0 * t) / SR) + 0.4 * np.sin(4 * np.pi * np.cumsum(90.0 + 50.0 * t) / SR)
+    swell = np.clip(t / 1.4, 0.0, 1.0) * np.exp(-np.clip(t - 1.6, 0.0, None) / 0.4)
+    out += swell * (0.35 * crackle / np.max(np.abs(crackle)) + 0.4 * hum)
+    wet = tail_reverb(out, 1.2, 0.3)
+    return finish(np.vstack([out, out]) + 0.3 * wet, 0.8, fade_seconds=0.4)
+
+
+def day_cleared():
+    t = seconds(3.0)
+    out = timpani(t, 0.0, gain=0.7)
+    for start, midi, length_s, gain in ((0.05, 57, 0.4, 0.5), (0.5, 62, 1.1, 0.6), (0.5, 50, 1.1, 0.45), (0.5, 57, 1.1, 0.35),
+                                        (0.6, 66, 1.0, 0.3)):  # A3, then D major opening under D4
+        note = brass(midi, length_s, swell=0.14, release=0.9, vibrato=0.003)
+        i = int(start * SR)
+        out[i:i + len(note)] += gain * note[: len(out) - i]
+    out += timpani(t, 0.5, gain=0.5)
+    wet = tail_reverb(out, 2.0, 0.6)
+    return finish(np.vstack([out, out]) + 0.5 * wet, 0.7, fade_seconds=0.7)
+
+
 def write(path, stereo):
     pcm = np.clip(stereo.T * 32767.0, -32768, 32767).astype(np.int16)
     with wave.open(path, "wb") as f:
@@ -216,6 +270,9 @@ def main():
     write(os.path.join(out_dir, "level_select.wav"), level_select())
     write(os.path.join(out_dir, "victory.wav"), victory())
     write(os.path.join(out_dir, "defeat.wav"), defeat())
+    write(os.path.join(out_dir, "dawn.wav"), dawn())
+    write(os.path.join(out_dir, "storm_warning.wav"), storm_warning())
+    write(os.path.join(out_dir, "day_cleared.wav"), day_cleared())
 
 
 if __name__ == "__main__":

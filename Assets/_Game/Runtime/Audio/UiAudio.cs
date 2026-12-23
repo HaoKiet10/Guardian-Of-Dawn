@@ -10,6 +10,10 @@ namespace GuardianOfDawn.Audio
         // The end of a map: played with the end screen.
         Victory,
         Defeat,
+        // The day/night cycle inside a map.
+        Dawn,
+        StormWarning,
+        DayCleared,
     }
 
     // The one place UI sounds are played from (rules: UI sounds go through the audio system, not
@@ -24,16 +28,26 @@ namespace GuardianOfDawn.Audio
         [SerializeField] private AudioClip selectLevel;
         [SerializeField] private AudioClip victory;
         [SerializeField] private AudioClip defeat;
+        [SerializeField] private AudioClip dawn;
+        [SerializeField] private AudioClip stormWarning;
+        [SerializeField] private AudioClip dayCleared;
         [SerializeField, Range(0f, 1f)] private float volume = 0.8f;
 
         private static UiAudio active;
         private AudioSource source;
+        // Alarms and results are part of the fight: turning the button sounds down must not hide them.
+        private AudioSource effects;
 
         private void Awake()
         {
             this.source = this.GetComponent<AudioSource>();
             this.source.playOnAwake = false;
             this.source.spatialBlend = 0f;
+            this.source.outputAudioMixerGroup = AudioVolumes.Group(AudioKind.Interface);
+            this.effects = this.gameObject.AddComponent<AudioSource>();
+            this.effects.playOnAwake = false;
+            this.effects.spatialBlend = 0f;
+            this.effects.outputAudioMixerGroup = AudioVolumes.Group(AudioKind.Effects);
             active = this;
         }
 
@@ -61,26 +75,33 @@ namespace GuardianOfDawn.Audio
             audio.selectLevel = library.SelectLevel;
             audio.victory = library.Victory;
             audio.defeat = library.Defeat;
+            audio.dawn = library.Dawn;
+            audio.stormWarning = library.StormWarning;
+            audio.dayCleared = library.DayCleared;
             audio.volume = library.UiVolume;
             go.SetActive(true);
         }
 
         private void PlayCue(UiCue cue)
         {
+            AudioClip clip = ClipFor(cue);
+            if (clip == null) return;
+            if (cue == UiCue.SelectLevel) PlayDetached(clip, this.volume);
+            else (cue == UiCue.Click ? this.source : this.effects).PlayOneShot(clip, this.volume);
+        }
+
+        private AudioClip ClipFor(UiCue cue)
+        {
             switch (cue)
             {
-                case UiCue.Click:
-                    if (this.click != null) this.source.PlayOneShot(this.click, this.volume);
-                    break;
-                case UiCue.SelectLevel:
-                    if (this.selectLevel != null) PlayDetached(this.selectLevel, this.volume);
-                    break;
-                case UiCue.Victory:
-                    if (this.victory != null) this.source.PlayOneShot(this.victory, this.volume);
-                    break;
-                case UiCue.Defeat:
-                    if (this.defeat != null) this.source.PlayOneShot(this.defeat, this.volume);
-                    break;
+                case UiCue.Click: return this.click;
+                case UiCue.SelectLevel: return this.selectLevel;
+                case UiCue.Victory: return this.victory;
+                case UiCue.Defeat: return this.defeat;
+                case UiCue.Dawn: return this.dawn;
+                case UiCue.StormWarning: return this.stormWarning;
+                case UiCue.DayCleared: return this.dayCleared;
+                default: return null;
             }
         }
 
@@ -90,6 +111,7 @@ namespace GuardianOfDawn.Audio
             DontDestroyOnLoad(go);
             var detached = go.AddComponent<AudioSource>();
             detached.spatialBlend = 0f;
+            detached.outputAudioMixerGroup = AudioVolumes.Group(AudioKind.Interface);
             detached.volume = volume;
             detached.clip = clip;
             detached.Play();

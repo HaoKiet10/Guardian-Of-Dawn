@@ -240,7 +240,7 @@ namespace GuardianOfDawn.Editor
             var settingsGroup = settings.gameObject.AddComponent<CanvasGroup>();
 
             RectTransform panel = Child("Panel", settings);
-            Place(panel, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(150f, -20f), new Vector2(660f, 440f));
+            Place(panel, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(150f, -20f), new Vector2(660f, 626f));
             Color panelFill = Panel;
             panelFill.a = 0.96f;
             NewImage(panel, frameFill, panelFill, true).raycastTarget = true;
@@ -252,20 +252,13 @@ namespace GuardianOfDawn.Editor
             TMP_Text header = NewText("Header", panel, "CÀI ĐẶT", titleFont, 60f, Amber);
             Place(header.rectTransform, topLeft, topLeft, new Vector2(44f, -34f), new Vector2(500f, 70f));
 
-            TMP_Text volumeLabel = NewText("VolumeLabel", panel, "ÂM LƯỢNG", labelFont, 26f, TextLight);
-            volumeLabel.characterSpacing = 4f;
-            Place(volumeLabel.rectTransform, topLeft, topLeft, new Vector2(44f, -140f), new Vector2(220f, 40f));
-            UnityEngine.UI.Slider slider = NewSlider("VolumeSlider", panel);
-            Place((RectTransform)slider.transform, topLeft, topLeft, new Vector2(270f, -142f), new Vector2(270f, 36f));
-            TMP_Text volumeValue = NewText("VolumeValue", panel, "80%", labelFont, 26f, Amber);
-            volumeValue.alignment = TextAlignmentOptions.MidlineRight;
-            Place(volumeValue.rectTransform, topLeft, topLeft, new Vector2(540f, -140f), new Vector2(76f, 40f));
+            VolumeRows(panel, 44f, -140f, 572f, 62f, 26f);
 
             TMP_Text fullscreenLabel = NewText("FullscreenLabel", panel, "TOÀN MÀN HÌNH", labelFont, 26f, TextLight);
             fullscreenLabel.characterSpacing = 4f;
-            Place(fullscreenLabel.rectTransform, topLeft, topLeft, new Vector2(44f, -214f), new Vector2(220f, 40f));
+            Place(fullscreenLabel.rectTransform, topLeft, topLeft, new Vector2(44f, -400f), new Vector2(220f, 40f));
             UnityEngine.UI.Toggle toggle = NewToggle("FullscreenToggle", panel);
-            Place((RectTransform)toggle.transform, topLeft, topLeft, new Vector2(270f, -214f), new Vector2(40f, 40f));
+            Place((RectTransform)toggle.transform, topLeft, topLeft, new Vector2(261f, -400f), new Vector2(40f, 40f));
 
             UnityEngine.UI.Button backButton = MenuButton("BackButton", panel, "QUAY LẠI");
             Object.DestroyImmediate(backButton.GetComponent<UnityEngine.UI.LayoutElement>());
@@ -355,8 +348,6 @@ namespace GuardianOfDawn.Editor
             so.FindProperty("progressLabel").objectReferenceValue = progress;
             so.FindProperty("versionLabel").objectReferenceValue = version;
             so.FindProperty("settingsGroup").objectReferenceValue = settingsGroup;
-            so.FindProperty("volumeSlider").objectReferenceValue = slider;
-            so.FindProperty("volumeValueLabel").objectReferenceValue = volumeValue;
             so.FindProperty("fullscreenToggle").objectReferenceValue = toggle;
             so.FindProperty("backButton").objectReferenceValue = backButton;
             so.FindProperty("fade").objectReferenceValue = fadeGroup;

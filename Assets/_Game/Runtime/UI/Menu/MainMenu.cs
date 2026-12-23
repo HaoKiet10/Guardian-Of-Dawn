@@ -26,7 +26,6 @@ namespace GuardianOfDawn.UI
     {
         // CampaignSave writes this key when a campaign map starts or is won.
         public const string SaveKey = CampaignSave.SaveKey;
-        public const string VolumeKey = "GuardianOfDawn.MasterVolume";
 
         // One map pinned on the campaign map. The scene builder fills these from Assets/Art/Maps.
         [Serializable]
@@ -54,8 +53,7 @@ namespace GuardianOfDawn.UI
 
         [Header("Settings screen")]
         [SerializeField] private CanvasGroup settingsGroup;
-        [SerializeField] private UnityEngine.UI.Slider volumeSlider;
-        [SerializeField] private TMP_Text volumeValueLabel;
+        // The volume sliders look after themselves (VolumeSlider).
         [SerializeField] private UnityEngine.UI.Toggle fullscreenToggle;
         [SerializeField] private UnityEngine.UI.Button backButton;
 
@@ -115,11 +113,6 @@ namespace GuardianOfDawn.UI
             this.backButton.onClick.AddListener(this.CloseSettings);
             if (this.campaignBackButton != null) this.campaignBackButton.onClick.AddListener(this.CloseCampaignMap);
             this.SetUpLevels();
-
-            float volume = PlayerPrefs.GetFloat(VolumeKey, 0.8f);
-            this.volumeSlider.SetValueWithoutNotify(volume);
-            this.ApplyVolume(volume);
-            this.volumeSlider.onValueChanged.AddListener(this.OnVolumeChanged);
 
             this.fullscreenToggle.SetIsOnWithoutNotify(UnityEngine.Screen.fullScreen);
             this.fullscreenToggle.onValueChanged.AddListener(this.OnFullscreenChanged);
@@ -246,6 +239,12 @@ namespace GuardianOfDawn.UI
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+            // The ending replayed from the collection screen closes first.
+            if (CampaignEnding.Showing != null)
+            {
+                CampaignEnding.Showing.Close();
+                return;
+            }
             if (this.Screen == MenuScreen.Settings) this.CloseSettings();
             else if (this.Screen == MenuScreen.CampaignMap) this.CloseCampaignMap();
             else if (this.Screen == MenuScreen.Collection) this.CloseCollection();
@@ -343,18 +342,6 @@ namespace GuardianOfDawn.UI
 #else
             Application.Quit();
 #endif
-        }
-
-        private void OnVolumeChanged(float volume)
-        {
-            PlayerPrefs.SetFloat(VolumeKey, volume);
-            this.ApplyVolume(volume);
-        }
-
-        private void ApplyVolume(float volume)
-        {
-            AudioListener.volume = volume;
-            this.volumeValueLabel.text = Mathf.RoundToInt(volume * 100f) + "%";
         }
 
         private void OnFullscreenChanged(bool fullscreen)

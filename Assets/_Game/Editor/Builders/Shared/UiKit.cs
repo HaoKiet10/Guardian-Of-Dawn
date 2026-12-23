@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using GuardianOfDawn.Audio;
 using GuardianOfDawn.UI;
 using TMPro;
 using UnityEditor;
@@ -170,6 +171,34 @@ namespace GuardianOfDawn.Editor
             slider.maxValue = 1f;
             slider.value = 0.8f;
             return slider;
+        }
+
+        // The four volume rows (GDD 10.4) from top down: label, slider, percentage. x and y are from the
+        // parent's top left; width is the whole row's.
+        internal static void VolumeRows(Transform parent, float x, float y, float width, float step, float fontSize)
+        {
+            var topLeft = new Vector2(0f, 1f);
+            float label = width * 0.38f, value = 76f;
+            foreach ((AudioKind kind, string text) in new[]
+            {
+                (AudioKind.Master, "ÂM LƯỢNG"), (AudioKind.Music, "NHẠC"), (AudioKind.Effects, "HIỆU ỨNG"), (AudioKind.Interface, "GIAO DIỆN"),
+            })
+            {
+                TMP_Text name = NewText(kind + "VolumeLabel", parent, text, labelFont, fontSize, TextLight);
+                name.characterSpacing = 4f;
+                Place(name.rectTransform, topLeft, topLeft, new Vector2(x, y), new Vector2(label, 40f));
+                UnityEngine.UI.Slider slider = NewSlider(kind + "VolumeSlider", parent);
+                Place((RectTransform)slider.transform, topLeft, topLeft, new Vector2(x + label, y - 2f), new Vector2(width - label - value, 36f));
+                TMP_Text percent = NewText(kind + "VolumeValue", parent, "80%", labelFont, fontSize, Amber);
+                percent.alignment = TextAlignmentOptions.MidlineRight;
+                Place(percent.rectTransform, topLeft, topLeft, new Vector2(x + width - value, y), new Vector2(value, 40f));
+
+                var so = new SerializedObject(slider.gameObject.AddComponent<VolumeSlider>());
+                so.FindProperty("kind").enumValueIndex = (int)kind;
+                so.FindProperty("valueLabel").objectReferenceValue = percent;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                y -= step;
+            }
         }
 
         internal static UnityEngine.UI.Toggle NewToggle(string name, Transform parent)

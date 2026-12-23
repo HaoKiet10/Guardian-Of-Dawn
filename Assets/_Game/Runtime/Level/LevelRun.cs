@@ -188,19 +188,26 @@ namespace GuardianOfDawn
                 this.pending.RemoveAt(0);
                 Wax wax = Instantiate(this.waxPrefab);
                 wax.Init(spawn.wax, this.routes[spawn.route]);
-                wax.ScaleHealth(this.Definition.Days[this.Day - 1].healthScale);
-                wax.ScaleSpeed(this.waxSpeedScale);
-                // Per route, so wax that follow each other on one road take the lanes in turn.
-                wax.SetLane(Lanes[this.spawnedOnRoute[spawn.route]++ % Lanes.Length]);
-                WaxVisual visual = wax.GetComponent<WaxVisual>();
-                if (visual != null) visual.SetGround(this.Definition.Ground);
-                wax.Died += OnWaxDied;
+                SetUpWax(wax, spawn.route);
             }
 
             if (this.pending.Count == 0 && WaxRegistry.Waxes.Count == 0)
             {
                 EndDay();
             }
+        }
+
+        // Fits a new wax to this map and day. Also used for the wax it bursts into, which stay on its route.
+        private void SetUpWax(Wax wax, int route)
+        {
+            wax.ScaleHealth(this.Definition.Days[this.Day - 1].healthScale);
+            wax.ScaleSpeed(this.waxSpeedScale);
+            // Per route, so wax that follow each other on one road take the lanes in turn.
+            wax.SetLane(Lanes[this.spawnedOnRoute[route]++ % Lanes.Length]);
+            WaxVisual visual = wax.GetComponent<WaxVisual>();
+            if (visual != null) visual.SetGround(this.Definition.Ground);
+            wax.Died += OnWaxDied;
+            wax.Released += child => SetUpWax(child, route);
         }
 
         // The "Đón bình minh" button.

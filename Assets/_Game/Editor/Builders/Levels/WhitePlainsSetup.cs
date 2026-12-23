@@ -82,6 +82,14 @@ namespace GuardianOfDawn.Editor
                     requires.arraySize = 1;
                     requires.GetArrayElementAtIndex(0).stringValue = nodes[i].Item5;
                 }
+
+                // No tower here waits on research: each map's towers come with the map (TowerUnlocks), and the
+                // piercing cannon is map 5's, given when this map is cleared.
+                SerializedProperty options = so.FindProperty("buildOptions");
+                for (int i = 0; i < options.arraySize; i++)
+                {
+                    options.GetArrayElementAtIndex(i).FindPropertyRelative("research").stringValue = "";
+                }
             });
             EditorUtility.SetDirty(level);
         }
