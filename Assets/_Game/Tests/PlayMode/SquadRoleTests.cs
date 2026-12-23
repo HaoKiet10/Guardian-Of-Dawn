@@ -5,7 +5,7 @@ using UnityEngine.TestTools;
 
 namespace GuardianOfDawn.Tests
 {
-    // The squads' roles in the day (GDD 4.6): Thợ săn's solvent rounds and hunting, Công binh's wall repair and
+    // The squads' roles in the day (GDD 4.6): Thợ săn's solvent rounds and blocking, Công binh's wall repair and
     // day rebuilds. Also structures locked behind research (GDD 4.9).
     public class SquadRoleTests : GameplayTestBase
     {
@@ -90,30 +90,127 @@ namespace GuardianOfDawn.Tests
             Assert.IsTrue(wax.HasEffect<HealBlocked>(), "solvent rounds keep the wax from healing");
         }
 
-        [UnityTest]
-        public IEnumerator Hunter_ChasesWaxNearItsPost_ThenGoesBackAtDusk()
+        // Three hunters on the road at the origin (they shoot for nothing); wax come down it from (0, 5).
+        private Squad Blockers(out LevelRun run, params (string field, object value)[] fields)
         {
-            Squad hunterPrefab = Prefab("Hunter", SquadPostKind.Road, ("range", 1f), ("huntRadius", 3f), ("moveSpeed", 4f));
-            SquadPost post = Post(SquadPostKind.Road, Vector2.zero);
-            LevelRun run = Run(new[] { hunterPrefab }, new[] { post });
-            yield return null;
-            Squad hunter = run.Train(hunterPrefab);
-            Wax quarry = Park(WaxDef(maxHp: 100000f), new Vector2(3.5f, 0f));
-            Wax farAway = Park(WaxDef(maxHp: 100000f), new Vector2(30f, 0f));
+            var all = new System.Collections.Generic.List<(string field, object value)> { ("blocksPerSoldier", 1), ("blockRadius", 0.6f), ("maxHp", 90f) };
+            all.AddRange(fields);
+            Squad prefab = Prefab("Hunter", SquadPostKind.Road, all.ToArray());
+            run = Run(new[] { prefab }, new[] { Post(SquadPostKind.Road, Vector2.zero), Post(SquadPostKind.Road, new Vector2(8f, 0f)) });
+            return run.Train(prefab);
+        }
+
+        private Wax Walker(float y = 1.5f, bool boss = false, float wallDps = 1f)
+        {
+            WaxDefinition def = WaxDef(maxHp: 100000f, speed: 2f, wallDps: wallDps);
+            SetField(def, "isBoss", boss);
+            return SpawnWaxAt(def, MakePath(this.wall, new Vector2(0f, 5f), new Vector2(0f, -5f)), new Vector2(0f, y), 1);
+        }
+
+        [UnityTest]
+        public IEnumerator Hunter_StopsAWaxOnTheRoad_WhichFightsTheSquad()
+        {
+            Squad squad = Blockers(out LevelRun run);
+            Wax wax = Walker(wallDps: 5f);
             run.BeginDay();
 
-            yield return Seconds(1.5f);
-            Assert.IsTrue(hunter.IsHunting, "the hunter leaves its post for wax inside its hunting radius");
-            float fromQuarry = Vector2.Distance(hunter.transform.position, quarry.transform.position);
-            Assert.LessOrEqual(fromQuarry, 1f + 0.05f, "it closes in until the wax is in range");
-            Assert.LessOrEqual(Vector2.Distance(hunter.transform.position, post.Position), 3f + 0.05f, "never past its radius");
-            Assert.Greater(Vector2.Distance(farAway.transform.position, hunter.transform.position), 20f, "wax outside the radius are left alone");
+            yield return Seconds(1.2f);
+            Assert.IsTrue(wax.IsFightingSquad, "stopped by the squad");
+            Assert.AreSame(squad, wax.Blocker);
+            float stoppedAt = wax.transform.position.y;
+            Assert.AreEqual(0.6f, stoppedAt, 0.2f, "it stops at the block radius");
 
-            Object.Destroy(quarry.gameObject);
-            Object.Destroy(farAway.gameObject);
-            yield return Until(() => run.Phase == LevelPhase.Night, 3f);
-            Assert.AreEqual((Vector2)post.Position, (Vector2)hunter.transform.position, "back on its post at dusk");
-            Assert.IsFalse(hunter.IsHunting);
+            yield return Until(() => squad.Hp < 90f, 2f);
+            Assert.AreEqual(85f, squad.Hp, 0.01f, "one blow is a second of its wall damage");
+            Assert.AreEqual(stoppedAt, wax.transform.position.y, 0.001f, "and it does not move on");
+        }
+
+        [UnityTest]
+        public IEnumerator Hunter_StopsOneWaxPerSoldier_AndTheRestWalkBy()
+        {
+            Blockers(out LevelRun run);
+            var waxes = new[] { Walker(), Walker(), Walker(), Walker(), Walker() };
+            run.BeginDay();
+
+            yield return Seconds(1.6f);
+            Assert.AreEqual(3, System.Linq.Enumerable.Count(waxes, w => w.IsFightingSquad), "three soldiers, three wax");
+            Assert.AreEqual(2, System.Linq.Enumerable.Count(waxes, w => w.transform.position.y < -0.7f), "the others are past");
+        }
+
+        [UnityTest]
+        public IEnumerator Hunter_DoesNotStopABoss_NorAnyoneBlockWithoutTheRole()
+        {
+            Blockers(out LevelRun run);
+            Wax boss = Walker(boss: true);
+            run.BeginDay();
+            yield return Seconds(1.6f);
+            Assert.Less(boss.transform.position.y, -0.7f, "a boss walks through");
+            Object.Destroy(boss.gameObject);
+
+            foreach (Squad squad in System.Linq.Enumerable.ToArray(Squad.All)) Object.Destroy(squad.gameObject);
+            yield return null;
+            Blockers(out LevelRun other, ("blocksPerSoldier", 0));
+            Wax wax = Walker();
+            other.BeginDay();
+            yield return Seconds(1.6f);
+            Assert.Less(wax.transform.position.y, -0.7f, "a squad that does not block lets it by");
+        }
+
+        [UnityTest]
+        public IEnumerator StoppedWax_WalksOn_WhenTheSquadFallsOrLeaves()
+        {
+            Squad squad = Blockers(out LevelRun run);
+            Wax wax = Walker();
+            run.BeginDay();
+            yield return Until(() => wax.IsFightingSquad, 2f);
+            Assert.IsTrue(wax.IsFightingSquad);
+
+            Assert.IsTrue(run.MoveSquad(squad, run.SquadPosts[1]));
+            yield return Seconds(1f);
+            Assert.IsFalse(wax.IsFightingSquad, "the squad was sent away");
+            Assert.Less(wax.transform.position.y, 0f);
+
+            Squad second = Blockers(out LevelRun other);
+            Wax next = Walker();
+            other.BeginDay();
+            yield return Until(() => next.IsFightingSquad, 2f);
+            Assert.IsTrue(next.IsFightingSquad);
+            second.TakeDamage(1000f);
+            yield return Seconds(0.8f);
+            Assert.IsFalse(next.IsFightingSquad, "nobody is left to stop it");
+            Assert.Less(next.transform.position.y, 0f);
+        }
+
+        [UnityTest]
+        public IEnumerator Hunter_ShootsTheWaxItHolds_BeforeOneCloserToTheWall()
+        {
+            Blockers(out LevelRun run, ("range", 3f), ("damage", 1f), ("tba", 0.1f));
+            Wax held = Walker(0.5f);
+            Wax closer = SpawnWaxAt(WaxDef(maxHp: 100000f, speed: 0.1f), MakePath(this.wall, new Vector2(0f, 5f), new Vector2(0f, -5f)), new Vector2(0f, -1.5f), 1, 6.5f);
+            yield return Until(() => held.IsFightingSquad, 1f);
+            run.BeginDay();
+            float heldHp = held.Hp, closerHp = closer.Hp;
+
+            yield return Seconds(0.5f);
+            Assert.Less(held.Hp, heldHp);
+            Assert.AreEqual(closerHp, closer.Hp, 0.01f, "the one past them waits");
+        }
+
+        [UnityTest]
+        public IEnumerator Hunter_OnlyMovesWhenThePlayerSendsIt()
+        {
+            Squad squad = Blockers(out LevelRun run, ("range", 1f), ("moveSpeed", 4f));
+            Vector2 post = squad.Post.Position;
+            // One wax just out of its range beside the road, and one that walks past on a road 2 units away.
+            Park(WaxDef(maxHp: 100000f), new Vector2(1.8f, 0f));
+            SpawnWaxAt(WaxDef(maxHp: 100000f, speed: 2f), MakePath(this.wall, new Vector2(-2f, 5f), new Vector2(-2f, -5f)), new Vector2(-2f, 1.5f), 1);
+            run.BeginDay();
+            yield return Seconds(1.5f);
+            Assert.AreEqual(post, (Vector2)squad.transform.position, "no wax draws it off its post");
+
+            Assert.IsTrue(run.MoveSquad(squad, run.SquadPosts[1]));
+            yield return Until(() => !squad.IsMoving, 5f);
+            Assert.AreEqual((Vector2)run.SquadPosts[1].Position, (Vector2)squad.transform.position, "the player's order does");
         }
 
         // ── Công binh ──

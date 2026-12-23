@@ -84,9 +84,6 @@ namespace GuardianOfDawn
         public bool IsDying { get; private set; }
         // True while the Walk state plays.
         public bool Walking { get; private set; }
-        // A shot was just fired or its clip is still playing (the Animator only picks up the Fire trigger on
-        // its next update, so the time covers that frame too).
-        public bool InShot => !IsDying && (Time.time < this.fireUntil || Pose == SoldierPose.Fire);
         // The Animator on the body, or null when the squad has no controller.
         public Animator Animator => this.animator;
         public float DeathDuration => this.animator != null

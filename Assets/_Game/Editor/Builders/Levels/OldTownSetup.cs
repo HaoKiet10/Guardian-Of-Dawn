@@ -132,13 +132,14 @@ namespace GuardianOfDawn.Editor
             }
         }
 
-        // GDD 4.6: Thợ săn's solvent rounds and hunting radius, Công binh's wall repair and day rebuilds.
+        // GDD 4.6: Thợ săn's solvent rounds and blocking, Công binh's wall repair and day rebuilds.
         private static void ApplySquadRoles()
         {
             SetSquad("Hunter", so =>
             {
                 so.FindProperty("healBlockSeconds").floatValue = 2.5f;
-                so.FindProperty("huntRadius").floatValue = 2.5f;
+                so.FindProperty("blocksPerSoldier").intValue = 1;
+                so.FindProperty("blockRadius").floatValue = 0.6f;
             });
             SetSquad("Engineer", so =>
             {

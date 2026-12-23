@@ -23,7 +23,7 @@ namespace GuardianOfDawn.Editor
         private static readonly (string asset, string description)[] Squads =
         {
             ("Warden", "Giữ tường thành, bắn mọi Dị Thể Sáp tới gần tường. Ban ngày không đổi chỗ được. Máu trâu nhất trong ba đội, hợp để chặn quái đã lọt qua tháp."),
-            ("Hunter", "Đứng dọc đường đi, rời chỗ đuổi quái ở gần rồi quay về. Đạn tẩm dung môi khiến Dị Thể Sáp không hồi máu được một lúc. Sát thương cao nhất trong ba đội."),
+            ("Hunter", "Đứng dọc đường đi, chặn Dị Thể Sáp lại và bắn những con đang giữ trước. Đạn tẩm dung môi khiến Dị Thể Sáp không hồi máu được một lúc. Sát thương cao nhất trong ba đội."),
             ("Engineer", "Đứng cạnh tường và các công trình. Ban ngày sửa tường và dựng lại công trình bị phá trong tầm (vẫn trả giá dựng lại). Bắn yếu, dùng để giữ phòng tuyến đứng vững."),
         };
 

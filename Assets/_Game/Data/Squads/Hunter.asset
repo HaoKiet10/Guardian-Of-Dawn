@@ -27,7 +27,8 @@ MonoBehaviour:
   rowDepth: 0.25
   sprite: {fileID: 804302999, guid: 05dbc3db0e74bea4aab862387cf59c08, type: 3}
   healBlockSeconds: 2.5
-  huntRadius: 2.5
+  blocksPerSoldier: 1
+  blockRadius: 0.6
   wallRepairPerSecond: 0
   rebuildSeconds: 0
   poses:

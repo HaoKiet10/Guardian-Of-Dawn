@@ -282,7 +282,7 @@ namespace GuardianOfDawn.UI
         {
             var parts = new System.Collections.Generic.List<string>();
             if (definition.HealBlockSeconds > 0f) parts.Add("Mỗi phát chặn hồi máu " + Number(definition.HealBlockSeconds) + " giây");
-            if (definition.HuntRadius > 0f) parts.Add("Đuổi quái trong bán kính " + Number(definition.HuntRadius));
+            if (definition.BlocksPerSoldier > 0) parts.Add("Chặn tối đa " + definition.BlocksPerSoldier * definition.MemberCount + " quái trên đường (trừ trùm)");
             if (definition.WallRepairPerSecond > 0f) parts.Add("Sửa tường " + Number(definition.WallRepairPerSecond) + " máu/giây");
             if (definition.RebuildSeconds > 0f) parts.Add("Dựng lại công trình trong " + Number(definition.RebuildSeconds) + " giây");
 

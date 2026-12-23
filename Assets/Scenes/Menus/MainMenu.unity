@@ -13490,7 +13490,7 @@ MonoBehaviour:
     button: {fileID: 1625522216}
     outline: {fileID: 1051379372}
   - name: "Th\u1EE3 s\u0103n"
-    description: "\u0110\u1EE9ng d\u1ECDc \u0111\u01B0\u1EDDng \u0111i, r\u1EDDi ch\u1ED7 \u0111u\u1ED5i qu\xE1i \u1EDF g\u1EA7n r\u1ED3i quay v\u1EC1. \u0110\u1EA1n t\u1EA9m dung m\xF4i khi\u1EBFn D\u1ECB Th\u1EC3 S\xE1p kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c m\u1ED9t l\xFAc. S\xE1t th\u01B0\u01A1ng cao nh\u1EA5t trong ba \u0111\u1ED9i."
+    description: "\u0110\u1EE9ng d\u1ECDc \u0111\u01B0\u1EDDng \u0111i, ch\u1EB7n D\u1ECB Th\u1EC3 S\xE1p l\u1EA1i v\xE0 b\u1EAFn nh\u1EEFng con \u0111ang gi\u1EEF tr\u01B0\u1EDBc. \u0110\u1EA1n t\u1EA9m dung m\xF4i khi\u1EBFn D\u1ECB Th\u1EC3 S\xE1p kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c m\u1ED9t l\xFAc. S\xE1t th\u01B0\u01A1ng cao nh\u1EA5t trong ba \u0111\u1ED9i."
     structure: {fileID: 0}
     squad: {fileID: 11400000, guid: 972e5bb8fe6aa774c901a0b2b5a28595, type: 2}
     pictures:

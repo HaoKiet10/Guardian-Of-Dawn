@@ -65,17 +65,14 @@ namespace GuardianOfDawn
         public SquadPost Post { get; private set; }
         // True while the squad walks to its post; its soldiers hold fire until they get there.
         public bool IsMoving { get; private set; }
-        // Thợ săn: true while it is off its post chasing wax.
-        public bool IsHunting { get; private set; }
-        // True while the squad walks, to its post or after wax: its soldiers hold fire, so they never walk and
-        // shoot at once. A hunting squad stops to shoot whenever wax are in range.
-        public bool HoldsFire => this.IsMoving || this.huntWalking;
         // Công binh: the plot it is rebuilding in the day, or null.
         public BuildPlot Rebuilding => this.rebuilding;
 
-        private Wax quarry;
-        // Thợ săn: walking after its quarry or back to its post (not shooting).
-        private bool huntWalking;
+        // Thợ săn: the wax it is stopping right now.
+        private readonly List<Wax> blocked = new List<Wax>();
+        // A stopped wax can be this much further off than the block radius before it gets loose.
+        private const float BlockSlack = 0.3f;
+
         private BuildPlot rebuilding;
         // Wall health repaired toward the next XP point.
         private float repairedTowardXp;
@@ -142,9 +139,6 @@ namespace GuardianOfDawn
         {
             if (post == null) return;
             Claim(post);
-            this.quarry = null;
-            this.huntWalking = false;
-            this.IsHunting = false;
             this.IsMoving = true;
         }
 
@@ -169,7 +163,6 @@ namespace GuardianOfDawn
                 return;
             }
             if (!InDayFight) return;
-            if (this.definition.HuntRadius > 0f) Hunt();
             if (this.definition.WallRepairPerSecond > 0f) RepairWall();
             if (this.definition.RebuildSeconds > 0f) RebuildRuins();
         }
@@ -190,94 +183,74 @@ namespace GuardianOfDawn
 
         // ── role (GDD 4.6) ──
 
-        // Thợ săn: chases wax within its hunting radius of the post and walks back to the post when none are
-        // left. Tigers, healers and lenses come first. It either walks or stands and shoots: it stops as soon as
-        // any wax is in range, and once walking after its quarry it keeps going until the quarry is well inside
-        // its range, so a wax at the edge of its range doesn't make it stop and start every frame.
-        private void Hunt()
+        // How many wax the squad can stop at once: fewer as its soldiers fall.
+        public int BlockCapacity => this.definition != null ? this.definition.BlocksPerSoldier * this.members.Count : 0;
+
+        public bool IsBlocking
         {
-            Vector2 home = this.Post.Position;
-            float reach = this.definition.HuntRadius + this.definition.Range;
-            if (!IsQuarry(this.quarry, home, reach)) this.quarry = FindQuarry(home, reach);
-
-            Vector2 at = this.transform.position;
-            float range = this.definition.Range;
-            float keep = range * 0.8f;
-            Vector2 goal = home;
-            bool closingIn = false;
-            if (this.quarry != null)
+            get
             {
-                Vector2 wax = this.quarry.transform.position;
-                closingIn = true;
-                goal = (wax - at).magnitude <= keep ? at : wax + (at - wax).normalized * keep;
-                Vector2 leash = goal - home;
-                if (leash.magnitude > this.definition.HuntRadius) goal = home + leash.normalized * this.definition.HuntRadius;
+                DropLost();
+                return this.blocked.Count > 0;
             }
-
-            bool waxInRange = AnyWaxWithin(at, range);
-            // Standing and shooting: stay put while there is something to shoot.
-            // Walking after the quarry: carry on until it is within keep (or the leash stops us), then shoot.
-            bool walk = (goal - at).sqrMagnitude > 1e-6f &&
-                        ((this.huntWalking && closingIn) || !waxInRange);
-            // Setting off: first let every soldier finish the shot it is playing, so none slides in its fire pose.
-            if (walk && !this.huntWalking && AnyFiring()) walk = false;
-            if (walk)
-            {
-                bool there = StepTo(goal);
-                this.huntWalking = !there;
-            }
-            else
-            {
-                this.huntWalking = false;
-                foreach (Soldier soldier in this.members) soldier.SetVelocity(Vector2.zero);
-            }
-            this.IsHunting = ((Vector2)this.transform.position - home).sqrMagnitude > 1e-4f || this.huntWalking;
         }
 
-        private bool AnyFiring()
+        // The wax it has held the longest, or null.
+        public Wax HeldWax => IsBlocking ? this.blocked[0] : null;
+
+        // The squad stopping `wax`, or null when its way is free.
+        public static Squad BlockerOf(Wax wax)
         {
+            foreach (Squad squad in all)
+            {
+                if (squad.Blocks(wax)) return squad;
+            }
+            return null;
+        }
+
+        // Stops `wax` if it is close enough and a soldier is free for it; one already stopped stays stopped.
+        private bool Blocks(Wax wax)
+        {
+            int capacity = BlockCapacity;
+            if (capacity <= 0) return false;
+            if (!CanHold(wax, this.blocked.Contains(wax) ? BlockSlack : 0f)) return false;
+            DropLost();
+            // The first ones stopped are the last to get loose when a soldier falls.
+            while (this.blocked.Count > capacity) this.blocked.RemoveAt(this.blocked.Count - 1);
+            if (this.blocked.Contains(wax)) return true;
+            if (this.blocked.Count >= capacity) return false;
+            this.blocked.Add(wax);
+            return true;
+        }
+
+        // Forgets the wax that died or got away.
+        private void DropLost()
+        {
+            for (int i = this.blocked.Count - 1; i >= 0; i--)
+            {
+                if (!CanHold(this.blocked[i], BlockSlack)) this.blocked.RemoveAt(i);
+            }
+        }
+
+        // A squad walking to another post lets everything go.
+        private bool CanHold(Wax wax, float slack) =>
+            !this.IsMoving && wax != null && wax.CanBeBlocked &&
+            Vector2.Distance(this.transform.position, wax.transform.position) <= this.definition.BlockRadius + slack;
+
+        // The soldier standing closest to `at`: the one a stopped wax strikes.
+        public Soldier NearestSoldier(Vector2 at)
+        {
+            Soldier best = null;
+            float bestDistance = float.PositiveInfinity;
             foreach (Soldier soldier in this.members)
             {
-                if (soldier != null && soldier.IsFiring) return true;
-            }
-            return false;
-        }
-
-        private static bool AnyWaxWithin(Vector2 at, float range)
-        {
-            foreach (Wax wax in WaxRegistry.Waxes)
-            {
-                if (wax != null && wax.State != WaxState.Dead && Vector2.Distance(at, wax.transform.position) <= range) return true;
-            }
-            return false;
-        }
-
-        private static bool IsQuarry(Wax wax, Vector2 home, float reach) =>
-            wax != null && wax.State != WaxState.Dead && Vector2.Distance(home, wax.transform.position) <= reach;
-
-        // The wax to chase: a priority one if any (GDD 4.6), else the one closest to the wall.
-        private static Wax FindQuarry(Vector2 home, float reach)
-        {
-            Wax best = null;
-            bool bestPriority = false;
-            foreach (Wax wax in WaxRegistry.Waxes)
-            {
-                if (!IsQuarry(wax, home, reach)) continue;
-                bool priority = IsPriority(wax);
-                if (best == null || (priority && !bestPriority) || (priority == bestPriority && wax.DistanceTraveled > best.DistanceTraveled))
-                {
-                    best = wax;
-                    bestPriority = priority;
-                }
+                if (soldier == null) continue;
+                float distance = Vector2.Distance(at, soldier.transform.position);
+                if (distance >= bestDistance) continue;
+                best = soldier;
+                bestDistance = distance;
             }
             return best;
-        }
-
-        // Tigers (tier 2), healers (tier 3) and lenses (tier 4), and anything that heals.
-        private static bool IsPriority(Wax wax)
-        {
-            int tier = wax.Definition != null ? wax.Definition.SampleTier : 0;
-            return (tier >= 2 && tier <= 4) || wax.HasTrait<HealAura>() || wax.HasTrait<SelfRegen>();
         }
 
         // Công binh: mends the wall while it stands at a post next to it.
@@ -319,13 +292,10 @@ namespace GuardianOfDawn
             }
         }
 
-        // At dusk a squad that chased or walked off is back on its post (GDD 4.6: posts are set at night).
+        // At dusk a squad still walking is put on its post (GDD 4.6: posts are set at night).
         private void ReturnToPost()
         {
-            this.quarry = null;
-            this.huntWalking = false;
             this.rebuilding = null;
-            this.IsHunting = false;
             if (this.Post != null) Station(this.Post);
         }
 
