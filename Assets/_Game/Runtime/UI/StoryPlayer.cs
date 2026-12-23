@@ -4,6 +4,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.Video;
+using GuardianOfDawn.Audio;
 
 namespace GuardianOfDawn.UI
 {
@@ -15,6 +17,10 @@ namespace GuardianOfDawn.UI
     // It builds its own widgets, so it can be dropped on any canvas: StoryPlayer.Play(parent, story, fonts,
     // then). The main menu plays the opening with it, the level HUD the scene after a won map. Runs on
     // unscaled time.
+    //
+    // A scene with a film (StoryScene.Video) plays the film instead, full screen with the music held down;
+    // only "BỎ QUA" / holding Space cuts it short (a stray click does not). If the film cannot be played,
+    // the pages are shown as before.
     public class StoryPlayer : MonoBehaviour
     {
         private static readonly Color Amber = new Color32(0xff, 0x9f, 0x1c, 0xff);
@@ -34,6 +40,8 @@ namespace GuardianOfDawn.UI
         // Each page drifts and zooms in this much over this long.
         private const float PanSeconds = 14f;
         private const float PanZoom = 0.1f;
+        // How long a film may take to get ready before the pages are shown instead.
+        private const float VideoPrepareSeconds = 6f;
 
         // The story on screen now, if any.
         public static StoryPlayer Showing { get; private set; }
@@ -45,7 +53,7 @@ namespace GuardianOfDawn.UI
 
         private CanvasGroup group, card, pageGroup;
         private RawImage backdrop, portrait;
-        private Image portraitGlow;
+        private Image portraitGlow, shade;
         private TMP_Text chapterLabel, titleLabel, caption, body, counter, hint, skipLabel;
 
         private int page = -1;
@@ -55,6 +63,11 @@ namespace GuardianOfDawn.UI
         private int portraitFrames = 1;
         private Texture2D shownBackdrop;
 
+        private VideoPlayer video;
+        private RenderTexture videoTarget;
+        private bool videoFailed, videoEnded;
+        private MusicPlayer music;
+
         public StoryScene Story => this.story;
         // -1 on the chapter card, then 0.. for the pages.
         public int Page => this.page;
@@ -62,13 +75,15 @@ namespace GuardianOfDawn.UI
         // The page's text is all there and the next click turns the page.
         public bool Waiting { get; private set; }
         public string BodyText => this.body != null ? this.body.text : "";
+        // A film is playing (rather than the pages).
+        public bool PlayingVideo => this.video != null && this.video.isPlaying;
 
         // Plays `story` on `parent` (a full-screen part of a canvas) with the fonts of the TMP labels under
         // `fontSource`; `then` is called once it is over, played through or skipped. With no story (or no
         // pages) `then` is called at once.
         public static StoryPlayer Play(Transform parent, StoryScene story, Transform fontSource, Action then)
         {
-            if (story == null || story.Pages == null || story.Pages.Length == 0)
+            if (story == null || story.IsEmpty)
             {
                 then?.Invoke();
                 return null;
@@ -100,13 +115,21 @@ namespace GuardianOfDawn.UI
         private void OnDestroy()
         {
             if (Showing == this) Showing = null;
+            ReleaseVideo();
         }
 
         private void Update()
         {
             if (this.finishing) return;
-            this.panClock += Time.unscaledDeltaTime;
-            Pan();
+            if (this.video != null)
+            {
+                FitVideo();
+            }
+            else
+            {
+                this.panClock += Time.unscaledDeltaTime;
+                Pan();
+            }
 
             if (this.portrait.enabled && this.portraitFrames > 1)
             {
@@ -126,6 +149,15 @@ namespace GuardianOfDawn.UI
 
         private IEnumerator Sequence()
         {
+            if (this.story.Video != null)
+            {
+                yield return PlayVideo();
+                if (!this.videoFailed || this.story.Pages == null || this.story.Pages.Length == 0)
+                {
+                    yield return Finish();
+                    yield break;
+                }
+            }
             this.group.alpha = 0f;
             this.card.alpha = 0f;
             this.pageGroup.alpha = 0f;
@@ -185,10 +217,119 @@ namespace GuardianOfDawn.UI
             yield return Finish();
         }
 
+        // The film, full screen over black: gets it ready (giving up after a while), fades in, plays it to the
+        // end. The pages' widgets stay hidden; the skip button stays.
+        private IEnumerator PlayVideo()
+        {
+            this.group.alpha = 0f;
+            this.card.alpha = 0f;
+            this.pageGroup.alpha = 0f;
+            this.shade.enabled = false;
+            this.backdrop.enabled = false;
+
+            VideoClip clip = this.story.Video;
+            this.videoTarget = new RenderTexture((int)Mathf.Max(16, clip.width), (int)Mathf.Max(16, clip.height), 0) { name = "Story video" };
+            this.video = this.gameObject.AddComponent<VideoPlayer>();
+            this.video.playOnAwake = false;
+            this.video.isLooping = false;
+            this.video.source = VideoSource.VideoClip;
+            this.video.clip = clip;
+            this.video.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+            this.video.renderMode = VideoRenderMode.RenderTexture;
+            this.video.targetTexture = this.videoTarget;
+            this.video.aspectRatio = VideoAspectRatio.FitInside;
+            this.video.errorReceived += (_, _) => this.videoFailed = true;
+            this.video.loopPointReached += _ => this.videoEnded = true;
+            if (clip.audioTrackCount > 0)
+            {
+                // Through the mixer's Music group, so the music volume the player set applies.
+                var sound = this.gameObject.AddComponent<AudioSource>();
+                sound.playOnAwake = false;
+                sound.outputAudioMixerGroup = AudioVolumes.Group(AudioKind.Music);
+                this.video.audioOutputMode = VideoAudioOutputMode.AudioSource;
+                this.video.controlledAudioTrackCount = 1;
+                this.video.EnableAudioTrack(0, true);
+                this.video.SetTargetAudioSource(0, sound);
+            }
+            else
+            {
+                this.video.audioOutputMode = VideoAudioOutputMode.None;
+            }
+
+            this.video.Prepare();
+            float giveUp = Time.unscaledTime + VideoPrepareSeconds;
+            while (!this.video.isPrepared && !this.videoFailed && Time.unscaledTime < giveUp) yield return null;
+            if (!this.video.isPrepared || this.videoFailed)
+            {
+                Debug.LogWarning("StoryPlayer: could not play " + clip.name + "; showing the pages instead.", this);
+                this.videoFailed = true;
+                ReleaseVideo();
+                this.shade.enabled = true;
+                yield break;
+            }
+
+            // The film has its own score: the scene's music is held down while it plays.
+            this.music = FindAnyObjectByType<MusicPlayer>();
+            if (this.music != null) this.music.Duck(0f, 0.8f);
+
+            this.backdrop.texture = this.videoTarget;
+            this.backdrop.uvRect = new Rect(0f, 0f, 1f, 1f);
+            this.backdrop.color = Color.white;
+            this.backdrop.enabled = true;
+            FitVideo();
+            this.video.Play();
+            yield return Fade(this.group, 0f, 1f, FadeSeconds);
+            while (!this.videoEnded && !this.videoFailed) yield return null;
+        }
+
+        // The film fills the screen without stretching: letterboxed or pillarboxed on the night panel.
+        private void FitVideo()
+        {
+            var rect = this.backdrop.rectTransform;
+            var area = ((RectTransform)this.backdrop.transform.parent).rect;
+            if (this.videoTarget == null || area.width <= 0f || area.height <= 0f) return;
+            float film = this.videoTarget.width / (float)this.videoTarget.height, screen = area.width / area.height;
+            Vector2 size = film > screen ? new Vector2(area.width, area.width / film) : new Vector2(area.height * film, area.height);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = size;
+        }
+
+        private void ReleaseVideo()
+        {
+            if (this.video != null)
+            {
+                this.video.Stop();
+                Destroy(this.video);
+                this.video = null;
+            }
+            if (this.videoTarget != null)
+            {
+                if (this.backdrop != null && this.backdrop.texture == this.videoTarget) this.backdrop.texture = null;
+                this.videoTarget.Release();
+                Destroy(this.videoTarget);
+                this.videoTarget = null;
+            }
+        }
+
         private IEnumerator Finish()
         {
             this.finishing = true;
-            yield return Fade(this.group, this.group.alpha, 0f, FadeSeconds);
+            if (this.music != null)
+            {
+                this.music.Duck(1f, 1.5f);
+                this.music = null;
+            }
+            float volume = this.video != null && this.video.audioOutputMode == VideoAudioOutputMode.AudioSource
+                ? this.video.GetTargetAudioSource(0).volume : 0f;
+            yield return Animate(FadeSeconds, t =>
+            {
+                this.group.alpha = Mathf.Min(this.group.alpha, 1f - t);
+                if (this.video != null && this.video.audioOutputMode == VideoAudioOutputMode.AudioSource)
+                {
+                    this.video.GetTargetAudioSource(0).volume = volume * (1f - t);
+                }
+            });
             if (Showing == this) Showing = null;
             Action then = this.onDone;
             this.onDone = null;
@@ -297,9 +438,9 @@ namespace GuardianOfDawn.UI
             Stretch(this.backdrop.rectTransform);
 
             // Dark at the bottom, where the text sits, and a little at the top.
-            Image shade = NewImage("Shade", back.transform, Color.white);
-            shade.sprite = Shade();
-            Stretch(shade.rectTransform);
+            this.shade = NewImage("Shade", back.transform, Color.white);
+            this.shade.sprite = Shade();
+            Stretch(this.shade.rectTransform);
 
             // The chapter card.
             this.card = Group("Card", back.transform);

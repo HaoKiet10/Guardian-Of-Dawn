@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Video;
 
 namespace GuardianOfDawn
 {
@@ -29,9 +30,14 @@ namespace GuardianOfDawn
         [Tooltip("The chapter's name, big on its card, e.g. \"Còn ai trong đó?\".")]
         [SerializeField] private string title = "";
         [SerializeField] private Page[] pages = new Page[0];
+        [Tooltip("Optional: a film played full screen instead of the card and the pages (its captions burnt in). "
+            + "The pages stay as the fallback if it cannot play.")]
+        [SerializeField] private VideoClip video;
 
         public string Chapter => this.chapter;
         public string Title => this.title;
         public Page[] Pages => this.pages;
+        public VideoClip Video => this.video;
+        public bool IsEmpty => this.video == null && (this.pages == null || this.pages.Length == 0);
     }
 }

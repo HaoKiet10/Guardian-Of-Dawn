@@ -166,15 +166,15 @@ namespace GuardianOfDawn.UI
             }
         }
 
-        // A card on the campaign map was clicked. Map 1 starts a new campaign (progress and squads forgotten);
-        // any other open map is played inside the saved campaign, so replaying a cleared map never wipes anything.
+        // A card on the campaign map was clicked. Map 1 starts a new campaign (progress and squads forgotten),
+        // and always in the same order: the opening film (skippable), then the tutorial, then the real map.
+        // Any other open map is played inside the saved campaign, so replaying a cleared map never wipes anything.
         private void PickLevel(string scene)
         {
             if (this.busy || string.IsNullOrEmpty(scene)) return;
             if (scene == this.FirstCampaignMap())
             {
-                CampaignSave.StartNew();
-                this.PlayOpeningThen(() => this.StartLevel(scene));
+                this.StartFromTheOpening(scene);
                 return;
             }
             this.StartLevel(scene);
@@ -195,8 +195,15 @@ namespace GuardianOfDawn.UI
         public void StartNewCampaign()
         {
             if (this.busy) return;
+            this.StartFromTheOpening(Loadable(this.FirstCampaignMap(), this.gameplayScene));
+        }
+
+        // A new campaign on `first`: the save is wiped and the tutorial set to play again (map 1 loads its guided
+        // version until the tutorial is done), then the opening film plays and the map loads.
+        private void StartFromTheOpening(string first)
+        {
             CampaignSave.StartNew();
-            string first = Loadable(this.FirstCampaignMap(), this.gameplayScene);
+            TutorialProgress.ResetTutorial();
             this.PlayOpeningThen(() => this.StartLevel(first));
         }
 

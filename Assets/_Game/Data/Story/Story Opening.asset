@@ -35,3 +35,4 @@ MonoBehaviour:
     portrait: {fileID: 0}
     caption: "LỆNH CỦA CHỈ HUY TRƯỞNG"
     text: "Lập đoàn viễn chinh. Dựng tiền đồn ở Ngoại ô, giữ vững 8 ngày và mang về mẫu sáp từ con Dị Thể đầu tiên."
+  video: {fileID: 32900000, guid: 5bf51d3dfb4a05f4da275d98a26642a5, type: 3}
