@@ -448,7 +448,8 @@ namespace GuardianOfDawn.UI
             else if (unavailable != null) body = $"<color=#e2412f>{unavailable}</color>";
             else if (!this.ability.CanAfford) body = $"{Description}\n<color=#e2412f>Không đủ tài nguyên: cần {cost}.</color>";
             else if (this.ability.Busy) body = $"{Description}\n<color=#b4ada0>Đang hoạt động...</color>";
-            else body = $"{Description}\n<color=#b4ada0>Bấm hoặc nhấn {Key} để chọn.</color>";
+            // Ready: just what it does (the key is already on the tile's corner).
+            else body = Description;
             SetText(this.cardBody, body);
         }
     }
