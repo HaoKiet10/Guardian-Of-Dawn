@@ -549,9 +549,10 @@ namespace GuardianOfDawn
             return best;
         }
 
-        // A squad walking to another post lets everything go.
+        // A squad walking to another post lets everything go. Its Giữ vững wall of light stops bosses too.
         private bool CanHold(Wax wax, float slack) =>
-            wax != null && wax.CanBeBlocked && (!this.IsMoving && InArmsReach(wax, slack) || this.IsHolding && BeforeTheWall(wax, slack, out _));
+            wax != null && (wax.CanBeBlocked && !this.IsMoving && InArmsReach(wax, slack)
+                            || this.IsHolding && wax.CanBeStopped && BeforeTheWall(wax, slack, out _));
 
         private bool InArmsReach(Wax wax, float slack) =>
             Vector2.Distance(this.transform.position, wax.transform.position) <= this.definition.BlockRadius + slack;

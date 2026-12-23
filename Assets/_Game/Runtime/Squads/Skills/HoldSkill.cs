@@ -3,7 +3,7 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     // Lính trấn thủ – Giữ vững (GDD 4.6): the whole wall takes no damage for a few seconds, and
-    // neither does the squad, which lets nothing past it meanwhile.
+    // neither does the squad, which lets nothing past it meanwhile, not even a boss.
     // Time it for the boss reaching the wall or its charge. A wall of light rises round the squad (HoldVisual);
     // the shields it shows before the town wall are set per map in the level asset (LevelDefinition.WallShields),
     // and a map without any gets one at the wall's centre.
@@ -21,7 +21,7 @@ namespace GuardianOfDawn
         public float EffectScale => this.effectScale;
 
         public override string GuideText =>
-            "Dùng khi trùm sắp húc tường hoặc khi đội sắp vỡ. Tường thành và cả đội không mất máu, không con quái nào lọt qua, trừ trùm.";
+            "Dùng khi trùm sắp húc tường hoặc khi đội sắp vỡ. Tường thành và cả đội không mất máu, không con quái nào lọt qua, kể cả trùm.";
         public override string GuideTitle(SquadDefinition definition, int rank) => $"Giữ {SecondsAt(rank):0.#} giây";
         public override string GuideLine(SquadDefinition definition, int rank) =>
             rank >= 3 ? "Hai lớp tường, vòng mặt trời dưới chân." : rank == 2 ? "Tường cao hơn." : "Một lớp tường ánh sáng.";

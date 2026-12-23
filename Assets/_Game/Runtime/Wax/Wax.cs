@@ -47,8 +47,9 @@ namespace GuardianOfDawn
         public bool IsFightingSquad => this.blocker != null && this.state == WaxState.Walking && this.holdTimeLeft <= 0f;
         public Squad Blocker => this.blocker;
         // A squad can stop anything still on the road but a boss. One being shoved back or drawn to a lure slips away.
-        public bool CanBeBlocked => this.state == WaxState.Walking && !this.definition.IsBoss
-                                    && this.knockbackLeft <= 0f && this.lureTimeLeft <= 0f;
+        public bool CanBeBlocked => CanBeStopped && !this.definition.IsBoss;
+        // A squad's Giữ vững wall of light stops bosses too.
+        public bool CanBeStopped => this.state == WaxState.Walking && this.knockbackLeft <= 0f && this.lureTimeLeft <= 0f;
 
         public WaxDefinition Definition => definition;
         public WaxPath Path => path;
@@ -225,7 +226,8 @@ namespace GuardianOfDawn
             this.blocker = Squad.BlockerOf(this);
             // Half a beat before the first blow, so meeting a squad does not hurt it at once.
             if (this.blocker != was) this.strikeIn = StrikeSeconds * 0.5f;
-            if (this.definition.IsBoss) Trample();
+            // A boss held up by a wall of light strikes that squad instead (StrikeSquad), not whoever is underfoot.
+            if (this.definition.IsBoss && this.blocker == null) Trample();
 
             if (this.holdTimeLeft > 0f)
             {
