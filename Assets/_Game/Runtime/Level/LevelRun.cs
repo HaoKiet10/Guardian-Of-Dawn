@@ -681,6 +681,8 @@ namespace GuardianOfDawn
             squad.name = prefab.Definition.DisplayName;
             squad.Enter(this);
             squad.Station(post);
+            // Campaign maps: the rank comes from the menu's workshop, not from experience.
+            if (UpgradesNeedWorkshop && this.workshop != null) squad.FixRank(this.workshop.SquadRankOf(prefab.Definition.name));
             this.squads.Add(squad);
             GuardWall(squad);
             squad.RankChanged += GuardWall;

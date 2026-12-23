@@ -141,6 +141,8 @@ namespace GuardianOfDawn
         }
         public int Xp => this.xp;
         public int Rank => this.rank;
+        // The rank was opened in the menu's workshop (campaign maps): the squad starts at it and earns no XP.
+        public bool RankFixed { get; private set; }
         public bool IsMaxRank => this.rank >= SquadDefinition.MaxRank;
         // Where the squad stands (or is walking to), or null (a squad placed by hand, as in tests).
         public SquadPost Post { get; private set; }
@@ -598,10 +600,22 @@ namespace GuardianOfDawn
             foreach (Soldier soldier in this.members) soldier.SetVelocity(Vector2.zero);
         }
 
+        // Sets the rank bought in the workshop (TowerWorkshop), at full health; from then on no XP is earned.
+        public void FixRank(int newRank)
+        {
+            if (this.definition == null) return;
+            newRank = Mathf.Clamp(newRank, 1, SquadDefinition.MaxRank);
+            this.RankFixed = true;
+            this.xp = Mathf.Max(0, this.definition.XpFor(newRank));
+            SetRank(newRank);
+            foreach (Soldier soldier in this.members) soldier.Fill();
+            HealthChanged?.Invoke(this);
+        }
+
         // Brings back a squad's experience from an earlier map (GDD 4.9: rank carries over), at full health.
         public void Restore(int savedXp)
         {
-            if (this.definition == null) return;
+            if (this.definition == null || this.RankFixed) return;
             this.xp = Mathf.Max(0, savedXp);
             SetRank(this.definition.RankFor(this.xp));
             foreach (Soldier soldier in this.members) soldier.Fill();
@@ -643,7 +657,7 @@ namespace GuardianOfDawn
 
         public void AddXp(int amount)
         {
-            if (amount <= 0 || IsWiped || this.definition == null) return;
+            if (amount <= 0 || IsWiped || this.definition == null || this.RankFixed) return;
             this.xp += amount;
             int earned = this.definition.RankFor(this.xp);
             if (earned > this.rank) SetRank(earned);
@@ -762,8 +776,12 @@ namespace GuardianOfDawn
             if (this.members.Count == 0)
             {
                 Debug.Log(this.definition.DisplayName + " squad was wiped out", this);
-                this.xp = 0;
-                SetRank(1);
+                // A workshop rank is the squad type's, not this squad's: it is kept.
+                if (!this.RankFixed)
+                {
+                    this.xp = 0;
+                    SetRank(1);
+                }
                 Wiped?.Invoke(this);
             }
         }

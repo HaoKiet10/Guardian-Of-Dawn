@@ -196,6 +196,12 @@ namespace GuardianOfDawn.UI
                 this.xpFill.fillAmount = 0f;
                 this.xpLabel.text = "ĐỘI ĐÃ NGÃ";
             }
+            else if (this.squad.RankFixed)
+            {
+                // Campaign maps: the rank is the one opened in the menu's workshop; no experience is earned.
+                this.xpFill.fillAmount = (float)this.squad.Rank / SquadDefinition.MaxRank;
+                this.xpLabel.text = next < 0 ? "CẤP TỐI ĐA" : "CẤP " + this.squad.Rank + " · NÂNG Ở XƯỞNG";
+            }
             else if (next < 0)
             {
                 this.xpFill.fillAmount = 1f;
