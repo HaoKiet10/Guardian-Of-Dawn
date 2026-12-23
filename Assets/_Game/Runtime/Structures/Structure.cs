@@ -33,6 +33,14 @@ namespace GuardianOfDawn
         // Storm bolts taken since it was built or rebuilt.
         public int StormHits { get; private set; }
         public bool IsCracked => this.StormHits > 0 && this.state != StructureState.Rubble;
+        // Giáp phản quang: an overheated structure fires again after this many seconds.
+        public const float OverheatSeconds = 5f;
+        // Seconds until an overheated structure works again (0 when it isn't overheated).
+        public float OverheatLeft => this.state == StructureState.Overheated ? Mathf.Max(0f, this.overheatLeft) : 0f;
+        private float overheatLeft;
+        // The plating turns only the first light hit of each day into an overheat; later hits that day land in full,
+        // so a structure that has cooled down is not shielded again until the night.
+        private bool platingSpent;
         public event System.Action<Structure> Upgraded;
         // Raised every time the structure fires. Target is null for auras that need none.
         public event System.Action<Structure, Wax> Acted;
@@ -164,6 +172,12 @@ namespace GuardianOfDawn
                 }
                 return;
             }
+            if (this.state == StructureState.Overheated)
+            {
+                this.overheatLeft -= Time.deltaTime;
+                if (this.overheatLeft <= 0f) CoolDown();
+                return;
+            }
             if (this.state != StructureState.Active) return;
 
             this.cooldown -= Time.deltaTime;
@@ -194,6 +208,7 @@ namespace GuardianOfDawn
 
             this.state = StructureState.Rubble;
             this.StormHits = 0;
+            this.platingSpent = false;
             this.PowerFactor = 1f;
             this.buildSeconds = 0f;
             // GDD 4.9: the upgrades belong to this structure, so a storm takes them too.
@@ -212,9 +227,11 @@ namespace GuardianOfDawn
         {
             if (this.state == StructureState.Rubble) return;
 
-            if (reflectivePlating && this.state == StructureState.Active)
+            if (reflectivePlating && this.state == StructureState.Active && !this.platingSpent)
             {
                 this.state = StructureState.Overheated;
+                this.platingSpent = true;
+                this.overheatLeft = OverheatSeconds;
                 SetColor(new Color(1f, 0.55f, 0.35f));
                 Overheated?.Invoke(this);
                 return;
@@ -228,7 +245,7 @@ namespace GuardianOfDawn
         public void HitByStorm(bool reflectivePlating)
         {
             if (this.state == StructureState.Rubble) return;
-            if (GetComponent<LightningRod>() != null || (reflectivePlating && this.state == StructureState.Active))
+            if (GetComponent<LightningRod>() != null || (reflectivePlating && this.state == StructureState.Active && !this.platingSpent))
             {
                 HitByLight(reflectivePlating);
                 return;
@@ -246,7 +263,15 @@ namespace GuardianOfDawn
             Cracked?.Invoke(this);
         }
 
-        // An overheated structure works again (each night). Other states are left alone.
+        // The night: overheated structures work again and the plating is ready for tomorrow's first hit.
+        public void RestForNight()
+        {
+            CoolDown();
+            this.platingSpent = false;
+        }
+
+        // An overheated structure works again (OverheatSeconds after the hit, or when repaired). Other states are left
+        // alone.
         public void CoolDown()
         {
             if (this.state != StructureState.Overheated) return;

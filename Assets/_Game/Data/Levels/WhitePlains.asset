@@ -551,7 +551,7 @@ MonoBehaviour:
   researchNodes:
   - id: R14
     displayName: "Gi\xE1p ph\u1EA3n quang"
-    effect: "C\xF4ng tr\xECnh b\u1ECB b\xE3o ho\u1EB7c tia h\u1ED9i t\u1EE5 \u0111\xE1nh tr\xFAng ch\u1EC9 qu\xE1 nhi\u1EC7t: ngh\u1EC9 t\u1EDBi \u0111\xEAm, gi\u1EEF nguy\xEAn c\u1EA5p. Tr\xFAng l\u1EA7n hai trong ng\xE0y m\u1EDBi b\u1ECB ph\xE1."
+    effect: "C\xF4ng tr\xECnh b\u1ECB b\xE3o ho\u1EB7c tia h\u1ED9i t\u1EE5 \u0111\xE1nh tr\xFAng ch\u1EC9 qu\xE1 nhi\u1EC7t: ng\u1EEBng b\u1EAFn 5 gi\xE2y r\u1ED3i b\u1EAFn l\u1EA1i, gi\u1EEF nguy\xEAn c\u1EA5p. M\u1ED7i ng\xE0y gi\xE1p ch\u1EC9 \u0111\u1EE1 l\u1EA7n tr\xFAng \u0111\u1EA7u ti\xEAn."
     sampleTier: 4
     sampleCost: 6
     requires:

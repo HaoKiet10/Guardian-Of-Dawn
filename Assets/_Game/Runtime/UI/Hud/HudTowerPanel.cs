@@ -58,7 +58,7 @@ namespace GuardianOfDawn.UI
             else
             {
                 SetText(this.statsLabel, structure.State == StructureState.Overheated
-                    ? "<color=#ffb060>Quá nhiệt · nghỉ tới đêm, giữ nguyên cấp</color>"
+                    ? "<color=#ffb060>Quá nhiệt · bắn lại sau " + Mathf.CeilToInt(structure.OverheatLeft) + " giây, giữ nguyên cấp</color>"
                     : StructureText.Describe(structure));
                 bool canUpgrade = structure.CanUpgrade;
                 // The next level not opened yet with linh kiện (TowerWorkshop): the button says so and stays off.

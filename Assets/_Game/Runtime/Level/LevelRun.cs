@@ -387,10 +387,11 @@ namespace GuardianOfDawn
             float before = this.wall.Hp;
             this.wall.Heal(this.wall.MaxHp * this.wallHealPerDay);
             this.LastWallHeal = Mathf.RoundToInt(this.wall.Hp - before);
-            // Overheated structures work again at night (GDD 4.4), and tomorrow's storm is decided now (GDD 4.11).
+            // Overheated structures work again and the plating is ready again (GDD 4.4), and tomorrow's storm is
+            // decided now (GDD 4.11).
             foreach (BuildPlot plot in this.plots)
             {
-                if (plot.Occupant != null) plot.Occupant.CoolDown();
+                if (plot.Occupant != null) plot.Occupant.RestForNight();
             }
             this.stormSchedule.Decide(this.Day, this.random);
             DismissWipedSquads();
