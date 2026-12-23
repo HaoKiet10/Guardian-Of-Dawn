@@ -35,6 +35,7 @@ namespace GuardianOfDawn
                     Vector2 offset = Random.insideUnitCircle * this.trait.spread;
                     child.InitPartway(this.trait.spawnDefinition, this.wax.Path, position + offset,
                                       this.wax.NextWayPoint, this.wax.DistanceTraveled);
+                    this.wax.Release(child);
                 }
             }
         }
