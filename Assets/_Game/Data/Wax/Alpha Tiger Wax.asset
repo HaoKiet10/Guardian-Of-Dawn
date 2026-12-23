@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Alpha Tiger Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n"
-  maxHp: 375
+  maxHp: 560
   speed: 2.5
   wallDamagePerSecond: 5
   resourceDrop: 50

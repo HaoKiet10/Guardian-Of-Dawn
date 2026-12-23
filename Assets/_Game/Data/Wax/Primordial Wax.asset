@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Primordial Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "S\xE1p Nguy\xEAn Th\u1EE7y"
-  maxHp: 600
+  maxHp: 900
   speed: 0.9
   wallDamagePerSecond: 5
   resourceDrop: 60

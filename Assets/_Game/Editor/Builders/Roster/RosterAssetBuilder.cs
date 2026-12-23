@@ -169,9 +169,9 @@ namespace GuardianOfDawn.Editor
 
             // Bosses: Dị Thể Sáp nguồn, a large version of each map's new tier. The map 3 boss never stops
             // moving (GDD: "Trùm luôn di chuyển, không đứng yên"), so it regenerates instead of using the healing aura.
-            Wax("Primordial Wax", "Sáp Nguyên Thủy", 600f, 0.9f, 5f, 60, true);
-            Wax("Alpha Tiger Wax", "Hổ Sáp Đầu Đàn", 375f, 2.5f, 5f, 50, true);
-            Wax("Mother Tree Wax", "Cây Sáp Mẹ", 750f, 0.9f, 6f, 70, true, selfRegen);
+            Wax("Primordial Wax", "Sáp Nguyên Thủy", 900f, 0.9f, 5f, 60, true);
+            Wax("Alpha Tiger Wax", "Hổ Sáp Đầu Đàn", 560f, 2.5f, 5f, 50, true);
+            Wax("Mother Tree Wax", "Cây Sáp Mẹ", 1120f, 0.9f, 6f, 70, true, selfRegen);
             Wax("Prism Wax", "Lăng Kính Sống", 825f, 1f, 6f, 80, true, convergence);
             Wax("Myriad Wax", "Khối Sáp Vạn Người", 1800f, 0.6f, 8f, 100, true, selfRegen);
         }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mother Tree Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "C\xE2y S\xE1p M\u1EB9"
-  maxHp: 750
+  maxHp: 1120
   speed: 0.9
   wallDamagePerSecond: 6
   resourceDrop: 70
