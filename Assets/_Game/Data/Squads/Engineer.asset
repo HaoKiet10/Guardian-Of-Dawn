@@ -19,7 +19,7 @@ MonoBehaviour:
   postKind: 2
   moveSpeed: 1.6
   maxHp: 75
-  range: 4
+  range: 2
   tba: 1
   damage: 4
   damageType: 0
@@ -27,11 +27,17 @@ MonoBehaviour:
   rowDepth: 0.45
   sprite: {fileID: 1079996500, guid: 342179736d66b794ba8ccd4bc38e092c, type: 3}
   portrait: {fileID: 21300000, guid: 117c1549dbf344d9b1a8cbca5395ce73, type: 3}
+  skill: {fileID: 2224300789845801531, guid: 8eb6d61eb4cdbb54896119b420c5b2e4, type: 3}
+  skillPictures:
+  - {fileID: 21300000, guid: 33aeec6be89a5da2af098e312830de55, type: 3}
+  - {fileID: 21300000, guid: da93d0186e1755639e26d7f382bfcb83, type: 3}
+  - {fileID: 21300000, guid: d1aeb48f504b5268bbd7181d50499b44, type: 3}
   healBlockSeconds: 0
   blocksPerSoldier: 1
   blockRadius: 0.6
   wallRepairPerSecond: 1.5
   towerRepairPerSecond: 10
+  repairRange: 4
   towerRepairRankBonus: 0.3
   strikeSeconds: 0.23
   bulletSpeed: 17

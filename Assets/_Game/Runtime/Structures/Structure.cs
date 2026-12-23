@@ -42,7 +42,7 @@ namespace GuardianOfDawn
         public int Tier => this.tier;
         public float Range => this.definition.RangeAt(this.tier) * this.rangeFactor * this.mapRangeScale;
         public float TBA => this.definition.TBAAt(this.tier) * this.tbaFactor;
-        public float Damage => this.UnboostedDamage * this.BoostFactor;
+        public float Damage => this.UnboostedDamage * this.BoostFactor * this.PowerFactor;
         // Without the supply crate's boost.
         public float UnboostedDamage => this.definition.DamageAt(this.tier) * this.damageFactor;
 
@@ -80,6 +80,12 @@ namespace GuardianOfDawn
             this.boostFactor = this.IsBoosted ? Mathf.Max(this.boostFactor, factor) : factor;
             this.boostUntil = Mathf.Max(this.boostUntil, Time.time + seconds);
         }
+
+        // Dựng khẩn cấp at rank 3: more damage until the structure is destroyed. Used again it does not add up.
+        public float PowerFactor { get; private set; } = 1f;
+        public bool IsPowered => this.PowerFactor > 1f;
+        public void Empower(float factor) => this.PowerFactor = Mathf.Max(this.PowerFactor, factor);
+
         public bool CanUpgrade => this.IsActive && this.tier < this.definition.MaxTier;
         public int NextUpgradeCost => this.definition.UpgradeCostFrom(this.tier);
 
@@ -117,12 +123,32 @@ namespace GuardianOfDawn
         }
 
         // Puts the structure under construction for this long; it acts again once it is done.
+        // A ruin going up again: until the work is done it is still a tower the squad has lost.
+        public void StartRebuild(float seconds)
+        {
+            Rebuild();
+            StartConstruction(seconds);
+            this.rebuilding = true;
+        }
+
+        private bool rebuilding;
+        public bool IsRebuilding => this.rebuilding && this.IsBuilding;
+
         public void StartConstruction(float seconds)
         {
+            this.rebuilding = false;
             this.buildSeconds = Mathf.Max(0f, seconds);
             this.buildTime = 0f;
             AudioLibrary sounds = AudioLibrary.Instance;
             if (seconds > 0f && sounds != null) Sfx.PlayAt(sounds.BuildStart, this.transform.position, sounds.BuildVolume);
+        }
+
+        // Whatever work is going on is done now.
+        public void FinishConstruction()
+        {
+            if (!this.IsBuilding) return;
+            this.buildTime = this.buildSeconds;
+            Built?.Invoke(this);
         }
 
         private void Update()
@@ -168,6 +194,7 @@ namespace GuardianOfDawn
 
             this.state = StructureState.Rubble;
             this.StormHits = 0;
+            this.PowerFactor = 1f;
             this.buildSeconds = 0f;
             // GDD 4.9: the upgrades belong to this structure, so a storm takes them too.
             this.tier = 0;

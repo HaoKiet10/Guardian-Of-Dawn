@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a999dd2907cd1b04f89e89bfb1fc6f09, type: 3}
   m_Name: Soldier Effects
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SoldierEffects
+  spriteLight: {fileID: 4800000, guid: 30f16cf3a80652789a2602917be0c7af, type: 3}
   push:
   - {fileID: 1480425666, guid: ec470eb9a166b4543a6acd474b6e8f1e, type: 3}
   - {fileID: -856917420, guid: ec470eb9a166b4543a6acd474b6e8f1e, type: 3}

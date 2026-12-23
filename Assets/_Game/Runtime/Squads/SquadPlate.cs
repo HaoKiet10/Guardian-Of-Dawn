@@ -23,6 +23,7 @@ namespace GuardianOfDawn
         [SerializeField] private float labelTime = 1f;
 
         private Squad squad;
+        public TMP_FontAsset Font => this.font;
         private int shownRank;
 
         private void Awake()

@@ -130,7 +130,9 @@ MonoBehaviour:
   beamWidth: 0.12
   beamSeconds: 0.6
   noTargetHint: "CH\u01AFA C\xD3 \u0110\u1ED4 N\xC1T"
-  boostedTiers: 1
+  raisedTier: 1
+  power: 1.2
+  raisedNoTargetHint: "CH\u01AFA C\xD3 TH\xC1P H\u1ECENG"
 --- !u!1001 &1590584513207062269
 PrefabInstance:
   m_ObjectHideFlags: 0

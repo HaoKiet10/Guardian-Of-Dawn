@@ -124,6 +124,34 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(stoppedAt, wax.transform.position.y, 0.001f, "and it does not move on");
         }
 
+        // The wall of light of Giữ vững is drawn well in front of the squad: the wax have to stop there, however
+        // many they are, and the ones already at the squad are thrown back outside it.
+        [UnityTest]
+        public IEnumerator Hold_StopsEveryWaxOutsideTheWallOfLight()
+        {
+            Squad squad = Blockers(out LevelRun run);
+            var waxes = new[] { Walker(0.65f), Walker(2.5f), Walker(2.6f), Walker(2.7f), Walker(2.8f), Walker(2.9f) };
+            Wax boss = Walker(2.5f, boss: true);
+            KeepTheDayGoing();
+            run.BeginDay();
+            yield return null;
+            HoldSkill hold = squad.gameObject.AddComponent<HoldSkill>();
+            Assert.IsTrue(hold.TryUse());
+
+            float edge = HoldVisual.OuterRadius(1) * Squad.WallSquash;
+            yield return Seconds(2f);
+            foreach (Wax wax in waxes)
+            {
+                Assert.Greater(wax.transform.position.y, edge, "outside the panes");
+                Assert.IsTrue(wax.IsFightingSquad);
+            }
+            Assert.Less(boss.transform.position.y, edge, "nothing stops a boss");
+            Assert.AreEqual(squad.MaxHp, squad.Hp, 0.01f);
+
+            yield return Seconds(3.5f);
+            Assert.Greater(System.Linq.Enumerable.Count(waxes, w => w.transform.position.y < edge), 2, "over: they come on again");
+        }
+
         [UnityTest]
         public IEnumerator Hunter_StopsOneWaxPerSoldier_AndTheRestWalkBy()
         {
@@ -274,6 +302,19 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(3, squad.Xp);
             yield return Until(() => squad.Crew.WorkerCount == 0, 3f);
             Assert.AreEqual(3, squad.PresentCount, "back in the row");
+        }
+
+        [UnityTest]
+        public IEnumerator Engineer_MendsFurtherThanHeShoots()
+        {
+            Squad squad = Engineers(new Vector2(1.2f, -2.5f), out LevelRun run, out BuildPlot plot,
+                ("range", 0.5f), ("repairRange", 3f), ("moveSpeed", 6f), ("rebuildSeconds", 0.5f));
+            yield return null;
+            plot.Occupant.Shatter();
+            KeepTheDayGoing();
+            run.BeginDay();
+            yield return Until(() => squad.Crew.WorkerCount > 0, 1f);
+            Assert.AreEqual(1, squad.Crew.WorkerCount);
         }
 
         [UnityTest]

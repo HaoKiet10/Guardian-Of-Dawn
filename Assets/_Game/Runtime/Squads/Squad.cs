@@ -58,6 +58,32 @@ namespace GuardianOfDawn
         private float holdUntil = float.NegativeInfinity;
         public bool IsHolding => Time.time < this.holdUntil;
         public void HoldFor(float seconds) => this.holdUntil = Mathf.Max(this.holdUntil, Time.time + seconds);
+
+        // Giữ vững: how far out its wall of light stops the wax, along the road and (times WallSquash) up the
+        // screen. The wax already inside are thrown back out of it.
+        public const float WallSquash = 0.62f;
+        private float wallReach;
+        public void HoldFor(float seconds, float reach)
+        {
+            HoldFor(seconds);
+            this.wallReach = reach;
+            foreach (Wax wax in WaxRegistry.Waxes)
+            {
+                if (wax.State != WaxState.Walking || wax.Definition.IsBoss || !BeforeTheWall(wax, 0f, out float distance)) continue;
+                wax.KnockBack((reach - distance) * (wax.Definition.IsLarge ? 2f : 1f));
+            }
+        }
+
+        // On the side the wax come from, and no further from the squad than its wall of light.
+        private bool BeforeTheWall(Wax wax, float slack, out float distance)
+        {
+            Vector2 way = wax.transform.position - this.transform.position;
+            distance = new Vector2(way.x, way.y / WallSquash).magnitude;
+            return distance <= this.wallReach + slack && Vector2.Dot(way, WaxSide) > 0f;
+        }
+        // A blow that did nothing because the squad is holding, and where it came from.
+        public event System.Action<Vector2> Shielded;
+        internal void OnShielded(Vector2 from) => Shielded?.Invoke(from);
         private int xp;
         private int rank = 1;
         private int membersAtDawn;
@@ -333,6 +359,18 @@ namespace GuardianOfDawn
         }
 
         internal RoadLine Road => this.road;
+
+        // Which way the wax come from: back up the road, or away from the wall for a squad without one.
+        public Vector2 WaxSide
+        {
+            get
+            {
+                if (this.road != null) return -this.road.DirectionAt(this.roadAt);
+                Wall wall = this.run != null ? this.run.Wall : null;
+                Vector2 away = wall != null ? (Vector2)(this.transform.position - wall.transform.position) : Vector2.zero;
+                return away.sqrMagnitude > 0.01f ? away.normalized : Vector2.left;
+            }
+        }
         // Soldiers standing in the row right now.
         public int PresentCount
         {
@@ -513,8 +551,13 @@ namespace GuardianOfDawn
 
         // A squad walking to another post lets everything go.
         private bool CanHold(Wax wax, float slack) =>
-            !this.IsMoving && wax != null && wax.CanBeBlocked &&
+            wax != null && wax.CanBeBlocked && (!this.IsMoving && InArmsReach(wax, slack) || this.IsHolding && BeforeTheWall(wax, slack, out _));
+
+        private bool InArmsReach(Wax wax, float slack) =>
             Vector2.Distance(this.transform.position, wax.transform.position) <= this.definition.BlockRadius + slack;
+
+        // Close enough for a blow; the ones his wall of light keeps away he has to shoot.
+        internal bool CanStrike(Wax wax) => InArmsReach(wax, BlockSlack);
 
         // The soldier in the row standing closest to `at`.
         public Soldier NearestSoldier(Vector2 at)

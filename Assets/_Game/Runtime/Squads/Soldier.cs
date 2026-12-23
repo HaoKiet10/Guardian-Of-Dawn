@@ -17,6 +17,7 @@ namespace GuardianOfDawn
         private MiniBar bar;
 
         // The blow being struck: at whom, and how long ago it began.
+        private float busyUntil = float.NegativeInfinity;
         private Wax blowAt;
         private float blowAge;
 
@@ -112,9 +113,10 @@ namespace GuardianOfDawn
                 return;
             }
             if (this.blowAt != null) Strike();
+            if (Time.time < this.busyUntil) return;
 
             Wax foe = this.squad != null ? this.squad.FoeFor(this) : null;
-            bool close = foe != null && this.definition.StrikeSeconds > 0f;
+            bool close = foe != null && this.definition.StrikeSeconds > 0f && this.squad.CanStrike(foe);
             // The wax the squad is holding come first: that ends the fight and frees a soldier for the next one.
             Wax target = foe;
             if (target == null && this.squad != null) target = this.squad.HeldWax;
@@ -169,6 +171,18 @@ namespace GuardianOfDawn
             Land(target, direction, damage);
         }
 
+        // Leaves his own targets alone this long: a skill tells him where to shoot.
+        internal void Occupy(float seconds) => this.busyUntil = Time.time + seconds;
+
+        // One shot of a skill, landing at once; the skill draws its flight.
+        internal void SkillShot(Wax target, float damage)
+        {
+            Vector2 direction = ((Vector2)(target.transform.position - this.transform.position)).normalized;
+            if (this.animator != null) this.animator.PlayFire(direction);
+            Shot?.Invoke(this);
+            Land(target, direction, damage);
+        }
+
         private void Land(Wax target, Vector2 direction, float damage)
         {
             if (target == null || target.State == WaxState.Dead) return;
@@ -212,6 +226,7 @@ namespace GuardianOfDawn
         public void TakeBlow(float amount, Vector2 from)
         {
             if (this.animator != null) this.animator.ShowGuard(from);
+            if (this.squad != null && this.squad.IsHolding) this.squad.OnShielded(from);
             TakeDamage(amount);
         }
 

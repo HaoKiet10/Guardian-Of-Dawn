@@ -40,9 +40,16 @@ namespace GuardianOfDawn
         public bool IsReady => Squad != null && !Squad.IsWiped && IsDaytime && CooldownLeft <= 0f;
         public bool CanUse => IsReady && HasTarget;
         // Why a ready skill can't be used right now, or "" if it can (or isn't ready).
-        public string Blocker => IsReady && !HasTarget ? this.noTargetHint : "";
+        public string Blocker => IsReady && !HasTarget ? NoTargetHint : "";
+        protected virtual string NoTargetHint => this.noTargetHint;
 
         public event System.Action<SquadSkill> Used;
+
+        // The guide in the Collection: when to use it, and what it does at a rank. The numbers come from the
+        // skill's own settings and the squad's definition, so the guide is never out of date.
+        public abstract string GuideText { get; }
+        public abstract string GuideTitle(SquadDefinition definition, int rank);
+        public abstract string GuideLine(SquadDefinition definition, int rank);
 
         protected virtual void Awake()
         {

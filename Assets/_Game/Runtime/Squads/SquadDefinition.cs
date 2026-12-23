@@ -42,6 +42,9 @@ namespace GuardianOfDawn
         [SerializeField] private Sprite sprite;
         // The drawn bust on the HUD (Tools/ArtGen/gen_squad_portraits.py). Empty = the icon above.
         [SerializeField] private Sprite portrait;
+        // The skill on the squad's prefab, and a scene of it at each rank, for the guide in the Collection.
+        [SerializeField] private SquadSkill skill;
+        [SerializeField] private Sprite[] skillPictures = new Sprite[0];
 
         [Header("Role (GDD 4.6)")]
         // Thợ săn: each hit stops the wax healing for this long (solvent-dipped rounds). 0 = no effect.
@@ -54,6 +57,8 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float wallRepairPerSecond;
         // Công binh: structure health one soldier mends a second at rank 1, and the share each rank adds. 0 = none.
         [SerializeField, Min(0f)] private float towerRepairPerSecond;
+        // How far from the squad he looks for structures to mend. 0 = as far as he shoots.
+        [SerializeField, Min(0f)] private float repairRange;
         [SerializeField, Min(0f)] private float towerRepairRankBonus = 0.3f;
         // From the start of a blow at a wax he holds until it lands. 0 = no blows: he shoots it instead.
         [SerializeField, Min(0f)] private float strikeSeconds;
@@ -112,6 +117,8 @@ namespace GuardianOfDawn
         public float RowDepth => this.rowDepth;
         public Sprite Sprite => this.sprite;
         public Sprite Portrait => this.portrait != null ? this.portrait : this.sprite;
+        public SquadSkill Skill => this.skill;
+        public Sprite SkillPicture(int rank) => rank >= 1 && rank <= this.skillPictures.Length ? this.skillPictures[rank - 1] : null;
         public SoldierPoses Poses => this.poses;
         public RuntimeAnimatorController Animator => this.animator;
         public Sprite MuzzleFlash => this.muzzleFlash;
@@ -121,6 +128,7 @@ namespace GuardianOfDawn
         public float StrikeSeconds => this.strikeSeconds;
         public float BulletSpeed => this.bulletSpeed;
         public bool IsShielded => this.shielded;
+        public float RepairRange => this.repairRange > 0f ? this.repairRange : this.range;
         public float TowerRepairPerSecond => this.towerRepairPerSecond;
         public float TowerRepairAt(int rank) => this.towerRepairPerSecond * (1f + this.towerRepairRankBonus * (Mathf.Clamp(rank, 1, MaxRank) - 1));
         // The look of a rank, or null when none is drawn.

@@ -19,7 +19,7 @@ MonoBehaviour:
   postKind: 0
   moveSpeed: 2
   maxHp: 90
-  range: 3
+  range: 2.5
   tba: 1
   damage: 8
   damageType: 0
@@ -27,6 +27,11 @@ MonoBehaviour:
   rowDepth: 0.45
   sprite: {fileID: 1740427608, guid: 5affead72bbe44a499e717ae5e750315, type: 3}
   portrait: {fileID: 21300000, guid: 8daa5b5044f94735aed576ebbd21c031, type: 3}
+  skill: {fileID: 5363036290122934189, guid: c9aa26cfc5e41e04ba6b843605bcaa2b, type: 3}
+  skillPictures:
+  - {fileID: 21300000, guid: c0a7fa5be21d5756a4d13c5ad90dfb96, type: 3}
+  - {fileID: 21300000, guid: 70e948ce57ff58c9a4427975d0d3b126, type: 3}
+  - {fileID: 21300000, guid: 41249012cc6a5dd9be406bc905cad6ae, type: 3}
   healBlockSeconds: 2.5
   blocksPerSoldier: 1
   blockRadius: 0.6

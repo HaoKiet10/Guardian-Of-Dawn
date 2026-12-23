@@ -72,6 +72,62 @@ namespace GuardianOfDawn
         private float shatteredTime;
         private BuildProgressBar bar;
 
+        // The tower as it stands at `tier`, for effects drawn over it: the base, and the head on it or null.
+        public Sprite Picture(int tier, out Sprite head)
+        {
+            head = null;
+            if (this.tiers.Length == 0) return this.baseRenderer != null ? this.baseRenderer.sprite : null;
+            TierArt art = this.tiers[Mathf.Clamp(tier, 0, this.tiers.Length - 1)];
+            if (art.headIdle.Length > 0) head = art.headIdle[Mathf.Min(this.headRow * art.headColumns, art.headIdle.Length - 1)];
+            return art.baseIdle.Length > 0 ? art.baseIdle[0] : null;
+        }
+
+        public SpriteRenderer Base => this.baseRenderer;
+        public SpriteRenderer Head => this.headRenderer;
+
+        // Dựng khẩn cấp: the tower falls into its place from above, squashes and settles.
+        public const float FallSeconds = 0.12f;
+        private const float SettleSeconds = 0.5f;
+        private float droppedAt = float.NegativeInfinity;
+        private bool dropping;
+        private Vector3 baseHome, baseScale, headHome, headScale;
+
+        public void DropIn()
+        {
+            if (this.baseRenderer == null) return;
+            if (!this.dropping)
+            {
+                this.baseHome = this.baseRenderer.transform.localPosition;
+                this.baseScale = this.baseRenderer.transform.localScale;
+                if (this.headRenderer != null)
+                {
+                    this.headHome = this.headRenderer.transform.localPosition;
+                    this.headScale = this.headRenderer.transform.localScale;
+                }
+            }
+            this.dropping = true;
+            this.droppedAt = Time.time;
+        }
+
+        private void MoveDrop()
+        {
+            if (!this.dropping) return;
+            float t = Time.time - this.droppedAt, fall = Mathf.Clamp01(t / FallSeconds), settle = t - FallSeconds;
+            float squash = settle > 0f ? Mathf.Exp(-settle * 9f) * Mathf.Cos(settle * 26f) : 0f;
+            float lift = 1.6f * (1f - fall * fall * fall);
+            if (settle >= SettleSeconds)
+            {
+                this.dropping = false;
+                squash = lift = 0f;
+            }
+            var stretch = new Vector3(1f + 0.16f * squash, 1f - 0.2f * squash, 1f);
+            this.baseRenderer.transform.localPosition = this.baseHome + Vector3.up * lift;
+            this.baseRenderer.transform.localScale = Vector3.Scale(this.baseScale, stretch);
+            if (this.headRenderer == null || this.headRenderer.transform.IsChildOf(this.baseRenderer.transform)) return;
+            this.headRenderer.transform.localPosition = new Vector3(this.headHome.x, this.headHome.y * stretch.y + lift, this.headHome.z);
+            this.headRenderer.transform.localScale = Vector3.Scale(this.headScale, stretch);
+        }
+
         private TierArt Art => this.tiers.Length > 0 ? this.tiers[Mathf.Min(this.structure.Tier, this.tiers.Length - 1)] : null;
 
         private void Awake()
@@ -195,6 +251,7 @@ namespace GuardianOfDawn
 
         private void LateUpdate()
         {
+            MoveDrop();
             TierArt art = this.Art;
             if (art == null) return;
             if (DrawRubble()) return;

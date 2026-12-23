@@ -327,7 +327,8 @@ namespace GuardianOfDawn.Tests
             LevelRun run = Run(prefab, new[] { Post(Vector2.zero) });
             yield return null;
             TrainNow(run, prefab);
-            Wax wax = Park(WaxDef(maxHp: 100000f), new Vector2(3.2f, 0f));
+            // Out of arm's reach, but well within its range.
+            Wax wax = Park(WaxDef(maxHp: 100000f), new Vector2(0.75f * run.Squads[0].Definition.Range, 0f));
             int shots = 0;
             float hpAtShot = 0f;
             void OnShot(Soldier _) { if (shots++ == 0) hpAtShot = wax.Hp; }

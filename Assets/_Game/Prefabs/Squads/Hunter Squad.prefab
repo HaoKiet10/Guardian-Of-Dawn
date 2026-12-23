@@ -99,9 +99,10 @@ MonoBehaviour:
   beamWidth: 0.18
   beamSeconds: 0.35
   noTargetHint: "KH\xD4NG C\xD3 S\xC1P TRONG T\u1EA6M"
-  shotMultiplier: 10
+  shots: 040000000600000009000000
+  shotMultiplier: 5
   healerMultiplier: 2
-  boostedMultiplier: 1.5
+  boostedMultiplier: 1.15
 --- !u!1 &7057009819734008026
 GameObject:
   m_ObjectHideFlags: 0

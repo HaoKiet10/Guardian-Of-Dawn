@@ -106,7 +106,7 @@ namespace GuardianOfDawn
         }
 
         private bool InReach(Structure structure) =>
-            Vector2.Distance(this.squad.transform.position, structure.transform.position) <= this.squad.Definition.Range;
+            Vector2.Distance(this.squad.transform.position, structure.transform.position) <= this.squad.Definition.RepairRange;
 
         // The last one on the road fell: whoever is closest to it leaves his job and takes the place.
         private void GuardTheRoad()
@@ -287,8 +287,7 @@ namespace GuardianOfDawn
             }
             if (structure.State == StructureState.Rubble)
             {
-                structure.Rebuild();
-                structure.StartConstruction(definition.RebuildSeconds);
+                structure.StartRebuild(definition.RebuildSeconds);
                 job.rebuilding = true;
                 return;
             }

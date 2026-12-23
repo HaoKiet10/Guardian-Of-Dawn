@@ -26,6 +26,10 @@ namespace GuardianOfDawn
         // The flag waving where a squad was sent; its pivot is the foot of the pole.
         [SerializeField] private Sprite[] flag = new Sprite[0];
 
+        // Draws a sprite as one flat light: the plan of a tower and the outline of a strengthened one.
+        [SerializeField] private Shader spriteLight;
+
+        public Shader SpriteLight => this.spriteLight;
         public Sprite Bullet => this.bullet;
         public Sprite[] Flag => this.flag;
 
@@ -106,6 +110,18 @@ namespace GuardianOfDawn
         {
             Play(this.mended, 0.7f, tower + Vector2.up * 0.25f, Vector2.right, 1.4f);
             for (int i = 0; i < 5; i++) Puff(this.plus, tower + new Vector2((i - 2) * 0.2f, 0.4f + i % 2 * 0.2f), Vector2.up * 0.7f, 0.9f, 1f, i * 0.05f);
+        }
+
+        // A tower dropped into its place.
+        public void Landed(Vector2 at)
+        {
+            for (int i = 0; i < 16; i++)
+            {
+                float angle = i * Mathf.PI * 2f / 16f, speed = 1.3f + Random.value * 0.8f;
+                var way = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * 0.45f);
+                Puff(this.dust, at + way * 0.35f, way * speed + Vector2.up * 0.15f, 0.55f, 1f + Random.value * 0.6f, 0f);
+            }
+            for (int i = 0; i < 6; i++) Puff(this.plus, at + new Vector2((i - 2.5f) * 0.24f, 0.4f + i % 2 * 0.25f), Vector2.up * 0.7f, 0.9f, 1.2f, 0.1f + i * 0.04f);
         }
 
         // One sheet, once, turned to `direction`.
