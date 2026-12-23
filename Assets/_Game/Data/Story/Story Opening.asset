@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a6c393533746309b4ab7aab68b1367, type: 3}
+  m_Name: Story Opening
+  m_EditorClassIdentifier: 
+  chapter: "THẢM HỌA · KHI NGÀY TÀN"
+  title: "Bóng tối là tuyến phòng thủ cuối cùng"
+  pages:
+  - backdrop: {fileID: 2800000, guid: 733be576c077745f4856be23288f69a0, type: 3}
+    portrait: {fileID: 0}
+    caption: "NHẬT KÝ DAWNHOLD · NGÀY 0"
+    text: "Mặt trời dị biến. Trong 24 giờ, ánh sáng của nó biến 6,8 tỷ người thành sáp."
+  - backdrop: {fileID: 2800000, guid: 733be576c077745f4856be23288f69a0, type: 3}
+    portrait: {fileID: 2800000, guid: bd217668e56e4fb4983c763fd7da3cfc, type: 3}
+    caption: "HỒ SƠ DỊ THỂ · LOẠI TIÊU CHUẨN"
+    text: "Họ không chết. Họ trở thành Dị Thể Sáp: những hình hài chảy dở, lần theo hơi ấm của người còn sống."
+  - backdrop: {fileID: 2800000, guid: 733be576c077745f4856be23288f69a0, type: 3}
+    portrait: {fileID: 0}
+    caption: "VÙNG AN TOÀN DAWNHOLD"
+    text: "Dawnhold là một trong số ít nơi nhân loại còn bám trụ. Ban đêm, chúng ta dựng tường. Khi bình minh lên, chúng tới."
+  - backdrop: {fileID: 2800000, guid: 156451b0b3fea90459198859477774fa, type: 3}
+    portrait: {fileID: 0}
+    caption: "BÁO CÁO NGHIÊN CỨU · KHẨN"
+    text: "Bộ phận nghiên cứu gửi lên bàn Chỉ huy trưởng một mẫu sáp lạ, lấy từ khu dân cư bỏ hoang ở rìa thành phố."
+  - backdrop: {fileID: 2800000, guid: 156451b0b3fea90459198859477774fa, type: 3}
+    portrait: {fileID: 0}
+    caption: "LỆNH CỦA CHỈ HUY TRƯỞNG"
+    text: "Lập đoàn viễn chinh. Dựng tiền đồn ở Ngoại ô, giữ vững 8 ngày và mang về mẫu sáp từ con Dị Thể đầu tiên."
