@@ -113,8 +113,8 @@ MonoBehaviour:
       route: 2
       startDelay: 12
       interval: 1.787234
-  - title: 
-    forecast: "S\xE1p h\u1ED5 d\u1ED3n v\u1EC1 c\u1ED5ng nam \xB7 \u0110\u1EE3t h\u1ED5 th\u1EE9 hai theo l\u1ED1i b\u1EAFc"
+  - title: "TR\xD9M C\u0168 TR\u1EDE L\u1EA0I \xB7 S\xE1p Nguy\xEAn Th\u1EE7y"
+    forecast: "S\xE1p h\u1ED5 d\u1ED3n v\u1EC1 c\u1ED5ng nam \xB7 \u0110\u1EE3t h\u1ED5 th\u1EE9 hai theo l\u1ED1i b\u1EAFc \xB7 C\u1EA3nh b\xE1o: S\xE1p Nguy\xEAn Th\u1EE7y quay l\u1EA1i"
     healthScale: 2
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
@@ -141,6 +141,12 @@ MonoBehaviour:
       route: 0
       startDelay: 20
       interval: 1.904762
+    - wax: {fileID: 11400000, guid: 219a713f1efe26c4aa2d046c342aafb4, type: 2}
+      count: 1
+      groupSize: 1
+      route: 0
+      startDelay: 14
+      interval: 1
   - title: 
     forecast: "B\u1EA7y h\u1ED5 l\u1EDBn t\u1EEB c\u1EA7u phao ph\xEDa t\xE2y \xB7 V\u1ECF cua theo l\u1ED1i b\u1EAFc"
     healthScale: 2.2
