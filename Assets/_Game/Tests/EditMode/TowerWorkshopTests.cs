@@ -83,6 +83,49 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(0, state.TierOf("Mortar"));
         }
 
+        // ── squads ──
+
+        private const string Hunter = "Hunter";
+
+        [Test]
+        public void NewWorkshop_SquadsStartAtRankOne()
+        {
+            Assert.AreEqual(1, With(0).SquadRankOf(Hunter));
+        }
+
+        [Test]
+        public void BuySquadRanksInOrder_OpensRankThree_AndPaysEachPrice()
+        {
+            int price = TowerWorkshop.SquadPriceOf(2) + TowerWorkshop.SquadPriceOf(3);
+            TowerWorkshop.State state = With(price);
+
+            Assert.IsTrue(state.BuySquad(Hunter, 2));
+            Assert.IsTrue(state.BuySquad(Hunter, 3));
+
+            Assert.AreEqual(3, state.SquadRankOf(Hunter));
+            Assert.AreEqual(0, state.parts);
+            Assert.AreEqual(1, state.SquadRankOf("Engineer"), "ranks are kept per squad type");
+        }
+
+        [Test]
+        public void BuySquadRankThree_BeforeRankTwo_IsRefused()
+        {
+            TowerWorkshop.State state = With(1000);
+
+            Assert.AreEqual(TowerWorkshop.Refusal.NeedsLowerTier, state.CheckSquad(Hunter, 3));
+            Assert.IsFalse(state.BuySquad(Hunter, 3));
+            Assert.AreEqual(1000, state.parts);
+        }
+
+        [Test]
+        public void BuySquadRank_WithoutEnoughParts_IsRefused()
+        {
+            TowerWorkshop.State state = With(TowerWorkshop.SquadPriceOf(2) - 1);
+
+            Assert.AreEqual(TowerWorkshop.Refusal.NotEnoughParts, state.CheckSquad(Hunter, 2));
+            Assert.IsFalse(state.BuySquad(Hunter, 2));
+        }
+
         [Test]
         public void Reward_IsPaidWonOrLost_AndMoreForAWin()
         {
