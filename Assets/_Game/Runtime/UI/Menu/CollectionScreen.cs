@@ -457,7 +457,7 @@ namespace GuardianOfDawn.UI
             }
         }
 
-        // What the squad does besides shooting, and how it earns XP, read from its definition.
+        // What the squad does besides shooting, read from its definition, and where it is ranked up.
         private static string RoleLine(SquadDefinition definition)
         {
             var parts = new System.Collections.Generic.List<string>();
@@ -467,13 +467,8 @@ namespace GuardianOfDawn.UI
             if (definition.TowerRepairPerSecond > 0f) parts.Add("Sửa tháp trong tầm " + Number(definition.RepairRange));
             if (definition.RebuildSeconds > 0f) parts.Add("Dựng lại công trình " + Number(definition.RebuildSeconds) + " giây, làm nguội " + Number(definition.CoolSeconds) + " giây");
 
-            var xp = new System.Collections.Generic.List<string>();
-            if (definition.XpPerKill > 0) xp.Add(definition.XpPerKill + " XP mỗi con hạ được");
-            if (definition.XpPerWave > 0) xp.Add(definition.XpPerWave + " XP mỗi đợt sống sót");
-            if (definition.XpFlawlessWave > 0) xp.Add("+" + definition.XpFlawlessWave + " XP nếu không ai ngã");
-            if (definition.WallHpPerXp > 0f && definition.WallRepairPerSecond > 0f) xp.Add("1 XP mỗi " + Number(definition.WallHpPerXp) + " máu tường sửa");
-            if (definition.XpPerRebuild > 0) xp.Add(definition.XpPerRebuild + " XP mỗi công trình sửa xong");
-            if (xp.Count > 0) parts.Add("Lên bậc: " + string.Join(", ", xp));
+            // Ranks are bought with linh kiện in the workshop (the buttons on the rank cards), not earned in a map.
+            parts.Add("Nâng cấp bằng linh kiện ở thẻ cấp bên dưới");
             return string.Join("   ·   ", parts);
         }
     }

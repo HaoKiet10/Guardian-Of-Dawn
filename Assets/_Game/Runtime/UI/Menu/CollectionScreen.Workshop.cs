@@ -73,6 +73,65 @@ namespace GuardianOfDawn.UI
             }
         }
 
+        // The same buttons on a squad's rank 2 and rank 3 cards: every squad of the type trained in a campaign map
+        // starts at the rank opened here (they earn no experience there).
+        private void ShowSquadWorkshop(Entry entry, SquadDefinition definition)
+        {
+            TowerWorkshop.State state = TowerWorkshop.Load();
+            for (int i = 0; i < this.cards.Length; i++)
+            {
+                Card card = this.cards[i];
+                Button buy = BuyButton(card);
+                int rank = i + 1;
+                bool shown = rank >= 2 && rank <= TowerWorkshop.MaxSquadRank;
+                buy.gameObject.SetActive(shown);
+                if (!shown) continue;
+
+                int price = TowerWorkshop.SquadPriceOf(rank);
+                TowerWorkshop.Refusal refusal = state.CheckSquad(definition.name, rank);
+                PaintBuy(buy, refusal, rank, price);
+                buy.onClick.RemoveAllListeners();
+                buy.onClick.AddListener(() => this.BuySquad(entry, definition, rank));
+                if (refusal != TowerWorkshop.Refusal.AlreadyOpen) card.picture.color = new Color(1f, 1f, 1f, 0.55f);
+            }
+        }
+
+        private static void PaintBuy(Button buy, TowerWorkshop.Refusal refusal, int level, int price)
+        {
+            TMP_Text label = buy.GetComponentInChildren<TMP_Text>(true);
+            Image back = buy.GetComponent<Image>();
+            Color dim = new Color(InkLight.r, InkLight.g, InkLight.b, 0.6f);
+            switch (refusal)
+            {
+                case TowerWorkshop.Refusal.Ok:
+                    label.text = "MỞ CẤP " + level + "  ·  " + price + " LINH KIỆN";
+                    back.color = BuyReady; label.color = InkDark;
+                    break;
+                case TowerWorkshop.Refusal.AlreadyOpen:
+                    label.text = "ĐÃ MỞ · VÀO TRẬN Ở CẤP NÀY";
+                    back.color = BuyDone; label.color = InkLight;
+                    break;
+                case TowerWorkshop.Refusal.NeedsLowerTier:
+                    label.text = "MỞ CẤP " + (level - 1) + " TRƯỚC";
+                    back.color = BuyOff; label.color = dim;
+                    break;
+                default:
+                    label.text = "THIẾU LINH KIỆN · CẦN " + price;
+                    back.color = BuyOff; label.color = dim;
+                    break;
+            }
+            buy.interactable = refusal == TowerWorkshop.Refusal.Ok;
+        }
+
+        private void BuySquad(Entry entry, SquadDefinition definition, int rank)
+        {
+            TowerWorkshop.State state = TowerWorkshop.Load();
+            if (!state.BuySquad(definition.name, rank)) return;
+            TowerWorkshop.Save(state);
+            UiAudio.Play(UiCue.Click);
+            this.Select(entry);
+        }
+
         private void Buy(Entry entry, int tier)
         {
             TowerWorkshop.State state = TowerWorkshop.Load();

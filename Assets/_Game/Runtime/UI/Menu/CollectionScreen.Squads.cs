@@ -66,7 +66,8 @@ namespace GuardianOfDawn.UI
                 Place(root, squad, Spot.At(36f + i * 341f, 268f, 316f, 466f));
                 Place(card.title, squad, Spot.At(0f, 8f, 316f, 34f), 24f);
                 Place(card.picture.rectTransform, squad, Spot.At(12f, 46f, 292f, 180f));
-                Place(card.stats, squad, Spot.At(20f, 312f, 284f, 146f), 19f);
+                // Stops above the workshop's buy button along the card's bottom edge.
+                Place(card.stats, squad, Spot.At(20f, 306f, 284f, 104f), 18f);
             }
         }
 
@@ -124,7 +125,7 @@ namespace GuardianOfDawn.UI
         {
             SquadSkill skill = definition.Skill;
             this.metaLabel.text = "GIÁ HUẤN LUYỆN " + definition.TrainCost + "   ·   " + definition.MemberCount + " LÍNH   ·   "
-                + PostName(definition.PostKind).ToUpperInvariant();
+                + PostName(definition.PostKind).ToUpperInvariant() + "   ·   <color=#f2a33a>LINH KIỆN " + TowerWorkshop.Load().parts + "</color>";
             this.descriptionLabel.text = entry.description + "\n<color=#f2a33a>" + RoleLine(definition) + "</color>";
             this.bust.sprite = definition.Portrait;
             this.skillLabel.text = skill == null ? "" : "<size=125%><color=#f2a33a>Kỹ năng: " + skill.DisplayName + "</color></size>   <color=#e9e4dab3>Hồi chiêu "
@@ -152,10 +153,9 @@ namespace GuardianOfDawn.UI
                 Line(stats, "ST mỗi giây", Number(definition.DamageAt(rank) / definition.TBA));
                 Line(stats, "Tầm bắn", Number(definition.Range));
                 Line(stats, "Nhịp đánh", Number(definition.TBA) + " giây");
-                int xp = definition.XpFor(rank);
-                Line(stats, "Kinh nghiệm", rank == 1 ? "khởi đầu" : xp >= 0 ? xp + " XP" : "—");
                 card.stats.text = stats.ToString().TrimEnd('\n');
             }
+            ShowSquadWorkshop(entry, definition);
         }
     }
 }
