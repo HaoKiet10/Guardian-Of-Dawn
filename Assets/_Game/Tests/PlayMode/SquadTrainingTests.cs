@@ -91,6 +91,70 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(1, run.Squads.Count);
         }
 
+        // ── squads on the wall lend it their health ──
+
+        [UnityTest]
+        public IEnumerator Warden_AddsItsHealthToTheWall_GrowingWithItsRank()
+        {
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            SetField(warden.Definition, "maxHp", 120f);
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            LevelRun run = Run(new[] { warden, hunter }, new[]
+            {
+                Post(SquadPostKind.Wall, new Vector2(5f, -4f)), Post(SquadPostKind.Wall, new Vector2(-5f, -4f)), Post(SquadPostKind.Road, new Vector2(2f, 1f)),
+            }, resources: 1000);
+            yield return null;
+            Wall wall = run.Wall;
+            wall.TakeDamage(40f);
+
+            run.Train(hunter);
+            Assert.AreEqual(100f, wall.MaxHp, "squads on the road leave the wall as it is");
+
+            Squad first = run.Train(warden);
+            Assert.AreEqual(220f, wall.MaxHp, 0.01f);
+            Assert.AreEqual(180f, wall.Hp, 0.01f, "the wall gains the health at once, but its damage stays");
+
+            first.AddXp(1000);
+            Assert.AreEqual(100f + first.MaxHp, wall.MaxHp, 0.01f, "a rank up raises it");
+            Assert.Greater(first.MaxHp, 120f);
+
+            Squad second = run.Train(warden);
+            Assert.AreEqual(100f + first.MaxHp + second.MaxHp, wall.MaxHp, 0.01f, "two squads add up");
+
+            Assert.IsTrue(run.RepairWall());
+            Assert.AreEqual(wall.MaxHp, wall.Hp, 0.01f, "repairs fill the added part too");
+        }
+
+        [UnityTest]
+        public IEnumerator Warden_BroughtFromTheLastMap_AddsItsHealth_AndAWallUpgradeKeepsIt()
+        {
+            var wall = MakeWall(new Vector2(20f, 0f));
+            var guard = Track(new GameObject("Guard"));
+            wall.SetGuard(guard, 120f);
+            wall.Reinforce(180f);
+            Assert.AreEqual(300f, wall.MaxHp, 0.01f, "the upgrade raises the wall's own part");
+            Assert.AreEqual(300f, wall.Hp, 0.01f);
+            wall.TakeDamage(50f);
+            wall.SetGuard(guard, 0f);
+            Assert.AreEqual(180f, wall.MaxHp, 0.01f);
+            Assert.AreEqual(180f, wall.Hp, 0.01f, "taking it back only trims what is above the new maximum");
+
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            LevelRun first = Run(new[] { warden }, new[] { Post(SquadPostKind.Wall, new Vector2(5f, -4f)) }, days: 1, resources: 1000, roster: true);
+            yield return null;
+            Squad veteran = first.Train(warden);
+            veteran.AddXp(1000);
+            first.BeginDay();
+            yield return Until(() => first.Phase == LevelPhase.Won, 3f);
+            Assert.AreEqual(LevelPhase.Won, first.Phase);
+
+            LevelRun next = Run(new[] { warden }, new[] { Post(SquadPostKind.Wall, new Vector2(5f, 4f)) }, roster: true);
+            yield return null;
+            Assert.AreEqual(1, next.Squads.Count);
+            Assert.AreEqual(100f + next.Squads[0].MaxHp, next.Wall.MaxHp, 0.01f, "with the rank it kept");
+            Assert.AreEqual(next.Wall.MaxHp, next.Wall.Hp, 0.01f);
+        }
+
         // ── healing at night (GDD 4.5, 4.9) ──
 
         [UnityTest]

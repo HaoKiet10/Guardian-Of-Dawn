@@ -27,7 +27,7 @@ namespace GuardianOfDawn
         // Walking speed when sent to another post in the day, in units a second.
         [SerializeField, Min(0.1f)] private float moveSpeed = 1.6f;
 
-        // Health of the whole squad, shared by its soldiers.
+        // Health of the whole squad, shared by its soldiers. A squad on the wall lends all of it to the wall.
         [SerializeField, Min(1f)] private float maxHp = 90f;
         [SerializeField, Min(0.1f)] private float range = 3f;
         //tba = time between attack

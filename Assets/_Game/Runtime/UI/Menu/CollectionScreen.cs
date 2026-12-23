@@ -217,7 +217,7 @@ namespace GuardianOfDawn.UI
                 ShowPicture(card, entry, i);
 
                 var stats = new StringBuilder();
-                Line(stats, "Máu cả đội", Number(definition.MaxHpAt(rank)));
+                Line(stats, definition.PostKind == SquadPostKind.Wall ? "Máu thêm cho tường" : "Máu cả đội", Number(definition.MaxHpAt(rank)));
                 Line(stats, "Sát thương", Number(definition.DamageAt(rank)));
                 Line(stats, "ST mỗi giây", Number(definition.DamageAt(rank) / definition.TBA));
                 Line(stats, "Tầm", Number(definition.Range));

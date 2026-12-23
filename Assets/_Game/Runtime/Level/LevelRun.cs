@@ -528,8 +528,17 @@ namespace GuardianOfDawn
             squad.name = prefab.Definition.DisplayName;
             squad.Station(post);
             this.squads.Add(squad);
+            GuardWall(squad);
+            squad.RankChanged += GuardWall;
             SquadJoined?.Invoke(squad);
             return squad;
+        }
+
+        // Wax never strike the squads on the wall, only the wall under them, so their health counts as the wall's:
+        // all of it, growing with their rank.
+        private void GuardWall(Squad squad)
+        {
+            if (squad.Definition.PostKind == SquadPostKind.Wall) this.wall.SetGuard(squad, squad.IsWiped ? 0f : squad.MaxHp);
         }
 
         // The squads saved when the last map was won, standing on free posts. A type with no prefab here,
@@ -562,6 +571,8 @@ namespace GuardianOfDawn
                 this.squads.RemoveAt(i);
                 if (squad != null)
                 {
+                    squad.RankChanged -= GuardWall;
+                    this.wall.SetGuard(squad, 0f);
                     squad.Station(null);
                     Destroy(squad.gameObject);
                 }
