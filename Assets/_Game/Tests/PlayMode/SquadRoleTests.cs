@@ -125,7 +125,7 @@ namespace GuardianOfDawn.Tests
         }
 
         // The wall of light of Giữ vững is drawn well in front of the squad: the wax have to stop there, however
-        // many they are, and the ones already at the squad are thrown back outside it.
+        // many they are, bosses included, and the ones already at the squad are thrown back outside it.
         [UnityTest]
         public IEnumerator Hold_StopsEveryWaxOutsideTheWallOfLight()
         {
@@ -145,7 +145,8 @@ namespace GuardianOfDawn.Tests
                 Assert.Greater(wax.transform.position.y, edge, "outside the panes");
                 Assert.IsTrue(wax.IsFightingSquad);
             }
-            Assert.Less(boss.transform.position.y, edge, "nothing stops a boss");
+            Assert.Greater(boss.transform.position.y, edge, "the wall of light stops a boss too");
+            Assert.IsTrue(boss.IsFightingSquad);
             Assert.AreEqual(squad.MaxHp, squad.Hp, 0.01f);
 
             yield return Seconds(3.5f);
