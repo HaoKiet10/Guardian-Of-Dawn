@@ -103,6 +103,11 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float stormDelaySeconds = 12f;
         [SerializeField, Min(0.1f)] private float stormWarningSeconds = 10f;
 
+        [Header("Towers")]
+        // Every tower built here reaches this many times its usual range. Map 4 is painted bigger, which puts its
+        // plots further from the paths: without it no tower reached the wax at the castle's drawbridge.
+        [SerializeField, Min(0.1f)] private float towerRangeScale = 1f;
+
         [Header("Research (GDD 4.9): finished before this map, and buyable here with samples")]
         [SerializeField] private string[] startingResearch = new string[0];
         [SerializeField] private ResearchNode[] researchNodes = new ResearchNode[0];
@@ -151,6 +156,7 @@ namespace GuardianOfDawn
         public int StormCooldownDays => this.stormCooldownDays;
         public float StormDelaySeconds => this.stormDelaySeconds;
         public float StormWarningSeconds => this.stormWarningSeconds;
+        public float TowerRangeScale => this.towerRangeScale;
         public string[] StartingResearch => this.startingResearch;
         public ResearchNode[] ResearchNodes => this.researchNodes;
         public string Reward => this.reward;

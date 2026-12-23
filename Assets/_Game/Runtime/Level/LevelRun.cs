@@ -377,6 +377,7 @@ namespace GuardianOfDawn
             Structure structure = Instantiate(option.prefab, plot.TowerPivot, Quaternion.identity);
             // Some maps paint bigger clearings; the structure grows to fill them (muzzles follow the transform).
             structure.transform.localScale *= plot.StructureScale;
+            structure.SetMapRangeScale(this.Definition.TowerRangeScale);
             plot.Place(structure, option.label, cost);
             structure.StartConstruction(this.buildSeconds);
             return true;

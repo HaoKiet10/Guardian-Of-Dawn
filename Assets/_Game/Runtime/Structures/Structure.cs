@@ -40,7 +40,7 @@ namespace GuardianOfDawn
         // Current tier (0 = just built). Actions read their stats from here, not from the definition,
         // so every number follows the tier.
         public int Tier => this.tier;
-        public float Range => this.definition.RangeAt(this.tier) * this.rangeFactor;
+        public float Range => this.definition.RangeAt(this.tier) * this.rangeFactor * this.mapRangeScale;
         public float TBA => this.definition.TBAAt(this.tier) * this.tbaFactor;
         public float Damage => this.UnboostedDamage * this.BoostFactor;
         // Without the supply crate's boost.
@@ -49,11 +49,14 @@ namespace GuardianOfDawn
         // This tower's own changes, for this run only; the shared definition is never touched. Kept as factors,
         // so a changed tower still gets stronger when upgraded.
         private float rangeFactor = 1f;
+        // The map's tower range scale (LevelDefinition.TowerRangeScale), set when it is built there.
+        private float mapRangeScale = 1f;
         private float tbaFactor = 1f;
         private float damageFactor = 1f;
 
         // Set what the stat is right now, at the current tier. A tower with no damage of its own stays at none.
-        public void SetRange(float value) => this.rangeFactor = Mathf.Max(0.1f, value) / this.definition.RangeAt(this.tier);
+        public void SetRange(float value) => this.rangeFactor = Mathf.Max(0.1f, value) / (this.definition.RangeAt(this.tier) * this.mapRangeScale);
+        public void SetMapRangeScale(float scale) => this.mapRangeScale = Mathf.Max(0.1f, scale);
         public void SetTBA(float value) => this.tbaFactor = Mathf.Max(0.01f, value) / this.definition.TBAAt(this.tier);
         public void SetDamage(float value)
         {

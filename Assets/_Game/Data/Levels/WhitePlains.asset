@@ -532,6 +532,7 @@ MonoBehaviour:
   stormCooldownDays: 1
   stormDelaySeconds: 12
   stormWarningSeconds: 10
+  towerRangeScale: 1.35
   startingResearch:
   - R01
   - R02
