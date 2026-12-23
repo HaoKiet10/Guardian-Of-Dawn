@@ -12,7 +12,8 @@ namespace GuardianOfDawn.UI
     // data show up here without rebuilding the menu. The scene builder fills the entries and the pictures.
     // A tower the campaign has not given yet (TowerUnlocks) shows locked: a dark silhouette marked KHÓA in the
     // list, and on the right which map gives it, what it is for and how to get it, with its numbers hidden.
-    public class CollectionScreen : MonoBehaviour
+    // A tower it has given shows the linh kiện workshop on its level cards (CollectionScreen.Workshop.cs).
+    public partial class CollectionScreen : MonoBehaviour
     {
         [Serializable]
         public class Entry
@@ -155,6 +156,7 @@ namespace GuardianOfDawn.UI
                 else Line(stats, "Giá nâng", definition.UpgradeCostFrom(i - 1).ToString());
                 card.stats.text = stats.ToString().TrimEnd('\n');
             }
+            this.ShowWorkshop(entry);
         }
 
         private void ShowSquad(Entry entry, SquadDefinition definition)
@@ -162,6 +164,7 @@ namespace GuardianOfDawn.UI
             this.metaLabel.text = "GIÁ HUẤN LUYỆN " + definition.TrainCost + "   ·   " + definition.MemberCount + " LÍNH   ·   "
                 + PostName(definition.PostKind).ToUpperInvariant();
             this.descriptionLabel.text = entry.description + "\n<color=#f2a33a>" + RoleLine(definition) + "</color>";
+            this.HideBuyButtons();
 
             for (int i = 0; i < this.cards.Length; i++)
             {
@@ -217,6 +220,7 @@ namespace GuardianOfDawn.UI
         // Which map gives it and what for; the level cards show its silhouette with the numbers hidden.
         private void ShowLocked(Entry entry)
         {
+            this.HideBuyButtons();
             string structure = entry.structure.name;
             int map = TowerUnlocks.MapOf(structure);
             string gives = MapName(map), before = MapName(map - 1);

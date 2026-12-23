@@ -105,6 +105,17 @@ namespace GuardianOfDawn
         }
         public bool IsOver => this.Phase == LevelPhase.Won || this.Phase == LevelPhase.Lost;
 
+        // In a campaign map (not the tutorial, not a test or sandbox scene) a tower is upgraded only up to the
+        // level opened with linh kiện in the menu (TowerWorkshop); elsewhere every level is open.
+        public bool UpgradesNeedWorkshop { get; private set; }
+        // Linh kiện this run paid when it ended (0 while it runs, and outside the campaign).
+        public int PartsEarned { get; private set; }
+        private TowerWorkshop.State workshop;
+
+        // The structure's next tier is open to this run (TowerWorkshop).
+        public bool IsUpgradeOpen(Structure structure) =>
+            structure != null && (!this.UpgradesNeedWorkshop || this.workshop.IsOpen(structure.Definition.name, structure.Tier + 1));
+
         public SolarStorm Storm => this.storm;
         // Research finished in this run: the starting research plus nodes bought at night.
         public ResearchState Research { get; private set; } = new ResearchState();
@@ -148,6 +159,8 @@ namespace GuardianOfDawn
             // The active scene, not this object's: tests load a map scene additively next to their own.
             // The tutorial is left out, so replaying it from the menu never moves "Tiếp tục" off the campaign.
             if (!this.IsTutorial) CampaignSave.RecordStarted(SceneManager.GetActiveScene().name);
+            this.UpgradesNeedWorkshop = !this.IsTutorial && CampaignSave.IsCampaignMap(SceneManager.GetActiveScene().name);
+            if (this.UpgradesNeedWorkshop) this.workshop = TowerWorkshop.Load();
         }
 
         private void ResolveDefinition()
@@ -266,6 +279,7 @@ namespace GuardianOfDawn
                     // map is simply played again with the squads saved when the previous one was won.
                     CampaignSave.RecordCleared(SceneManager.GetActiveScene().name);
                 }
+                if (this.UpgradesNeedWorkshop) this.PartsEarned = TowerWorkshop.Earn(true);
                 SetPhase(LevelPhase.Won);
                 return;
             }
@@ -295,6 +309,8 @@ namespace GuardianOfDawn
             if (this.IsOver) return;
             this.pending.Clear();
             if (this.storm != null) this.storm.Stop();
+            // Losing a campaign map still pays its fixed share of linh kiện.
+            if (this.UpgradesNeedWorkshop) this.PartsEarned = TowerWorkshop.Earn(false);
             SetPhase(LevelPhase.Lost);
         }
 
@@ -351,6 +367,8 @@ namespace GuardianOfDawn
         {
             Structure structure = plot.Occupant;
             if (!this.CanBuild || structure == null || !structure.CanUpgrade) return false;
+            // No level past what the workshop has opened for this tower.
+            if (!this.IsUpgradeOpen(structure)) return false;
             int cost = structure.NextUpgradeCost;
             if (!CanAfford(cost)) return false;
 

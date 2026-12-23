@@ -201,17 +201,22 @@ namespace GuardianOfDawn.UI
                     ShowEnd("BÌNH MINH ĐÃ QUA", level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
                         + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward)
                         + (string.IsNullOrEmpty(towers) ? "" : "\n<color=#8ff07a>Mở khóa tháp mới: " + towers + "</color>")
-                        + saved, !string.IsNullOrEmpty(next));
+                        + PartsLine(level) + saved, !string.IsNullOrEmpty(next));
                     // The reward card with the next map's new towers comes up over it; "TIẾP TỤC" leaves the end screen.
                     if (campaign && this.rewards != null) this.rewards.Show();
                     break;
                 case LevelPhase.Lost:
                     UiAudio.Play(UiCue.Defeat);
                     ShowEnd("DAWNHOLD ĐÃ THẤT THỦ", "Tường thành sụp đổ ở ngày " + level.Day + " / " + level.DayCount + ".\nĐã hạ " + level.Kills + " Dị Thể Sáp."
-                        + (level.IsTutorial ? "\nChơi lại để hoàn tất huấn luyện." : ""));
+                        + (level.IsTutorial ? "\nChơi lại để hoàn tất huấn luyện." : "") + PartsLine(level));
                     break;
             }
         }
+
+        // The linh kiện the run paid (TowerWorkshop), won or lost, and what they are for.
+        private static string PartsLine(LevelRun level) =>
+            level.PartsEarned <= 0 ? "" : "\n<color=#f2a33a>+" + level.PartsEarned + " linh kiện (có " + TowerWorkshop.Load().parts
+                + ") · mở cấp tháp ở Bộ sưu tập</color>";
 
         private void ShowEnd(string title, string body, bool offerNextMap = false)
         {

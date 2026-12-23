@@ -29,6 +29,11 @@ namespace GuardianOfDawn.UI
             this.upgradeButton.onClick.AddListener(UpgradeOrRebuild);
             this.sellButton.onClick.AddListener(Sell);
             this.panel.SetActive(false);
+            // One line: stats plus, when the next level isn't opened yet, where to open it. Shrinks to fit.
+            this.statsLabel.enableAutoSizing = true;
+            this.statsLabel.fontSizeMax = this.statsLabel.fontSize;
+            this.statsLabel.fontSizeMin = Mathf.Min(this.statsLabel.fontSize, 14f);
+            this.statsLabel.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
         private void Update()
@@ -56,8 +61,16 @@ namespace GuardianOfDawn.UI
                     ? "<color=#ffb060>Quá nhiệt · nghỉ tới đêm, giữ nguyên cấp</color>"
                     : StructureText.Describe(structure));
                 bool canUpgrade = structure.CanUpgrade;
-                SetText(this.upgradeLabel, canUpgrade ? "NÂNG CẤP  ·  " + structure.NextUpgradeCost : "CẤP TỐI ĐA");
-                SetUsable(this.upgradeButton, this.upgradeGroup, night && canUpgrade && run.CanAfford(structure.NextUpgradeCost));
+                // The next level not opened yet with linh kiện (TowerWorkshop): the button says so and stays off.
+                bool open = run.IsUpgradeOpen(structure);
+                if (canUpgrade && !open)
+                {
+                    SetText(this.upgradeLabel, "CẤP " + (structure.Tier + 2) + " CHƯA MỞ");
+                    SetText(this.statsLabel, this.statsLabel.text + "   ·   <color=#f2a33a>Mở cấp " + (structure.Tier + 2)
+                        + " bằng linh kiện ở Bộ sưu tập</color>");
+                }
+                else SetText(this.upgradeLabel, canUpgrade ? "NÂNG CẤP  ·  " + structure.NextUpgradeCost : "CẤP TỐI ĐA");
+                SetUsable(this.upgradeButton, this.upgradeGroup, night && canUpgrade && open && run.CanAfford(structure.NextUpgradeCost));
                 SetText(this.sellLabel, "DỠ BỎ  ·  +" + run.SellValue(plot));
             }
             SetUsable(this.sellButton, this.sellGroup, night);

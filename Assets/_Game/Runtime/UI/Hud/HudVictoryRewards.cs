@@ -72,6 +72,7 @@ namespace GuardianOfDawn.UI
             var rewards = new List<(string label, string value)>();
             if (!string.IsNullOrEmpty(level.Reward)) rewards.Add(("NGUYÊN LIỆU CHỮA TRỊ", level.Reward));
             rewards.Add(("ĐÃ HẠ", run.Kills + " Dị Thể Sáp"));
+            if (run.PartsEarned > 0) rewards.Add(("LINH KIỆN", "+" + run.PartsEarned));
             rewards.Add(string.IsNullOrEmpty(nextScene) ? ("CHIẾN DỊCH", "Hoàn tất") : ("MỞ BẢN ĐỒ", next != null ? next.DisplayName : nextScene));
             float tileWidth = (BoxWidth - 2f * Margin - 16f * (rewards.Count - 1)) / rewards.Count;
             for (int i = 0; i < rewards.Count; i++) Tile(rewards[i].label, rewards[i].value, i, tileWidth);
