@@ -24,6 +24,7 @@ namespace GuardianOfDawn.UI
         private HudEndScreen endScreen;
         private HudDawn dawn;
         private ScreenFade fade;
+        private LevelMusic music;
         private bool leaving;
 
         public LevelRun Run => this.run != null ? this.run : (this.run = FindAnyObjectByType<LevelRun>());
@@ -46,6 +47,14 @@ namespace GuardianOfDawn.UI
             foreach (UnityEngine.UI.Button button in GetComponentsInChildren<UnityEngine.UI.Button>(true))
             {
                 if (button.GetComponent<ButtonSound>() == null) button.gameObject.AddComponent<ButtonSound>();
+            }
+
+            this.music = GetComponentInChildren<LevelMusic>(true);
+            if (this.music == null)
+            {
+                var holder = new GameObject("Music");
+                holder.transform.SetParent(this.transform, false);
+                this.music = holder.AddComponent<LevelMusic>();
             }
 
             // The new-wax card builds itself (copying the pause menu's frame and button), so the prefab is unchanged.
@@ -143,6 +152,7 @@ namespace GuardianOfDawn.UI
         {
             if (this.leaving) return;
             this.leaving = true;
+            this.music.Stop();
             StartCoroutine(LeaveRoutine(scene));
         }
 
@@ -160,6 +170,7 @@ namespace GuardianOfDawn.UI
             switch (phase)
             {
                 case LevelPhase.Day:
+                    UiAudio.Play(UiCue.Dawn);
                     string title = level.Definition.Days[level.Day - 1].title;
                     string subtitle = string.IsNullOrEmpty(title)
                         ? "Ngày " + level.Day + " / " + level.DayCount + " · Dị Thể Sáp đang tới"
@@ -169,6 +180,7 @@ namespace GuardianOfDawn.UI
                     ShowBanner("BÌNH MINH", subtitle);
                     break;
                 case LevelPhase.Night:
+                    UiAudio.Play(UiCue.DayCleared);
                     level.SetSpeed(1f);
                     ShowBanner("ĐÊM XUỐNG", "Đã giữ được ngày " + (level.Day - 1) + " · Thưởng " + level.Definition.ClearBonus(level.Day - 1) + " tài nguyên");
                     break;
@@ -215,6 +227,7 @@ namespace GuardianOfDawn.UI
         private void OnStormMarked(System.Collections.Generic.IReadOnlyList<Structure> targets)
         {
             if (targets.Count == 0) return;
+            UiAudio.Play(UiCue.StormWarning);
             ShowBanner("BÃO MẶT TRỜI", "Tia sáng đánh xuống công trình có vòng đỏ sau "
                 + Mathf.RoundToInt(this.Run.Definition.StormWarningSeconds) + " giây · Cột thu sáng hút được tia");
         }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace GuardianOfDawn.Audio
 {
@@ -10,11 +11,17 @@ namespace GuardianOfDawn.Audio
     {
         public const string ResourcePath = "AudioLibrary";
 
+        // Master > Music, SFX, UI, with their volumes exposed; see AudioVolumes.
+        [SerializeField] private AudioMixer mixer;
+
         [Header("UI")]
         [SerializeField] private AudioClip click;
         [SerializeField] private AudioClip selectLevel;
         [SerializeField] private AudioClip victory;
         [SerializeField] private AudioClip defeat;
+        [SerializeField] private AudioClip dawn;
+        [SerializeField] private AudioClip stormWarning;
+        [SerializeField] private AudioClip dayCleared;
         [SerializeField, Range(0f, 1f)] private float uiVolume = 0.8f;
 
         [Header("Structures (shared by all)")]
@@ -27,10 +34,14 @@ namespace GuardianOfDawn.Audio
         private static AudioLibrary instance;
         private static bool looked;
 
+        public AudioMixer Mixer => this.mixer;
         public AudioClip Click => this.click;
         public AudioClip SelectLevel => this.selectLevel;
         public AudioClip Victory => this.victory;
         public AudioClip Defeat => this.defeat;
+        public AudioClip Dawn => this.dawn;
+        public AudioClip StormWarning => this.stormWarning;
+        public AudioClip DayCleared => this.dayCleared;
         public float UiVolume => this.uiVolume;
         public AudioClip BuildStart => this.buildStart;
         public AudioClip BuildDone => this.buildDone;

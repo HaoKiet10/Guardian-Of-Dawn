@@ -17,11 +17,7 @@ namespace GuardianOfDawn.UI
 
         private void Update()
         {
-            Wax boss = null;
-            foreach (Wax wax in WaxRegistry.Waxes)
-            {
-                if (wax != null && wax.State != WaxState.Dead && wax.Definition != null && wax.Definition.IsBoss) boss = wax;
-            }
+            Wax boss = WaxRegistry.Boss;
             SetActive(this.bar, boss != null);
             if (boss == null) return;
             this.fill.anchorMax = new Vector2(Mathf.Clamp01(boss.Hp / boss.MaxHp), 1f);

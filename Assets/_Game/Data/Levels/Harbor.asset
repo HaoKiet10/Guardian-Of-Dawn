@@ -330,6 +330,10 @@ MonoBehaviour:
     faceRight: 1
     angle: 0
     scale: 1.3
+  music: {fileID: 8300000, guid: 41cac07e3128c884bb6cc307fe7fc3a7, type: 3}
+  dayDrums: {fileID: 8300000, guid: 6fe823fe89a43c1449f6863763c0a975, type: 3}
+  lowWallDrums: {fileID: 8300000, guid: 3aba0e5b6f6ee1747a031afa8a24bfe5, type: 3}
+  bossMusic: {fileID: 8300000, guid: 6924f13ff8c5ac84cb47c7e5d063f516, type: 3}
   reward: 
   tutorialLevel: {fileID: 0}
   guided: 0
