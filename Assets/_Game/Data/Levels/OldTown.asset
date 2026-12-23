@@ -356,16 +356,16 @@ MonoBehaviour:
     research: 
   wallLevels:
   - label: "R\xE0o ph\u1EBF li\u1EC7u"
-    maxHp: 100
+    maxHp: 150
     cost: 0
   - label: "T\u01B0\u1EDDng b\xEA t\xF4ng"
-    maxHp: 180
+    maxHp: 270
     cost: 120
   - label: "Th\xE9p gia c\u1ED1"
-    maxHp: 280
+    maxHp: 420
     cost: 200
   - label: "T\u01B0\u1EDDng \u0111i\u1EC7n"
-    maxHp: 400
+    maxHp: 600
     cost: 300
   stormChance: 0.12
   stormFreeDays: 060000000c000000i

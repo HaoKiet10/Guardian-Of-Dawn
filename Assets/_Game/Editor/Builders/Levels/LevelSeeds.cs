@@ -192,10 +192,10 @@ namespace GuardianOfDawn.Editor
         {
             var plan = new (string label, float maxHp, int cost)[]
             {
-                ("Rào phế liệu", 100f, 0),
-                ("Tường bê tông", 180f, 120),
-                ("Thép gia cố", 280f, 200),
-                ("Tường điện", 400f, 300),
+                ("Rào phế liệu", 150f, 0),
+                ("Tường bê tông", 270f, 120),
+                ("Thép gia cố", 420f, 200),
+                ("Tường điện", 600f, 300),
             };
             levels.arraySize = plan.Length;
             for (int i = 0; i < plan.Length; i++)
