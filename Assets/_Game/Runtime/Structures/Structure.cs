@@ -25,6 +25,8 @@ namespace GuardianOfDawn
         public event System.Action<Structure> Built;
         public event System.Action<Structure> Shattered;
         public event System.Action<Structure> Overheated;
+        // Khiên cầu took a hit for it (a storm bolt, a beam or a wax's throw did nothing).
+        public event System.Action<Structure> ShieldBlocked;
         // A storm bolt that left it standing but cracked (one more bolt destroys it).
         public event System.Action<Structure> Cracked;
 
@@ -38,6 +40,19 @@ namespace GuardianOfDawn
         // Seconds until an overheated structure works again (0 when it isn't overheated).
         public float OverheatLeft => this.state == StructureState.Overheated ? Mathf.Max(0f, this.overheatLeft) : 0f;
         private float overheatLeft;
+        // Khiên cầu (TowerShield): until then nothing hurts it.
+        private float shieldUntil = float.NegativeInfinity;
+        public bool IsShielded => this.state != StructureState.Rubble && Time.time < this.shieldUntil;
+        public float ShieldLeft => IsShielded ? this.shieldUntil - Time.time : 0f;
+        public void Shield(float seconds) => this.shieldUntil = Mathf.Max(this.shieldUntil, Time.time + seconds);
+
+        // True (and the shield shows the hit) when the shield takes a blow meant for the structure.
+        public bool BlockedByShield()
+        {
+            if (!IsShielded) return false;
+            ShieldBlocked?.Invoke(this);
+            return true;
+        }
         // The plating turns only the first light hit of each day into an overheat; later hits that day land in full,
         // so a structure that has cooled down is not shielded again until the night.
         private bool platingSpent;
@@ -225,7 +240,7 @@ namespace GuardianOfDawn
         // Rubble ignores the hit.
         public void HitByLight(bool reflectivePlating)
         {
-            if (this.state == StructureState.Rubble) return;
+            if (this.state == StructureState.Rubble || BlockedByShield()) return;
 
             if (reflectivePlating && this.state == StructureState.Active && !this.platingSpent)
             {
@@ -244,7 +259,7 @@ namespace GuardianOfDawn
         // a bolt into an overheat, so a plated structure takes one bolt more. A sun rod still burns out at once.
         public void HitByStorm(bool reflectivePlating)
         {
-            if (this.state == StructureState.Rubble) return;
+            if (this.state == StructureState.Rubble || BlockedByShield()) return;
             if (GetComponent<LightningRod>() != null || (reflectivePlating && this.state == StructureState.Active && !this.platingSpent))
             {
                 HitByLight(reflectivePlating);

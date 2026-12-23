@@ -63,6 +63,8 @@ namespace GuardianOfDawn
         public void TakeDamage(float amount)
         {
             if (amount <= 0f || this.structure.State == StructureState.Rubble) return;
+            // Khiên cầu takes it.
+            if (this.structure.BlockedByShield()) return;
             Hp = Mathf.Max(0f, Hp - amount);
             if (Hp <= 0f) this.structure.Shatter();
         }
