@@ -198,57 +198,57 @@ MonoBehaviour:
     healthScale: 2.4
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 27
+      count: 20
       groupSize: 2
       route: 0
       startDelay: 2
-      interval: 0.8237432
+      interval: 1.189851
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 14
+      count: 10
       groupSize: 2
       route: 2
       startDelay: 6
-      interval: 1.259843
+      interval: 1.889765
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 19
+      count: 14
       groupSize: 2
       route: 1
       startDelay: 8
-      interval: 1.364829
+      interval: 2.047243
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 14
+      count: 10
       groupSize: 1
       route: 2
       startDelay: 10
-      interval: 1.441551
+      interval: 2.08224
   - title: "TR\xD9M C\u0168 TR\u1EDE L\u1EA0I \xB7 H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n"
     forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1, H\u01B0\u1EDBng 2 \xB7 C\u1EA3nh b\xE1o: H\u1ED5 S\xE1p \u0110\u1EA7u \u0110\xE0n quay l\u1EA1i"
     healthScale: 2.6
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 31
+      count: 23
       groupSize: 2
       route: 1
       startDelay: 2
-      interval: 0.7729468
+      interval: 1.054018
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 14
+      count: 10
       groupSize: 2
       route: 3
       startDelay: 6
-      interval: 1.304348
+      interval: 1.956522
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 22
+      count: 16
       groupSize: 2
       route: 2
       startDelay: 8
-      interval: 1.318841
+      interval: 1.884059
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 14
+      count: 10
       groupSize: 1
       route: 3
       startDelay: 10
-      interval: 1.404682
+      interval: 2.028985
     - wax: {fileID: 11400000, guid: ead22e9abee24aa42a49295ed90d2848, type: 2}
       count: 1
       groupSize: 1
@@ -260,85 +260,85 @@ MonoBehaviour:
     healthScale: 2.8
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 36
+      count: 27
       groupSize: 2
       route: 2
       startDelay: 2
-      interval: 0.7264114
+      interval: 0.9499226
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 18
+      count: 14
       groupSize: 2
       route: 0
       startDelay: 6
-      interval: 1.107383
+      interval: 1.476511
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 27
+      count: 20
       groupSize: 2
       route: 3
       startDelay: 8
-      interval: 1.14094
+      interval: 1.648024
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 18
+      count: 14
       groupSize: 1
       route: 0
       startDelay: 10
-      interval: 1.27122
+      interval: 1.662365
   - title: 
     forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1, H\u01B0\u1EDBng 2"
     healthScale: 3
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 40
+      count: 30
       groupSize: 2
       route: 3
       startDelay: 2
-      interval: 0.6842105
+      interval: 0.9285714
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 20
+      count: 15
       groupSize: 2
       route: 1
       startDelay: 6
-      interval: 1
+      interval: 1.285714
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 32
+      count: 24
       groupSize: 2
       route: 0
       startDelay: 8
-      interval: 1.083333
+      interval: 1.477272
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 20
+      count: 15
       groupSize: 1
       route: 1
       startDelay: 10
-      interval: 1.151316
+      interval: 1.5625
   - title: "TR\xD9M \xB7 C\xE2y S\xE1p M\u1EB9"
     forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1, H\u01B0\u1EDBng 2"
     healthScale: 3.2
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
-      count: 46
+      count: 34
       groupSize: 2
       route: 0
       startDelay: 2
-      interval: 0.6379585
+      interval: 0.8771929
     - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
-      count: 23
+      count: 17
       groupSize: 2
       route: 2
       startDelay: 6
-      interval: 0.9569378
+      interval: 1.315789
     - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
-      count: 36
+      count: 27
       groupSize: 2
       route: 1
       startDelay: 8
-      interval: 1.028552
+      interval: 1.34503
     - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
-      count: 23
+      count: 17
       groupSize: 1
       route: 2
       startDelay: 10
-      interval: 1.116427
+      interval: 1.535087
     - wax: {fileID: 11400000, guid: 8a3dfb8638b0a604093a26d1515c25e1, type: 2}
       count: 1
       groupSize: 1
