@@ -16,6 +16,20 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
+        public IEnumerator MapRangeScale_StretchesEveryTierAndKeepsSetRange()
+        {
+            Structure tower = MakeStructure<SingleShot>(Def(), Vector2.zero);
+            yield return null;
+
+            tower.SetMapRangeScale(1.5f);
+            Assert.AreEqual(4.5f, tower.Range, 1e-3f);
+            tower.Upgrade();
+            Assert.AreEqual(9f, tower.Range, 1e-3f, "the upgrade's range, stretched too");
+            tower.SetRange(7f);
+            Assert.AreEqual(7f, tower.Range, 1e-3f, "a set range is the range");
+        }
+
+        [UnityTest]
         public IEnumerator SetStats_ChangeOnlyThatTower_NotTheAssetOrOthers()
         {
             StructureDefinition def = Def();
