@@ -50,8 +50,8 @@ namespace GuardianOfDawn
         [SerializeField] private Squad[] squadPrefabs = new Squad[0];
         [SerializeField] private SquadPost[] squadPosts = new SquadPost[0];
         [SerializeField, Min(0)] private int maxSquads = 3;
-        // Loads the squads saved by the last won map, and saves them when this one is won. The level builder
-        // turns it on; off (tests, hand-made scenes) the map leaves the saved squads alone.
+        // Loads the squads saved by the last won map, and saves them when this one is won. Off in every map:
+        // squads do not carry over, each map starts with none (the level builder leaves it off).
         [SerializeField] private bool useRoster;
 
         private readonly List<Spawn> pending = new List<Spawn>();

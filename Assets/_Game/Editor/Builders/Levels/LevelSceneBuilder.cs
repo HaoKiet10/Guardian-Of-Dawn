@@ -143,7 +143,8 @@ namespace GuardianOfDawn.Editor
                 SetArray(so.FindProperty("routes"), routes);
                 SetArray(so.FindProperty("plots"), plots);
                 SetArray(so.FindProperty("squadPosts"), posts);
-                so.FindProperty("useRoster").boolValue = true;
+                // Squads do not carry over between maps: every map starts with none and they are trained again.
+                so.FindProperty("useRoster").boolValue = false;
                 SetArray(so.FindProperty("squadPrefabs"), posts.Length > 0 ? LoadSquadPrefabs() : new Squad[0]);
             });
             var view = levelGo.AddComponent<MapView>();

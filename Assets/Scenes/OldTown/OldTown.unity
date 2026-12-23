@@ -8136,7 +8136,7 @@ MonoBehaviour:
   - {fileID: 2079397122}
   - {fileID: 1919888378}
   maxSquads: 3
-  useRoster: 1
+  useRoster: 0
   buildSeconds: 1.2
   upgradeSeconds: 1
 --- !u!1 &1307753909
