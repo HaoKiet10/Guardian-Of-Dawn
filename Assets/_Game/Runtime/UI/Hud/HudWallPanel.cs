@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace GuardianOfDawn.UI
 {
-    // Bottom left at night: repair the wall and upgrade it.
+    // Bottom left: repair the wall and upgrade it, at night. By day the buttons stay in sight, dimmed.
     public class HudWallPanel : HudPart
     {
         [SerializeField] private GameObject panel;
@@ -27,17 +27,16 @@ namespace GuardianOfDawn.UI
         private void Update()
         {
             bool night = this.Night;
-            SetActive(this.panel, night);
-            if (!night) return;
+            SetActive(this.panel, true);
 
             LevelRun run = this.Run;
             int repair = run.RepairCost;
             SetText(this.repairLabel, repair > 0 ? "SỬA TƯỜNG  ·  " + repair : "TƯỜNG NGUYÊN VẸN");
-            SetUsable(this.repairButton, this.repairGroup, repair > 0 && run.CanAfford(repair));
+            SetUsable(this.repairButton, this.repairGroup, night && repair > 0 && run.CanAfford(repair));
 
             bool canUpgrade = run.CanUpgradeWall;
             SetText(this.upgradeLabel, canUpgrade ? "NÂNG TƯỜNG  ·  " + run.WallUpgradeCost : "TƯỜNG CẤP TỐI ĐA");
-            SetUsable(this.upgradeButton, this.upgradeGroup, canUpgrade && run.CanAfford(run.WallUpgradeCost));
+            SetUsable(this.upgradeButton, this.upgradeGroup, night && canUpgrade && run.CanAfford(run.WallUpgradeCost));
         }
     }
 }

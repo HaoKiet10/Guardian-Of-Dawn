@@ -5,8 +5,8 @@ using UnityEngine.UI;
 
 namespace GuardianOfDawn.UI
 {
-    // Research (GDD 4.9), on maps that have research nodes: the samples counter, the research button at
-    // night, and the panel listing the nodes (one row per node, made from the template when the level
+    // Research (GDD 4.9), on maps that have research nodes: the samples counter, the research button
+    // (dimmed by day), and the panel listing the nodes (one row per node, made from the template when the level
     // starts). Hidden on maps without research.
     public class HudResearch : HudPart
     {
@@ -60,10 +60,10 @@ namespace GuardianOfDawn.UI
                 SetText(this.samplesLabel, "MẪU VẬT M" + tier + "  " + run.Samples(tier));
             }
 
-            SetActive(this.openButton.gameObject, hasResearch && night);
+            SetActive(this.openButton.gameObject, hasResearch);
             if (!night && this.panel.activeSelf) this.panel.SetActive(false);
-            SetText(this.openLabel, run.CanResearchTonight ? "NGHIÊN CỨU" : "ĐÃ NGHIÊN CỨU ĐÊM NAY");
-            SetUsable(this.openButton, this.openGroup, true);
+            SetText(this.openLabel, !night || run.CanResearchTonight ? "NGHIÊN CỨU" : "ĐÃ NGHIÊN CỨU ĐÊM NAY");
+            SetUsable(this.openButton, this.openGroup, night);
 
             if (!this.panel.activeSelf) return;
             for (int i = 0; i < this.rows.Count; i++)

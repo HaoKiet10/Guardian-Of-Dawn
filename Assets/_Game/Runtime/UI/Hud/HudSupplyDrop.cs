@@ -2,14 +2,15 @@ using UnityEngine;
 
 namespace GuardianOfDawn.UI
 {
-    // The supply drop's tile, left of the drone's: the crate on its green chute, key Y, green while aiming.
+    // The supply drop's tile, under the drone's: the crate on its green chute, key Y, green while aiming.
     public class HudSupplyDrop : HudAbilityTile
     {
         private static Sprite portrait;
+        private static Sprite backdrop;
 
         protected override int Slot => 2;
         protected override string Key => "Y";
-        protected override float PictureInset => -4f;
+        protected override float PictureInset => 2f;
         protected override Color AimColor => SupplyDrop.BoostColor;
         protected override PlayerAbility FindAbility() => SupplyDrop.Current;
 
@@ -36,18 +37,7 @@ namespace GuardianOfDawn.UI
             picture.localScale = new Vector3(s, s, 1f);
         }
 
-        // Frame 0 of the falling crate, trimmed round the chute and crate.
-        protected override Sprite Picture
-        {
-            get
-            {
-                if (portrait != null) return portrait;
-                Texture2D sheet = Resources.Load<Texture2D>("SupplyDrop/crate_fall");
-                if (sheet == null) return null;
-                float cell = sheet.width / 6f, k = cell / 400f;
-                // The chute and crate fill x 40..260, y 90..380 (from the top) of the 400 px cell.
-                return portrait = Sprite.Create(sheet, new Rect(5f * k, sheet.height - 385f * k, 290f * k, 300f * k), new Vector2(0.5f, 0.5f), 100f);
-            }
-        }
+        protected override Sprite Picture => portrait != null ? portrait : portrait = LoadPicture("SupplyDrop/supply_icon");
+        protected override Sprite Backdrop => backdrop != null ? backdrop : backdrop = LoadPicture("SupplyDrop/supply_icon_back");
     }
 }

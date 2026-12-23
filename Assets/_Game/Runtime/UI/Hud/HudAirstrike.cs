@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace GuardianOfDawn.UI
 {
-    // The airstrike's tile, rightmost in the ability row: the plane's portrait (the Cá Voi sprite, heading SE),
+    // The airstrike's tile, on top of the ability column: the plane's portrait (the Cá Voi sprite, heading SE),
     // key R, red while aiming.
     public class HudAirstrike : HudAbilityTile
     {

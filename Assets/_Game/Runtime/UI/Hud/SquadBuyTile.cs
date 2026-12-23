@@ -7,7 +7,7 @@ namespace GuardianOfDawn.UI
 {
     // The place of a squad the player doesn't have (GDD 4.5, 4.6, 9.4): its portrait with the price under it. One
     // click at night buys the squad, and its card takes the place (SquadCardPanel). When it can't be bought the tile
-    // is dimmed; the tag above it, shown while hovered, says why. Hidden until a first squad type is researched.
+    // is dimmed; the tag beside it, shown while hovered, says why. Hidden until a first squad type is researched.
     public class SquadBuyTile : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button button;

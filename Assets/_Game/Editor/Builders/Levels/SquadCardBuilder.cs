@@ -7,20 +7,23 @@ using static GuardianOfDawn.Editor.UiKit;
 
 namespace GuardianOfDawn.Editor
 {
-    // The squad cards on the level HUD (GDD 9.1, item 6): up to three small tiles in a row at the bottom
-    // left, above the research button. Each tile's portrait is the squad's skill button, with its rank stars,
+    // The squad cards on the level HUD (GDD 9.1, item 6): up to three small tiles in a column on the
+    // left, the first on top, above the research button. Each tile's portrait is the squad's skill button, with its rank stars,
     // its health split by soldier and its XP; the name and numbers show in a tag on hover. LevelHudBuilder adds
     // them to the Level HUD prefab.
     internal static class SquadCardBuilder
     {
         private const int MaxCards = 3;
-        // Three tiles side by side, as wide as the research button under them.
         private const float Tile = 88f;
-        private const float TileGap = 8f;
+        private const float TileGap = 12f;
+        // The whole column is drawn this much larger than the sizes here.
+        private const float Scale = 1.3f;
         private const float TileHeight = 120f;
         private const float BarsHeight = 22f;
         private const float FirstCardY = 258f;
         private const string StarSprite = "Assets/_Game/UI/Squads/squad_rank_star.png";
+
+        private static float FromBottom(int index) => (MaxCards - 1 - index) * (TileHeight + TileGap);
 
         // Call after PrepareUi (fonts and sprites).
         // The panels find the level through the HUD when it starts, so nothing here links to a scene.
@@ -31,7 +34,8 @@ namespace GuardianOfDawn.Editor
 
             RectTransform panelRect = Child("SquadCards", hudRoot);
             Place(panelRect, Vector2.zero, Vector2.zero, new Vector2(60f, FirstCardY),
-                  new Vector2(MaxCards * Tile + (MaxCards - 1) * TileGap, TileHeight));
+                  new Vector2(Tile, MaxCards * TileHeight + (MaxCards - 1) * TileGap));
+            panelRect.localScale = new Vector3(Scale, Scale, 1f);
             var panel = panelRect.gameObject.AddComponent<SquadCardPanel>();
 
             var cards = new SquadCard[MaxCards];
@@ -61,7 +65,7 @@ namespace GuardianOfDawn.Editor
             for (int i = 0; i < MaxCards; i++)
             {
                 RectTransform tile = Child("Buy " + (i + 1), panel.transform);
-                Place(tile, bottomLeft, bottomLeft, new Vector2(i * (Tile + TileGap), BarsHeight), new Vector2(Tile, Tile));
+                Place(tile, bottomLeft, bottomLeft, new Vector2(0f, FromBottom(i) + BarsHeight), new Vector2(Tile, Tile));
                 UnityEngine.UI.Image back = NewImage(tile, frameFill, Night, true);
                 back.raycastTarget = true;
                 var button = tile.gameObject.AddComponent<UnityEngine.UI.Button>();
@@ -86,7 +90,7 @@ namespace GuardianOfDawn.Editor
                 NewImage(line, frameLine, Steel, true);
 
                 RectTransform tag = Child("Details", tile);
-                Place(tag, topLeft, bottomLeft, new Vector2(0f, 14f), new Vector2(200f, 70f));
+                Place(tag, Vector2.one, topLeft, new Vector2(10f, 0f), new Vector2(200f, 70f));
                 var details = tag.gameObject.AddComponent<CanvasGroup>();
                 details.blocksRaycasts = false;
                 details.interactable = false;
@@ -132,7 +136,7 @@ namespace GuardianOfDawn.Editor
             var centre = new Vector2(0.5f, 0.5f);
 
             RectTransform card = Child("Card " + (index + 1), parent);
-            Place(card, bottomLeft, bottomLeft, new Vector2(index * (Tile + TileGap), 0f), new Vector2(Tile, TileHeight));
+            Place(card, bottomLeft, bottomLeft, new Vector2(0f, FromBottom(index)), new Vector2(Tile, TileHeight));
             var group = card.gameObject.AddComponent<CanvasGroup>();
 
             // Bottom: the health split by soldier, then a thin XP line.
@@ -207,9 +211,9 @@ namespace GuardianOfDawn.Editor
                 stars[s] = NewImage(starRect, star, Color.white, false);
             }
 
-            // The tag above the tile: name, skill and XP numbers, shown while hovered or selected.
+            // The tag beside the tile: name, skill and XP numbers, shown while hovered or selected.
             RectTransform tag = Child("Details", card);
-            Place(tag, new Vector2(0f, 1f), bottomLeft, new Vector2(0f, 14f), new Vector2(200f, 70f));
+            Place(tag, Vector2.one, new Vector2(0f, 1f), new Vector2(10f, BarsHeight + Tile - TileHeight), new Vector2(200f, 70f));
             var details = tag.gameObject.AddComponent<CanvasGroup>();
             details.blocksRaycasts = false;
             details.interactable = false;

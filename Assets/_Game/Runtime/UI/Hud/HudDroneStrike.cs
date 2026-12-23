@@ -2,18 +2,16 @@ using UnityEngine;
 
 namespace GuardianOfDawn.UI
 {
-    // The strike drone's tile, left of the airstrike's: the drone's own sprite (facing the camera), key T,
+    // The strike drone's tile, under the airstrike's: the drone face on with its claws live, key T,
     // red while aiming like the lock it draws.
     public class HudDroneStrike : HudAbilityTile
     {
-        // drone_fly: 16 rows (row = heading, 0 = E anticlockwise), 4 frames; row 13 faces down and a little right.
-        private const int Rows = 16, Frames = 4, PortraitRow = 13;
-
         private static Sprite portrait;
+        private static Sprite backdrop;
 
         protected override int Slot => 1;
         protected override string Key => "T";
-        protected override float PictureInset => -6f;
+        protected override float PictureInset => 2f;
         protected override PlayerAbility FindAbility() => DroneStrike.Current;
 
         protected override string Title => "Drone kẹp điện";
@@ -40,18 +38,7 @@ namespace GuardianOfDawn.UI
             picture.localScale = new Vector3(s, s, 1f);
         }
 
-        protected override Sprite Picture
-        {
-            get
-            {
-                if (portrait != null) return portrait;
-                Texture2D sheet = Resources.Load<Texture2D>("DroneStrike/drone_fly");
-                if (sheet == null) return null;
-                float w = sheet.width / (float)Frames, h = sheet.height / (float)Rows;
-                // Trimmed to the drone (the cell has room round it for the rotors' blur).
-                float pad = w * 0.14f;
-                return portrait = Sprite.Create(sheet, new Rect(pad, sheet.height - (PortraitRow + 1) * h + pad, w - 2f * pad, h - 2f * pad), new Vector2(0.5f, 0.5f), 100f);
-            }
-        }
+        protected override Sprite Picture => portrait != null ? portrait : portrait = LoadPicture("DroneStrike/drone_icon");
+        protected override Sprite Backdrop => backdrop != null ? backdrop : backdrop = LoadPicture("DroneStrike/drone_icon_back");
     }
 }

@@ -5,12 +5,12 @@ using UnityEngine.UI;
 
 namespace GuardianOfDawn.UI
 {
-    // One ability button in the row at the bottom right of the HUD in the day (where the dawn button sits at
-    // night), slot 0 rightmost: a square tile with the ability's picture, its key in the top right corner and
+    // One ability button in the column on the right of the HUD in the day (above where the dawn button sits at
+    // night), across from the squad cards, slot 0 on top: a square tile with the ability's picture, its key in the top right corner and
     // its price in the bottom left. A click or the key starts aiming, again cancels.
     //
     // It moves so the player feels what it does:
-    //   hover     the tile grows a little and a card above the row says what the ability does and its price;
+    //   hover     the tile grows a little and a card beside the column says what the ability does and its price;
     //   press     it squashes and springs back;
     //   aiming    it stays lifted and enlarged, a glow in the ability's colour breathes round it, a shine runs
     //             across the picture, the picture itself moves (subclasses choose how), and the card turns
@@ -31,8 +31,13 @@ namespace GuardianOfDawn.UI
         protected static readonly Color TextDim = new Color32(0xb4, 0xad, 0xa0, 0xff);
         protected static readonly Color Danger = new Color32(0xe2, 0x41, 0x2f, 0xff);
 
-        private const float TileSize = 132f, Gap = 16f, RightMargin = 60f, Bottom = 44f;
-        private const float CardWidth = 600f, CardHover = 176f, CardAiming = 200f, CardBottom = 216f;
+        private const float TileSize = 132f, Gap = 16f, RightMargin = 60f;
+        // The column stands a little more than one button up from the bottom margin (44).
+        private const float Bottom = 44f + TileSize + Gap + 40f;
+        private const int Slots = 3;
+        // From the right edge to the card, which stands left of the column.
+        private const float CardRight = RightMargin + TileSize + 20f;
+        private const float CardWidth = 600f, CardHover = 176f, CardAiming = 200f;
 
         private static Sprite white;
         private static Sprite glowSprite;
@@ -42,6 +47,7 @@ namespace GuardianOfDawn.UI
         private Image frame;
         private Image glow;
         private Image picture;
+        private Image backdrop;
         private Image shine;
         private Image whiteFlash;
         private Image sweep;
@@ -70,10 +76,12 @@ namespace GuardianOfDawn.UI
         private float flashAge = 99f;
         private float shakeAge = 99f;
 
-        // 0 = rightmost.
+        // 0 = top.
         protected abstract int Slot { get; }
         protected abstract string Key { get; }
         protected abstract Sprite Picture { get; }
+        // Fills the well behind the picture and stays still while it moves; null = the dark well.
+        protected virtual Sprite Backdrop => null;
         // How far the picture sits inside the well (negative = larger than it, for art with room round it).
         protected virtual float PictureInset => 14f;
         protected virtual Color AimColor => Danger;
@@ -147,7 +155,7 @@ namespace GuardianOfDawn.UI
             // The tile's slot holds still; the tile inside it moves.
             var slot = new GameObject("Slot", typeof(RectTransform));
             slot.transform.SetParent(this.transform, false);
-            Place((RectTransform)slot.transform, bottomRight, new Vector2(-(RightMargin + Slot * (TileSize + Gap)), Bottom), new Vector2(TileSize, TileSize));
+            Place((RectTransform)slot.transform, bottomRight, new Vector2(-RightMargin, Bottom + (Slots - 1 - Slot) * (TileSize + Gap)), new Vector2(TileSize, TileSize));
 
             this.glow = NewImage("Glow", slot.transform, AimColor);
             this.glow.sprite = GlowSprite;
@@ -174,6 +182,11 @@ namespace GuardianOfDawn.UI
             Image well = NewImage("Well", this.tile, new Color(NightColor.r, NightColor.g, NightColor.b, 0.92f));
             Stretch(well.rectTransform, 3f);
             well.gameObject.AddComponent<RectMask2D>();
+
+            this.backdrop = NewImage("Backdrop", well.transform, Color.white);
+            this.backdrop.sprite = Backdrop;
+            Stretch(this.backdrop.rectTransform, 0f);
+            this.backdrop.enabled = this.backdrop.sprite != null;
 
             this.picture = NewImage("Picture", well.transform, Color.white);
             this.picture.sprite = Picture;
@@ -216,13 +229,12 @@ namespace GuardianOfDawn.UI
             BuildCard(titleFont, labelFont, bodyFont);
         }
 
-        // The card above the tile row: what the ability does on hover, the aiming guide and HUỶ while aiming.
+        // The card beside the tiles: what the ability does on hover, the aiming guide and HUỶ while aiming.
         private void BuildCard(TMP_FontAsset titleFont, TMP_FontAsset labelFont, TMP_FontAsset bodyFont)
         {
-            var bottomRight = new Vector2(1f, 0f);
             Image back = NewImage("Card", this.transform, new Color(NightColor.r, NightColor.g, NightColor.b, 0.92f));
             this.card = back.rectTransform;
-            Place(this.card, bottomRight, new Vector2(-RightMargin, CardBottom), new Vector2(CardWidth, CardHover), bottomRight);
+            Place(this.card, new Vector2(1f, 0f), new Vector2(-CardRight, Bottom), new Vector2(CardWidth, CardHover));
             this.cardGroup = back.gameObject.AddComponent<CanvasGroup>();
             this.cardGroup.blocksRaycasts = false;
 
@@ -273,6 +285,13 @@ namespace GuardianOfDawn.UI
             this.cancel = cancelBack.gameObject;
 
             this.card.gameObject.SetActive(false);
+        }
+
+        // A whole picture out of a Resources folder, or null.
+        protected static Sprite LoadPicture(string path)
+        {
+            Texture2D texture = Resources.Load<Texture2D>(path);
+            return texture != null ? Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f) : null;
         }
 
         private static void On(EventTrigger trigger, EventTriggerType type, UnityEngine.Events.UnityAction<BaseEventData> action)
@@ -378,6 +397,7 @@ namespace GuardianOfDawn.UI
             this.frame.color = aiming ? AimColor : this.ability.IsReady ? Amber : Steel;
             this.button.interactable = this.ability.IsReady || aiming;
             bool dim = busy || !this.ability.CanAfford || unavailable != null;
+            this.backdrop.color = dim ? new Color(1f, 1f, 1f, 0.35f) : Color.white;
             this.picture.color = dim ? new Color(1f, 1f, 1f, 0.45f) : Color.white;
             this.sweep.enabled = recharging;
             this.sweep.fillAmount = this.ability.CooldownShare;
@@ -431,7 +451,7 @@ namespace GuardianOfDawn.UI
 
             this.cardGroup.alpha = this.cardShown;
             // Rises into place as it fades in.
-            this.card.anchoredPosition = new Vector2(-RightMargin, CardBottom - 18f * (1f - this.cardShown));
+            this.card.anchoredPosition = new Vector2(-CardRight, Bottom - 18f * (1f - this.cardShown));
             this.card.sizeDelta = new Vector2(CardWidth, aiming ? CardAiming : CardHover);
             this.cardAccent.color = AimColor;
             SetActive(this.cancel, aiming);

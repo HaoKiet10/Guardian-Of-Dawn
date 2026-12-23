@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace GuardianOfDawn.UI
 {
-    // The squad cards at the bottom left of the HUD (GDD 9.1, item 6): one place per squad type, in the
+    // The column of squad cards on the left of the HUD (GDD 9.1, item 6): one place per squad type, in the
     // level's order. A squad the player has shows its card there; one it doesn't have, the tile that buys it. Keys 1/2/3 or a click on a card select its squad (SquadCommand);
     // Q fires the selected squad's skill (GDD 9.3), and so does a click on a card whose skill is ready.
     public class SquadCardPanel : MonoBehaviour
