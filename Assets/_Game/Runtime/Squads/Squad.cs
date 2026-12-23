@@ -75,15 +75,28 @@ namespace GuardianOfDawn
         public SquadPost Post { get; private set; }
         // True while the squad walks to its post; its soldiers hold fire until they get there.
         public bool IsMoving { get; private set; }
-        // Công binh: the plot it is rebuilding in the day, or null.
-        public BuildPlot Rebuilding => this.rebuilding;
+        // Công binh: the damaged structure's plot it is walking to or working on, or null.
+        public BuildPlot RepairTarget => this.job;
+        // Công binh: true while it stands at that structure and works on it.
+        public bool IsRepairing { get; private set; }
+        // How far it is with cooling down an overheated structure, 0 to 1.
+        public float CoolingProgress => this.definition.CoolSeconds <= 0f ? 1f : Mathf.Clamp01(this.workTime / this.definition.CoolSeconds);
+        // Raised when it finished one; true if it was overheated, false if it was a ruin.
+        public event System.Action<Structure, bool> Repaired;
 
         // Thợ săn: the wax it is stopping right now.
         private readonly List<Wax> blocked = new List<Wax>();
         // A stopped wax can be this much further off than the block radius before it gets loose.
         private const float BlockSlack = 0.3f;
 
-        private BuildPlot rebuilding;
+        // How close to a structure Công binh stand to work on it.
+        private const float WorkDistance = 0.95f;
+        private BuildPlot job;
+        private float workTime;
+        private bool rebuilt;
+        private readonly List<Vector2> way = new List<Vector2>();
+        private int wayIndex;
+        private bool headingHome;
         // Wall health repaired toward the next XP point.
         private float repairedTowardXp;
 
@@ -94,6 +107,8 @@ namespace GuardianOfDawn
 
         // Raised when the last soldier dies (GDD 4.9: the squad loses its rank).
         public event System.Action<Squad> Wiped;
+        // Raised when its object goes away, also when someone deletes it in the Hierarchy.
+        public event System.Action<Squad> Removed;
 
         // Awake, not Start: the soldiers' Start reads the definition Init gives them, and every Awake
         // runs before any Start.
@@ -144,6 +159,7 @@ namespace GuardianOfDawn
         {
             if (this.run != null) this.run.PhaseChanged -= OnPhaseChanged;
             if (this.Post != null && this.Post.Occupant == this) this.Post.SetOccupant(null);
+            Removed?.Invoke(this);
         }
 
         // Stands the squad on `post` at once (null leaves it where it is, off any post), freeing the post it had.
@@ -160,7 +176,9 @@ namespace GuardianOfDawn
         {
             if (post == null) return;
             Claim(post);
-            this.IsMoving = true;
+            // Công binh plan their way there once they are done.
+            this.headingHome = false;
+            if (!this.IsRepairing) this.IsMoving = true;
         }
 
         private void Claim(SquadPost post)
@@ -176,16 +194,19 @@ namespace GuardianOfDawn
             if (IsWiped)
             {
                 StopMoving();
+                if (this.IsRepairing) EndWork();
                 return;
             }
-            if (this.IsMoving)
+            if (this.definition.RebuildSeconds > 0f && this.run != null)
+            {
+                if (GoOnRepairs()) return;
+            }
+            else if (this.IsMoving)
             {
                 if (StepTo(this.Post.Position)) StopMoving();
                 return;
             }
-            if (!InDayFight) return;
-            if (this.definition.WallRepairPerSecond > 0f) RepairWall();
-            if (this.definition.RebuildSeconds > 0f) RebuildRuins();
+            if (InDayFight && this.definition.WallRepairPerSecond > 0f) RepairWall();
         }
 
         // The day's fight is on and the squad belongs to a level.
@@ -274,11 +295,11 @@ namespace GuardianOfDawn
             return best;
         }
 
-        // Công binh: mends the wall while it stands at a post next to it.
+        // Công binh: mends the wall while it stands at its place beside it.
         private void RepairWall()
         {
             Wall wall = this.run.Wall;
-            if (!this.Post.NearWall || wall == null || wall.IsDestroyed || wall.Hp >= wall.MaxHp) return;
+            if (wall == null || wall.IsDestroyed || wall.Hp >= wall.MaxHp) return;
             float before = wall.Hp;
             wall.Heal(this.definition.WallRepairPerSecond * Time.deltaTime);
             if (this.definition.WallHpPerXp <= 0f) return;
@@ -289,34 +310,164 @@ namespace GuardianOfDawn
             AddXp(earned);
         }
 
-        // Công binh: puts up ruined structures within its range, one at a time, slowly and at the rebuild price.
-        private void RebuildRuins()
+        // Công binh: in the day it goes out to the nearest ruined or overheated structure, wherever it is, repairs
+        // it for free and takes the next one, or walks back to its place at the wall. False: standing there with
+        // nothing to repair.
+        private bool GoOnRepairs()
         {
-            if (this.rebuilding != null)
+            if (this.IsRepairing)
             {
-                Structure structure = this.rebuilding.Occupant;
-                if (structure != null && structure.IsBuilding) return;
-                this.rebuilding = null;
-                AddXp(this.definition.XpPerRebuild);
-                return;
+                Work();
+                return true;
             }
-            Vector2 at = this.transform.position;
+            if (this.job != null && (!InDayFight || !NeedsRepair(this.job))) this.job = null;
+            if (this.job == null && InDayFight)
+            {
+                this.job = NearestDamaged();
+                if (this.job != null) SetOut(this.job.Occupant.transform.position, WorkDistance);
+            }
+            if (this.job == null && !this.headingHome)
+            {
+                if (Vector2.Distance(this.transform.position, this.Post.Position) < 0.01f) return false;
+                SetOut(this.Post.Position, 0f);
+                this.headingHome = true;
+            }
+            if (!FollowWay()) return true;
+
+            StopMoving();
+            this.headingHome = false;
+            if (this.job == null) return false;
+            this.IsRepairing = true;
+            this.workTime = 0f;
+            this.rebuilt = false;
+            foreach (Soldier soldier in this.members) soldier.SetWorking(true, this.job.Occupant.transform.position);
+            return true;
+        }
+
+        private static bool NeedsRepair(BuildPlot plot) =>
+            plot != null && plot.Occupant != null &&
+            (plot.Occupant.State == StructureState.Rubble || plot.Occupant.State == StructureState.Overheated);
+
+        private BuildPlot NearestDamaged()
+        {
+            BuildPlot best = null;
+            float bestDistance = float.PositiveInfinity;
             foreach (BuildPlot plot in this.run.Plots)
             {
-                if (plot == null || plot.Occupant == null || plot.Occupant.State != StructureState.Rubble) continue;
-                if (Vector2.Distance(at, plot.Occupant.transform.position) > this.definition.Range) continue;
-                if (this.run.RebuildInDay(plot, this.definition.RebuildSeconds))
+                if (!NeedsRepair(plot) || TakenByOthers(plot)) continue;
+                float distance = Vector2.Distance(this.transform.position, plot.Occupant.transform.position);
+                if (distance >= bestDistance) continue;
+                best = plot;
+                bestDistance = distance;
+            }
+            return best;
+        }
+
+        private bool TakenByOthers(BuildPlot plot)
+        {
+            foreach (Squad squad in all)
+            {
+                if (squad != this && !squad.IsWiped && squad.job == plot) return true;
+            }
+            return false;
+        }
+
+        // Plans the way along the roads to `to`, stopping `distance` short of it.
+        private void SetOut(Vector2 to, float distance)
+        {
+            this.headingHome = false;
+            this.way.Clear();
+            this.wayIndex = 0;
+            this.IsMoving = true;
+            Vector2 at = this.transform.position;
+            if (distance > 0f && Vector2.Distance(at, to) <= distance) return;
+            foreach (Vector2 point in this.run.Roads.Find(at, to))
+            {
+                if (distance > 0f && Vector2.Distance(point, to) < distance)
                 {
-                    this.rebuilding = plot;
+                    // The step that comes close enough: go only as far as the edge.
+                    Vector2 outside = at - to;
+                    Vector2 step = point - at;
+                    float a = step.sqrMagnitude, b = Vector2.Dot(outside, step), c = outside.sqrMagnitude - distance * distance;
+                    float t = a > 0f ? (-b - Mathf.Sqrt(Mathf.Max(0f, b * b - a * c))) / a : 0f;
+                    this.way.Add(at + step * Mathf.Clamp01(t));
                     return;
                 }
+                this.way.Add(point);
+                at = point;
             }
+        }
+
+        // Walks one frame along the way; true at its end.
+        private bool FollowWay()
+        {
+            Vector2 from = this.transform.position;
+            Vector2 at = from;
+            float left = this.definition.MoveSpeed * Time.deltaTime;
+            while (left > 0f && this.wayIndex < this.way.Count)
+            {
+                Vector2 next = Vector2.MoveTowards(at, this.way[this.wayIndex], left);
+                left -= Vector2.Distance(at, next);
+                at = next;
+                if (at != this.way[this.wayIndex]) break;
+                this.wayIndex++;
+            }
+            this.transform.position = at;
+            Vector2 velocity = Time.deltaTime > 0f ? (at - from) / Time.deltaTime : Vector2.zero;
+            foreach (Soldier soldier in this.members) soldier.SetVelocity(velocity);
+            return this.wayIndex >= this.way.Count;
+        }
+
+        // A ruin goes up again at tier 0; an overheated structure cools down and keeps its tier.
+        private void Work()
+        {
+            Structure structure = this.job != null ? this.job.Occupant : null;
+            if (structure == null)
+            {
+                EndWork();
+                return;
+            }
+            if (structure.State == StructureState.Rubble)
+            {
+                // Also when light struck it again before it was done.
+                structure.Rebuild();
+                structure.StartConstruction(this.definition.RebuildSeconds);
+                this.rebuilt = true;
+                return;
+            }
+            if (structure.State == StructureState.Overheated)
+            {
+                this.workTime += Time.deltaTime;
+                if (this.workTime < this.definition.CoolSeconds) return;
+                structure.CoolDown();
+                Finish(structure, true);
+                return;
+            }
+            if (structure.IsBuilding) return;
+            if (this.rebuilt) Finish(structure, false);
+            // The night cooled it down before the squad did.
+            else EndWork();
+        }
+
+        private void Finish(Structure structure, bool cooled)
+        {
+            EndWork();
+            AddXp(this.definition.XpPerRebuild);
+            Repaired?.Invoke(structure, cooled);
+        }
+
+        private void EndWork()
+        {
+            this.IsRepairing = false;
+            this.job = null;
+            foreach (Soldier soldier in this.members) soldier.SetWorking(false, Vector2.zero);
         }
 
         // At dusk a squad still walking is put on its post (GDD 4.6: posts are set at night).
         private void ReturnToPost()
         {
-            this.rebuilding = null;
+            // Công binh finish what they are doing and walk back.
+            if (this.definition.RebuildSeconds > 0f) return;
             if (this.Post != null) Station(this.Post);
         }
 

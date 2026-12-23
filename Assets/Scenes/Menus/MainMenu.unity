@@ -13501,7 +13501,7 @@ MonoBehaviour:
     button: {fileID: 1667739169}
     outline: {fileID: 858575973}
   - name: "C\xF4ng binh"
-    description: "\u0110\u1EE9ng c\u1EA1nh t\u01B0\u1EDDng v\xE0 c\xE1c c\xF4ng tr\xECnh. Ban ng\xE0y s\u1EEDa t\u01B0\u1EDDng v\xE0 d\u1EF1ng l\u1EA1i c\xF4ng tr\xECnh b\u1ECB ph\xE1 trong t\u1EA7m (v\u1EABn tr\u1EA3 gi\xE1 d\u1EF1ng l\u1EA1i). B\u1EAFn y\u1EBFu, d\xF9ng \u0111\u1EC3 gi\u1EEF ph\xF2ng tuy\u1EBFn \u0111\u1EE9ng v\u1EEFng."
+    description: "\u0110\u1EE9ng s\xE1t t\u01B0\u1EDDng v\xE0 s\u1EEDa t\u01B0\u1EDDng v\xE0o ban ng\xE0y. C\xF4ng tr\xECnh n\xE0o b\u1ECB ph\xE1 hay qu\xE1 nhi\u1EC7t, d\xF9 \u1EDF xa, \u0111\u1ED9i t\u1EF1 ch\u1EA1y t\u1EDBi s\u1EEDa mi\u1EC5n ph\xED r\u1ED3i quay v\u1EC1. B\u1EAFn y\u1EBFu, l\xFAc \u0111i v\xE0 l\xFAc s\u1EEDa th\xEC kh\xF4ng b\u1EAFn."
     structure: {fileID: 0}
     squad: {fileID: 11400000, guid: e74f929f5b2539740a851f4a61d9666e, type: 2}
     pictures:

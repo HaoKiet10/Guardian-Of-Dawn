@@ -50,11 +50,13 @@ namespace GuardianOfDawn
         [SerializeField, Min(0)] private int blocksPerSoldier;
         // How close to the squad a wax has to come to be stopped.
         [SerializeField, Min(0.1f)] private float blockRadius = 0.6f;
-        // Công binh: wall health repaired a second while it stands at a post next to the wall in the day.
+        // Công binh: wall health repaired a second in the day, while it stands at its place beside the wall.
         [SerializeField, Min(0f)] private float wallRepairPerSecond;
-        // Công binh: how long it takes to put up a ruined structure within its range in the day (it still
-        // pays the rebuild price). 0 = does not rebuild.
+        // Công binh: how long it takes to put up a ruined structure in the day. It walks there from the wall,
+        // however far, does it for free and comes back. 0 = does not go out to repair.
         [SerializeField, Min(0f)] private float rebuildSeconds;
+        // The same for cooling down an overheated one.
+        [SerializeField, Min(0f)] private float coolSeconds = 4f;
 
         [Header("Look")]
         [SerializeField] private SoldierPoses poses = new SoldierPoses();
@@ -108,6 +110,7 @@ namespace GuardianOfDawn
         public float BlockRadius => this.blockRadius;
         public float WallRepairPerSecond => this.wallRepairPerSecond;
         public float RebuildSeconds => this.rebuildSeconds;
+        public float CoolSeconds => this.coolSeconds;
         public float WallHpPerXp => this.wallHpPerXp;
         public int XpPerRebuild => this.xpPerRebuild;
         public int XpPerKill => this.xpPerKill;

@@ -24,7 +24,7 @@ namespace GuardianOfDawn.Editor
         {
             ("Warden", "Giữ tường thành, bắn mọi Dị Thể Sáp tới gần tường. Ban ngày không đổi chỗ được. Máu của đội cộng thẳng vào máu tường thành, lên bậc càng cộng nhiều."),
             ("Hunter", "Đứng dọc đường đi, chặn Dị Thể Sáp lại và bắn những con đang giữ trước. Đạn tẩm dung môi khiến Dị Thể Sáp không hồi máu được một lúc. Sát thương cao nhất trong ba đội."),
-            ("Engineer", "Đứng cạnh tường và các công trình. Ban ngày sửa tường và dựng lại công trình bị phá trong tầm (vẫn trả giá dựng lại). Bắn yếu, dùng để giữ phòng tuyến đứng vững."),
+            ("Engineer", "Đứng sát tường và sửa tường vào ban ngày. Công trình nào bị phá hay quá nhiệt, dù ở xa, đội tự chạy tới sửa miễn phí rồi quay về. Bắn yếu, lúc đi và lúc sửa thì không bắn."),
         };
 
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
@@ -87,8 +87,8 @@ namespace GuardianOfDawn.Editor
                 squads.Add((entry, entry.pictures[0], null));
             }
 
-            foreach (var item in towers) Row(towerList, item.entry, item.icon, item.head, item.entry.structure.BuildCost);
-            foreach (var item in squads) Row(squadList, item.entry, item.icon, item.head, item.entry.squad.TrainCost);
+            foreach (var item in towers) Row(towerList, item.entry, item.icon, item.head);
+            foreach (var item in squads) Row(squadList, item.entry, item.icon, item.head);
 
             // ----- detail -----
             RectTransform detail = Child("Detail", screen);
@@ -231,9 +231,9 @@ namespace GuardianOfDawn.Editor
         }
 
         // One line of the list: the tower or squad picture, its name, and its price on the right.
-        private static void Row(RectTransform list, CollectionScreen.Entry entry, Sprite icon, Sprite head, int cost)
+        private static void Row(RectTransform list, CollectionScreen.Entry entry, Sprite icon, Sprite head)
         {
-            UnityEngine.UI.Button button = MenuButton("Entry " + entry.name, list, entry.name.ToUpperInvariant() + "<pos=80%><size=85%>" + cost + "</size>");
+            UnityEngine.UI.Button button = MenuButton("Entry " + entry.name, list, CollectionScreen.RowText(entry));
             var element = button.GetComponent<UnityEngine.UI.LayoutElement>();
             element.preferredHeight = 48f;
             element.minHeight = 48f;

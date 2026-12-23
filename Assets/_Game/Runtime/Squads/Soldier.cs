@@ -72,7 +72,8 @@ namespace GuardianOfDawn
 
             this.cooldown -= Time.deltaTime;
             // Walking to another post: no shooting until the squad stands again.
-            if (this.squad != null && this.squad.IsMoving) return;
+            // Nor while Công binh have their hands full with a structure.
+            if (this.squad != null && (this.squad.IsMoving || this.squad.IsRepairing)) return;
             if (this.cooldown > 0f) return;
 
             // The wax the squad is holding come first: that ends the fight and frees a soldier for the next one.
@@ -123,6 +124,14 @@ namespace GuardianOfDawn
         public void SetVelocity(Vector2 velocity)
         {
             if (this.animator != null) this.animator.SetVelocity(velocity);
+        }
+
+        // Công binh at a structure: turned to it, in the working pose until it is done.
+        public void SetWorking(bool working, Vector2 target)
+        {
+            if (this.animator == null) return;
+            if (working) this.animator.Face(target - (Vector2)this.transform.position);
+            this.animator.Working = working;
         }
 
         // Called by the Squad when a hit landed on this soldier.

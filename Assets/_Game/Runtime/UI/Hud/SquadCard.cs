@@ -43,6 +43,7 @@ namespace GuardianOfDawn.UI
         private SquadSkill skill;
         private bool selected;
         private bool hovered;
+        private bool tagHidden;
 
         public Squad Squad => this.squad;
         public SquadSkill Skill => this.skill;
@@ -51,6 +52,7 @@ namespace GuardianOfDawn.UI
         // The level that pays for healing; set by the panel. Without one (tests) there is no heal button.
         public LevelRun Run { get; set; }
         public bool Selected => this.selected;
+        public bool Hovered => this.hovered && this.gameObject.activeInHierarchy;
         // A click on the card that did not fire the skill (it is not ready, or it is night): select the squad.
         public event System.Action Clicked;
 
@@ -119,11 +121,19 @@ namespace GuardianOfDawn.UI
             ShowDetails();
         }
 
+        // Another tile is hovered: a selected card's tag makes room for that one's.
+        public void HideTag(bool hide)
+        {
+            if (this.tagHidden == hide) return;
+            this.tagHidden = hide;
+            ShowDetails();
+        }
+
         public bool DetailsShown => this.details == null || this.details.alpha > 0f;
 
         private void ShowDetails()
         {
-            if (this.details != null) this.details.alpha = this.hovered || this.selected ? 1f : 0f;
+            if (this.details != null) this.details.alpha = this.hovered || (this.selected && !this.tagHidden) ? 1f : 0f;
         }
 
         public void UseSkill()

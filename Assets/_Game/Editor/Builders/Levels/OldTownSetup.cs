@@ -132,7 +132,7 @@ namespace GuardianOfDawn.Editor
             }
         }
 
-        // GDD 4.6: Thợ săn's solvent rounds and blocking, Công binh's wall repair and day rebuilds.
+        // GDD 4.6: Thợ săn's solvent rounds and blocking, Công binh's wall repair and repair trips.
         private static void ApplySquadRoles()
         {
             SetSquad("Hunter", so =>
