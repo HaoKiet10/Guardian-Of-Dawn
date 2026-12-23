@@ -189,6 +189,28 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(2f, Time.timeScale, "the next day is x2 again without a new click");
         }
 
+        [UnityTest]
+        public IEnumerator WavedDay_CountsTheWavesAsTheyStart()
+        {
+            LevelDefinition level = Level();
+            level.Days[0].entries = new[]
+            {
+                new LevelDefinition.WaveEntry { wax = WaxDef(), count = 1, route = 0, startDelay = 0f },
+                new LevelDefinition.WaveEntry { wax = WaxDef(), count = 1, route = 0, startDelay = 0.3f, wave = 1 },
+                new LevelDefinition.WaveEntry { wax = WaxDef(), count = 1, route = 0, startDelay = 30f, wave = 2 },
+            };
+            LevelRun run = Run(level, out BuildPlot _);
+            yield return null;
+            var started = new System.Collections.Generic.List<int>();
+            run.WaveStarted += started.Add;
+
+            run.BeginDay();
+            yield return Until(() => run.CurrentWave == 2, 2f);
+
+            Assert.AreEqual(3, run.WaveCount);
+            CollectionAssert.AreEqual(new[] { 1, 2 }, started, "the third wave waits for its start");
+        }
+
         // ── storm ──
 
         [UnityTest]
