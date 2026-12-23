@@ -31,10 +31,10 @@ namespace GuardianOfDawn.UI
         protected static readonly Color TextDim = new Color32(0xb4, 0xad, 0xa0, 0xff);
         protected static readonly Color Danger = new Color32(0xe2, 0x41, 0x2f, 0xff);
 
-        private const float TileSize = 132f, Gap = 16f, RightMargin = 60f;
+        private const float TileSize = 112f, Gap = 12f, RightMargin = 60f;
         // The column stands a little more than one button up from the bottom margin (44).
         private const float Bottom = 44f + TileSize + Gap + 40f;
-        private const int Slots = 3;
+        private const int Slots = 5;
         // From the right edge to the card, which stands left of the column.
         private const float CardRight = RightMargin + TileSize + 20f;
         private const float CardWidth = 600f, CardHover = 176f, CardAiming = 200f;
@@ -69,6 +69,7 @@ namespace GuardianOfDawn.UI
         private bool hovered;
         private bool wasAiming;
         private bool wasBusy;
+        private bool wasRecharging;
         private float hover;
         private float aimed;
         private float cardShown;
@@ -354,6 +355,10 @@ namespace GuardianOfDawn.UI
             return label;
         }
 
+        // "3 phút", "45 giây".
+        private static string CooldownText(float seconds) =>
+            seconds >= 60f && Mathf.Approximately(seconds % 60f, 0f) ? (seconds / 60f).ToString("0") + " phút" : seconds.ToString("0") + " giây";
+
         // Frame-rate independent approach toward a target.
         private static float Approach(float value, float target, float rate) =>
             Mathf.Lerp(value, target, 1f - Mathf.Exp(-rate * Time.unscaledDeltaTime));
@@ -383,17 +388,22 @@ namespace GuardianOfDawn.UI
             // Edges: starting or dropping the aim (click or key) presses the tile; the call going out flashes it.
             if (aiming != this.wasAiming) this.pressAge = 0f;
             if (busy && !this.wasBusy) this.flashAge = 0f;
+            // An ability used at once (no aiming, nothing to play out) flashes as its cooldown starts.
+            bool recharging = !busy && this.ability.CooldownLeft > 0f;
+            if (recharging && !this.wasRecharging && this.Day) this.flashAge = 0f;
+            this.wasRecharging = recharging;
             this.wasAiming = aiming;
             this.wasBusy = busy;
             this.pressAge += dt;
             this.flashAge += dt;
             this.shakeAge += dt;
 
+            // A free ability (its cooldown is the limit) shows no price.
+            SetActive(this.price.transform.parent.gameObject, this.ability.Cost > 0);
             SetText(this.price, this.ability.Cost.ToString());
             bool refused = this.shakeAge < 0.6f;
             this.price.color = !this.ability.CanAfford || refused ? Danger : Amber;
 
-            bool recharging = !busy && this.ability.CooldownLeft > 0f;
             this.frame.color = aiming ? AimColor : this.ability.IsReady ? Amber : Steel;
             this.button.interactable = this.ability.IsReady || aiming;
             bool dim = busy || !this.ability.CanAfford || unavailable != null;
@@ -461,13 +471,15 @@ namespace GuardianOfDawn.UI
             this.cardBody.rectTransform.offsetMin = new Vector2(26f, aiming ? 68f : 14f);
 
             int cost = this.ability.Cost;
-            SetText(this.cardPrice, $"{cost} tài nguyên");
+            SetText(this.cardPrice, cost > 0 ? $"{cost} tài nguyên" : "Miễn phí · hồi " + CooldownText(this.ability.Cooldown));
             this.cardPrice.color = this.ability.CanAfford ? Amber : Danger;
             string body;
             if (aiming) body = Instructions;
             else if (unavailable != null) body = $"<color=#e2412f>{unavailable}</color>";
             else if (!this.ability.CanAfford) body = $"{Description}\n<color=#e2412f>Không đủ tài nguyên: cần {cost}.</color>";
             else if (this.ability.Busy) body = $"{Description}\n<color=#b4ada0>Đang hoạt động...</color>";
+            else if (this.ability.CooldownLeft > 0f) body = $"{Description}\n<color=#b4ada0>Dùng lại sau {Mathf.CeilToInt(this.ability.CooldownLeft)} giây.</color>";
+            else if (this.ability.NotNow != null) body = $"{Description}\n<color=#b4ada0>{this.ability.NotNow}</color>";
             // Ready: just what it does (the key is already on the tile's corner).
             else body = Description;
             SetText(this.cardBody, body);

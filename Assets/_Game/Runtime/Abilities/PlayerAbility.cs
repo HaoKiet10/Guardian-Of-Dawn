@@ -4,12 +4,16 @@ namespace GuardianOfDawn
 {
     // What every player ability of the day's fight shares (Không kích, Drone kẹp điện, Thả tiếp tế): it is used in
     // the day only, costs resources per call (paid when it is called), runs one at a time, and can have an
-    // optional cooldown on top (0 by default: the cost is the limit). The cooldown is cleared at each dawn.
+    // optional cooldown on top (0 by default: the cost is the limit). The cooldown is cleared at each dawn, unless
+    // the ability keeps it over the night (KeepsCooldownOverNight): then it only runs in the day and the rest of it
+    // waits through the night.
     public abstract class PlayerAbility : MonoBehaviour
     {
         [SerializeField] protected LevelRun run;
 
         private float readyAt;
+        // The cooldown held over the night (KeepsCooldownOverNight); negative while it is running.
+        private float heldLeft = -1f;
 
         public LevelRun Run => this.run;
         // Resources one call costs.
@@ -20,14 +24,18 @@ namespace GuardianOfDawn
         public abstract bool Busy { get; }
         // Why it can't be used on this map at all, or null when it can (e.g. no sun to focus).
         public virtual string Unavailable => null;
+        // Why it has nothing to do right now (no one hurt, nothing built), or null. Unlike Unavailable it passes.
+        public virtual string NotNow => null;
+        // True: the cooldown is not cleared at dawn, and only counts down in the day.
+        public virtual bool KeepsCooldownOverNight => false;
 
         public bool CanAfford => this.run == null || this.run.CanAfford(Cost);
-        public float CooldownLeft => Mathf.Max(0f, this.readyAt - Time.time);
+        public float CooldownLeft => this.heldLeft >= 0f ? this.heldLeft : Mathf.Max(0f, this.readyAt - Time.time);
         // 0 = ready, 1 = just used.
         public float CooldownShare => Cooldown > 0f ? CooldownLeft / Cooldown : 0f;
         public bool IsDaytime => this.run == null || this.run.Phase == LevelPhase.Day;
         public bool IsReady => IsDaytime && !Busy && Unavailable == null && CooldownLeft <= 0f && CanAfford
-            && (this.run == null || !this.run.IsOver);
+            && NotNow == null && (this.run == null || !this.run.IsOver);
 
         protected virtual void OnEnable()
         {
@@ -42,7 +50,20 @@ namespace GuardianOfDawn
 
         private void OnPhaseChanged(LevelPhase phase)
         {
-            if (phase == LevelPhase.Day) this.readyAt = 0f;
+            if (!KeepsCooldownOverNight)
+            {
+                if (phase == LevelPhase.Day) this.readyAt = 0f;
+                return;
+            }
+            if (phase == LevelPhase.Day)
+            {
+                if (this.heldLeft >= 0f) this.readyAt = Time.time + this.heldLeft;
+                this.heldLeft = -1f;
+            }
+            else if (this.heldLeft < 0f)
+            {
+                this.heldLeft = Mathf.Max(0f, this.readyAt - Time.time);
+            }
         }
 
         // Pays for one call and starts the cooldown. False (and nothing paid) if it is not ready.
