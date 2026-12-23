@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Spore Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "S\xE1p b\xE0o t\u1EED"
-  maxHp: 20
+  maxHp: 30
   speed: 1.6
   wallDamagePerSecond: 1
-  resourceDrop: 5
+  resourceDrop: 7
   isLarge: 0
   isBoss: 0
   sampleTier: 3

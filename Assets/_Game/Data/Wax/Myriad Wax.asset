@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Myriad Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "Kh\u1ED1i S\xE1p V\u1EA1n Ng\u01B0\u1EDDi"
-  maxHp: 1200
+  maxHp: 1800
   speed: 0.6
   wallDamagePerSecond: 8
   resourceDrop: 100

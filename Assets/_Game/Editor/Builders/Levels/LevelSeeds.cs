@@ -67,8 +67,7 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("displayName").stringValue = layout.Name;
                 so.FindProperty("mapFolder").stringValue = layout.Folder;
                 so.FindProperty("ground").enumValueIndex = (int)(Grounds.TryGetValue(folderName, out GroundType ground) ? ground : GroundType.Dust);
-                so.FindProperty("startResources").intValue = 200;
-                so.FindProperty("dropScale").floatValue = 0.5f;
+                so.FindProperty("startResources").intValue = 150;
                 WriteBuildOptions(so.FindProperty("buildOptions"), layout.TowersAllowed);
                 WriteWall(so.FindProperty("wallLevels"));
                 WriteDays(so.FindProperty("days"), layout);

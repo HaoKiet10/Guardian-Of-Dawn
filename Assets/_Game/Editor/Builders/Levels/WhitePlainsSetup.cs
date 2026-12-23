@@ -45,8 +45,7 @@ namespace GuardianOfDawn.Editor
             {
                 // Map 4 is harder than the Harbor the seed numbers were tuned on: three routes, lens wax that
                 // destroy structures, and storms. More to start with, and more from each kill (playtest feedback).
-                so.FindProperty("startResources").intValue = 400;
-                so.FindProperty("dropScale").floatValue = 0.75f;
+                so.FindProperty("startResources").intValue = 150;
 
                 // GDD 5.3: 15% a day; quick spec Q4: no storm on the bottleneck days 6 and 12.
                 so.FindProperty("stormChance").floatValue = 0.15f;

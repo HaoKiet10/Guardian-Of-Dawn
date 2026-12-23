@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Tiger Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "D\u1ECB Th\u1EC3 S\xE1p h\u1ED5"
-  maxHp: 12
+  maxHp: 18
   speed: 4
   wallDamagePerSecond: 1
-  resourceDrop: 4
+  resourceDrop: 6
   isLarge: 0
   isBoss: 0
   sampleTier: 2

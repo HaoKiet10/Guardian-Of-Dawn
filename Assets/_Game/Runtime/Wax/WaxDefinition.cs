@@ -9,7 +9,8 @@ namespace GuardianOfDawn {
         [SerializeField, Min(1f)] private float maxHp = 20f;
         [SerializeField, Min(.1f)] private float speed = 2f;
         [SerializeField, Min(0f)] private float wallDamagePerSecond = 1f;
-        [SerializeField, Min(1)] private int resourceDrop = 5;
+        // Resources paid for killing one, exactly, on every map. A map sets its pace with its start and day bonuses.
+        [SerializeField, Min(1)] private int resourceDrop = 2;
         [SerializeField] private bool isLarge = false;
         // Dị Thể Sáp nguồn: gets its own health bar on the HUD (GDD 5.3).
         [SerializeField] private bool isBoss = false;

@@ -15,10 +15,9 @@ MonoBehaviour:
   displayName: "\u0110\u1ED3ng b\u1EB1ng tr\u1EAFng"
   mapFolder: Assets/Art/Maps/WhitePlains
   ground: 2
-  startResources: 400
-  dayClearBonus: 20
+  startResources: 150
+  dayClearBonus: 96
   dayClearBonusPerDay: 5
-  dropScale: 0.75
   repairCostPerHp: 0.5
   sellRefund: 0.5
   days:

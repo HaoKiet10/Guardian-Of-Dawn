@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Healer Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "D\u1ECB Th\u1EC3 S\xE1p h\u1ED3i ph\u1EE5c"
-  maxHp: 30
+  maxHp: 45
   speed: 1.6
   wallDamagePerSecond: 1.5
-  resourceDrop: 6
+  resourceDrop: 10
   isLarge: 0
   isBoss: 0
   sampleTier: 3

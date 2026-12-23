@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Prism Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "L\u0103ng K\xEDnh S\u1ED1ng"
-  maxHp: 550
+  maxHp: 825
   speed: 1
   wallDamagePerSecond: 6
-  resourceDrop: 70
+  resourceDrop: 80
   isLarge: 1
   isBoss: 1
   sampleTier: 4

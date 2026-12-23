@@ -15,10 +15,9 @@ MonoBehaviour:
   displayName: "Ngo\u1EA1i \xF4"
   mapFolder: Assets/Art/Maps/Outskirts
   ground: 0
-  startResources: 200
-  dayClearBonus: 20
+  startResources: 150
+  dayClearBonus: 26
   dayClearBonusPerDay: 5
-  dropScale: 0.5
   repairCostPerHp: 0.5
   sellRefund: 0.5
   days:

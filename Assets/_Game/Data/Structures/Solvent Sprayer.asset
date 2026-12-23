@@ -16,17 +16,17 @@ MonoBehaviour:
   buildCost: 50
   range: 3.4
   tba: 3
-  damage: 1
+  damage: 0.6
   damageType: 5
   upgrades:
   - cost: 38
     range: 3.75
     tba: 2.6999998
-    damage: 1.5
+    damage: 0.9
   - cost: 62
     range: 4.1
     tba: 2.4
-    damage: 2.2
+    damage: 1.32
   icon: {fileID: 823588210, guid: 5406f0bad98178341b2f174e97e6a945, type: 3}
   iconHead: {fileID: -1746614198, guid: 2c6c587e04dd39c41a00ca76a583671d, type: 3}
   iconHeadHeight: 0.521

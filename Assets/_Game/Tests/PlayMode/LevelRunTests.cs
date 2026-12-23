@@ -209,6 +209,22 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
+        public IEnumerator WaxDeath_PaysExactlyItsBounty()
+        {
+            LevelRun run = Run(Level(), out BuildPlot _);
+            yield return null;
+            WaxDefinition tiger = WaxDef();
+            SetField(tiger, "resourceDrop", 3);
+            int before = run.Resources;
+
+            Kill(run, tiger);
+            Kill(run, tiger);
+            Kill(run, tiger);
+
+            Assert.AreEqual(before + 9, run.Resources);
+        }
+
+        [UnityTest]
         public IEnumerator TryResearch_PaysSamplesAndTurnsTheEffectOn()
         {
             ResearchNode plating = Plating();

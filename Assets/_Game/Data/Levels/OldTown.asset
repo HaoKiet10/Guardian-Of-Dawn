@@ -15,10 +15,9 @@ MonoBehaviour:
   displayName: "Ph\u1ED1 c\u1ED5 \u0111\u1ED5 n\xE1t"
   mapFolder: Assets/Art/Maps/OldTown
   ground: 0
-  startResources: 200
-  dayClearBonus: 20
+  startResources: 150
+  dayClearBonus: 29
   dayClearBonusPerDay: 5
-  dropScale: 0.5
   repairCostPerHp: 0.5
   sellRefund: 0.5
   days:

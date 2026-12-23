@@ -15,10 +15,9 @@ MonoBehaviour:
   displayName: "\u0110\xE0i thi\xEAn v\u0103n"
   mapFolder: Assets/Art/Maps/Observatory
   ground: 3
-  startResources: 300
-  dayClearBonus: 30
+  startResources: 150
+  dayClearBonus: 49
   dayClearBonusPerDay: 6
-  dropScale: 0.6
   repairCostPerHp: 0.5
   sellRefund: 0.5
   days:

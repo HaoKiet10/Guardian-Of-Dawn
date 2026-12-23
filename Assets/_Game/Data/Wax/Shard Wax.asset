@@ -16,7 +16,7 @@ MonoBehaviour:
   maxHp: 3
   speed: 2.2
   wallDamagePerSecond: 0.3
-  resourceDrop: 1
+  resourceDrop: 5
   isLarge: 0
   isBoss: 0
   sampleTier: 1

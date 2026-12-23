@@ -58,7 +58,6 @@ namespace GuardianOfDawn
         private int[] spawnedOnRoute = new int[0];
         private readonly int[] samples = new int[6]; // index = sample tier 1..5
         private float dayClock;
-        private float dropRemainder;
         private bool paused;
         private float speed = 1f;
         private System.Random random;
@@ -287,11 +286,8 @@ namespace GuardianOfDawn
             int sampleTier = wax.Definition.SampleTier;
             if (sampleTier >= 1 && sampleTier <= 5) this.samples[sampleTier]++;
             this.Kills++;
-            // Scaled drops are rarely whole numbers, so the fraction carries over to the next kill.
-            this.dropRemainder += wax.Definition.ResourceDrop * this.Definition.DropScale;
-            int whole = Mathf.FloorToInt(this.dropRemainder);
-            this.dropRemainder -= whole;
-            this.Resources += whole;
+            // Every kill pays exactly its wax's bounty, the same on every map (WaxDefinition.ResourceDrop).
+            this.Resources += wax.Definition.ResourceDrop;
         }
 
         private void OnWallDestroyed(Wall destroyed)

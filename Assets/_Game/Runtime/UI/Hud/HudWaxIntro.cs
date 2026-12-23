@@ -188,7 +188,9 @@ namespace GuardianOfDawn.UI
         private void Fill(WaxDefinition wax)
         {
             bool boss = wax.IsBoss;
-            SetText(this.kicker, boss ? "TRÙM · XUẤT HIỆN NGÀY MAI" : "DỊ THỂ SÁP MỚI · XUẤT HIỆN NGÀY MAI");
+            // The bounty is the same on every map, so the card can name it.
+            SetText(this.kicker, (boss ? "TRÙM · XUẤT HIỆN NGÀY MAI" : "DỊ THỂ SÁP MỚI · XUẤT HIỆN NGÀY MAI")
+                                 + "  ·  <color=#f2a33a>HẠ: +" + wax.ResourceDrop + " TÀI NGUYÊN</color>");
             this.kicker.color = boss ? Danger : TextDim;
             SetText(this.title, wax.DisplayName.ToUpperInvariant());
             SetText(this.trait, wax.IntroTrait);
@@ -360,6 +362,11 @@ namespace GuardianOfDawn.UI
             this.kicker = NewText("Kicker", this.box, "", this.labelFont, 24f, TextDim);
             this.kicker.characterSpacing = 4f;
             Place(this.kicker.rectTransform, topLeft, new Vector2(56f, -34f), new Vector2(BoxWidth - 112f, 30f), topLeft);
+            // Kicker plus bounty: shrinks rather than wrap if a long name and bounty don't fit on one line.
+            this.kicker.enableAutoSizing = true;
+            this.kicker.fontSizeMax = 24f;
+            this.kicker.fontSizeMin = 16f;
+            this.kicker.textWrappingMode = TextWrappingModes.NoWrap;
 
             // Left: the wax on a soft plate.
             // A dark well a shade lighter than the card, a soft glow behind the wax (amber, red for a boss)

@@ -16,15 +16,14 @@ MonoBehaviour:
   mapFolder: Assets/Art/Maps/Outskirts
   ground: 0
   startResources: 250
-  dayClearBonus: 60
+  dayClearBonus: 86
   dayClearBonusPerDay: 0
-  dropScale: 1
   repairCostPerHp: 0.5
   sellRefund: 0.5
   days:
   - title: 
     forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
-    healthScale: 0.8
+    healthScale: 0.32
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 5
@@ -34,7 +33,7 @@ MonoBehaviour:
       interval: 2.6
   - title: "Ng\xE0y cu\u1ED1i hu\u1EA5n luy\u1EC7n"
     forecast: "D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi t\u1EEB: H\u01B0\u1EDBng 1"
-    healthScale: 1
+    healthScale: 0.4
     entries:
     - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
       count: 12

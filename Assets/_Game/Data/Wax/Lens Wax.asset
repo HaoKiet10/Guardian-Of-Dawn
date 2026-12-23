@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Lens Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "D\u1ECB Th\u1EC3 S\xE1p th\u1EA5u k\xEDnh"
-  maxHp: 35
+  maxHp: 53
   speed: 1.8
   wallDamagePerSecond: 1.5
-  resourceDrop: 7
+  resourceDrop: 11
   isLarge: 0
   isBoss: 0
   sampleTier: 4

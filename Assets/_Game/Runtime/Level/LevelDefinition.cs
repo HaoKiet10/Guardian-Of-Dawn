@@ -88,8 +88,6 @@ namespace GuardianOfDawn
         // Paid at the end of every cleared day: base plus perDay for each day survived so far.
         [SerializeField, Min(0)] private int dayClearBonus = 20;
         [SerializeField, Min(0)] private int dayClearBonusPerDay = 5;
-        // Multiplies what every wax drops on this map, to set how fast the player's defence can grow.
-        [SerializeField, Min(0f)] private float dropScale = 1f;
         [SerializeField, Min(0f)] private float repairCostPerHp = 0.5f;
         [SerializeField, Range(0f, 1f)] private float sellRefund = 0.5f;
         [SerializeField] private Day[] days = new Day[0];
@@ -134,7 +132,6 @@ namespace GuardianOfDawn
         public string MapFolder => this.mapFolder;
         public GroundType Ground => this.ground;
         public int StartResources => this.startResources;
-        public float DropScale => this.dropScale;
         public float RepairCostPerHp => this.repairCostPerHp;
         public float SellRefund => this.sellRefund;
         public Day[] Days => this.days;

@@ -48,17 +48,17 @@ namespace GuardianOfDawn.Editor
         private static void CreateStructures()
         {
             // name, range, TBA, damage, damage type, action, prefab color
-            Structure("Machine Gun", 5f, 0.2f, 3f, DamageType.Bullet, typeof(SingleShot), new Color(0.3f, 0.5f, 1f));
-            Structure("Flame Thrower", 2.5f, 4f, 4f, DamageType.Fire, typeof(ConeSpray), new Color(1f, 0.5f, 0f));
-            Structure("Mortar", 6f, 2f, 8f, DamageType.Explosive, typeof(SplashShell), new Color(0.45f, 0.45f, 0.45f));
+            Structure("Machine Gun", 5f, 0.2f, 1.8f, DamageType.Bullet, typeof(SingleShot), new Color(0.3f, 0.5f, 1f));
+            Structure("Flame Thrower", 2.5f, 4f, 2.4f, DamageType.Fire, typeof(ConeSpray), new Color(1f, 0.5f, 0f));
+            Structure("Mortar", 6f, 2f, 4.8f, DamageType.Explosive, typeof(SplashShell), new Color(0.45f, 0.45f, 0.45f));
             Structure("Fortifier", 2f, 1f, 0f, DamageType.Bullet, typeof(WallFortify), new Color(0.9f, 0.8f, 0.5f));
-            Structure("Chain Tesla", 4f, 1.5f, 6f, DamageType.Electric, typeof(ChainLightning), new Color(0.6f, 0.8f, 1f));
+            Structure("Chain Tesla", 4f, 1.5f, 4.8f, DamageType.Electric, typeof(ChainLightning), new Color(0.6f, 0.8f, 1f));
             Structure("Sun Rod", 2.5f, 1f, 0f, DamageType.Bullet, typeof(LightningRod), new Color(1f, 0.95f, 0.4f));
             Structure("Net Launcher", 4f, 3f, 0f, DamageType.Bullet, typeof(NetLauncher), new Color(0.2f, 0.9f, 0.9f));
             Structure("Cryo Aura", 3f, 0.25f, 0f, DamageType.Bullet, typeof(CryoAura), new Color(0.7f, 0.95f, 1f));
-            Structure("Solvent Sprayer", 4.5f, 3f, 1f, DamageType.Solvent, typeof(SolventSprayer), new Color(0.6f, 1f, 0.3f));
+            Structure("Solvent Sprayer", 4.5f, 3f, 0.6f, DamageType.Solvent, typeof(SolventSprayer), new Color(0.6f, 1f, 0.3f));
             Structure("Heat Decoy", 3f, 7f, 0f, DamageType.Bullet, typeof(HeatLure), new Color(1f, 0.3f, 0.2f));
-            Structure("Piercing Cannon", 6f, 4f, 2f, DamageType.Piercing, typeof(PiercingShot), new Color(0.75f, 0.75f, 0.85f));
+            Structure("Piercing Cannon", 6f, 4f, 1.2f, DamageType.Piercing, typeof(PiercingShot), new Color(0.75f, 0.75f, 0.85f));
         }
 
         private static void Structure(string name, float range, float tba, float damage, DamageType type,
@@ -141,7 +141,7 @@ namespace GuardianOfDawn.Editor
 
         private static void CreateWax()
         {
-            WaxDefinition shard = Wax("Shard Wax", "Sáp vụn", 3f, 2.2f, 0.3f, 1, false);
+            WaxDefinition shard = Wax("Shard Wax", "Sáp vụn", 3f, 2.2f, 0.3f, 5, false);
 
             WaxTrait frontShell = Trait<FrontShell>("Front Shell");
             WaxTrait mirror = Trait<Mirror>("Mirror");
@@ -155,25 +155,25 @@ namespace GuardianOfDawn.Editor
             });
 
             // Evolution tiers (map N introduces tier N)
-            Wax("Standard Wax", "Dị Thể Sáp tiêu chuẩn", 20f, 2f, 1f, 5, false);
-            Wax("Tiger Wax", "Dị Thể Sáp hổ", 12f, 4f, 1f, 4, false);
-            Wax("Healer Wax", "Dị Thể Sáp hồi phục", 30f, 1.6f, 1.5f, 6, false, healAura);
-            Wax("Lens Wax", "Dị Thể Sáp thấu kính", 35f, 1.8f, 1.5f, 7, false, convergence);
-            Wax("Ultimate Wax", "Dị Thể Sáp tối thượng", 150f, 0.8f, 4f, 15, true, selfRegen);
+            Wax("Standard Wax", "Dị Thể Sáp tiêu chuẩn", 30f, 2f, 1f, 7, false);
+            Wax("Tiger Wax", "Dị Thể Sáp hổ", 18f, 4f, 1f, 6, false);
+            Wax("Healer Wax", "Dị Thể Sáp hồi phục", 45f, 1.6f, 1.5f, 10, false, healAura);
+            Wax("Lens Wax", "Dị Thể Sáp thấu kính", 53f, 1.8f, 1.5f, 11, false, convergence);
+            Wax("Ultimate Wax", "Dị Thể Sáp tối thượng", 225f, 0.8f, 4f, 15, true, selfRegen);
 
             // Variants (one per map)
-            Wax("Shell Wax", "Sáp vỏ cua", 25f, 1.2f, 1f, 5, false, frontShell);
-            Wax("Spore Wax", "Sáp bào tử", 20f, 1.6f, 1f, 5, false, splitOnDeath);
-            Wax("Mirror Wax", "Sáp gương", 30f, 1.8f, 1.5f, 6, false, mirror);
-            Wax("Rally Wax", "Sáp kích động", 15f, 3.5f, 1f, 5, false, rally);
+            Wax("Shell Wax", "Sáp vỏ cua", 38f, 1.2f, 1f, 8, false, frontShell);
+            Wax("Spore Wax", "Sáp bào tử", 30f, 1.6f, 1f, 7, false, splitOnDeath);
+            Wax("Mirror Wax", "Sáp gương", 45f, 1.8f, 1.5f, 10, false, mirror);
+            Wax("Rally Wax", "Sáp kích động", 23f, 3.5f, 1f, 7, false, rally);
 
             // Bosses: Dị Thể Sáp nguồn, a large version of each map's new tier. The map 3 boss never stops
             // moving (GDD: "Trùm luôn di chuyển, không đứng yên"), so it regenerates instead of using the healing aura.
-            Wax("Primordial Wax", "Sáp Nguyên Thủy", 400f, 0.9f, 5f, 60, true);
-            Wax("Alpha Tiger Wax", "Hổ Sáp Đầu Đàn", 250f, 2.5f, 5f, 60, true);
-            Wax("Mother Tree Wax", "Cây Sáp Mẹ", 500f, 0.9f, 6f, 70, true, selfRegen);
-            Wax("Prism Wax", "Lăng Kính Sống", 550f, 1f, 6f, 70, true, convergence);
-            Wax("Myriad Wax", "Khối Sáp Vạn Người", 1200f, 0.6f, 8f, 100, true, selfRegen);
+            Wax("Primordial Wax", "Sáp Nguyên Thủy", 600f, 0.9f, 5f, 60, true);
+            Wax("Alpha Tiger Wax", "Hổ Sáp Đầu Đàn", 375f, 2.5f, 5f, 50, true);
+            Wax("Mother Tree Wax", "Cây Sáp Mẹ", 750f, 0.9f, 6f, 70, true, selfRegen);
+            Wax("Prism Wax", "Lăng Kính Sống", 825f, 1f, 6f, 80, true, convergence);
+            Wax("Myriad Wax", "Khối Sáp Vạn Người", 1800f, 0.6f, 8f, 100, true, selfRegen);
         }
 
         private static WaxDefinition Wax(string fileName, string displayName, float maxHp, float speed, float wallDps,

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ultimate Wax
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.WaxDefinition
   displayName: "D\u1ECB Th\u1EC3 S\xE1p t\u1ED1i th\u01B0\u1EE3ng"
-  maxHp: 150
+  maxHp: 225
   speed: 0.8
   wallDamagePerSecond: 4
   resourceDrop: 15

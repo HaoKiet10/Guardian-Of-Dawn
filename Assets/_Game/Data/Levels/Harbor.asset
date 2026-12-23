@@ -15,10 +15,9 @@ MonoBehaviour:
   displayName: "C\u1EA7u c\u1EA3ng"
   mapFolder: Assets/Art/Maps/Harbor
   ground: 1
-  startResources: 200
-  dayClearBonus: 20
+  startResources: 150
+  dayClearBonus: 28
   dayClearBonusPerDay: 5
-  dropScale: 0.5
   repairCostPerHp: 0.5
   sellRefund: 0.5
   days:
