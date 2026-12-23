@@ -19,9 +19,9 @@ MonoBehaviour:
   postKind: 1
   moveSpeed: 1.6
   maxHp: 120
-  range: 5
+  range: 4
   tba: 1
-  damage: 10
+  damage: 6
   damageType: 0
   spacing: 0.35
   rowDepth: 0.25
@@ -95,8 +95,8 @@ MonoBehaviour:
   - {x: 0.19, y: 0.26}
   - {x: -0.16, y: 0.35}
   rankXp: 0a0000001e000000i
-  rankHpBonus: 0.5
-  rankDamageBonus: 1
+  rankHpBonus: 0.3
+  rankDamageBonus: 0.3
   xpPerKill: 0
   xpPerWave: 1
   xpFlawlessWave: 1
