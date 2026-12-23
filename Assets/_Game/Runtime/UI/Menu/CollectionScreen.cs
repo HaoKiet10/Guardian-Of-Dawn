@@ -13,6 +13,7 @@ namespace GuardianOfDawn.UI
     // A tower the campaign has not given yet (TowerUnlocks) shows locked: a dark silhouette marked KHÓA in the
     // list, and on the right which map gives it, what it is for and how to get it, with its numbers hidden.
     // A tower it has given shows the linh kiện workshop on its level cards (CollectionScreen.Workshop.cs).
+    // A squad shows its bust, and its skill's guide on the cards (CollectionScreen.Squads.cs).
     public partial class CollectionScreen : MonoBehaviour
     {
         [Serializable]
@@ -145,6 +146,9 @@ namespace GuardianOfDawn.UI
             // The price comes from the definition, so the list follows a retuned cost.
             TMP_Text label = entry.button.GetComponentInChildren<TMP_Text>(true);
             if (label != null) label.text = RowText(entry);
+            // The squad's bust, the same one as on its card in the fight.
+            Transform icon = entry.button.transform.Find("Icon");
+            if (entry.squad != null && icon != null) icon.GetComponent<Image>().sprite = entry.squad.Portrait;
         }
 
         // What an entry's row in the list says: its name and, to the right, its price.
@@ -183,6 +187,7 @@ namespace GuardianOfDawn.UI
                 if (other.outline != null) other.outline.color = other == entry ? this.outlineSelected : this.outlineNormal;
             }
 
+            this.LayOut(entry.squad != null);
             this.nameLabel.text = entry.name.ToUpperInvariant();
             this.descriptionLabel.text = entry.description;
             if (this.IsLocked(entry)) this.ShowLocked(entry);
@@ -223,36 +228,6 @@ namespace GuardianOfDawn.UI
                 card.stats.text = stats.ToString().TrimEnd('\n');
             }
             this.ShowWorkshop(entry);
-        }
-
-        private void ShowSquad(Entry entry, SquadDefinition definition)
-        {
-            this.metaLabel.text = "GIÁ HUẤN LUYỆN " + definition.TrainCost + "   ·   " + definition.MemberCount + " LÍNH   ·   "
-                + PostName(definition.PostKind).ToUpperInvariant();
-            this.descriptionLabel.text = entry.description + "\n<color=#f2a33a>" + RoleLine(definition) + "</color>";
-            this.HideBuyButtons();
-
-            for (int i = 0; i < this.cards.Length; i++)
-            {
-                Card card = this.cards[i];
-                int rank = i + 1;
-                bool shown = rank <= SquadDefinition.MaxRank;
-                card.root.SetActive(shown);
-                if (!shown) continue;
-
-                card.title.text = "BẬC " + rank;
-                ShowPicture(card, entry, i);
-
-                var stats = new StringBuilder();
-                Line(stats, definition.PostKind == SquadPostKind.Wall ? "Máu cho tường" : "Máu cả đội", Number(definition.MaxHpAt(rank)));
-                Line(stats, "Sát thương", Number(definition.DamageAt(rank)));
-                Line(stats, "ST mỗi giây", Number(definition.DamageAt(rank) / definition.TBA));
-                Line(stats, "Tầm", Number(definition.Range));
-                Line(stats, "Nhịp bắn", Number(definition.TBA) + " giây");
-                int xp = definition.XpFor(rank);
-                Line(stats, "Kinh nghiệm", rank == 1 ? "khởi đầu" : xp >= 0 ? xp + " XP" : "—");
-                card.stats.text = stats.ToString().TrimEnd('\n');
-            }
         }
 
         // ---------- towers not given yet ----------
@@ -420,7 +395,7 @@ namespace GuardianOfDawn.UI
             return level != null ? level.DisplayName : "bản đồ " + map;
         }
 
-        // The level's own picture, or the last one there is (squads have one look for every rank).
+        // The level's own picture, or the last one there is .
         private static void ShowPicture(Card card, Entry entry, int level)
         {
             Sprite picture = Pick(entry.pictures, level);
@@ -476,9 +451,9 @@ namespace GuardianOfDawn.UI
         {
             switch (kind)
             {
-                case SquadPostKind.Wall: return "Đứng trên tường";
-                case SquadPostKind.Support: return "Đứng sát tường";
-                default: return "Đứng dọc đường";
+                case SquadPostKind.Wall: return "Chặn đường sát tường";
+                case SquadPostKind.Support: return "Chặn đường, tự đi sửa tháp";
+                default: return "Chặn dọc đường";
             }
         }
 
@@ -489,6 +464,7 @@ namespace GuardianOfDawn.UI
             if (definition.HealBlockSeconds > 0f) parts.Add("Mỗi phát chặn hồi máu " + Number(definition.HealBlockSeconds) + " giây");
             if (definition.BlocksPerSoldier > 0) parts.Add("Chặn tối đa " + definition.BlocksPerSoldier * definition.MemberCount + " quái trên đường (trừ trùm)");
             if (definition.WallRepairPerSecond > 0f) parts.Add("Sửa tường " + Number(definition.WallRepairPerSecond) + " máu/giây");
+            if (definition.TowerRepairPerSecond > 0f) parts.Add("Sửa tháp trong tầm " + Number(definition.RepairRange));
             if (definition.RebuildSeconds > 0f) parts.Add("Dựng lại công trình " + Number(definition.RebuildSeconds) + " giây, làm nguội " + Number(definition.CoolSeconds) + " giây");
 
             var xp = new System.Collections.Generic.List<string>();

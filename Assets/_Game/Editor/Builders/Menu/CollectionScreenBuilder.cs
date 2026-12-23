@@ -11,7 +11,8 @@ namespace GuardianOfDawn.Editor
     // Builds the "Bộ sưu tập" screen of the main menu (CollectionScreen): tabs for towers and squads, the
     // list on the left, and on the right the name, a short description and one card a level. Towers come
     // from TowerCatalog in its order, squads from their assets. The pictures are the 512 px portraits made
-    // by Tools/ArtGen/build_collection_portraits.py (towers in the 3/4 view, one per tier), not the map sprites.
+    // by Tools/ArtGen/build_collection_portraits.py (towers in the 3/4 view, one per tier), not the map sprites;
+    // squads use the busts from their definitions.
     internal static class CollectionScreenBuilder
     {
         private const string StructureData = "Assets/_Game/Data/Structures";
@@ -22,9 +23,9 @@ namespace GuardianOfDawn.Editor
         // Squads in the order the campaign unlocks them, with what each is for (GDD 4.6).
         private static readonly (string asset, string description)[] Squads =
         {
-            ("Warden", "Giữ tường thành, bắn mọi Dị Thể Sáp tới gần tường. Ban ngày không đổi chỗ được. Máu của đội cộng thẳng vào máu tường thành, lên bậc càng cộng nhiều."),
-            ("Hunter", "Đứng dọc đường đi, chặn Dị Thể Sáp lại và bắn những con đang giữ trước. Đạn tẩm dung môi khiến Dị Thể Sáp không hồi máu được một lúc. Sát thương cao nhất trong ba đội."),
-            ("Engineer", "Đứng sát tường và sửa tường vào ban ngày. Công trình nào bị phá hay quá nhiệt, dù ở xa, đội tự chạy tới sửa miễn phí rồi quay về. Bắn yếu, lúc đi và lúc sửa thì không bắn."),
+            ("Warden", "Đứng chắn trên đường và đánh bằng khiên, mỗi người chặn được 2 quái. Máu của đội cộng thêm vào máu tường thành, lên bậc càng cộng nhiều."),
+            ("Hunter", "Đứng trên đường, bắn từ xa, mỗi người chặn được 1 quái. Đạn tẩm dung môi khiến quái không hồi máu được một lúc. Sát thương cao nhất trong ba đội."),
+            ("Engineer", "Mỗi người chặn được 1 quái. Tháp trong tầm mà hỏng, vỡ hay quá nhiệt thì một người tự đi tới sửa miễn phí rồi quay về. Đứng sát tường thì sửa tường. Bắn yếu."),
         };
 
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
@@ -81,7 +82,7 @@ namespace GuardianOfDawn.Editor
                     name = definition.DisplayName,
                     description = blurb,
                     squad = definition,
-                    pictures = new[] { Portrait("squad_" + asset) },
+                    pictures = new[] { definition.Portrait },
                     heads = new Sprite[0],
                 };
                 squads.Add((entry, entry.pictures[0], null));

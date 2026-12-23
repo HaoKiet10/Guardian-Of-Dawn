@@ -10685,7 +10685,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1f043fbfd6de1d5498571e1f9eb051d0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5fa916f4bf48459db39e7646f033e4ba, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -11259,7 +11259,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e8a03121f24b0cb4a80c9465150c6d7a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8daa5b5044f94735aed576ebbd21c031, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -13479,33 +13479,33 @@ MonoBehaviour:
     outline: {fileID: 1723168495}
   squads:
   - name: "L\xEDnh tr\u1EA5n th\u1EE7"
-    description: "Gi\u1EEF t\u01B0\u1EDDng th\xE0nh, b\u1EAFn m\u1ECDi D\u1ECB Th\u1EC3 S\xE1p t\u1EDBi g\u1EA7n t\u01B0\u1EDDng. Ban ng\xE0y kh\xF4ng \u0111\u1ED5i ch\u1ED7 \u0111\u01B0\u1EE3c. M\xE1u c\u1EE7a \u0111\u1ED9i c\u1ED9ng th\u1EB3ng v\xE0o m\xE1u t\u01B0\u1EDDng th\xE0nh, l\xEAn b\u1EADc c\xE0ng c\u1ED9ng nhi\u1EC1u."
+    description: "\u0110\u1EE9ng ch\u1EAFn tr\xEAn \u0111\u01B0\u1EDDng v\xE0 \u0111\xE1nh b\u1EB1ng khi\xEAn, m\u1ED7i ng\u01B0\u1EDDi ch\u1EB7n \u0111\u01B0\u1EE3c 2 qu\xE1i. M\xE1u c\u1EE7a \u0111\u1ED9i c\u1ED9ng th\xEAm v\xE0o m\xE1u t\u01B0\u1EDDng th\xE0nh, l\xEAn b\u1EADc c\xE0ng c\u1ED9ng nhi\u1EC1u."
     structure: {fileID: 0}
     squad: {fileID: 11400000, guid: 7de9cc0dcc1b2884a9827594d30d3224, type: 2}
     pictures:
-    - {fileID: 21300000, guid: 1f043fbfd6de1d5498571e1f9eb051d0, type: 3}
+    - {fileID: 21300000, guid: 5fa916f4bf48459db39e7646f033e4ba, type: 3}
     heads: []
     headHeight: 0.375
     pictureScale: 1
     button: {fileID: 1625522216}
     outline: {fileID: 1051379372}
   - name: "Th\u1EE3 s\u0103n"
-    description: "\u0110\u1EE9ng d\u1ECDc \u0111\u01B0\u1EDDng \u0111i, ch\u1EB7n D\u1ECB Th\u1EC3 S\xE1p l\u1EA1i v\xE0 b\u1EAFn nh\u1EEFng con \u0111ang gi\u1EEF tr\u01B0\u1EDBc. \u0110\u1EA1n t\u1EA9m dung m\xF4i khi\u1EBFn D\u1ECB Th\u1EC3 S\xE1p kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c m\u1ED9t l\xFAc. S\xE1t th\u01B0\u01A1ng cao nh\u1EA5t trong ba \u0111\u1ED9i."
+    description: "\u0110\u1EE9ng tr\xEAn \u0111\u01B0\u1EDDng, b\u1EAFn t\u1EEB xa, m\u1ED7i ng\u01B0\u1EDDi ch\u1EB7n \u0111\u01B0\u1EE3c 1 qu\xE1i. \u0110\u1EA1n t\u1EA9m dung m\xF4i khi\u1EBFn qu\xE1i kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c m\u1ED9t l\xFAc. S\xE1t th\u01B0\u01A1ng cao nh\u1EA5t trong ba \u0111\u1ED9i."
     structure: {fileID: 0}
     squad: {fileID: 11400000, guid: 972e5bb8fe6aa774c901a0b2b5a28595, type: 2}
     pictures:
-    - {fileID: 21300000, guid: e8a03121f24b0cb4a80c9465150c6d7a, type: 3}
+    - {fileID: 21300000, guid: 8daa5b5044f94735aed576ebbd21c031, type: 3}
     heads: []
     headHeight: 0.375
     pictureScale: 1
     button: {fileID: 1667739169}
     outline: {fileID: 858575973}
   - name: "C\xF4ng binh"
-    description: "\u0110\u1EE9ng s\xE1t t\u01B0\u1EDDng v\xE0 s\u1EEDa t\u01B0\u1EDDng v\xE0o ban ng\xE0y. C\xF4ng tr\xECnh n\xE0o b\u1ECB ph\xE1 hay qu\xE1 nhi\u1EC7t, d\xF9 \u1EDF xa, \u0111\u1ED9i t\u1EF1 ch\u1EA1y t\u1EDBi s\u1EEDa mi\u1EC5n ph\xED r\u1ED3i quay v\u1EC1. B\u1EAFn y\u1EBFu, l\xFAc \u0111i v\xE0 l\xFAc s\u1EEDa th\xEC kh\xF4ng b\u1EAFn."
+    description: "M\u1ED7i ng\u01B0\u1EDDi ch\u1EB7n \u0111\u01B0\u1EE3c 1 qu\xE1i. Th\xE1p trong t\u1EA7m m\xE0 h\u1ECFng, v\u1EE1 hay qu\xE1 nhi\u1EC7t th\xEC m\u1ED9t ng\u01B0\u1EDDi t\u1EF1 \u0111i t\u1EDBi s\u1EEDa mi\u1EC5n ph\xED r\u1ED3i quay v\u1EC1. \u0110\u1EE9ng s\xE1t t\u01B0\u1EDDng th\xEC s\u1EEDa t\u01B0\u1EDDng. B\u1EAFn y\u1EBFu."
     structure: {fileID: 0}
     squad: {fileID: 11400000, guid: e74f929f5b2539740a851f4a61d9666e, type: 2}
     pictures:
-    - {fileID: 21300000, guid: 3cd79fea7219a394d91e3ea6bd828f65, type: 3}
+    - {fileID: 21300000, guid: 117c1549dbf344d9b1a8cbca5395ce73, type: 3}
     heads: []
     headHeight: 0.375
     pictureScale: 1
@@ -26417,7 +26417,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3cd79fea7219a394d91e3ea6bd828f65, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 117c1549dbf344d9b1a8cbca5395ce73, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
