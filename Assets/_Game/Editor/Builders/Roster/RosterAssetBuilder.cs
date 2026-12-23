@@ -48,7 +48,7 @@ namespace GuardianOfDawn.Editor
         private static void CreateStructures()
         {
             // name, range, TBA, damage, damage type, action, prefab color
-            Structure("Machine Gun", 5f, 0.2f, 1.8f, DamageType.Bullet, typeof(SingleShot), new Color(0.3f, 0.5f, 1f));
+            Structure("Machine Gun", 5f, 0.2f, 2.4f, DamageType.Bullet, typeof(SingleShot), new Color(0.3f, 0.5f, 1f));
             Structure("Flame Thrower", 2.5f, 4f, 2.4f, DamageType.Fire, typeof(ConeSpray), new Color(1f, 0.5f, 0f));
             Structure("Mortar", 6f, 2f, 4.8f, DamageType.Explosive, typeof(SplashShell), new Color(0.45f, 0.45f, 0.45f));
             Structure("Fortifier", 2f, 1f, 0f, DamageType.Bullet, typeof(WallFortify), new Color(0.9f, 0.8f, 0.5f));
