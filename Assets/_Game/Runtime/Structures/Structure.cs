@@ -196,7 +196,7 @@ namespace GuardianOfDawn
         }
 
         // Hit by a storm bolt from the sky. It takes StormHitsToShatter bolts to destroy a structure: the first
-        // leaves it cracked (still working), the next one blows it up. Giáp phản quang (R14) first turns
+        // leaves it cracked (still working, half its health bar), the next one blows it up. Giáp phản quang (R14) first turns
         // a bolt into an overheat, so a plated structure takes one bolt more. A sun rod still burns out at once.
         public void HitByStorm(bool reflectivePlating)
         {
@@ -213,6 +213,7 @@ namespace GuardianOfDawn
                 Shatter();
                 return;
             }
+            // No darkening: the health bar under it and the smoke (StructureHealthBar) show the damage.
             AudioLibrary sounds = AudioLibrary.Instance;
             if (sounds != null) Sfx.PlayAt(sounds.Destroyed, this.transform.position, sounds.DestroyedVolume * 0.5f);
             Cracked?.Invoke(this);

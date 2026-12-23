@@ -378,6 +378,8 @@ namespace GuardianOfDawn
             // Some maps paint bigger clearings; the structure grows to fill them (muzzles follow the transform).
             structure.transform.localScale *= plot.StructureScale;
             structure.SetMapRangeScale(this.Definition.TowerRangeScale);
+            // The bar under it: how many storm bolts it can still take.
+            if (structure.GetComponent<StructureHealthBar>() == null) structure.gameObject.AddComponent<StructureHealthBar>();
             plot.Place(structure, option.label, cost);
             structure.StartConstruction(this.buildSeconds);
             return true;
