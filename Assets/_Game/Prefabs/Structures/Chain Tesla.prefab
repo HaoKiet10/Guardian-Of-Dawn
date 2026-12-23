@@ -67,7 +67,7 @@ MonoBehaviour:
   extraTargetsPerTier: 2
   extraJumpPerTier: 0.5
   knockbackFromTier: 2
-  knockbackDistance: 0.6
+  knockbackDistance: 0.25
 --- !u!114 &8062402067866817197
 MonoBehaviour:
   m_ObjectHideFlags: 0

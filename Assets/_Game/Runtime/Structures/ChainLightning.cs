@@ -17,7 +17,7 @@ namespace GuardianOfDawn
         [SerializeField, Min(0)] private int extraTargetsPerTier = 2;
         [SerializeField, Min(0f)] private float extraJumpPerTier = 0.5f;
         [SerializeField, Min(0)] private int knockbackFromTier = 2;
-        [SerializeField, Min(0f)] private float knockbackDistance = 0.6f;
+        [SerializeField, Min(0f)] private float knockbackDistance = 0.25f;
 
         private readonly List<Wax> alreadyHit = new List<Wax>();
 
