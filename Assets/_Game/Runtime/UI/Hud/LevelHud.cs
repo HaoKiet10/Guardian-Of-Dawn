@@ -228,6 +228,7 @@ namespace GuardianOfDawn.UI
                     string wonBody = level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
                         + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward)
                         + (string.IsNullOrEmpty(towers) ? "" : "\n<color=#8ff07a>Mở khóa tháp mới: " + towers + "</color>")
+                        + (campaign ? AbilityLine(SceneManager.GetActiveScene().name) : "")
                         + PartsLine(level) + saved;
                     bool offerNext = !string.IsNullOrEmpty(next);
                     // The map's story scene first (GDD 7.6), if it has one, then the end screen, with the reward card
@@ -250,7 +251,18 @@ namespace GuardianOfDawn.UI
         // The linh kiện the run paid (TowerWorkshop), won or lost, and what they are for.
         private static string PartsLine(LevelRun level) =>
             level.PartsEarned <= 0 ? "" : "\n<color=#f2a33a>+" + level.PartsEarned + " linh kiện (có " + TowerWorkshop.Load().parts
-                + ") · mở cấp tháp ở Bộ sưu tập</color>";
+                + ") · mở cấp tháp và lính ở Bộ sưu tập</color>";
+
+        // The support ability this map's win opens (AbilityUnlocks), if any.
+        private static string AbilityLine(string scene)
+        {
+            int map = TowerUnlocks.MapNumber(scene);
+            if (map == AbilityUnlocks.MassHealAfterMap)
+                return "\n<color=#6df08a>Mở khóa kỹ năng: Hồi máu toàn quân (U) · hồi đầy máu mọi đội lính, 3 phút một lần</color>";
+            if (map == AbilityUnlocks.TowerShieldAfterMap)
+                return "\n<color=#7cd4ff>Mở khóa kỹ năng: Khiên cầu (I) · mọi công trình miễn sát thương 60 giây, 3 phút một lần</color>";
+            return "";
+        }
 
         // Plays the story scene of this map (StoryLibrary) over the HUD, under the screen fade, then `then`;
         // straight to `then` if the map has none.
