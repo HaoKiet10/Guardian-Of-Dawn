@@ -67,7 +67,7 @@ namespace GuardianOfDawn.Editor
                 {
                     (ResearchState.ReflectivePlating, "Giáp phản quang", "Công trình bị bão hoặc tia hội tụ đánh trúng chỉ quá nhiệt: nghỉ tới đêm, giữ nguyên cấp. Trúng lần hai trong ngày mới bị phá.", 6, ResearchState.SunRod),
                     (ResearchState.FieldWorkshop, "Xưởng dã chiến", "Xây lại công trình bị phá chỉ tốn 25% giá xây thay vì 50%.", 5, "R08"),
-                    (ResearchState.PiercingCannon, "Pháo xuyên giáp", "Đạn xuyên giáp mạnh hơn, chuẩn bị cho Dị Thể Sáp tối thượng ở bản đồ 5.", 6, "R02"),
+                    (ResearchState.PiercingCannon, "Pháo xuyên giáp", "Mở khóa Pháo xuyên giáp: sẵn sàng trước Dị Thể Sáp tối thượng ở bản đồ 5.", 6, "R02"),
                 };
                 SerializedProperty nodeProp = so.FindProperty("researchNodes");
                 nodeProp.arraySize = nodes.Length;
@@ -82,6 +82,16 @@ namespace GuardianOfDawn.Editor
                     SerializedProperty requires = node.FindPropertyRelative("requires");
                     requires.arraySize = 1;
                     requires.GetArrayElementAtIndex(0).stringValue = nodes[i].Item5;
+                }
+
+                // R24 unlocks the piercing cannon (GDD 4.9); everything else here was unlocked on maps 1-3.
+                SerializedProperty options = so.FindProperty("buildOptions");
+                for (int i = 0; i < options.arraySize; i++)
+                {
+                    SerializedProperty option = options.GetArrayElementAtIndex(i);
+                    Object prefab = option.FindPropertyRelative("prefab").objectReferenceValue;
+                    bool locked = prefab != null && prefab.name == "Piercing Cannon";
+                    option.FindPropertyRelative("research").stringValue = locked ? ResearchState.PiercingCannon : "";
                 }
             });
             EditorUtility.SetDirty(level);

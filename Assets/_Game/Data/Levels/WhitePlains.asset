@@ -440,7 +440,7 @@ MonoBehaviour:
   - label: "Ph\xE1o xuy\xEAn gi\xE1p"
     prefab: {fileID: 4109986982555531340, guid: 7cd29d3f97ffa0c449de86d4fd266a54, type: 3}
     description: "B\u1EAFn r\u1EA5t xa v\xE0 ch\u1EADm, vi\xEAn \u0111\u1EA1n xuy\xEAn th\u1EB3ng h\xE0ng tr\xFAng m\u1ECDi con tr\xEAn \u0111\u01B0\u1EDDng bay, g\xE2y th\xEAm s\xE1t th\u01B0\u01A1ng theo % m\xE1u t\u1ED1i \u0111a. Kh\u1EAFc ch\u1EBF qu\xE1i m\xE1u tr\xE2u, S\xE1p v\u1ECF cua v\xE0 tr\xF9m. Y\u1EBFu v\u1EDBi b\u1EA7y qu\xE1i nh\u1ECF."
-    research: 
+    research: R24
   - label: "C\u1ED9t thu s\xE1ng"
     prefab: {fileID: 3780716799124485047, guid: b1eee653ec5b3a54d9cbd1d7e2dd51ed, type: 3}
     description: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng. Tia b\xE3o m\u1EB7t tr\u1EDDi ho\u1EB7c tia h\u1ED9i t\u1EE5 c\u1EE7a S\xE1p th\u1EA5u k\xEDnh nh\u1EAFm v\xE0o c\xF4ng tr\xECnh trong b\xE1n k\xEDnh c\u1EE7a c\u1ED9t s\u1EBD b\u1ECB h\xFAt v\xE0o c\u1ED9t: ch\u1EC9 c\u1ED9t b\u1ECB ph\xE1. R\u1EBB, \u0111\u1EB7t c\u1EA1nh c\xF4ng tr\xECnh \u0111\u1EAFt ti\u1EC1n ho\u1EB7c \u0111\xE3 n\xE2ng c\u1EA5p."
@@ -495,7 +495,7 @@ MonoBehaviour:
     - R08
   - id: R24
     displayName: "Ph\xE1o xuy\xEAn gi\xE1p"
-    effect: "\u0110\u1EA1n xuy\xEAn gi\xE1p m\u1EA1nh h\u01A1n, chu\u1EA9n b\u1ECB cho D\u1ECB Th\u1EC3 S\xE1p t\u1ED1i th\u01B0\u1EE3ng \u1EDF b\u1EA3n \u0111\u1ED3 5."
+    effect: "M\u1EDF kh\xF3a Ph\xE1o xuy\xEAn gi\xE1p: s\u1EB5n s\xE0ng tr\u01B0\u1EDBc D\u1ECB Th\u1EC3 S\xE1p t\u1ED1i th\u01B0\u1EE3ng \u1EDF b\u1EA3n \u0111\u1ED3 5."
     sampleTier: 4
     sampleCost: 6
     requires:
