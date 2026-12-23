@@ -6,18 +6,23 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     /// <summary>
-    /// The storm of a storm day (GDD 4.4): some seconds into the day, 1 structure (60%) or 2 (40%) are marked;
-    /// after the warning a bolt hits each through <see cref="LightStrike"/>. With no structure standing the bolt
-    /// falls on empty ground and does nothing.
+    /// The storm of a storm day (GDD 4.4): some seconds into the day, 1 structure (40%) or 2 (60%) are marked;
+    /// after the warning a bolt hits each through <see cref="LightStrike"/>. This repeats <c>strikesPerDay</c>
+    /// times, the same delay apart, so a structure can be hit twice (two bolts destroy it). With no structure
+    /// standing the bolt falls on empty ground and does nothing.
     /// </summary>
     public class SolarStorm : MonoBehaviour
     {
-        [SerializeField, Range(0f, 1f)] private float twoTargetChance = 0.4f;
+        [SerializeField, Range(0f, 1f)] private float twoTargetChance = 0.6f;
+        // Rounds of bolts on a storm day, each marked after the day's storm delay and struck after the warning.
+        [SerializeField, Min(1)] private int strikesPerDay = 5;
 
         private readonly List<Structure> targets = new List<Structure>();
         private readonly List<TargetMarker> markers = new List<TargetMarker>();
         private System.Random random;
         private float delayLeft;
+        private float delaySeconds;
+        private int strikesLeft;
         private float warningSeconds = 10f;
 
         public bool IsArmed { get; private set; }
@@ -36,8 +41,10 @@ namespace GuardianOfDawn
         {
             Stop();
             this.random = rng;
-            this.delayLeft = Mathf.Max(0f, delay);
+            this.delaySeconds = Mathf.Max(0f, delay);
+            this.delayLeft = this.delaySeconds;
             this.warningSeconds = Mathf.Max(0.1f, warning);
+            this.strikesLeft = this.strikesPerDay;
             this.IsArmed = true;
         }
 
@@ -71,7 +78,21 @@ namespace GuardianOfDawn
             {
                 if (target != null) hit.Add(LightStrike.Hit(target));
             }
-            Stop();
+            this.strikesLeft--;
+            if (this.strikesLeft > 0)
+            {
+                // The next round: marked again after the same delay.
+                this.targets.Clear();
+                foreach (TargetMarker marker in this.markers) TargetMarker.Hide(marker);
+                this.markers.Clear();
+                this.IsMarking = false;
+                this.CountdownLeft = 0f;
+                this.delayLeft = this.delaySeconds;
+            }
+            else
+            {
+                Stop();
+            }
             Struck?.Invoke(hit);
         }
 

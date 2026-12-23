@@ -193,8 +193,12 @@ namespace GuardianOfDawn.Tests
             Assert.AreSame(tower, storm.Targets[0]);
             Assert.AreEqual(StructureState.Active, tower.State, "not before the warning ends");
 
-            yield return Until(() => !storm.IsArmed, 2f);
-            Assert.AreEqual(StructureState.Rubble, tower.State);
+            yield return Until(() => !storm.IsMarking, 1f);
+            Assert.AreEqual(StructureState.Active, tower.State, "the first bolt only cracks it");
+            Assert.IsTrue(tower.IsCracked);
+
+            yield return Until(() => !storm.IsArmed, 3f);
+            Assert.AreEqual(StructureState.Rubble, tower.State, "a later round of the same storm destroys it");
         }
 
         [UnityTest]

@@ -273,8 +273,8 @@ namespace GuardianOfDawn.UI
         {
             if (targets.Count == 0) return;
             UiAudio.Play(UiCue.StormWarning);
-            ShowBanner("BÃO MẶT TRỜI", "Tia sáng đánh xuống công trình có vòng đỏ sau "
-                + Mathf.RoundToInt(this.Run.Definition.StormWarningSeconds) + " giây · Cột thu sáng hút được tia");
+            ShowBanner("BÃO MẶT TRỜI", "Sét đánh xuống công trình có vòng đỏ sau "
+                + Mathf.RoundToInt(this.Run.Definition.StormWarningSeconds) + " giây · Trúng 2 lần thì nổ · Cột thu sáng hút được tia");
         }
     }
 }
