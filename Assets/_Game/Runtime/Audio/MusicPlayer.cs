@@ -97,6 +97,21 @@ namespace GuardianOfDawn.Audio
             this.FadeTo(0f, seconds);
         }
 
+        // Starts the track again (with its layers, in step) if it stopped, and fades it back up: after the
+        // menu's ending replay.
+        public void FadeIn(float seconds)
+        {
+            if (this.track == null || this.source == null) return;
+            if (this.source.isPlaying)
+            {
+                this.FadeTo(1f, seconds);
+                return;
+            }
+            var layerClips = new AudioClip[this.layers.Count];
+            for (int i = 0; i < layerClips.Length; i++) layerClips[i] = this.layers[i].source.clip;
+            this.Play(this.track, 0f, seconds, layerClips);
+        }
+
         private IEnumerator Switch(AudioClip clip, float fadeOutSeconds, float fadeInSeconds, AudioClip[] layerClips)
         {
             if (this.source.isPlaying) yield return this.Fade(0f, fadeOutSeconds);

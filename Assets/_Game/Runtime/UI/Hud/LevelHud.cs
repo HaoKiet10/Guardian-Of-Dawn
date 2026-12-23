@@ -25,6 +25,7 @@ namespace GuardianOfDawn.UI
         private HudDawn dawn;
         private ScreenFade fade;
         private LevelMusic music;
+        private CampaignEnding ending;
         private bool leaving;
 
         public LevelRun Run => this.run != null ? this.run : (this.run = FindAnyObjectByType<LevelRun>());
@@ -64,6 +65,8 @@ namespace GuardianOfDawn.UI
                 intro.transform.SetParent(this.transform, false);
                 intro.AddComponent<HudWaxIntro>();
             }
+            // So does the campaign's ending, played when the last map is won.
+            if (CampaignSave.IsFinalMap(SceneManager.GetActiveScene().name)) this.ending = AddEnding();
         }
 
         private void OnEnable()
@@ -192,6 +195,12 @@ namespace GuardianOfDawn.UI
                         + (string.IsNullOrEmpty(preview) ? "Trận thật bắt đầu ngay sau đây." : "Trận thật: " + preview),
                         "VÀO TRẬN THẬT", PlayRealMap);
                     break;
+                case LevelPhase.Won when this.ending != null:
+                    // The last map won: the campaign ends with "Bình Minh Trở Lại" (it plays its own sounds).
+                    this.Selector.Select(null);
+                    if (this.pauseMenu != null) this.pauseMenu.Show(false);
+                    this.ending.Play("CHIẾN DỊCH HOÀN TẤT  ·  TRẬN CUỐI: HẠ " + level.Kills + " DỊ THỂ SÁP  ·  ĐÃ LƯU TIẾN TRÌNH");
+                    break;
                 case LevelPhase.Won:
                     UiAudio.Play(UiCue.Victory);
                     string reward = level.Definition.Reward;
@@ -208,6 +217,21 @@ namespace GuardianOfDawn.UI
                         + (level.IsTutorial ? "\nChơi lại để hoàn tất huấn luyện." : ""));
                     break;
             }
+        }
+
+        // The ending, over every other panel and under the screen fade (so leaving still fades to black), its
+        // buttons copied from the pause menu's.
+        private CampaignEnding AddEnding()
+        {
+            var go = new GameObject("Ending", typeof(RectTransform));
+            go.transform.SetParent(this.transform, false);
+            if (this.fade != null && this.fade.transform.parent == this.transform) go.transform.SetSiblingIndex(this.fade.transform.GetSiblingIndex());
+            var created = go.AddComponent<CampaignEnding>();
+            Transform resume = this.pauseMenu != null ? this.pauseMenu.transform.Find("Panel/Box/ResumeButton") : null;
+            created.Setup(this.transform, resume != null ? resume.GetComponent<UnityEngine.UI.Button>() : null,
+                new CampaignEnding.Choice("ReplayButton", "CHƠI LẠI BẢN ĐỒ", Restart),
+                new CampaignEnding.Choice("MenuButton", "VỀ MENU", ToMenu));
+            return created;
         }
 
         private void ShowEnd(string title, string body, bool offerNextMap = false)

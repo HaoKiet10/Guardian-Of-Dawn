@@ -65,6 +65,9 @@ namespace GuardianOfDawn
 
         public static bool IsCampaignMap(string scene) => !string.IsNullOrEmpty(scene) && Array.IndexOf(Campaign, scene) >= 0;
 
+        // The campaign's last map: winning it ends the campaign with "Bình Minh Trở Lại" (GDD 3.4).
+        public static bool IsFinalMap(string scene) => !string.IsNullOrEmpty(scene) && scene == Campaign[Campaign.Length - 1];
+
         public static bool IsCleared(string scene) => Load().IsCleared(scene);
 
         public static int ClearedCount => Load().cleared.Count;

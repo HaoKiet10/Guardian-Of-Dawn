@@ -238,6 +238,12 @@ namespace GuardianOfDawn.UI
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+            // The ending replayed from the collection screen closes first.
+            if (CampaignEnding.Showing != null)
+            {
+                CampaignEnding.Showing.Close();
+                return;
+            }
             if (this.Screen == MenuScreen.Settings) this.CloseSettings();
             else if (this.Screen == MenuScreen.CampaignMap) this.CloseCampaignMap();
             else if (this.Screen == MenuScreen.Collection) this.CloseCollection();
