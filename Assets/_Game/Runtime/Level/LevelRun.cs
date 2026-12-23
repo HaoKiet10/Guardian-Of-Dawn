@@ -163,7 +163,13 @@ namespace GuardianOfDawn
             if (!this.IsTutorial) CampaignSave.RecordStarted(SceneManager.GetActiveScene().name);
             this.UpgradesNeedWorkshop = !this.IsTutorial && CampaignSave.IsCampaignMap(SceneManager.GetActiveScene().name);
             if (this.UpgradesNeedWorkshop) this.workshop = TowerWorkshop.Load();
+            // The fight speed the player last picked in a campaign map carries over (nights and maps alike).
+            if (this.UpgradesNeedWorkshop) this.speed = PlayerPrefs.GetFloat(SpeedKey, 1f) > 1f ? 2f : 1f;
+            ApplyTimeScale();
         }
+
+        // The fight speed (×1 or ×2) picked last, kept between nights and between campaign maps.
+        public const string SpeedKey = "GuardianOfDawn.GameSpeed";
 
         private void ResolveDefinition()
         {
@@ -334,11 +340,9 @@ namespace GuardianOfDawn
             // heal the wall for free and make repairs pointless. The structures themselves stay enabled,
             // so they can still be upgraded and sold at night.
             this.wall.StructureRepairAllowed = phase == LevelPhase.Day;
-            if (this.IsOver)
-            {
-                this.speed = 1f;
-                ApplyTimeScale();
-            }
+            // The picked speed only runs the day's fight: nights and the end screens run at ×1, and the next
+            // day goes back to the speed picked, without asking again.
+            ApplyTimeScale();
             PhaseChanged?.Invoke(phase);
         }
 
@@ -603,15 +607,21 @@ namespace GuardianOfDawn
             ApplyTimeScale();
         }
 
+        // The speed picked for the day's fight; kept for the next days (and maps, in the campaign).
         public void SetSpeed(float newSpeed)
         {
             this.speed = newSpeed;
+            if (this.UpgradesNeedWorkshop)
+            {
+                PlayerPrefs.SetFloat(SpeedKey, newSpeed);
+                PlayerPrefs.Save();
+            }
             ApplyTimeScale();
         }
 
         private void ApplyTimeScale()
         {
-            Time.timeScale = this.paused ? 0f : this.speed;
+            Time.timeScale = this.paused ? 0f : this.Phase == LevelPhase.Day ? this.speed : 1f;
         }
     }
 }

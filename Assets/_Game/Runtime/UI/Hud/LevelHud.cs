@@ -193,7 +193,6 @@ namespace GuardianOfDawn.UI
                     break;
                 case LevelPhase.Night:
                     UiAudio.Play(UiCue.DayCleared);
-                    level.SetSpeed(1f);
                     ShowBanner("ĐÊM XUỐNG", "Đã giữ được ngày " + (level.Day - 1) + " · Thưởng " + level.Definition.ClearBonus(level.Day - 1) + " tài nguyên"
                         + (level.LastWallHeal > 0 ? " · Tường hồi " + level.LastWallHeal + " máu" : ""));
                     break;
