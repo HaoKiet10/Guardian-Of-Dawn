@@ -8,6 +8,9 @@ namespace GuardianOfDawn
     // lost), spent in the menu's collection to open a tower's level 2 and level 3 for good. In a campaign map a
     // tower can only be upgraded (with that map's resources, as before) up to the level opened here.
     //
+    // Squads are ranked here too: a squad type's rank 2 and 3 are bought with linh kiện, and every squad of that
+    // type trained in a campaign map starts at the rank opened here (squads earn no experience in those maps).
+    //
     // Levels open in order: level 3 needs level 2 first, so nothing is bought past a level not yet owned.
     // In code a tower's tiers count from 0: tier 1 is "cấp 2", tier 2 is "cấp 3".
     //
@@ -19,13 +22,19 @@ namespace GuardianOfDawn
         public const int Version = 1;
 
         // Earned at the end of a campaign map: a fixed amount for playing it out, more for winning it.
-        public const int LossReward = 20;
-        public const int WinReward = 40;
+        public const int LossReward = 30;
+        public const int WinReward = 60;
 
         // Price to open each tier, by tier: [1] is cấp 2, [2] is cấp 3. The same for every tower.
         private static readonly int[] TierPrices = { 0, 30, 50 };
 
         public static int PriceOf(int tier) => tier >= 1 && tier < TierPrices.Length ? TierPrices[tier] : 0;
+
+        // Price to open a squad rank: [2] is cấp 2, [3] is cấp 3 (rank 1 is where every squad starts).
+        private static readonly int[] SquadRankPrices = { 0, 0, 30, 50 };
+        public const int MaxSquadRank = 3;
+
+        public static int SquadPriceOf(int rank) => rank >= 2 && rank < SquadRankPrices.Length ? SquadRankPrices[rank] : 0;
 
         public static int Reward(bool won) => won ? WinReward : LossReward;
 
@@ -47,6 +56,45 @@ namespace GuardianOfDawn
             public int version = Version;
             public int parts;
             public List<Opened> towers = new List<Opened>();
+            // Squad types by their SquadDefinition asset's name; `tier` holds the rank opened (1 to 3).
+            public List<Opened> squads = new List<Opened>();
+
+            // The rank every squad of this type starts at in a campaign map: 1 until one is bought.
+            public int SquadRankOf(string squad)
+            {
+                if (this.squads == null) return 1;
+                foreach (Opened opened in this.squads)
+                {
+                    if (opened.structure == squad) return Mathf.Clamp(opened.tier, 1, MaxSquadRank);
+                }
+                return 1;
+            }
+
+            // Only the next rank up, with enough parts.
+            public Refusal CheckSquad(string squad, int rank)
+            {
+                if (rank < 2 || rank > MaxSquadRank) return Refusal.NoSuchTier;
+                int open = this.SquadRankOf(squad);
+                if (rank <= open) return Refusal.AlreadyOpen;
+                if (rank > open + 1) return Refusal.NeedsLowerTier;
+                if (this.parts < SquadPriceOf(rank)) return Refusal.NotEnoughParts;
+                return Refusal.Ok;
+            }
+
+            public bool BuySquad(string squad, int rank)
+            {
+                if (this.CheckSquad(squad, rank) != Refusal.Ok) return false;
+                this.parts -= SquadPriceOf(rank);
+                if (this.squads == null) this.squads = new List<Opened>();
+                foreach (Opened opened in this.squads)
+                {
+                    if (opened.structure != squad) continue;
+                    opened.tier = rank;
+                    return true;
+                }
+                this.squads.Add(new Opened { structure = squad, tier = rank });
+                return true;
+            }
 
             // The highest tier opened for a tower; 0 for one never upgraded here.
             public int TierOf(string structure)
@@ -96,6 +144,7 @@ namespace GuardianOfDawn
                 State state = JsonUtility.FromJson<State>(json);
                 if (state == null || state.version > Version) return new State();
                 if (state.towers == null) state.towers = new List<Opened>();
+                if (state.squads == null) state.squads = new List<Opened>();
                 state.parts = Mathf.Max(0, state.parts);
                 return state;
             }
