@@ -304,29 +304,29 @@ MonoBehaviour:
   researchNodes: []
   squadSpots:
   - kind: 1
-    position: {x: 16.25, y: 4.9500003}
+    position: {x: 16.35, y: 5.9500003}
   - kind: 1
-    position: {x: 17.81, y: 3.96}
+    position: {x: 16.75, y: 3.3500001}
   - kind: 0
-    position: {x: 6.35, y: 7.9500003}
+    position: {x: 5.25, y: 9.05}
   - kind: 0
-    position: {x: 11.58, y: 6.03}
+    position: {x: 9.1, y: 5.9500003}
   - kind: 0
-    position: {x: 5.05, y: 1.0500001}
+    position: {x: 3.45, y: 3.05}
   - kind: 0
-    position: {x: 13.25, y: 3.25}
+    position: {x: 12.900001, y: 3.05}
   - kind: 2
-    position: {x: 10.15, y: 1.54}
+    position: {x: 6.65, y: 7.7000003}
   - kind: 2
-    position: {x: 15.25, y: 2.6000001}
+    position: {x: 14.75, y: 4.9500003}
   - kind: 2
-    position: {x: 8.69, y: 8.82}
+    position: {x: 5.65, y: 4.4500003}
   wallShields:
   - position: {x: 15, y: 5.6}
     faceRight: 1
     angle: 0
     scale: 1.3
-  - position: {x: 16.7, y: 2}
+  - position: {x: 15.4, y: 2.6}
     faceRight: 1
     angle: 0
     scale: 1.3
