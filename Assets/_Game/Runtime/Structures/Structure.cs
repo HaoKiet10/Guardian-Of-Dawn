@@ -25,6 +25,14 @@ namespace GuardianOfDawn
         public event System.Action<Structure> Built;
         public event System.Action<Structure> Shattered;
         public event System.Action<Structure> Overheated;
+        // A storm bolt that left it standing but cracked (one more bolt destroys it).
+        public event System.Action<Structure> Cracked;
+
+        // Storm bolts it takes to destroy a structure; the ones before leave it cracked but working.
+        public const int StormHitsToShatter = 2;
+        // Storm bolts taken since it was built or rebuilt.
+        public int StormHits { get; private set; }
+        public bool IsCracked => this.StormHits > 0 && this.state != StructureState.Rubble;
         public event System.Action<Structure> Upgraded;
         // Raised every time the structure fires. Target is null for auras that need none.
         public event System.Action<Structure, Wax> Acted;
@@ -156,6 +164,7 @@ namespace GuardianOfDawn
             if (this.state == StructureState.Rubble) return;
 
             this.state = StructureState.Rubble;
+            this.StormHits = 0;
             this.buildSeconds = 0f;
             // GDD 4.9: the upgrades belong to this structure, so a storm takes them too.
             this.tier = 0;
@@ -183,6 +192,29 @@ namespace GuardianOfDawn
             Shatter();
         }
 
+        // Hit by a storm bolt from the sky. It takes StormHitsToShatter bolts to destroy a structure: the first
+        // leaves it cracked (still working), the next one blows it up. Giáp phản quang (R14) first turns
+        // a bolt into an overheat, so a plated structure takes one bolt more. A sun rod still burns out at once.
+        public void HitByStorm(bool reflectivePlating)
+        {
+            if (this.state == StructureState.Rubble) return;
+            if (GetComponent<LightningRod>() != null || (reflectivePlating && this.state == StructureState.Active))
+            {
+                HitByLight(reflectivePlating);
+                return;
+            }
+
+            this.StormHits++;
+            if (this.StormHits >= StormHitsToShatter)
+            {
+                Shatter();
+                return;
+            }
+            AudioLibrary sounds = AudioLibrary.Instance;
+            if (sounds != null) Sfx.PlayAt(sounds.Destroyed, this.transform.position, sounds.DestroyedVolume * 0.5f);
+            Cracked?.Invoke(this);
+        }
+
         // An overheated structure works again (each night). Other states are left alone.
         public void CoolDown()
         {
@@ -198,6 +230,7 @@ namespace GuardianOfDawn
             if (this.state == StructureState.Active) return;
 
             this.state = StructureState.Active;
+            this.StormHits = 0;
             this.cooldown = 0f;
             SetColorMultiplier(1f);
         }

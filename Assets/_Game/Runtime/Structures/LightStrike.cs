@@ -21,7 +21,10 @@ namespace GuardianOfDawn
             if (target == null) return null;
 
             Structure hit = LightningRod.Redirect(target);
-            hit.HitByLight(ResearchState.Active.Has(ResearchState.ReflectivePlating));
+            bool plating = ResearchState.Active.Has(ResearchState.ReflectivePlating);
+            // A storm bolt (from the sky) takes two hits to destroy; a wax's beam still destroys at once.
+            if (source == null) hit.HitByStorm(plating);
+            else hit.HitByLight(plating);
             Struck?.Invoke(target, hit, source);
             return hit;
         }
