@@ -419,23 +419,18 @@ MonoBehaviour:
     - R02
   squadSpots:
   - kind: 1
-    position: {x: 18.75, y: 4.33}
-  - kind: 1
-    position: {x: 17.69, y: 2.75}
+    position: {x: 17.85, y: 4}
   - kind: 0
     position: {x: 2.58, y: 7.59}
   - kind: 0
     position: {x: 8.85, y: 4.96}
   - kind: 0
-    position: {x: 14.89, y: 6.08}
+    position: {x: 13.45, y: 4.2000003}
   - kind: 0
     position: {x: 9.26, y: 9.72}
   - kind: 2
-    position: {x: 18.02, y: 7.56}
-  - kind: 2
-    position: {x: 4.34, y: 4.87}
-  - kind: 2
-    position: {x: 8.25, y: 8.25}
+    position: {x: 18.4, y: 5.85}
+  footpaths: []
   wallShields:
   - position: {x: 18.4, y: 5}
     faceRight: 1
