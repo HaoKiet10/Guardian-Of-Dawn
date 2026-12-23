@@ -196,6 +196,52 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(StructureState.Active, tower.State);
         }
 
+        [UnityTest]
+        public IEnumerator Overheated_AfterFiveSeconds_FiresAgain()
+        {
+            Structure tower = MakeStructure<SingleShot>(StructDef(3f, 0.5f, 1f), Vector2.zero);
+            tower.HitByLight(true);
+            float scale = Time.timeScale;
+            Time.timeScale = 10f;
+            try
+            {
+                yield return new WaitForSeconds(Structure.OverheatSeconds * 0.8f);
+                Assert.AreEqual(StructureState.Overheated, tower.State, "still cooling before the five seconds are up");
+
+                yield return new WaitForSeconds(Structure.OverheatSeconds * 0.4f);
+
+                Assert.AreEqual(StructureState.Active, tower.State);
+            }
+            finally
+            {
+                Time.timeScale = scale;
+            }
+        }
+
+        [Test]
+        public void Plating_CooledDownSameDay_DoesNotShieldAgain()
+        {
+            Structure tower = MakeStructure<SingleShot>(StructDef(3f, 0.5f, 1f), Vector2.zero);
+            tower.HitByLight(true);
+            tower.CoolDown();
+
+            tower.HitByLight(true);
+
+            Assert.AreEqual(StructureState.Rubble, tower.State, "the plating only saves the first hit of the day");
+        }
+
+        [Test]
+        public void Plating_AfterTheNight_ShieldsAgain()
+        {
+            Structure tower = MakeStructure<SingleShot>(StructDef(3f, 0.5f, 1f), Vector2.zero);
+            tower.HitByLight(true);
+            tower.RestForNight();
+
+            tower.HitByLight(true);
+
+            Assert.AreEqual(StructureState.Overheated, tower.State);
+        }
+
         [Test]
         public void LightStrike_ReflectivePlatingResearched_Overheats()
         {
