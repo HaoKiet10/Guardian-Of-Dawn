@@ -213,5 +213,17 @@ namespace GuardianOfDawn.Tests
 
             Assert.That(CampaignSave.Campaign, Is.EqualTo(fromLayouts));
         }
+
+        // Squads do not carry over between maps: no campaign map loads or saves the squad roster.
+        [Test]
+        public void EveryCampaignMap_StartsWithoutCarriedSquads()
+        {
+            foreach (string map in CampaignSave.Campaign)
+            {
+                string scene = File.ReadAllText("Assets/Scenes/" + map + "/" + map + ".unity");
+                Assert.That(scene, Does.Contain("useRoster: 0"), map);
+                Assert.That(scene, Does.Not.Contain("useRoster: 1"), map);
+            }
+        }
     }
 }
