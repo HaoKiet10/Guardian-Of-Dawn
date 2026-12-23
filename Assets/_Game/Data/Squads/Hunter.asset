@@ -17,10 +17,10 @@ MonoBehaviour:
   trainCost: 60
   memberCount: 3
   postKind: 0
-  moveSpeed: 1.6
+  moveSpeed: 2
   maxHp: 90
-  range: 3.5
-  tba: 0.8
+  range: 4
+  tba: 1
   damage: 8
   damageType: 0
   spacing: 0.35
@@ -95,10 +95,10 @@ MonoBehaviour:
   - {x: 0.24, y: 0.29}
   - {x: -0.13, y: 0.34}
   rankXp: 0f00000028000000i
-  rankHpBonus: 0.15
-  rankDamageBonus: 0.15
+  rankHpBonus: 1
+  rankDamageBonus: 1
   xpPerKill: 1
-  xpPerWave: 0
+  xpPerWave: 1
   xpFlawlessWave: 0
   wallHpPerXp: 0
   xpPerRebuild: 0

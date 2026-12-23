@@ -19,7 +19,7 @@ MonoBehaviour:
   postKind: 2
   moveSpeed: 1.6
   maxHp: 75
-  range: 2.5
+  range: 5
   tba: 1
   damage: 2
   damageType: 0
@@ -27,6 +27,8 @@ MonoBehaviour:
   rowDepth: 0.25
   sprite: {fileID: 633377311, guid: 68cc16a59bc36f840954ae7c05a8648b, type: 3}
   healBlockSeconds: 0
+  blocksPerSoldier: 0
+  blockRadius: 0.6
   wallRepairPerSecond: 1.5
   rebuildSeconds: 8
   poses:
@@ -99,4 +101,4 @@ MonoBehaviour:
   xpPerWave: 0
   xpFlawlessWave: 0
   wallHpPerXp: 10
-  xpPerRebuild: 3
+  xpPerRebuild: 5
