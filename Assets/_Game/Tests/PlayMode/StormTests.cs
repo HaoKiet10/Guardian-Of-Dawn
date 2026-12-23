@@ -86,6 +86,70 @@ namespace GuardianOfDawn.Tests
         // ── strikes and plating ──
 
         [Test]
+        public void StormBolt_FirstHit_CracksButKeepsWorking()
+        {
+            Structure tower = MakeStructure<SingleShot>(UpgradableDef(), Vector2.zero);
+            tower.Upgrade();
+
+            LightStrike.Hit(tower);
+
+            Assert.AreEqual(StructureState.Active, tower.State);
+            Assert.IsTrue(tower.IsCracked);
+            Assert.AreEqual(1, tower.Tier, "a cracked structure keeps its tier");
+        }
+
+        [Test]
+        public void StormBolt_SecondHit_Destroys()
+        {
+            Structure tower = MakeStructure<SingleShot>(UpgradableDef(), Vector2.zero);
+
+            LightStrike.Hit(tower);
+            LightStrike.Hit(tower);
+
+            Assert.AreEqual(StructureState.Rubble, tower.State);
+            Assert.IsFalse(tower.IsCracked);
+        }
+
+        [Test]
+        public void StormBolt_WithPlating_TakesThreeHits()
+        {
+            Structure tower = MakeStructure<SingleShot>(UpgradableDef(), Vector2.zero);
+            ResearchState.Active = new ResearchState(new[] { ResearchState.ReflectivePlating });
+
+            LightStrike.Hit(tower);
+            Assert.AreEqual(StructureState.Overheated, tower.State);
+            LightStrike.Hit(tower);
+            Assert.AreEqual(StructureState.Overheated, tower.State);
+            Assert.IsTrue(tower.IsCracked);
+            LightStrike.Hit(tower);
+
+            Assert.AreEqual(StructureState.Rubble, tower.State);
+        }
+
+        [Test]
+        public void WaxBeam_StillDestroysInOneHit()
+        {
+            Structure tower = MakeStructure<SingleShot>(UpgradableDef(), Vector2.zero);
+
+            LightStrike.Hit(tower, new Vector2(3f, 3f));
+
+            Assert.AreEqual(StructureState.Rubble, tower.State);
+        }
+
+        [Test]
+        public void Rebuild_ClearsTheCracks()
+        {
+            Structure tower = MakeStructure<SingleShot>(UpgradableDef(), Vector2.zero);
+            LightStrike.Hit(tower);
+            LightStrike.Hit(tower);
+
+            tower.Rebuild();
+            LightStrike.Hit(tower);
+
+            Assert.AreEqual(StructureState.Active, tower.State, "a rebuilt structure takes two bolts again");
+        }
+
+        [Test]
         public void HitByLight_WithoutPlating_DestroysAndDropsTheTier()
         {
             Structure tower = MakeStructure<SingleShot>(UpgradableDef(), Vector2.zero);
