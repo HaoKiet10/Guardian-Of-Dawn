@@ -110,6 +110,8 @@ namespace GuardianOfDawn
         public bool UpgradesNeedWorkshop { get; private set; }
         // Linh kiện this run paid when it ended (0 while it runs, and outside the campaign).
         public int PartsEarned { get; private set; }
+        // Health the wall got back at the end of the last day held (0 when it was already full).
+        public int LastWallHeal { get; private set; }
         private TowerWorkshop.State workshop;
 
         // The structure's next tier is open to this run (TowerWorkshop).
@@ -292,6 +294,10 @@ namespace GuardianOfDawn
             }
             this.Day++;
             this.researchedTonight = false;
+            // The day is held: the wall mends a share of its maximum, up to full (shown on the night banner).
+            float before = this.wall.Hp;
+            this.wall.Heal(this.wall.MaxHp * this.wallHealPerDay);
+            this.LastWallHeal = Mathf.RoundToInt(this.wall.Hp - before);
             // Overheated structures work again at night (GDD 4.4), and tomorrow's storm is decided now (GDD 4.11).
             foreach (BuildPlot plot in this.plots)
             {
@@ -352,6 +358,8 @@ namespace GuardianOfDawn
         // How long a new (or rebuilt) structure, and an upgrade, take to go up before they work.
         [SerializeField, Min(0f)] private float buildSeconds = 1.2f;
         [SerializeField, Min(0f)] private float upgradeSeconds = 1f;
+        // Every day held, the wall gets back this share of its maximum health, never past the maximum.
+        [SerializeField, Range(0f, 1f)] private float wallHealPerDay = 0.1f;
 
         // False until the research the option needs is done (GDD 4.9: structures unlocked by research).
         public bool IsUnlocked(LevelDefinition.BuildOption option) => option != null && this.Research.Has(option.research);
