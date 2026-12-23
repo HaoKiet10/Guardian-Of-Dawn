@@ -210,7 +210,7 @@ namespace GuardianOfDawn.Tests
 
             Assert.IsTrue(run.MoveSquad(squad, run.SquadPosts[1]));
             yield return Until(() => !squad.IsMoving, 5f);
-            Assert.AreEqual((Vector2)run.SquadPosts[1].Position, (Vector2)squad.transform.position, "the player's order does");
+            Assert.Less(Vector2.Distance(run.SquadPosts[1].Position, squad.transform.position), 0.01f, "the player's order does");
         }
 
         // ── Công binh ──

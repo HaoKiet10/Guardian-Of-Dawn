@@ -217,7 +217,7 @@ namespace GuardianOfDawn.UI
                 ShowPicture(card, entry, i);
 
                 var stats = new StringBuilder();
-                Line(stats, definition.PostKind == SquadPostKind.Wall ? "Máu thêm cho tường" : "Máu cả đội", Number(definition.MaxHpAt(rank)));
+                Line(stats, definition.PostKind == SquadPostKind.Wall ? "Máu cho tường" : "Máu cả đội", Number(definition.MaxHpAt(rank)));
                 Line(stats, "Sát thương", Number(definition.DamageAt(rank)));
                 Line(stats, "ST mỗi giây", Number(definition.DamageAt(rank) / definition.TBA));
                 Line(stats, "Tầm", Number(definition.Range));
@@ -297,7 +297,7 @@ namespace GuardianOfDawn.UI
             if (definition.XpPerKill > 0) xp.Add(definition.XpPerKill + " XP mỗi con hạ được");
             if (definition.XpPerWave > 0) xp.Add(definition.XpPerWave + " XP mỗi đợt sống sót");
             if (definition.XpFlawlessWave > 0) xp.Add("+" + definition.XpFlawlessWave + " XP nếu không ai ngã");
-            if (definition.WallHpPerXp > 0f) xp.Add("1 XP mỗi " + Number(definition.WallHpPerXp) + " máu tường sửa");
+            if (definition.WallHpPerXp > 0f && definition.WallRepairPerSecond > 0f) xp.Add("1 XP mỗi " + Number(definition.WallHpPerXp) + " máu tường sửa");
             if (definition.XpPerRebuild > 0) xp.Add(definition.XpPerRebuild + " XP mỗi công trình dựng lại");
             if (xp.Count > 0) parts.Add("Lên bậc: " + string.Join(", ", xp));
             return string.Join("   ·   ", parts);
