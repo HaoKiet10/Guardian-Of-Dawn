@@ -143,6 +143,34 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(StructureState.Active, tower.State);
         }
 
+        [UnityTest]
+        public IEnumerator DayHeld_WallGetsBackATenthOfItsMaximum()
+        {
+            LevelRun run = Run(Level(), out BuildPlot _);
+            yield return null;
+            run.Wall.TakeDamage(50f);
+            float hurt = run.Wall.Hp;
+
+            run.BeginDay();
+            yield return Until(() => run.Day == 2, 2f);
+
+            Assert.AreEqual(hurt + run.Wall.MaxHp * 0.1f, run.Wall.Hp, 0.01f);
+            Assert.AreEqual(Mathf.RoundToInt(run.Wall.MaxHp * 0.1f), run.LastWallHeal);
+        }
+
+        [UnityTest]
+        public IEnumerator DayHeld_WallNearlyFull_StopsAtItsMaximum()
+        {
+            LevelRun run = Run(Level(), out BuildPlot _);
+            yield return null;
+            run.Wall.TakeDamage(3f);
+
+            run.BeginDay();
+            yield return Until(() => run.Day == 2, 2f);
+
+            Assert.AreEqual(run.Wall.MaxHp, run.Wall.Hp, 0.01f);
+        }
+
         // ── storm ──
 
         [UnityTest]
