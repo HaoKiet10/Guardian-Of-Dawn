@@ -4,9 +4,9 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     // Which squad the player has selected (GDD 9.3: its card, keys 1/2/3, or a click on it on the map), its
-    // attack range drawn round it, and moving it: the free posts it can go to light up, and a click on one
-    // sends it there (at night at once, in the day on foot; Lính trấn thủ only at night). A squad and a
-    // foundation are never selected together. Map clicks come through PlotSelector, which asks here first.
+    // attack range drawn round it, and moving it: the free posts light up, and a click on one, or on any stretch
+    // of road, sends it there on foot, a flag marking the place. A squad and a foundation are never selected
+    // together. Map clicks come through PlotSelector, which asks here first.
     public class SquadCommand : MonoBehaviour
     {
         [SerializeField] private LevelRun run;
@@ -41,7 +41,7 @@ namespace GuardianOfDawn
             if (this.Selected != null && this.run.CanMoveSquad(this.Selected))
             {
                 SquadPost post = PostAt(point, this.Selected);
-                if (post != null && this.run.MoveSquad(this.Selected, post)) return true;
+                if (post != null ? this.run.MoveSquad(this.Selected, post) : this.run.MoveSquadTo(this.Selected, point, this.pickRadius)) return true;
             }
             Select(null);
             return false;

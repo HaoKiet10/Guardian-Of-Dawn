@@ -23,14 +23,24 @@ MonoBehaviour:
   tba: 1
   damage: 8
   damageType: 0
-  spacing: 0.35
-  rowDepth: 0.25
-  sprite: {fileID: 804302999, guid: 05dbc3db0e74bea4aab862387cf59c08, type: 3}
+  spacing: 0.36
+  rowDepth: 0.45
+  sprite: {fileID: 1740427608, guid: 5affead72bbe44a499e717ae5e750315, type: 3}
+  portrait: {fileID: 21300000, guid: 8daa5b5044f94735aed576ebbd21c031, type: 3}
   healBlockSeconds: 2.5
   blocksPerSoldier: 1
   blockRadius: 0.6
   wallRepairPerSecond: 0
+  towerRepairPerSecond: 0
+  towerRepairRankBonus: 0.3
+  strikeSeconds: 0.23
+  bulletSpeed: 17
+  shielded: 0
   rebuildSeconds: 0
+  looks:
+  - {fileID: 11400000, guid: 9b9674dab73e54c4a89010de872fe1d2, type: 2}
+  - {fileID: 11400000, guid: 9c4f91d5396c4ef44934901e59596a41, type: 2}
+  - {fileID: 11400000, guid: 7479fe7d905cefa47944a84c485af817, type: 2}
   poses:
     idle:
     - {fileID: 804302999, guid: 05dbc3db0e74bea4aab862387cf59c08, type: 3}

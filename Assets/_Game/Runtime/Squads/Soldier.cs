@@ -2,18 +2,23 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
-    // One member of a squad (the Soldier prefab: this root, and a "Body" child with the sprite). It
-    // shoots the wax its squad is holding, else the one closest to the wall within range, like a small tower. It has no health of its own:
-    // hits go to the squad, which decides when a soldier falls. The Squad spawns soldiers and calls
-    // Init; nothing else should.
+    // One member of a squad (the Soldier prefab: this root, and a "Body" child with the sprite). He has his own
+    // health. He strikes the wax he is holding on the road, else shoots: the squad's held wax first, then the one
+    // closest to the wall within range. The Squad spawns soldiers and calls Init; nothing else should.
     public class Soldier : MonoBehaviour
     {
         private Squad squad;
         private SquadDefinition definition;
         private bool alive = true;
+        private float hp;
         private float cooldown;
         private SpriteRenderer spriteRenderer;
         private SoldierAnimator animator;
+        private MiniBar bar;
+
+        // The blow being struck: at whom, and how long ago it began.
+        private Wax blowAt;
+        private float blowAge;
 
         [Header("Shot line (like the Machine Gun's), so the player sees which wax is shot")]
         [SerializeField] private bool tracer = true;
@@ -27,6 +32,12 @@ namespace GuardianOfDawn
 
         public Squad Squad => this.squad;
         public bool IsAlive => this.alive;
+        public float Hp => this.hp;
+        // Off mending a tower (RepairCrew): he neither fights nor stops wax meanwhile.
+        public bool IsAway { get; internal set; }
+        public bool IsStriking => this.blowAt != null;
+        public SoldierAnimator Animator => this.animator;
+        public bool BarVisible => this.bar != null && this.bar.Visible;
         public event System.Action<Soldier> Died;
         // Raised by every soldier's shot (sound hooks one handler here rather than one per soldier).
         public static event System.Action<Soldier> Shot;
@@ -52,8 +63,30 @@ namespace GuardianOfDawn
                 return;
             }
             if (this.spriteRenderer == null) return;
-            if (this.animator != null) this.animator.Init(this.definition, this.spriteRenderer);
+            if (this.animator != null)
+            {
+                this.animator.Init(this.definition, this.spriteRenderer);
+                ShowRank();
+                if (this.squad != null) this.squad.RankChanged += OnRankChanged;
+            }
             else this.spriteRenderer.sprite = this.definition.Sprite;
+        }
+
+        private void OnDestroy()
+        {
+            if (this.squad != null) this.squad.RankChanged -= OnRankChanged;
+        }
+
+        // A new rank shows at once, in the middle of the fight.
+        private void OnRankChanged(Squad changed)
+        {
+            // A wiped squad drops to rank 1; its fallen keep the look they fell in.
+            if (this.alive) ShowRank();
+        }
+
+        private void ShowRank()
+        {
+            if (this.animator != null && this.squad != null) this.animator.Wear(this.definition.LookAt(this.squad.Rank));
         }
 
         private void OnEnable()
@@ -70,19 +103,75 @@ namespace GuardianOfDawn
         {
             if (this.definition == null || !IsAlive) return;
 
+            RefreshBar();
             this.cooldown -= Time.deltaTime;
-            // Walking to another post: no shooting until the squad stands again.
-            // Nor while Công binh have their hands full with a structure.
-            if (this.squad != null && (this.squad.IsMoving || this.squad.IsRepairing)) return;
-            if (this.cooldown > 0f) return;
+            // Walking to another post or off on a job: no fighting until he stands in the row again.
+            if (this.squad != null && (this.squad.IsMoving || this.IsAway))
+            {
+                this.blowAt = null;
+                return;
+            }
+            if (this.blowAt != null) Strike();
 
+            Wax foe = this.squad != null ? this.squad.FoeFor(this) : null;
+            bool close = foe != null && this.definition.StrikeSeconds > 0f;
             // The wax the squad is holding come first: that ends the fight and frees a soldier for the next one.
-            Wax target = this.squad != null ? this.squad.HeldWax : null;
+            Wax target = foe;
+            if (target == null && this.squad != null) target = this.squad.HeldWax;
             if (target == null) target = TargetSelector.ClosestToWall(this.transform.position, this.definition.Range);
             if (target == null) return;
 
             Vector2 direction = ((Vector2)(target.transform.position - this.transform.position)).normalized;
+            // Turned toward it, with the weapon ready, before anything lands.
+            bool ready = this.animator == null || this.animator.Aim(direction, close);
+            if (this.cooldown > 0f || !ready || this.blowAt != null) return;
+
+            if (close)
+            {
+                this.blowAt = target;
+                this.blowAge = 0f;
+                if (this.animator != null) this.animator.PlayBlow(direction);
+                this.cooldown = Mathf.Max(this.definition.TBA, this.definition.StrikeSeconds);
+            }
+            else
+            {
+                Shoot(target, direction);
+                this.cooldown = this.definition.TBA;
+            }
+        }
+
+        // The blow lands when the weapon reaches the wax, not when it starts; a wax gone by then takes nothing.
+        private void Strike()
+        {
+            this.blowAge += Time.deltaTime;
+            if (this.blowAge < this.definition.StrikeSeconds) return;
+            Wax wax = this.blowAt;
+            this.blowAt = null;
+            if (this.squad == null || !this.squad.Holds(wax)) return;
+            Vector2 way = wax.transform.position - this.transform.position;
+            Vector2 at = (Vector2)this.transform.position + way * 0.72f + Vector2.up * 0.27f;
+            Land(wax, way.normalized, this.squad.Damage);
+            if (this.animator != null) this.animator.ShowHit(at, way.normalized, wax.State == WaxState.Dead);
+        }
+
+        private void Shoot(Wax target, Vector2 direction)
+        {
             float damage = this.squad != null ? this.squad.Damage : this.definition.Damage;
+            if (this.animator != null) this.animator.PlayFire(direction);
+            Shot?.Invoke(this);
+            if (this.definition.BulletSpeed > 0f && this.animator != null && this.animator.Look != null)
+            {
+                Vector2 from = this.animator.MuzzlePosition;
+                SoldierBullet.Fire(this.animator.Look, from, target, this.definition.BulletSpeed, way => Land(target, way, damage));
+                return;
+            }
+            if (this.tracer) DrawTracer(target, direction);
+            Land(target, direction, damage);
+        }
+
+        private void Land(Wax target, Vector2 direction, float damage)
+        {
+            if (target == null || target.State == WaxState.Dead) return;
             target.TakeHit(new Hit(damage, this.definition.DamageType, direction));
             if (this.definition.HealBlockSeconds > 0f && target.State != WaxState.Dead)
             {
@@ -92,13 +181,8 @@ namespace GuardianOfDawn
             }
             // The target is marked dead before it goes away, so a kill is known right here.
             if (target.State == WaxState.Dead && this.squad != null) this.squad.RegisterKill();
-            if (this.animator != null) this.animator.PlayFire(direction);
-            if (this.tracer) DrawTracer(target, direction);
-            Shot?.Invoke(this);
-            this.cooldown = this.definition.TBA;
         }
 
-        // A hit on this soldier: the damage comes off the squad's shared health.
         private void DrawTracer(Wax target, Vector2 direction)
         {
             Color color = this.definition.HealBlockSeconds > 0f ? this.solventTracerColor : this.tracerColor;
@@ -109,15 +193,53 @@ namespace GuardianOfDawn
         public Vector2 Muzzle(Vector2 target)
         {
             if (this.spriteRenderer == null) return this.transform.position;
+            if (this.animator != null && this.animator.Look != null) return this.animator.MuzzlePosition;
             Bounds body = this.spriteRenderer.bounds;
             float side = Mathf.Sign(target.x - body.center.x);
             return new Vector2(body.center.x + side * body.extents.x * this.muzzleReach, body.min.y + body.size.y * this.muzzleHeight);
         }
 
+        // ── health ──
+
+        // A hit on this soldier: only he loses health.
         public void TakeDamage(float amount)
         {
             if (!IsAlive || amount <= 0f || this.squad == null) return;
             this.squad.TakeDamage(amount, this);
+        }
+
+        // A wax's blow, coming from `from`: the damage, and sparks on his guard.
+        public void TakeBlow(float amount, Vector2 from)
+        {
+            if (this.animator != null) this.animator.ShowGuard(from);
+            TakeDamage(amount);
+        }
+
+        // Called by the Squad.
+        internal void Fill() => this.hp = this.squad.MaxHpEach;
+
+        internal void Raise(float amount) => this.hp = Mathf.Clamp(this.hp + amount, 0f, this.squad.MaxHpEach);
+
+        internal void Lose(float amount)
+        {
+            if (!IsAlive) return;
+            this.hp = Mathf.Max(0f, this.hp - amount);
+            if (this.animator != null) this.animator.PlayHurt();
+            // The margin forgives float rounding on the last blow.
+            if (this.hp <= 1e-3f) Kill();
+        }
+
+        // Over his head, while he is hurt.
+        private void RefreshBar()
+        {
+            float share = Mathf.Clamp01(this.hp / this.squad.MaxHpEach);
+            if (this.bar == null)
+            {
+                if (share >= 1f) return;
+                this.bar = MiniBar.Over(this.transform, 0.32f, 0.045f);
+            }
+            float height = this.animator != null ? this.animator.HeadHeight : 0.62f;
+            this.bar.Set(share, share < 1f, height + 0.08f, MiniBar.HealthColor(share));
         }
 
         // The squad's walking velocity (zero when it stands): plays the walk and turns the soldier.
@@ -126,27 +248,14 @@ namespace GuardianOfDawn
             if (this.animator != null) this.animator.SetVelocity(velocity);
         }
 
-        // Công binh at a structure: turned to it, in the working pose until it is done.
-        public void SetWorking(bool working, Vector2 target)
-        {
-            if (this.animator == null) return;
-            if (working) this.animator.Face(target - (Vector2)this.transform.position);
-            this.animator.Working = working;
-        }
-
-        // Called by the Squad when a hit landed on this soldier.
-        public void ShowHurt()
-        {
-            if (this.animator != null) this.animator.PlayHurt();
-        }
-
-        // Called by the Squad when its health drops past this soldier's share. Leaves the squad and the
-        // registry at once; the body stays for the death animation (about a second: the Death clip, a
-        // rest on the ground and the fade), then the SoldierAnimator destroys it.
+        // Leaves the squad and the registry at once; the body stays for the death animation, then the
+        // SoldierAnimator destroys it.
         public void Kill()
         {
             if (!IsAlive) return;
             this.alive = false;
+            this.hp = 0f;
+            if (this.bar != null) this.bar.Set(0f, false, 0f, Color.clear);
             Died?.Invoke(this);
             enabled = false; // stops shooting; OnDisable unregisters the soldier
             if (this.animator != null) this.animator.PlayDeath();

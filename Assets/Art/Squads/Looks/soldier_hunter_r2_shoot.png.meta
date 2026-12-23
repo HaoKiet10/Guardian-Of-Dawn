@@ -1,0 +1,2695 @@
+fileFormatVersion: 2
+guid: 5f891b01d3a8a794d9416d50d0d1f46e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 125.80515
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hunter_r2_shoot_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2325
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5d6dc8a627990447858db983740a470
+      internalID: -502968819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_0_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 2325
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b69df421e886942a117b78a58c5879
+      internalID: -103273914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_0_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 2325
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ade1278f30c76746bfc5c69be25715f
+      internalID: -862790902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_0_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 2325
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a8f51d04a3a6b647a082a30fd3c6c15
+      internalID: -1448953728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_0_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 2325
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c30a0e0404755184eb72fc6f1395f21c
+      internalID: 1201528523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_0_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 2325
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 385d221aefbc3f946be19f7cb1702165
+      internalID: -668780788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_0_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 2325
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce33d361a4ff37045a2ed7c56fc2caee
+      internalID: -2014035031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2170
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b604a5d17dcd794e94ddd467dcba7d7
+      internalID: -1149576025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_1_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 2170
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d98ed15453e8ff24c83d9a685d5cf2ab
+      internalID: 878520517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_1_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 2170
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e97ad28c576d5241ab4d1bfad75d20f
+      internalID: 2071844220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_1_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 2170
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3e47658e381aea4197aef985cb55541
+      internalID: 358802988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_1_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 2170
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa589b4c33f77074c969088e6dbdf55d
+      internalID: -968403510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_1_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 2170
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10b032c740df90b45b338e3ef05544d5
+      internalID: -1819743537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_1_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 2170
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c9ae652c8340344fa1bd81e9100678c
+      internalID: -754578899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2015
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62dce4fda214f23428cf4af62883a295
+      internalID: 1079852924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_2_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 2015
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4df7a33bf2c48945b37f703d14c98e4
+      internalID: 1184385230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_2_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 2015
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4227bd6551287d488fb80e4eb2f0f89
+      internalID: -1902359943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_2_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 2015
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e48a332001c4d604589482936b6667eb
+      internalID: 126636313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_2_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 2015
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a2eeb063384174980bf9e1bb5a259f
+      internalID: 1556076620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_2_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 2015
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0adaa609c0511b64ab15aa161d69aca1
+      internalID: -712916449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_2_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 2015
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 917a74446e5494b45801d146c90ef9e7
+      internalID: -1586209210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1860
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22f04361456f02041a1c7c07ff6a7a66
+      internalID: -664016844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_3_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1860
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfd54d47a5b6e894cacecc2aef2c3a28
+      internalID: 1685524977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_3_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1860
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0b7441ec2f4a5a4a9d603cb5bc87c64
+      internalID: -400454551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_3_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1860
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d81a306d1d75b9e49a4b7a6515e32d91
+      internalID: 874956332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_3_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1860
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9085c25ab5551d840907e77ced9ada63
+      internalID: -1531159472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_3_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 1860
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec226c50e94a0a14d95c22643a8ad6fa
+      internalID: -1553822606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_3_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1860
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e8f0bf6c24b51741ac3d385eb5e3a03
+      internalID: -1996545599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1705
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1907bc1fcc393fd4aa53adce37496746
+      internalID: -1381140616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_4_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1705
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99b4197a6bfa4c64b9e8781b194ab242
+      internalID: -1380268467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_4_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1705
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a167cb63f4feb16409f4a3d2dad6a7fe
+      internalID: -144370312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_4_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1705
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 451a69d40fde2fa448bc36c6c15b6de7
+      internalID: -1786749124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_4_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1705
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a669ae326c24554aa62df8c31a13b9f
+      internalID: 2070051164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_4_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 1705
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2c6ed50603b72a44a4cddb99e04ac41
+      internalID: 586915789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_4_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1705
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3fc94c742625ea43a49e7a7f6cfc964
+      internalID: -92299641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1550
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aad955e56241a114bb758d0b2e2a57d8
+      internalID: -1778233183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_5_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1550
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 442c34daa88159042924a839c9519399
+      internalID: -1309573000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_5_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1550
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b90ea046e1d8754449536c99b4a958ff
+      internalID: -1270544306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_5_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1550
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60464df337bd01d40949e6705d8a6dc3
+      internalID: -5370592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_5_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1550
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2457475eb267cae42960de2cd5ae8b55
+      internalID: -1239266498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_5_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 1550
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e78e2397de723e04fb3c7098f5358b51
+      internalID: 1042745647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_5_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1550
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5fd085f108014d408edb52eff1e8101
+      internalID: 1858090845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1395
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d1666f3ed37aca4494105450e14769c
+      internalID: -835978542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_6_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1395
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e63a004619e212439f0c56585742e18
+      internalID: 159321609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_6_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1395
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32107b8c5d3ee1c479183ba5a1658579
+      internalID: -1049527997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_6_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1395
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ef046a305c55754eb7d40e7ccb7e252
+      internalID: -1994694849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_6_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1395
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05d0c28b877055d44aeed5018971cdc3
+      internalID: -1298364060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_6_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 1395
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a292bf82227e041a9df132bb381404
+      internalID: 1960438609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_6_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1395
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 410175c0050fb2e4f8dacd9d80fedac5
+      internalID: 994180551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_7_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1240
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38935c249d4cbb04fba9a7208d2aaf2c
+      internalID: 903460829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_7_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1240
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73709cce865f57a41a50ba66fc6c27f5
+      internalID: 892905569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_7_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1240
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 421a2de24801f5f43bba4319c9262742
+      internalID: 592259419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_7_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1240
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 888de2b6c74a9d44ca7a3a44d15f2a15
+      internalID: 1799069461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_7_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1240
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8d3d43e65b34624e91ec5fc19311886
+      internalID: -122233213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_7_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 1240
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35fc299f15dcf454a8c1e9d0260f61c0
+      internalID: -508938826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_7_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1240
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5d3af6459b2de847a17028196901e35
+      internalID: 574057913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_8_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1085
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7a4ed0c034ca254fa17fee1098bfae8
+      internalID: 231210988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_8_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1085
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68856148c60b8ff4293010cda49aee84
+      internalID: 1314680002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_8_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1085
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6805c5046e81f484c926a26a974bdfbe
+      internalID: -2141302531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_8_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1085
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f4d5196d50b8fe4f94c8829eb6f4520
+      internalID: 1852521784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_8_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1085
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8b30d335ed2574f985dd55ad5c4e94
+      internalID: -1240393934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_8_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 1085
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa76ccf9f1d56c14eb5c3d3aeecf238d
+      internalID: -1450825963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_8_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 1085
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c8b5e4fc5126ed4db264d71862f2657
+      internalID: -1163976014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_9_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 930
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e03230d5e79486c43ab25e379f8bf171
+      internalID: 1403415414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_9_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 930
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e41960c67df2954498e76fcc72da43fb
+      internalID: 262631539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_9_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 930
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4761c44f60c729042bd321c1d720d96f
+      internalID: 1490160213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_9_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 930
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71cedaf6d80270943a874f0b38b6f60e
+      internalID: -1364728854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_9_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 930
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b95c839643c282046ad2287dbfabecda
+      internalID: 560984782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_9_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 930
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6133a232e2668be4db8d738392332246
+      internalID: 1333595584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_9_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 930
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 235a131e0df646b4c83c959cabcf6c25
+      internalID: -1929285316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_10_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 775
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e7f1d36da470d44d94c9f26e9cbcbbc
+      internalID: -1796274566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_10_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 775
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9729db7085ecd94481be58508f1f718
+      internalID: -236318654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_10_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 775
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2da152fbedfbf146ad404e04d4f6694
+      internalID: -580307806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_10_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 775
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e764e1a7eec1314cb1cb304bd3ff717
+      internalID: 1986799496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_10_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 775
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdf70c8125eb64a45803f9d161036453
+      internalID: 1819720958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_10_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 775
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c659d79f787a6a49a6c8b07bbf297cd
+      internalID: 608350242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_10_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 775
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e37efd8ecf7770142a9089b42611ad1c
+      internalID: 625097362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_11_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 620
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a8d4eb18f8ad974a9ca35a0e2c9b9d3
+      internalID: 1051420116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_11_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 620
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b5da3ab1affa414b978fae04dac7159
+      internalID: 1842982844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_11_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 620
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e1ea92e9ed2474bb83dc04035056eb
+      internalID: -1659330502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_11_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 620
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a140c82c84451c45846a4a6f9cb65e2
+      internalID: -486877726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_11_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 620
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0898250b2cfa9c4d83882ac5d2f3aa3
+      internalID: 2019246676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_11_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 620
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75f0435d06be0d84299fc0837e0e0f5b
+      internalID: 274306078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_11_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 620
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d302c81904762b345a1017d819b2ad08
+      internalID: -915431887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_12_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 465
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 243c140f571d36a4b888d915241e1c19
+      internalID: -150844406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_12_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 465
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfb8f3d1d1d43d44eb9137a75a282d91
+      internalID: 601171089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_12_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 465
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b5c08b8ae213be4ab599a3aef7b00cb
+      internalID: 956032219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_12_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 465
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e123923fa0b87d40862e3704d71a912
+      internalID: 624638891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_12_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 465
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc300627c09e28641b63a2ba42f03207
+      internalID: -1594859916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_12_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 465
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a10c36984648cb408f34ff7035b7ff5
+      internalID: 1617855218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_12_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 465
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867d5565986ce874eb6ae5244a744324
+      internalID: 340066419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_13_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 310
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c41a97ba004fe3469e071c472b48cae
+      internalID: -464293917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_13_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 310
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b9e7e2bb3b6005409aafab88facd3d8
+      internalID: -217638972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_13_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 310
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df245f48e48c4db4cae965ed2fcc0394
+      internalID: -380476119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_13_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 310
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07eaaf12b00576343a944e85751ee890
+      internalID: 681249531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_13_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 310
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa4beac7eab80bb429d988b873160ad9
+      internalID: 640239496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_13_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 310
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f62b56846044a7419e1c6c8271d11a4
+      internalID: 1521234453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_13_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 310
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8986b744d04c2442a05855882730184
+      internalID: -267299542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_14_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 155
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd02f2ebd60cc4f428932dba912770c3
+      internalID: 1669296945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_14_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 155
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df1c80d86630ae64a962819160239ed9
+      internalID: 220214931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_14_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 155
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffaec9fb309c75f47822df957688eef7
+      internalID: 864490540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_14_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 155
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28b7e93597282c74eb06eba546f43af4
+      internalID: -2076641407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_14_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 155
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14e1ecd426f560340b0932c1f850ec0c
+      internalID: -102542664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_14_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 155
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b5090462393e4145ba9da23ce5cf9af
+      internalID: 1795794002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_14_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 155
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 871fec661f41fc645b37af3fa118cb07
+      internalID: 1662452602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_15_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30f0a27160135144d810396c8d889f83
+      internalID: 547628920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_15_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 0
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc84747e6d12aa84fbf8a5a0f871bc5e
+      internalID: 1574570646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_15_2
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 0
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caa60b1e5ccec804bb7421205ecfd643
+      internalID: -861174173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_15_3
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 0
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e769bcde557cd83459d0f62f4d79bb18
+      internalID: -1125044658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_15_4
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 0
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb62659c7f951d4488303f3110746948
+      internalID: 1988720481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_15_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 0
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a27fce979995ed4ab9e95a7db1b1bba
+      internalID: 1257322517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r2_shoot_15_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 0
+        width: 155
+        height: 155
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 247236b9f73b18242bc9ba72d8b74ab6
+      internalID: 1324532154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 52fd840534da26949a85b9e9512bd7f6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hunter_r2_shoot_0_0: -502968819
+      hunter_r2_shoot_0_1: -103273914
+      hunter_r2_shoot_0_2: -862790902
+      hunter_r2_shoot_0_3: -1448953728
+      hunter_r2_shoot_0_4: 1201528523
+      hunter_r2_shoot_0_5: -668780788
+      hunter_r2_shoot_0_6: -2014035031
+      hunter_r2_shoot_10_0: -1796274566
+      hunter_r2_shoot_10_1: -236318654
+      hunter_r2_shoot_10_2: -580307806
+      hunter_r2_shoot_10_3: 1986799496
+      hunter_r2_shoot_10_4: 1819720958
+      hunter_r2_shoot_10_5: 608350242
+      hunter_r2_shoot_10_6: 625097362
+      hunter_r2_shoot_11_0: 1051420116
+      hunter_r2_shoot_11_1: 1842982844
+      hunter_r2_shoot_11_2: -1659330502
+      hunter_r2_shoot_11_3: -486877726
+      hunter_r2_shoot_11_4: 2019246676
+      hunter_r2_shoot_11_5: 274306078
+      hunter_r2_shoot_11_6: -915431887
+      hunter_r2_shoot_12_0: -150844406
+      hunter_r2_shoot_12_1: 601171089
+      hunter_r2_shoot_12_2: 956032219
+      hunter_r2_shoot_12_3: 624638891
+      hunter_r2_shoot_12_4: -1594859916
+      hunter_r2_shoot_12_5: 1617855218
+      hunter_r2_shoot_12_6: 340066419
+      hunter_r2_shoot_13_0: -464293917
+      hunter_r2_shoot_13_1: -217638972
+      hunter_r2_shoot_13_2: -380476119
+      hunter_r2_shoot_13_3: 681249531
+      hunter_r2_shoot_13_4: 640239496
+      hunter_r2_shoot_13_5: 1521234453
+      hunter_r2_shoot_13_6: -267299542
+      hunter_r2_shoot_14_0: 1669296945
+      hunter_r2_shoot_14_1: 220214931
+      hunter_r2_shoot_14_2: 864490540
+      hunter_r2_shoot_14_3: -2076641407
+      hunter_r2_shoot_14_4: -102542664
+      hunter_r2_shoot_14_5: 1795794002
+      hunter_r2_shoot_14_6: 1662452602
+      hunter_r2_shoot_15_0: 547628920
+      hunter_r2_shoot_15_1: 1574570646
+      hunter_r2_shoot_15_2: -861174173
+      hunter_r2_shoot_15_3: -1125044658
+      hunter_r2_shoot_15_4: 1988720481
+      hunter_r2_shoot_15_5: 1257322517
+      hunter_r2_shoot_15_6: 1324532154
+      hunter_r2_shoot_1_0: -1149576025
+      hunter_r2_shoot_1_1: 878520517
+      hunter_r2_shoot_1_2: 2071844220
+      hunter_r2_shoot_1_3: 358802988
+      hunter_r2_shoot_1_4: -968403510
+      hunter_r2_shoot_1_5: -1819743537
+      hunter_r2_shoot_1_6: -754578899
+      hunter_r2_shoot_2_0: 1079852924
+      hunter_r2_shoot_2_1: 1184385230
+      hunter_r2_shoot_2_2: -1902359943
+      hunter_r2_shoot_2_3: 126636313
+      hunter_r2_shoot_2_4: 1556076620
+      hunter_r2_shoot_2_5: -712916449
+      hunter_r2_shoot_2_6: -1586209210
+      hunter_r2_shoot_3_0: -664016844
+      hunter_r2_shoot_3_1: 1685524977
+      hunter_r2_shoot_3_2: -400454551
+      hunter_r2_shoot_3_3: 874956332
+      hunter_r2_shoot_3_4: -1531159472
+      hunter_r2_shoot_3_5: -1553822606
+      hunter_r2_shoot_3_6: -1996545599
+      hunter_r2_shoot_4_0: -1381140616
+      hunter_r2_shoot_4_1: -1380268467
+      hunter_r2_shoot_4_2: -144370312
+      hunter_r2_shoot_4_3: -1786749124
+      hunter_r2_shoot_4_4: 2070051164
+      hunter_r2_shoot_4_5: 586915789
+      hunter_r2_shoot_4_6: -92299641
+      hunter_r2_shoot_5_0: -1778233183
+      hunter_r2_shoot_5_1: -1309573000
+      hunter_r2_shoot_5_2: -1270544306
+      hunter_r2_shoot_5_3: -5370592
+      hunter_r2_shoot_5_4: -1239266498
+      hunter_r2_shoot_5_5: 1042745647
+      hunter_r2_shoot_5_6: 1858090845
+      hunter_r2_shoot_6_0: -835978542
+      hunter_r2_shoot_6_1: 159321609
+      hunter_r2_shoot_6_2: -1049527997
+      hunter_r2_shoot_6_3: -1994694849
+      hunter_r2_shoot_6_4: -1298364060
+      hunter_r2_shoot_6_5: 1960438609
+      hunter_r2_shoot_6_6: 994180551
+      hunter_r2_shoot_7_0: 903460829
+      hunter_r2_shoot_7_1: 892905569
+      hunter_r2_shoot_7_2: 592259419
+      hunter_r2_shoot_7_3: 1799069461
+      hunter_r2_shoot_7_4: -122233213
+      hunter_r2_shoot_7_5: -508938826
+      hunter_r2_shoot_7_6: 574057913
+      hunter_r2_shoot_8_0: 231210988
+      hunter_r2_shoot_8_1: 1314680002
+      hunter_r2_shoot_8_2: -2141302531
+      hunter_r2_shoot_8_3: 1852521784
+      hunter_r2_shoot_8_4: -1240393934
+      hunter_r2_shoot_8_5: -1450825963
+      hunter_r2_shoot_8_6: -1163976014
+      hunter_r2_shoot_9_0: 1403415414
+      hunter_r2_shoot_9_1: 262631539
+      hunter_r2_shoot_9_2: 1490160213
+      hunter_r2_shoot_9_3: -1364728854
+      hunter_r2_shoot_9_4: 560984782
+      hunter_r2_shoot_9_5: 1333595584
+      hunter_r2_shoot_9_6: -1929285316
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

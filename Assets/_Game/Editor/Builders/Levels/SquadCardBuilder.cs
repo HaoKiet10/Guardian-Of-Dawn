@@ -72,8 +72,7 @@ namespace GuardianOfDawn.Editor
                 Stretch(mask);
                 mask.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
                 RectTransform art = Child("Portrait", mask);
-                // Higher than on the card: the price covers the legs.
-                Place(art, centre, centre, new Vector2(0f, 27f), new Vector2(170f, 170f));
+                Place(art, centre, centre, Vector2.zero, new Vector2(Tile, Tile));
                 UnityEngine.UI.Image portrait = NewImage(art, null, Color.white, false);
                 portrait.preserveAspect = true;
                 RectTransform strip = Child("Price", tile);
@@ -171,8 +170,7 @@ namespace GuardianOfDawn.Editor
             Stretch(mask);
             mask.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
             RectTransform art = Child("Portrait", mask);
-            // The soldier fills about the middle 40% of its 128 px cell, standing on the lower part.
-            Place(art, centre, centre, new Vector2(0f, 14f), new Vector2(170f, 170f));
+            Place(art, centre, centre, Vector2.zero, new Vector2(Tile, Tile));
             UnityEngine.UI.Image portrait = NewImage(art, null, Color.white, false);
             portrait.preserveAspect = true;
             RectTransform sweepRect = Child("Cooldown", skillRect);

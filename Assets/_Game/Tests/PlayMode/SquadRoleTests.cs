@@ -95,7 +95,7 @@ namespace GuardianOfDawn.Tests
             var all = new System.Collections.Generic.List<(string field, object value)> { ("blocksPerSoldier", 1), ("blockRadius", 0.6f), ("maxHp", 90f) };
             all.AddRange(fields);
             Squad prefab = Prefab("Hunter", SquadPostKind.Road, all.ToArray());
-            run = Run(new[] { prefab }, new[] { Post(SquadPostKind.Road, Vector2.zero), Post(SquadPostKind.Road, new Vector2(8f, 0f)) });
+            run = Run(new[] { prefab }, new[] { Post(SquadPostKind.Road, Vector2.zero), Post(SquadPostKind.Road, new Vector2(0f, 3.5f)) });
             return run.Train(prefab);
         }
 
@@ -165,7 +165,7 @@ namespace GuardianOfDawn.Tests
             Assert.IsTrue(wax.IsFightingSquad);
 
             Assert.IsTrue(run.MoveSquad(squad, run.SquadPosts[1]));
-            yield return Seconds(1f);
+            yield return Seconds(0.8f);
             Assert.IsFalse(wax.IsFightingSquad, "the squad was sent away");
             Assert.Less(wax.transform.position.y, 0f);
 
@@ -214,7 +214,7 @@ namespace GuardianOfDawn.Tests
 
         // ── Công binh ──
 
-        // An engineer squad at its home beside the wall, and a tower at `at` on a plot of its own.
+        // An engineer squad at a post by the wall, and a tower at `at` on a plot of its own.
         private Squad Engineers(Vector2 at, out LevelRun run, out BuildPlot plot, params (string, object)[] fields)
         {
             Squad prefab = Prefab("Engineer", SquadPostKind.Support, fields);
@@ -226,64 +226,73 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
-        public IEnumerator Engineer_RepairsTheWall_FromItsPlaceBesideIt()
+        public IEnumerator Engineer_RepairsTheWall_OnlyNextToIt()
         {
-            Squad squad = Engineers(new Vector2(2f, 0f), out LevelRun run, out _, ("wallRepairPerSecond", 10f), ("wallHpPerXp", 5f), ("rebuildSeconds", 1f));
+            Squad engineer = Prefab("Engineer", SquadPostKind.Road, ("wallRepairPerSecond", 10f), ("wallHpPerXp", 5f));
+            SquadPost far = Post(SquadPostKind.Road, new Vector2(0f, 1f));
+            SquadPost near = Post(SquadPostKind.Support, new Vector2(1f, -4f));
+            LevelRun run = Run(new[] { engineer }, new[] { far, near });
             yield return null;
+            Squad squad = run.Train(engineer);
+            Assert.AreSame(far, squad.Post);
             this.wall.TakeDamage(60f);
             KeepTheDayGoing();
             run.BeginDay();
-            yield return Seconds(1.2f);
-            Assert.Greater(this.wall.Hp, 45f);
+
+            yield return Seconds(0.5f);
+            Assert.AreEqual(40f, this.wall.Hp, 0.01f, "no repair away from the wall");
+
+            run.MoveSquad(squad, near);
+            yield return Until(() => !squad.IsMoving, 5f);
+            yield return Seconds(1f);
+            Assert.Greater(this.wall.Hp, 45f, "repairs the wall from a post next to it");
             Assert.Greater(squad.Xp, 0, "earns XP for the repair (GDD 4.9)");
-            Assert.IsFalse(squad.IsMoving, "nothing to go out for");
         }
 
         [UnityTest]
-        public IEnumerator Engineer_WalksToARuinFarAway_RebuildsItForFree_AndComesBack()
+        public IEnumerator Engineer_RebuildsARuinInRange_ForFree_AndComesBack()
         {
-            // Twice as far as it shoots, and beside the road.
-            Vector2 at = new Vector2(2f, 3f);
-            Squad squad = Engineers(at, out LevelRun run, out BuildPlot plot,
-                ("range", 3f), ("moveSpeed", 12f), ("rebuildSeconds", 0.5f), ("xpPerRebuild", 3));
+            Squad squad = Engineers(new Vector2(1.2f, -3f), out LevelRun run, out BuildPlot plot,
+                ("range", 3f), ("moveSpeed", 6f), ("rebuildSeconds", 0.5f), ("xpPerRebuild", 3));
             yield return null;
             Structure tower = plot.Occupant;
-            Vector2 home = squad.transform.position;
             int before = run.Resources;
             tower.Shatter();
             KeepTheDayGoing();
             run.BeginDay();
-            yield return null;
-            yield return null;
-            Assert.AreSame(plot, squad.RepairTarget);
-            Assert.IsTrue(squad.IsMoving);
-            Assert.AreEqual(StructureState.Rubble, tower.State, "nothing happens before it gets there");
+            yield return Until(() => squad.Crew.WorkerCount > 0, 1f);
+            Assert.AreEqual(1, squad.Crew.WorkerCount, "one soldier sets off");
+            Assert.AreEqual(StructureState.Rubble, tower.State, "nothing happens before he gets there");
 
-            yield return Until(() => squad.IsRepairing, 5f);
-            Assert.IsTrue(squad.IsRepairing);
-            Assert.IsFalse(squad.IsMoving);
-            Assert.AreEqual(0.95f, Vector2.Distance(squad.transform.position, at), 0.05f, "stands beside it");
-            foreach (Soldier soldier in squad.Members)
-            {
-                SoldierAnimator animator = soldier.GetComponent<SoldierAnimator>();
-                if (animator != null) Assert.IsTrue(animator.Working, "the player sees them work");
-            }
-
-            yield return Until(() => !squad.IsRepairing, 3f);
+            yield return Until(() => squad.Rebuilding != null, 3f);
+            Assert.AreSame(plot, squad.Rebuilding);
+            Assert.IsTrue(tower.IsBuilding);
+            yield return Until(() => squad.Rebuilding == null, 3f);
             Assert.AreEqual(StructureState.Active, tower.State);
             Assert.IsFalse(tower.IsBuilding);
             Assert.AreEqual(before, run.Resources, "free");
             Assert.AreEqual(3, squad.Xp);
+            yield return Until(() => squad.Crew.WorkerCount == 0, 3f);
+            Assert.AreEqual(3, squad.PresentCount, "back in the row");
+        }
 
-            yield return Until(() => !squad.IsMoving && Vector2.Distance(squad.transform.position, home) < 0.01f, 5f);
-            Assert.Less(Vector2.Distance(squad.transform.position, home), 0.01f, "back at the wall");
+        [UnityTest]
+        public IEnumerator Engineer_LeavesARuinOutOfRangeAlone()
+        {
+            Squad squad = Engineers(new Vector2(1f, 3f), out LevelRun run, out BuildPlot plot, ("range", 3f), ("rebuildSeconds", 0.2f));
+            yield return null;
+            plot.Occupant.Shatter();
+            KeepTheDayGoing();
+            run.BeginDay();
+            yield return Seconds(0.5f);
+            Assert.AreEqual(0, squad.Crew.WorkerCount);
         }
 
         [UnityTest]
         public IEnumerator Engineer_CoolsAnOverheatedTower_WhichKeepsItsTier()
         {
-            Squad squad = Engineers(new Vector2(2f, 0f), out LevelRun run, out BuildPlot plot,
-                ("moveSpeed", 12f), ("rebuildSeconds", 5f), ("coolSeconds", 0.4f), ("xpPerRebuild", 3));
+            Squad squad = Engineers(new Vector2(1.2f, -3f), out LevelRun run, out BuildPlot plot,
+                ("range", 3f), ("moveSpeed", 6f), ("rebuildSeconds", 5f), ("coolSeconds", 0.4f), ("xpPerRebuild", 3));
             yield return null;
             Structure tower = plot.Occupant;
             SetField(tower, "tier", 1);
@@ -291,91 +300,26 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(StructureState.Overheated, tower.State);
             KeepTheDayGoing();
             run.BeginDay();
-            yield return Until(() => squad.IsRepairing, 5f);
-            Assert.AreEqual(StructureState.Overheated, tower.State);
-            yield return Until(() => tower.State == StructureState.Active, 3f);
+            yield return Until(() => tower.State == StructureState.Active, 5f);
             Assert.AreEqual(StructureState.Active, tower.State);
             Assert.AreEqual(1, tower.Tier);
             Assert.AreEqual(3, squad.Xp);
         }
 
         [UnityTest]
-        public IEnumerator Engineer_TurnsBack_WhenTheTowerIsGone()
+        public IEnumerator Engineer_ClosesTheCracksOfAStormBolt()
         {
-            Squad squad = Engineers(new Vector2(2f, 3f), out LevelRun run, out BuildPlot plot, ("moveSpeed", 4f), ("rebuildSeconds", 5f));
+            Squad squad = Engineers(new Vector2(1.2f, -3f), out LevelRun run, out BuildPlot plot,
+                ("range", 3f), ("moveSpeed", 6f), ("rebuildSeconds", 5f), ("coolSeconds", 0.3f));
             yield return null;
-            Vector2 home = squad.transform.position;
-            plot.Occupant.Shatter();
+            plot.Occupant.HitByStorm(false);
+            Assert.IsTrue(plot.Occupant.IsCracked);
             KeepTheDayGoing();
             run.BeginDay();
-            yield return Seconds(0.4f);
-            Assert.IsTrue(squad.IsMoving);
-            // Put up by something else (the Emergency Build skill).
-            plot.Occupant.Rebuild();
-            yield return Until(() => !squad.IsMoving, 4f);
-            Assert.IsNull(squad.RepairTarget);
-            Assert.Less(Vector2.Distance(squad.transform.position, home), 0.01f);
-        }
-
-        [UnityTest]
-        public IEnumerator Engineer_SwitchesPlaces_DayAndNight_AndComesBackToTheNewOne()
-        {
-            Squad prefab = Prefab("Engineer", SquadPostKind.Support, ("moveSpeed", 12f), ("rebuildSeconds", 0.3f));
-            SquadPost left = Post(SquadPostKind.Support, new Vector2(-2f, -4f));
-            SquadPost right = Post(SquadPostKind.Support, new Vector2(2f, -4f));
-            BuildPlot plot = Track(new GameObject("Plot")).AddComponent<BuildPlot>();
-            LevelRun run = Run(new[] { prefab }, new[] { left, right }, new[] { plot }, resources: 200);
-            plot.Place(MakeStructure<SingleShot>(StructDef(3f, 0.5f, 1f), new Vector2(2f, 3f)), "Test", 50);
-            Squad squad = run.Train(prefab);
-            yield return null;
-            Assert.AreSame(left, squad.Post);
-
-            Assert.IsTrue(run.MoveSquad(squad, right));
-            Assert.AreEqual(right.Position, (Vector2)squad.transform.position, "at night at once");
-            Assert.IsTrue(left.IsFree);
-
-            plot.Occupant.Shatter();
-            KeepTheDayGoing();
-            run.BeginDay();
-            yield return Until(() => squad.IsRepairing, 5f);
-            Assert.IsTrue(squad.IsRepairing);
-            yield return Until(() => !squad.IsRepairing && Vector2.Distance(squad.transform.position, right.Position) < 0.01f, 5f);
-            Assert.Less(Vector2.Distance(squad.transform.position, right.Position), 0.01f, "back at the place it was given");
-
-            // In the day it walks over.
-            Assert.IsTrue(run.MoveSquad(squad, left));
-            Assert.IsTrue(squad.IsMoving);
-            Assert.IsTrue(right.IsFree);
-            yield return Until(() => !squad.IsMoving, 5f);
-            Assert.Less(Vector2.Distance(squad.transform.position, left.Position), 0.01f);
-
-            // Sent elsewhere in the middle of a repair.
-            plot.Occupant.Shatter();
-            yield return Until(() => squad.IsRepairing, 5f);
-            Assert.IsTrue(run.MoveSquad(squad, right));
-            Assert.IsTrue(squad.IsRepairing, "finishes the repair first");
-            yield return Until(() => !squad.IsRepairing && Vector2.Distance(squad.transform.position, right.Position) < 0.01f, 5f);
-            Assert.AreEqual(StructureState.Active, plot.Occupant.State);
-            Assert.Less(Vector2.Distance(squad.transform.position, right.Position), 0.01f);
-        }
-
-        [Test]
-        public void SquadRoads_KeepToTheRoad_AndCrossWhereRoadsMeet()
-        {
-            var roads = new SquadRoads(new[]
-            {
-                new[] { new Vector2(0f, 0f), new Vector2(0f, 6f), new Vector2(8f, 6f) },
-                new[] { new Vector2(8f, 6.2f), new Vector2(8f, 0f) },
-            });
-            // Straight across is 7 units; the road goes up, over and down.
-            System.Collections.Generic.List<Vector2> way = roads.Find(new Vector2(0.5f, 3f), new Vector2(7.5f, 5f));
-            Assert.AreEqual(new Vector2(7.5f, 5f), way[way.Count - 1]);
-            for (int i = 0; i < way.Count - 1; i++)
-            {
-                Vector2 p = way[i];
-                Assert.IsTrue(Mathf.Abs(p.x) < 0.01f || Mathf.Abs(p.y - 6f) < 0.25f || Mathf.Abs(p.x - 8f) < 0.01f, "off the road at " + p);
-            }
-            Assert.AreEqual(1, new SquadRoads(new Vector2[0][]).Find(Vector2.zero, Vector2.one).Count, "no roads: straight there");
+            yield return Until(() => !plot.Occupant.IsCracked, 5f);
+            Assert.IsFalse(plot.Occupant.IsCracked);
+            yield return Until(() => squad.Crew.WorkerCount == 0, 3f);
+            Assert.AreEqual(0, squad.Crew.WorkerCount);
         }
 
         // ── research locks ──

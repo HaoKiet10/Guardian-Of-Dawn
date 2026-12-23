@@ -354,10 +354,10 @@ Người chơi không có nhân vật di chuyển; chuyển động trên bản 
 
 **Binh lính:**
 
-- Lính trấn thủ đứng cố định trên tường thành tại vị trí được chọn vào ban đêm; không di chuyển trong ban ngày.
-- Thợ săn và Công binh: người chơi chọn đội rồi chọn điểm đến (ban đêm hoặc ban ngày). Đội tự đi tới đó và hoạt động trong bán kính quanh điểm đó.
-- Binh lính có thể ra phía trước tường; đứng ở đó thì có thể bị Dị Thể Sáp tấn công.
-- Điểm đến không hợp lệ (ngoài bản đồ, trên vật cản): con trỏ hiện dấu đỏ, lệnh không được nhận.
+- Cả ba loại lính đứng **trên lối đi** và chặn Dị Thể Sáp ở đó. Đội chỉ đi dọc theo lối đi, không băng qua đất trống.
+- Người chơi chọn đội rồi bấm một chốt hoặc một chỗ bất kỳ trên lối đi. Ban đêm hay ban ngày đội đều đi bộ tới đó; một lá cờ cắm ở điểm đến và biến mất khi cả đội đã tới nơi.
+- Mỗi người lính có **máu riêng**: đòn trúng ai thì người đó mất máu. Người ngã được bổ sung khi hồi máu cho đội vào ban đêm.
+- Điểm đến không hợp lệ (ngoài lối đi, hoặc đã có đội khác đứng): lệnh không được nhận.
 
 ### 4.3 Tương tác và hành động (MEC-02)
 
@@ -370,7 +370,7 @@ Người chơi không có nhân vật di chuyển; chuyển động trên bản 
 | Sửa chữa tường thành | Ban đêm; đủ tài nguyên | Tường thành hồi máu |
 | Hồi máu và bổ sung đội lính | Ban đêm; đủ tài nguyên | Đội được hồi máu, bổ sung thành viên và giữ cấp bậc |
 | Nghiên cứu | Ban đêm; không có nút nào đang nghiên cứu; đã thu thập đủ loại mẫu vật yêu cầu | Sau 1–3 đêm: mở khóa công trình, binh lính hoặc nhánh nâng cấp; nút Chữa trị cần thêm nguyên liệu đặc biệt; Huyết thanh Bình Minh dẫn đến kết thúc |
-| Di chuyển đội lính | Thợ săn hoặc Công binh (Lính trấn thủ cố định trên tường) | Đổi vị trí và bán kính hoạt động của đội |
+| Di chuyển đội lính | Cả ba loại, ban đêm hoặc ban ngày; điểm đến nằm trên lối đi | Đổi vị trí của đội |
 | Kích hoạt kỹ năng đội lính | Ban ngày; kỹ năng đã hồi | Giữ vững / Hạ sát / Dựng khẩn cấp (mục 4.6); người chơi phải tự canh thời điểm |
 
 Người chơi không có kho đồ. Ba loại tiền tệ (tài nguyên, mẫu vật, nguyên liệu) được hiển thị trên HUD (mục 4.8, 9.1).
@@ -418,10 +418,10 @@ Hành động không hợp lệ: nút bị làm mờ, chi phí còn thiếu hi�
 
 - Bản đồ chia thành ô xây; 1 ô = 1 unit. Công trình phải đặt ở vị trí đủ rộng (bằng hoặc lớn hơn kích thước của công trình), không chồng lên công trình khác, đống đổ nát hay lối đi.
 - **Đặt tự do:** công trình xây được trên mọi ô đất trống phía trước tường thành, ở mọi cấp tường; không có ô xây cố định. Không xây trên lối đi, trên vật cản hay phía sau tường. Người chơi rải công trình dọc lối đi để đánh Dị Thể Sáp suốt quãng đường tới tường.
-- Xây xa tường không bị tấn công (Dị Thể Sáp không đánh công trình), nhưng Công binh phải đi xa hơn để xây lại sau bão, nên chậm hơn và dễ bị tấn công hơn.
+- Công trình sát lối đi dễ bị Dị Thể Sáp ném sáp trúng (4.7). Công binh chỉ sửa được công trình trong bán kính của đội, nên chỗ đứng của họ quan trọng.
 - Mỗi loại công trình có kích thước, loại và số lượng tài nguyên cần thiết khác nhau. Nâng cấp công trình cần mở khóa nghiên cứu nhất định.
-- Giới hạn binh lính: tối đa 3 đội lính cùng lúc (sau khi đã mở khóa binh lính qua nghiên cứu). Lính trấn thủ được đặt cố định tại một vị trí trên tường thành (chọn vào ban đêm).
-- Dị Thể Sáp không tấn công công trình, nhưng có tấn công các đội lính. Công trình chỉ có thể bị phá hủy bởi ánh sáng: bão mặt trời và (Đề xuất) hội tụ của Dị Thể Sáp thấu kính.
+- Giới hạn binh lính: tối đa 3 đội lính cùng lúc (sau khi đã mở khóa binh lính qua nghiên cứu). Mọi chốt đều nằm trên lối đi và nhận được mọi loại lính.
+- Dị Thể Sáp tấn công các đội lính chặn đường, và từ ngày 3 thỉnh thoảng ném sáp vào công trình khi đi ngang (4.7). Bão mặt trời và (Đề xuất) hội tụ của Dị Thể Sáp thấu kính phá hủy công trình ngay, không tính theo máu.
 
 **Phản hồi:** khi kéo công trình, bóng mờ hiện màu xanh (hợp lệ) hoặc đỏ (không hợp lệ) kèm tầm bắn; khi đặt xong, công trình xuất hiện với hoạt ảnh xây dựng, âm thanh và số tài nguyên bị trừ.
 
@@ -489,9 +489,9 @@ Tự động chiến đấu, không bị ánh sáng ban ngày ảnh hưởng, nh
 
 Chỉ có sau khi nghiên cứu Sinh tồn dưới ánh sáng (R03); không bị ánh sáng ảnh hưởng. Mỗi loại có kỹ năng chủ động do người chơi kích hoạt.
 
-- **Lính trấn thủ:** đứng cố định trên tường thành tại vị trí được chọn vào ban đêm, bắn Dị Thể Sáp đến gần vị trí đó; mỗi đội Lính trấn thủ giảm nhẹ sát thương toàn bộ tường thành phải chịu. Không thể di chuyển trong ban ngày. Kỹ năng – **Giữ vững:** toàn bộ tường thành không nhận sát thương trong vài giây. Khắc chế: bậc 1, bậc 5. Mở khóa cùng R03.
-- **Thợ săn (DPS):** chủ động săn mọi Dị Thể Sáp trong bán kính được giao – rời vị trí, truy đuổi và tấn công; sát thương đơn mục tiêu cao nhất trong các binh lính; vũ khí tẩm dung môi khiến mục tiêu không thể hồi máu/tự hồi phục; ưu tiên Dị Thể Sáp hổ, hồi phục và thấu kính. Có thể di chuyển. Kỹ năng – **Hạ sát:** một đòn sát thương lớn, gây thêm sát thương lên Dị Thể Sáp đang hồi máu/tự hồi phục. Khắc chế: bậc 2, bậc 3, bậc 4, bậc 5. Mở khóa qua R04.
-- **Công binh (hỗ trợ):** hồi máu tường thành khi đứng sát tường trong ban ngày và có thể xây lại công trình bị bão phá hủy ngay trong ngày (chậm, vẫn tốn 50% chi phí); bắn súng phụ yếu. Có thể di chuyển, nhưng dễ bị Dị Thể Sáp tấn công khi đứng phía trước tường. Kỹ năng – **Dựng khẩn cấp:** xây lại tức thì một công trình bị phá hủy (cấp 0, không tốn tài nguyên). Khắc chế: gián tiếp – giảm thiệt hại từ bão, hội tụ và bậc 5 (giữ tường). Mở khóa qua R08.
+- **Lính trấn thủ:** cầm khiên đứng chắn trên lối đi, mỗi người chặn được 2 Dị Thể Sáp và đánh giáp lá cà; mỗi đội Lính trấn thủ giảm nhẹ sát thương toàn bộ tường thành phải chịu. Kỹ năng – **Giữ vững:** trong vài giây, toàn bộ tường thành và cả đội không nhận sát thương, và không con nào (trừ trùm) lọt qua được đội. Khắc chế: bậc 1, bậc 5. Mở khóa cùng R03.
+- **Thợ săn (DPS):** đứng trên lối đi, bắn Dị Thể Sáp trong tầm; mỗi người chặn được 1 con; sát thương đơn mục tiêu cao nhất trong các binh lính; vũ khí tẩm dung môi khiến mục tiêu không thể hồi máu/tự hồi phục; ưu tiên Dị Thể Sáp hổ, hồi phục và thấu kính. Có thể di chuyển. Kỹ năng – **Hạ sát:** một đòn sát thương lớn, gây thêm sát thương lên Dị Thể Sáp đang hồi máu/tự hồi phục. Khắc chế: bậc 2, bậc 3, bậc 4, bậc 5. Mở khóa qua R04.
+- **Công binh (hỗ trợ):** khi thấy công trình trong bán kính của đội bị mất máu hoặc bị phá hủy, một người (hai người nếu công trình còn dưới 40% máu) tự đi tới sửa rồi quay về lối đi; luôn có ít nhất một người ở lại chặn đường. Xây lại công trình vẫn chậm và tốn 50% chi phí. Đứng gần tường thì hồi máu cho tường. Mỗi người chặn được 1 con; bắn súng phụ yếu. Kỹ năng – **Dựng khẩn cấp:** xây lại tức thì một công trình bị phá hủy (cấp 0, không tốn tài nguyên). Khắc chế: gián tiếp – giảm thiệt hại từ bão, hội tụ và bậc 5 (giữ tường). Mở khóa qua R08.
 
 #### Bảng khắc chế
 
@@ -521,7 +521,7 @@ Checkpoint: game tự lưu ở đầu mỗi bản đồ (nghiên cứu, đội l
 
 Binh lính chỉ mất máu do Dị Thể Sáp tấn công; ánh sáng và bão không gây sát thương cho binh lính. Thành viên chết không hồi sinh trong ngày; được bổ sung vào ban đêm (mục 4.9).
 
-Mục tiêu của Dị Thể Sáp: tường thành và các đội lính. Công trình không bị tấn công và không có máu; công trình chỉ có hai trạng thái – còn nguyên hoặc bị phá hủy (bởi bão/hội tụ). Với Giáp phản quang, có thêm trạng thái “quá nhiệt”: ngừng hoạt động tới đêm.
+Mục tiêu của Dị Thể Sáp: tường thành và các đội lính. Từ ngày 3, Dị Thể Sáp đi ngang thỉnh thoảng ném sáp vào công trình gần lối đi: công trình có máu riêng (thanh máu chỉ hiện khi bị thương), hết máu thì bị phá hủy, và được sửa đầy vào ban đêm. Trùm không bị ai chặn: nó đi xuyên qua đội lính và đánh người đứng gần nhất. Bão và hội tụ vẫn phá hủy công trình ngay. Với Giáp phản quang, có thêm trạng thái “quá nhiệt”: ngừng hoạt động tới đêm.
 
 ### 4.8 Kinh tế, tiền tệ và chi phí (MEC-07)
 

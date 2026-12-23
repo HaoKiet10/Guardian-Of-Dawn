@@ -95,7 +95,7 @@ namespace GuardianOfDawn.UI
 
             SquadDefinition definition = squad.Definition;
             this.nameLabel.text = definition.DisplayName.ToUpperInvariant();
-            this.portrait.sprite = definition.Sprite;
+            this.portrait.sprite = definition.Portrait;
             if (this.skillIcon != null) this.skillIcon.sprite = definition.Poses.Get(SoldierPose.Skill, Facing.S, out _) ?? definition.Sprite;
             this.skillLabel.text = this.skill != null ? this.skill.DisplayName.ToUpperInvariant() : "";
             this.skillButton.gameObject.SetActive(true);
@@ -161,12 +161,12 @@ namespace GuardianOfDawn.UI
             int rank = wiped ? 0 : this.squad.Rank;
             for (int i = 0; i < this.stars.Length; i++) this.stars[i].color = i < rank ? Color.white : this.starOff;
 
-            float share = this.squad.MaxHp > 0f ? Mathf.Clamp01(this.squad.Hp / this.squad.MaxHp) : 0f;
-            int segments = this.healthFills.Length;
-            for (int i = 0; i < segments; i++)
+            // One segment per soldier: his own health.
+            for (int i = 0; i < this.healthFills.Length; i++)
             {
-                this.healthFills[i].fillAmount = Mathf.Clamp01(share * segments - i);
-                this.healthFills[i].color = share <= 1f / segments ? this.healthLow : this.health;
+                float share = this.squad.HealthShare(i);
+                this.healthFills[i].fillAmount = share;
+                this.healthFills[i].color = share <= 1f / 3f ? this.healthLow : this.health;
             }
 
             SquadDefinition definition = this.squad.Definition;

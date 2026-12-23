@@ -422,10 +422,9 @@ namespace GuardianOfDawn.Editor
         }
 
         private const string PlateFont = "Assets/_Game/UI/Fonts/BarlowCondensed-SemiBold SDF.asset";
-        private const string RankStarPath = "Assets/_Game/UI/Squads/squad_rank_star.png";
         private const string BarSquarePath = "Assets/_Game/UI/Squads/squad_bar_square.png";
 
-        // The rank stars and health bar over the squad, as children of the prefab so they show in the editor.
+        // The point over the squad where "Cấp 2" floats up, as a child of the prefab so it shows in the editor.
         // Leaves a prefab that already has its plate alone (it may have been moved).
         public static void AddPlate(string prefabPath)
         {
@@ -443,11 +442,7 @@ namespace GuardianOfDawn.Editor
                 }
                 if (so.FindProperty("plate").objectReferenceValue == null)
                 {
-                    int soldiers = Mathf.Max(1, root.GetComponentsInChildren<Soldier>(true).Length);
-                    Sprite star = SpriteAsset(RankStarPath, SquadPlate.Star.texture, new Vector2(0.5f, 0.5f), 72f);
-                    // Pivot at the left edge, so a fill grows rightward (as FxShapes.Square).
-                    Sprite square = SpriteAsset(BarSquarePath, FxShapes.Square.texture, new Vector2(0f, 0.5f), 4f);
-                    plate.BuildParts(soldiers, star, square);
+                    plate.BuildParts();
                     Debug.Log($"RosterAssetBuilder: put the rank plate into {prefabPath}");
                 }
                 PrefabUtility.SaveAsPrefabAsset(root, prefabPath);

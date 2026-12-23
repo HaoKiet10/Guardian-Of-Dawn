@@ -122,7 +122,7 @@ namespace GuardianOfDawn
         // Support is the engineers' place at the wall: they walk out from it to repair and come back.
         // Drag them in the Scene view.
         [SerializeField] private SquadSpot[] squadSpots = new SquadSpot[0];
-        // Extra roads engineers may walk along, where the wax routes alone don't join up.
+        // Extra roads squads may walk along, where the wax routes alone don't join up. Nobody is posted on one.
         [SerializeField] private Footpath[] footpaths = new Footpath[0];
         // The Warden's shields. None = one at the wall's centre.
         [SerializeField] private WallShield[] wallShields = new WallShield[0];

@@ -12,9 +12,11 @@ namespace GuardianOfDawn
     //
     // A squad with no controller shows its still poses instead, with a code recoil and a tip-over death.
     //
+    // A squad whose definition has a SoldierLook is drawn from that instead (SoldierAnimator.Look.cs).
+    //
     // It moves only the "Body" child (the sprite), never the soldier itself, so targeting and
     // formation positions are untouched. The sprite pivot is at the feet.
-    public class SoldierAnimator : MonoBehaviour
+    public partial class SoldierAnimator : MonoBehaviour
     {
         // World units per sprite pixel (sprites are 128 px per unit).
         private const float Px = 1f / 128f;
@@ -84,11 +86,9 @@ namespace GuardianOfDawn
         public bool IsDying { get; private set; }
         // True while the Walk state plays.
         public bool Walking { get; private set; }
-        // Loops the skill pose for as long as it is set (Công binh repairing a structure).
-        public bool Working { get; set; }
         // The Animator on the body, or null when the squad has no controller.
         public Animator Animator => this.animator;
-        public float DeathDuration => this.animator != null
+        public float DeathDuration => Look != null ? SoldierLook.FallGone : this.animator != null
             ? this.deathClipLength + this.deathLieTime + this.deathFadeTime
             : this.deathTipTime + this.deathFadeTime;
 
@@ -149,6 +149,12 @@ namespace GuardianOfDawn
             if (IsDying) return;
             Face(direction);
             this.fireUntil = Time.time + this.fireHold;
+            if (Look != null)
+            {
+                this.shotAge = 0f;
+                if (Look.Effects != null) Look.Effects.Muzzle(Look, MuzzlePosition, direction.normalized);
+                return;
+            }
             this.recoilStart = Time.time;
             this.recoilDirection = direction.normalized;
             this.flashUntil = Time.time + this.flashTime;
@@ -197,13 +203,14 @@ namespace GuardianOfDawn
                 Destroy(this.gameObject);
                 return;
             }
-            StartCoroutine(this.animator != null ? DieAnimated() : Die());
+            StartCoroutine(Look != null ? DieDrawn() : this.animator != null ? DieAnimated() : Die());
         }
 
         private void Update()
         {
             if (this.body == null || IsDying) return;
-            Apply();
+            if (Look != null) ApplyLook(Time.deltaTime);
+            else Apply();
         }
 
         // 0 = S, 1 = E, 2 = N; W uses the E row, mirrored.
@@ -212,7 +219,7 @@ namespace GuardianOfDawn
         private void Apply()
         {
             float t = Time.time;
-            bool skilling = this.Working || t < this.skillUntil;
+            bool skilling = t < this.skillUntil;
             bool moving = this.velocity.sqrMagnitude > 1e-4f;
 
             if (this.animator != null)

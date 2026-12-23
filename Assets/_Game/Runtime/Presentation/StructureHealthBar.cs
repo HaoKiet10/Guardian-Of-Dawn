@@ -3,7 +3,7 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     // The bar under a built structure: how many storm bolts it can still take (Structure.StormHitsToShatter),
-    // one segment per bolt. A bolt that leaves it standing empties a segment with a jolt, a burst of embers and
+    // one segment per bolt, or the health the wax left it (StructureHealth) when that is less. A bolt that leaves it standing empties a segment with a jolt, a burst of embers and
     // smoke, and the cracked structure keeps smoking until it is destroyed or rebuilt. Presentation only.
     public class StructureHealthBar : MonoBehaviour
     {
@@ -16,6 +16,7 @@ namespace GuardianOfDawn
         private static readonly Color Back = new Color(0.3f, 0.12f, 0.1f, 0.95f);
         private static readonly Color Healthy = new Color(0.45f, 0.9f, 0.35f, 1f);
         private static readonly Color Hurt = new Color(1f, 0.55f, 0.15f, 1f);
+        private static readonly Color Mending = new Color(0.6f, 1f, 0.8f, 1f);
         private static readonly Color Hot = new Color(1f, 0.45f, 0.1f, 1f);
 
         private Structure structure;
@@ -24,6 +25,7 @@ namespace GuardianOfDawn
         private SpriteRenderer shine;
         private SpriteRenderer[] dividers = new SpriteRenderer[0];
         private float shown = 1f;
+        private float lastHealth = 1f;
         private float hitTime = float.NegativeInfinity;
         private float nextSmoke;
 
@@ -70,7 +72,7 @@ namespace GuardianOfDawn
             get
             {
                 if (this.structure.State == StructureState.Rubble) return 0f;
-                return 1f - (float)this.structure.StormHits / Structure.StormHitsToShatter;
+                return Mathf.Min(1f - (float)this.structure.StormHits / Structure.StormHitsToShatter, StructureHealth.ShareOf(this.structure));
             }
         }
 
@@ -109,7 +111,7 @@ namespace GuardianOfDawn
             this.root.gameObject.SetActive(visible);
             if (!visible)
             {
-                this.shown = this.Health;
+                this.shown = this.lastHealth = this.Health;
                 return;
             }
 
@@ -117,6 +119,9 @@ namespace GuardianOfDawn
             float health = this.Health;
             this.shown = Mathf.MoveTowards(this.shown, health, Time.deltaTime * 2.5f);
             if (health > this.shown) this.shown = health;
+            // A wax's throw shakes it too (a storm bolt does it with sparks, in OnHit).
+            if (health < this.lastHealth - 0.001f) this.hitTime = Time.time;
+            this.lastHealth = health;
             float sinceHit = Time.time - this.hitTime;
             Vector3 shake = sinceHit < 0.35f ? (Vector3)(Random.insideUnitCircle * 0.05f * (1f - sinceHit / 0.35f)) : Vector3.zero;
             this.root.position = this.transform.position + Vector3.down * BelowPivot + shake;
@@ -127,6 +132,7 @@ namespace GuardianOfDawn
             this.shine.transform.localScale = new Vector3(width, Height * 0.3f, 1f);
             bool hot = this.structure.State == StructureState.Overheated;
             Color color = hot ? Hot : Color.Lerp(Hurt, Healthy, health);
+            if (StructureHealth.IsBeingMended(this.structure)) color = Color.Lerp(color, Mending, 0.6f + 0.4f * Mathf.Sin(Time.time * 8f));
             if (sinceHit < 0.25f) color = Color.Lerp(Color.white, color, sinceHit / 0.25f);
             this.fill.color = color;
             this.fill.transform.localPosition = new Vector3(left, 0f, 0f);

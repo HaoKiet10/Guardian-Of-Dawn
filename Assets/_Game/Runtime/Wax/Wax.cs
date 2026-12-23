@@ -33,10 +33,11 @@ namespace GuardianOfDawn
         // Wax at the wall queue in rows this far apart, five to a row, so none hides behind another.
         private const float WallRowDepth = 0.4f;
         private const int WallRowSize = 5;
-        // The squad standing in its way (Thợ săn), and the time to its next blow at them.
+        // The squad standing in its way, and the time to its next blow at them.
         private Squad blocker;
         private float strikeIn;
         private const float StrikeSeconds = 1f;
+        private const float TrampleReach = 0.8f;
         private readonly HashSet<object> channelSources = new HashSet<object>();
 
         // True while a trait focuses light (lens convergence, the Living Prism's beams). The prism's core opens then.
@@ -224,6 +225,7 @@ namespace GuardianOfDawn
             this.blocker = Squad.BlockerOf(this);
             // Half a beat before the first blow, so meeting a squad does not hurt it at once.
             if (this.blocker != was) this.strikeIn = StrikeSeconds * 0.5f;
+            if (this.definition.IsBoss) Trample();
 
             if (this.holdTimeLeft > 0f)
             {
@@ -293,8 +295,24 @@ namespace GuardianOfDawn
             this.strikeIn -= Time.deltaTime;
             if (this.strikeIn > 0f) return;
             this.strikeIn += StrikeSeconds;
-            Soldier soldier = this.blocker.NearestSoldier(this.transform.position);
-            if (soldier != null) soldier.TakeDamage(this.definition.WallDamagePerSecond * StrikeSeconds);
+            Strike(this.blocker.FoeOf(this));
+        }
+
+        private void Strike(Soldier soldier)
+        {
+            if (soldier != null) soldier.TakeBlow(this.definition.WallDamagePerSecond * StrikeSeconds, this.transform.position);
+        }
+
+        // Nobody stops a boss: it walks through, striking the soldier closest in its way once a second.
+        private void Trample()
+        {
+            if (this.SpeedMultiplier <= 0f) return;
+            this.strikeIn -= Time.deltaTime;
+            if (this.strikeIn > 0f) return;
+            Soldier soldier = Squad.InTheWayOf(this.transform.position, TrampleReach);
+            if (soldier == null) return;
+            this.strikeIn = StrikeSeconds;
+            Strike(soldier);
         }
 
         private void ReachWall()

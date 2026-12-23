@@ -1,0 +1,1407 @@
+fileFormatVersion: 2
+guid: 1a0cc9ed8cf630747bb291508495a49d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 136.00327
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hunter_r1_fall_0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1393
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 612aca9b5ec1e5d48b1391eb875d2347
+      internalID: 1906958371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_0_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 1393
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8553d0d305ef364f84da6a937bbb69c
+      internalID: 327096223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_0_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1393
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7485fa2b2252d8d4ead9b992797c3e25
+      internalID: 607335256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_0_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 1393
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bff935851a33534bb10e55a388c4c3b
+      internalID: 1768090449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_0_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1393
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcf822f21839cb14e89d3b2a3e590826
+      internalID: -1688371737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_0_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 1393
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad6dd99cede4cb64e95d9726709035d4
+      internalID: -1255162147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_0_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1393
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a7f4822355b4844989debfc21d23670
+      internalID: -1142054132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1194
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68c5f117e1347364ab4aa81c0b74688f
+      internalID: -1263820654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_1_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 1194
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1929dd5cdf85a7245a13adaa09e811a7
+      internalID: 2130749265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_1_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1194
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a030b4f42e5cbb4b9ec37ddc583eb28
+      internalID: -92821185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_1_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 1194
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc5b13274960fc740a556ed48a00943e
+      internalID: -1389500659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_1_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1194
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afe1dbbd8ebd3ff4b8b5a50e64391246
+      internalID: 184889219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_1_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 1194
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bcdb563ad592cc41a2ed0ee352fa890
+      internalID: -1816842047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_1_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 1194
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97be34e18aef7664995f4e810af27ba5
+      internalID: -1577912752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 995
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8a7f9dfcdb621d4c9356ba9686a51e4
+      internalID: -1061839392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_2_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 995
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e562cb0c70efd94eaa7dc6071b6746c
+      internalID: -732818880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_2_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 995
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0fa0fac5e2192a41928067fbcd8e59f
+      internalID: -335358024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_2_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 995
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8773b52949fcf746a57b6cbecb18443
+      internalID: -16079168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_2_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 995
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dece7576a6610d4d8c864eb4df7bb77
+      internalID: -2048528229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_2_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 995
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7576c8d92b2c484494ad233465e922c
+      internalID: -156986832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_2_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 995
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 214af89a5c9c2e04ea3d531437b611b9
+      internalID: 510096154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 796
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f15bc9fd0f087d14fb84782f896208e7
+      internalID: -58427200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_3_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 796
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c8a704c981aa8046abf9311e4e0f6d9
+      internalID: -1371629891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_3_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 796
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7b65c407e6716b4eba276db6133a46a
+      internalID: 1176797313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_3_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 796
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7db732a01f4c0a046aec7f8c89750706
+      internalID: 2141256828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_3_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 796
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e87933aa1a609d49ad6c788ee72579e
+      internalID: -2525881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_3_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 796
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c19518eab53fe6446813c62e233be3cd
+      internalID: 833639899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_3_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 796
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda178ca87c22074b971bf19898de8d9
+      internalID: 758877368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 597
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55431ad03631a3447aa7fbd101e5441a
+      internalID: -895764391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_4_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 597
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13abe6a789ac84b44a5bd81b85eddca4
+      internalID: 721530777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_4_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 597
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e04ede36881a4e547af97cc3f9ee90b7
+      internalID: 876699026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_4_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 597
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d5eb1fc272e151478f9aae44bce0c25
+      internalID: 852122336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_4_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 597
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53b0b7203035e7c479bb9b2553e3b0a5
+      internalID: -177039668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_4_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 597
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 495412899f4806a40a75b87b282338f6
+      internalID: 133072167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_4_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 597
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 479c707d6a1dc0340a9a87ddb8e3f781
+      internalID: -1000422599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 398
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06905a84cc4183142a3e3c1a4075e463
+      internalID: 457567234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_5_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 398
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae2b29e713718db46b9c78c0c8c62ecf
+      internalID: -2078814335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_5_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 398
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 594f759d12f7876439d9eb417151316f
+      internalID: -2132237808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_5_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 398
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fe9d69527be0054a9f9707c393f6c11
+      internalID: 715518247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_5_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 398
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3618e748ac7174e40892c5f4f22b87b9
+      internalID: -500199302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_5_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 398
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 824d16854d3059544bfd6fb06e3c00b3
+      internalID: -997046434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_5_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 398
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b97416c126d6fb8498f6f4fa76af2df5
+      internalID: 588309943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 199
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 443e7ebaef6abb44ea69f7c07169e0cd
+      internalID: -1474145621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_6_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 199
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f137ea72f967ca4fa75d1779f1ab84a
+      internalID: 2115785070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_6_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 199
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b487ab5ea8736d548bfe2e9b46969dfa
+      internalID: -1417919999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_6_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 199
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cfd2da2a6a93ed4f927d618a988b588
+      internalID: 133037226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_6_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 199
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d398cd64df0ef444cbd9afd80d321e3d
+      internalID: 984663128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_6_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 199
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b604b661ad50b446858ec502e134486
+      internalID: 210880320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_6_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 199
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11ff1a4f125338640983ae8886d12bd6
+      internalID: 848291908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_7_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4e77db24e4af7e4d9fa7a1814a25350
+      internalID: 2021059759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_7_1
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 0
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cb248f25c9e00c4b836ba1ab87acdf8
+      internalID: 446901503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_7_2
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 629295c917ba02344b51a5f4a21d15e4
+      internalID: -599548335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_7_3
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 0
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9423e11a0095474294a662b7d5a4924
+      internalID: -1083531301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_7_4
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 0
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f571b7bf45449be4baf60d799a223779
+      internalID: -1939388903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_7_5
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 0
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc2d95301c89d45499157d0225483908
+      internalID: 2125960629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hunter_r1_fall_7_6
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 0
+        width: 199
+        height: 199
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de16ab70befe4604c8a16e30227fa703
+      internalID: -708366884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dab4323d1692de141965ddf2a9bd5406
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hunter_r1_fall_0_0: 1906958371
+      hunter_r1_fall_0_1: 327096223
+      hunter_r1_fall_0_2: 607335256
+      hunter_r1_fall_0_3: 1768090449
+      hunter_r1_fall_0_4: -1688371737
+      hunter_r1_fall_0_5: -1255162147
+      hunter_r1_fall_0_6: -1142054132
+      hunter_r1_fall_1_0: -1263820654
+      hunter_r1_fall_1_1: 2130749265
+      hunter_r1_fall_1_2: -92821185
+      hunter_r1_fall_1_3: -1389500659
+      hunter_r1_fall_1_4: 184889219
+      hunter_r1_fall_1_5: -1816842047
+      hunter_r1_fall_1_6: -1577912752
+      hunter_r1_fall_2_0: -1061839392
+      hunter_r1_fall_2_1: -732818880
+      hunter_r1_fall_2_2: -335358024
+      hunter_r1_fall_2_3: -16079168
+      hunter_r1_fall_2_4: -2048528229
+      hunter_r1_fall_2_5: -156986832
+      hunter_r1_fall_2_6: 510096154
+      hunter_r1_fall_3_0: -58427200
+      hunter_r1_fall_3_1: -1371629891
+      hunter_r1_fall_3_2: 1176797313
+      hunter_r1_fall_3_3: 2141256828
+      hunter_r1_fall_3_4: -2525881
+      hunter_r1_fall_3_5: 833639899
+      hunter_r1_fall_3_6: 758877368
+      hunter_r1_fall_4_0: -895764391
+      hunter_r1_fall_4_1: 721530777
+      hunter_r1_fall_4_2: 876699026
+      hunter_r1_fall_4_3: 852122336
+      hunter_r1_fall_4_4: -177039668
+      hunter_r1_fall_4_5: 133072167
+      hunter_r1_fall_4_6: -1000422599
+      hunter_r1_fall_5_0: 457567234
+      hunter_r1_fall_5_1: -2078814335
+      hunter_r1_fall_5_2: -2132237808
+      hunter_r1_fall_5_3: 715518247
+      hunter_r1_fall_5_4: -500199302
+      hunter_r1_fall_5_5: -997046434
+      hunter_r1_fall_5_6: 588309943
+      hunter_r1_fall_6_0: -1474145621
+      hunter_r1_fall_6_1: 2115785070
+      hunter_r1_fall_6_2: -1417919999
+      hunter_r1_fall_6_3: 133037226
+      hunter_r1_fall_6_4: 984663128
+      hunter_r1_fall_6_5: 210880320
+      hunter_r1_fall_6_6: 848291908
+      hunter_r1_fall_7_0: 2021059759
+      hunter_r1_fall_7_1: 446901503
+      hunter_r1_fall_7_2: -599548335
+      hunter_r1_fall_7_3: -1083531301
+      hunter_r1_fall_7_4: -1939388903
+      hunter_r1_fall_7_5: 2125960629
+      hunter_r1_fall_7_6: -708366884
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

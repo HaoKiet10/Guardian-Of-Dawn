@@ -229,6 +229,12 @@ namespace GuardianOfDawn
             SetColorMultiplier(1f);
         }
 
+        // Công binh closed the cracks a storm bolt left.
+        public void MendCracks()
+        {
+            if (this.state != StructureState.Rubble) this.StormHits = 0;
+        }
+
         public void Rebuild()
         {
             if (this.state == StructureState.Active) return;

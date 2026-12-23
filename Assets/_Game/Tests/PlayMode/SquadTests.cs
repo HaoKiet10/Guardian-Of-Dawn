@@ -70,37 +70,36 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
-        public IEnumerator SharedHealth_ASoldierFallsAtEachThirdLost_LastOneWipesSquad()
+        public IEnumerator Hit_CostsOnlyTheSoldierItLandsOn_WhoFallsAtHisOwnZero()
         {
             Squad squad = MakeSquad(SquadDef(members: 3, hp: 90f), Vector2.zero);
             yield return null;
             int wipedEvents = 0;
             squad.Wiped += _ => wipedEvents++;
-            Soldier first = squad.Members[0];
-            Soldier second = squad.Members[1];
-            Soldier third = squad.Members[2];
+            Soldier first = squad.Members[0], second = squad.Members[1], third = squad.Members[2];
 
             first.TakeDamage(20f);
-            Assert.AreEqual(70f, squad.Hp, "hits come off the squad's shared health");
-            Assert.AreEqual(3, squad.AliveCount, "above 2/3: everyone still stands");
+            Assert.AreEqual(10f, first.Hp, 0.001f);
+            Assert.AreEqual(30f, second.Hp, 0.001f, "nobody else is hurt");
+            Assert.AreEqual(30f, third.Hp, 0.001f);
+            Assert.AreEqual(70f, squad.Hp, 0.001f, "the squad has what its soldiers have left");
 
-            second.TakeDamage(10f);
-            yield return null;
-            Assert.AreEqual(60f, squad.Hp);
-            Assert.AreEqual(2, squad.AliveCount, "at 2/3 one soldier falls");
-            Assert.IsFalse(second.IsAlive, "the one whose hit crossed the line");
-            Assert.IsFalse(SoldierRegistry.Soldiers.Contains(second), "and he leaves the registry, so wax stop targeting him");
-            Assert.IsTrue(first.IsAlive);
+            second.TakeDamage(29f);
+            Assert.AreEqual(3, squad.AliveCount, "two thirds are nearly gone, but everyone has some left");
 
-            first.TakeDamage(30f);
+            second.TakeDamage(50f);
             yield return null;
-            Assert.AreEqual(1, squad.AliveCount, "at 1/3 the second falls");
-            Assert.IsFalse(first.IsAlive);
+            Assert.IsFalse(second.IsAlive);
+            Assert.AreEqual(2, squad.AliveCount, "what is left of the blow hurts nobody");
+            Assert.AreEqual(10f, first.Hp, 0.001f);
+            Assert.AreEqual(30f, third.Hp, 0.001f);
+            Assert.IsFalse(SoldierRegistry.Soldiers.Contains(second), "he leaves the registry, so wax stop targeting him");
+
+            first.TakeDamage(10f);
             Assert.AreEqual(0, wipedEvents);
-
             third.TakeDamage(30f);
             yield return null;
-            Assert.IsTrue(squad.IsWiped, "at 0 the last one falls");
+            Assert.IsTrue(squad.IsWiped);
             Assert.AreEqual(1, wipedEvents);
             Assert.AreEqual(0, SoldierRegistry.Soldiers.Count(s => s != null && s.Squad == squad));
 
@@ -111,17 +110,20 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
-        public IEnumerator SharedHealth_ABigHitCanDropTwoSoldiersAtOnce()
+        public IEnumerator HealthBar_ShowsOnlyOverTheSoldierWhoIsHurt()
         {
             Squad squad = MakeSquad(SquadDef(members: 3, hp: 90f), Vector2.zero);
             yield return null;
-            Soldier hit = squad.Members[0];
-
-            hit.TakeDamage(70f);
             yield return null;
-            Assert.AreEqual(20f, squad.Hp);
-            Assert.AreEqual(1, squad.AliveCount, "below 1/3 only one is left standing");
-            Assert.IsFalse(hit.IsAlive, "the soldier who took the hit is among the fallen");
+            Assert.IsFalse(squad.Members.Any(s => s.BarVisible), "nobody is hurt");
+
+            squad.Members[1].TakeDamage(15f);
+            yield return null;
+            Assert.IsFalse(squad.Members[0].BarVisible);
+            Assert.IsTrue(squad.Members[1].BarVisible);
+            Assert.IsFalse(squad.Members[2].BarVisible);
+            Assert.AreEqual(0.5f, squad.HealthShare(1), 0.001f);
+            Assert.AreEqual(1f, squad.HealthShare(0), 0.001f);
         }
 
         [UnityTest]
@@ -139,8 +141,7 @@ namespace GuardianOfDawn.Tests
 
             Transform plateInPrefab = prefab.transform.Find("Squad Plate");
             Assert.IsNotNull(plateInPrefab, "the rank plate is part of the prefab, so it shows in the editor");
-            Assert.IsNotNull(plateInPrefab.Find("Star 1").GetComponent<SpriteRenderer>().sprite);
-            Assert.IsNotNull(plateInPrefab.Find("Health/Soldier 3"), "one health segment per soldier");
+            Assert.AreEqual(0, plateInPrefab.childCount, "no stars on the map: the HUD card shows the rank");
 
             Squad squad = Object.Instantiate(prefab);
             Track(squad.gameObject);
@@ -151,7 +152,6 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(3, squad.GetComponentsInChildren<Soldier>().Length, "no extra soldiers are spawned");
             Assert.AreEqual(1, squad.GetComponentsInChildren<SquadPlate>().Length);
             Assert.AreEqual(1, squad.transform.Cast<Transform>().Count(t => t.name == "Squad Plate"), "the prefab's plate is used, not a second one");
-            Assert.AreEqual(1, squad.GetComponent<SquadPlate>().StarsShown);
             Assert.AreEqual(3, SoldierRegistry.Soldiers.Count(s => s.Squad == squad));
             Assert.AreEqual(squad.Definition.MaxHp, squad.Hp);
             foreach (Soldier soldier in squad.Members)
@@ -226,6 +226,7 @@ namespace GuardianOfDawn.Tests
             Assert.IsNotNull(source, name + " squad asset");
             Assert.IsNotNull(source.Animator, "run Guardian Of Dawn > Art > Build Squad Animations");
             SquadDefinition def = Track(Object.Instantiate(source));
+            SetField(def, "looks", new SoldierLook[0]); // the older drawings, which still play without a look
             SetField(def, "memberCount", 1);
             SetField(def, "range", range);
             SetField(def, "tba", tba);
@@ -404,7 +405,7 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(2, squad.AliveCount);
 
             squad.AddXp(10);
-            Assert.AreEqual(60f + 13.5f, squad.Hp, 0.001f);
+            Assert.AreEqual(2f * 30f * 1.15f, squad.Hp, 0.001f, "each one standing gains his own share");
             Assert.AreEqual(2, squad.AliveCount, "a rank up does not bring the fallen back");
         }
 
@@ -462,7 +463,7 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(3, squad.Rank);
 
             squad.BeginWave();
-            squad.Members[0].TakeDamage(1000f);
+            squad.TakeDamage(1000f);
             yield return null;
             Assert.IsTrue(squad.IsWiped);
             Assert.AreEqual(1, squad.Rank, "the whole squad fell: the rank is gone");
@@ -504,16 +505,15 @@ namespace GuardianOfDawn.Tests
         private SquadPlate AddPlate(Squad squad) => squad.gameObject.AddComponent<SquadPlate>();
 
         [UnityTest]
-        public IEnumerator Plate_ShowsOneStarPerRank_AndARankUpMakesTheSoldiersGlow()
+        public IEnumerator Plate_ShowsNoStars_AndARankUpMakesTheSoldiersGlow()
         {
             Squad squad = MakeSquad(RankDef(), new Vector2(20f, 20f));
-            SquadPlate plate = AddPlate(squad);
+            AddPlate(squad);
             yield return null;
-            Assert.AreEqual(1, plate.StarsShown, "rank 1: one star");
+            Assert.AreEqual(0, squad.transform.Find("Squad Plate").childCount, "nothing over the soldiers");
 
             squad.AddXp(10);
             yield return null;
-            Assert.AreEqual(2, plate.StarsShown);
             foreach (Soldier soldier in squad.Members)
             {
                 Color c = Body(soldier).color;
@@ -524,29 +524,17 @@ namespace GuardianOfDawn.Tests
             yield return Seconds(1.2f);
             foreach (Soldier soldier in squad.Members) Assert.AreEqual(Color.white, Body(soldier).color, "the glow fades");
             Assert.IsNull(squad.transform.Find("Squad Plate/Rank Up"), "the label is gone");
-
-            squad.AddXp(100);
-            yield return null;
-            Assert.AreEqual(3, plate.StarsShown);
         }
 
         [UnityTest]
-        public IEnumerator Plate_HealthBar_HiddenAtFull_ASegmentPerSoldier_EmptiesAsTheyFall()
+        public IEnumerator Plate_GoesWithTheLastSoldier()
         {
             Squad squad = MakeSquad(RankDef(hp: 90f), new Vector2(20f, 20f));
-            SquadPlate plate = AddPlate(squad);
+            AddPlate(squad);
             yield return null;
-            Assert.IsFalse(plate.BarVisible, "a squad at full health shows no bar");
+            Assert.IsTrue(squad.transform.Find("Squad Plate").gameObject.activeSelf);
 
-            squad.Members[0].TakeDamage(45f);
-            yield return null;
-            Assert.IsTrue(plate.BarVisible);
-            Assert.AreEqual(1f, plate.SegmentFill(0), 0.001f);
-            Assert.AreEqual(0.5f, plate.SegmentFill(1), 0.001f, "the second soldier's share is half gone");
-            Assert.AreEqual(0f, plate.SegmentFill(2), 0.001f, "the third soldier fell with his share");
-            Assert.AreEqual(2, squad.AliveCount);
-
-            squad.Members[0].TakeDamage(1000f);
+            squad.TakeDamage(1000f);
             yield return null;
             Assert.IsFalse(squad.transform.Find("Squad Plate").gameObject.activeSelf, "a wiped squad has no plate");
         }

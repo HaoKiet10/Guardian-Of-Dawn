@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
-    // Where a squad of a type stands (GDD 4.6): Lính trấn thủ on the wall, Thợ săn along the roads,
-    // Công binh beside the structures and the wall.
+    // Which posts a type takes first (GDD 4.6): Lính trấn thủ by the wall, Thợ săn further up the road, Công binh by
+    // the structures. Every post is on the road, and any squad may stand on any free one.
     public enum SquadPostKind
     {
         Road,
@@ -12,8 +12,7 @@ namespace GuardianOfDawn
     }
 
     // One type of soldier squad (GDD 4.6): Lính trấn thủ, Thợ săn, Công binh.
-    // A squad is three soldiers standing close together. They share the squad's health: one soldier
-    // falls for every third of it lost. Range, attack speed and damage are per soldier.
+    // A squad is three soldiers standing close together, each with his own third of its health. Range, attack speed and damage are per soldier.
     [CreateAssetMenu(menuName = "Guardian Of Dawn/Squad Definition")]
     public class SquadDefinition : ScriptableObject
     {
@@ -27,7 +26,7 @@ namespace GuardianOfDawn
         // Walking speed when sent to another post in the day, in units a second.
         [SerializeField, Min(0.1f)] private float moveSpeed = 1.6f;
 
-        // Health of the whole squad, shared by its soldiers. A squad on the wall lends all of it to the wall.
+        // Health of the whole squad: each soldier has an equal part of it, his own.
         [SerializeField, Min(1f)] private float maxHp = 90f;
         [SerializeField, Min(0.1f)] private float range = 3f;
         //tba = time between attack
@@ -41,24 +40,36 @@ namespace GuardianOfDawn
         [SerializeField, Min(0f)] private float rowDepth = 0.25f;
         // Icon and fallback look (idle, facing the camera).
         [SerializeField] private Sprite sprite;
+        // The drawn bust on the HUD (Tools/ArtGen/gen_squad_portraits.py). Empty = the icon above.
+        [SerializeField] private Sprite portrait;
 
         [Header("Role (GDD 4.6)")]
         // Thợ săn: each hit stops the wax healing for this long (solvent-dipped rounds). 0 = no effect.
         [SerializeField, Min(0f)] private float healBlockSeconds;
-        // Thợ săn: how many wax each standing soldier stops on the road (they fight the squad instead of walking
-        // on). Wax past that number walk by, and bosses are never stopped. 0 = does not block.
+        // How many wax each standing soldier stops on the road (they fight him instead of walking on). Wax past that number walk by, and bosses are never stopped. 0 = does not block.
         [SerializeField, Min(0)] private int blocksPerSoldier;
         // How close to the squad a wax has to come to be stopped.
         [SerializeField, Min(0.1f)] private float blockRadius = 0.6f;
         // Công binh: wall health repaired a second in the day, while it stands at its place beside the wall.
         [SerializeField, Min(0f)] private float wallRepairPerSecond;
-        // Công binh: how long it takes to put up a ruined structure in the day. It walks there from the wall,
-        // however far, does it for free and comes back. 0 = does not go out to repair.
+        // Công binh: structure health one soldier mends a second at rank 1, and the share each rank adds. 0 = none.
+        [SerializeField, Min(0f)] private float towerRepairPerSecond;
+        [SerializeField, Min(0f)] private float towerRepairRankBonus = 0.3f;
+        // From the start of a blow at a wax he holds until it lands. 0 = no blows: he shoots it instead.
+        [SerializeField, Min(0f)] private float strikeSeconds;
+        // How fast his bullets fly, in units a second. 0 = a shot hits at once.
+        [SerializeField, Min(0f)] private float bulletSpeed;
+        // Strikes with a shield, which pushes the air in front of it.
+        [SerializeField] private bool shielded;
+        // Công binh: how long it takes to put up a ruined structure within its range in the day, for free.
+        // 0 = does not rebuild.
         [SerializeField, Min(0f)] private float rebuildSeconds;
         // The same for cooling down an overheated one.
         [SerializeField, Min(0f)] private float coolSeconds = 4f;
 
         [Header("Look")]
+        // The drawn frames per rank (Guardian Of Dawn > Art > Build Soldier Looks). Without them the poses below play.
+        [SerializeField] private SoldierLook[] looks = new SoldierLook[0];
         [SerializeField] private SoldierPoses poses = new SoldierPoses();
         // Plays the poses as clips (built from them by Guardian Of Dawn > Art > Build Squad Animations).
         // Empty = SoldierAnimator shows the stills.
@@ -92,8 +103,6 @@ namespace GuardianOfDawn
         public int MemberCount => this.memberCount;
         public SquadPostKind PostKind => this.postKind;
         public float MoveSpeed => this.moveSpeed;
-        // GDD 4.6: Lính trấn thủ hold their place on the wall in the day; the others can be moved any time.
-        public bool MovesInDay => this.postKind != SquadPostKind.Wall;
         public float MaxHp => this.maxHp;
         public float Range => this.range;
         public float TBA => this.tba;
@@ -102,12 +111,21 @@ namespace GuardianOfDawn
         public float Spacing => this.spacing;
         public float RowDepth => this.rowDepth;
         public Sprite Sprite => this.sprite;
+        public Sprite Portrait => this.portrait != null ? this.portrait : this.sprite;
         public SoldierPoses Poses => this.poses;
         public RuntimeAnimatorController Animator => this.animator;
         public Sprite MuzzleFlash => this.muzzleFlash;
         public float HealBlockSeconds => this.healBlockSeconds;
         public int BlocksPerSoldier => this.blocksPerSoldier;
         public float BlockRadius => this.blockRadius;
+        public float StrikeSeconds => this.strikeSeconds;
+        public float BulletSpeed => this.bulletSpeed;
+        public bool IsShielded => this.shielded;
+        public float TowerRepairPerSecond => this.towerRepairPerSecond;
+        public float TowerRepairAt(int rank) => this.towerRepairPerSecond * (1f + this.towerRepairRankBonus * (Mathf.Clamp(rank, 1, MaxRank) - 1));
+        // The look of a rank, or null when none is drawn.
+        public SoldierLook LookAt(int rank) =>
+            this.looks == null || this.looks.Length == 0 ? null : this.looks[Mathf.Clamp(rank, 1, this.looks.Length) - 1];
         public float WallRepairPerSecond => this.wallRepairPerSecond;
         public float RebuildSeconds => this.rebuildSeconds;
         public float CoolSeconds => this.coolSeconds;

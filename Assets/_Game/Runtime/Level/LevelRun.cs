@@ -133,27 +133,8 @@ namespace GuardianOfDawn
         public IReadOnlyList<SquadPost> SquadPosts => this.squadPosts;
         // The wax routes, in the order the days' spawns name them.
         public IReadOnlyList<WaxPath> Routes => this.routes;
-
-        private SquadRoads roads;
-        // The roads Công binh walk along: the wax routes and the map's extra footpaths.
-        public SquadRoads Roads
-        {
-            get
-            {
-                if (this.roads != null) return this.roads;
-                var lines = new List<IReadOnlyList<Vector2>>();
-                foreach (WaxPath route in this.routes)
-                {
-                    if (route == null) continue;
-                    var points = new Vector2[route.Count];
-                    for (int i = 0; i < points.Length; i++) points[i] = route.GetPoint(i);
-                    lines.Add(points);
-                }
-                foreach (LevelDefinition.Footpath path in this.Definition.Footpaths) lines.Add(path.points);
-                this.roads = new SquadRoads(lines);
-                return this.roads;
-            }
-        }
+        // The same routes as roads the squads stand and walk on.
+        public RoadNet Roads { get; private set; }
         // The player's squads on this map, in the order they joined.
         public IReadOnlyList<Squad> Squads => this.squads;
         public int MaxSquads => this.maxSquads;
@@ -165,6 +146,7 @@ namespace GuardianOfDawn
         private void Awake()
         {
             ResolveDefinition();
+            PutPostsOnRoads();
             this.Resources = this.Definition.StartResources;
             this.random = this.seed != 0 ? new System.Random(this.seed) : new System.Random();
             this.Research = new ResearchState(this.Definition.StartingResearch);
@@ -181,6 +163,7 @@ namespace GuardianOfDawn
             // The first night: day 1's storm is decided now, like every later day's (GDD 4.11).
             this.stormSchedule.Decide(this.Day, this.random);
             if (this.useRoster) BringSquads();
+            if (!this.IsTutorial) this.gameObject.AddComponent<TowerSiege>().Begin(this);
             // The campaign has begun (or this map is being retried): the menu now offers "Tiếp tục" back to it.
             // The active scene, not this object's: tests load a map scene additively next to their own.
             // The tutorial is left out, so replaying it from the menu never moves "Tiếp tục" off the campaign.
@@ -192,6 +175,45 @@ namespace GuardianOfDawn
             ApplyTimeScale();
         }
 
+        // Squads fight on the road: every post goes to the nearest road, in the layout's order, a squad's length apart.
+        private void PutPostsOnRoads()
+        {
+            this.Roads = new RoadNet(this.routes, this.definition.Footpaths);
+            if (this.Roads.Lines.Count == 0) return;
+            var taken = new List<Vector2>();
+            foreach (SquadPost post in this.squadPosts)
+            {
+                if (post == null) continue;
+                RoadLine road = this.Roads.Nearest(post.Position, out float wanted, out _);
+                Vector2 spot = SpotNear(road, wanted, taken, out float distance);
+                post.MoveTo(spot, ByTheWall(road, distance));
+                taken.Add(spot);
+            }
+        }
+
+        private const float SquadLength = 1f, ByTheWallReach = 1.5f;
+
+        // Not in the mouth of the road, nor where the wax crowd at the wall.
+        private static float KeepOffEnds(RoadLine road, float distance) =>
+            road.Length <= SquadLength * 2f ? road.Length * 0.5f : Mathf.Clamp(distance, SquadLength, road.Length - SquadLength);
+
+        private static bool ByTheWall(RoadLine road, float distance) => road.Length - distance <= ByTheWallReach;
+
+        // The free place on `road` closest to `wanted`, up or down the road.
+        private static Vector2 SpotNear(RoadLine road, float wanted, List<Vector2> taken, out float distance)
+        {
+            for (float off = 0f; off <= road.Length; off += 0.1f)
+            {
+                for (int sign = -1; sign <= 1; sign += 2)
+                {
+                    distance = KeepOffEnds(road, wanted + off * sign);
+                    Vector2 spot = road.PointAt(distance);
+                    if (!taken.Exists(other => Vector2.Distance(other, spot) < SquadLength)) return spot;
+                }
+            }
+            distance = KeepOffEnds(road, wanted);
+            return road.PointAt(distance);
+        }
         // The fight speed (×1 or ×2) picked last, kept between nights and between campaign maps.
         public const string SpeedKey = "GuardianOfDawn.GameSpeed";
 
@@ -514,21 +536,25 @@ namespace GuardianOfDawn
             }
         }
 
-        // A free post a squad of `type` could stand on, in the layout's order, or null.
+        // The free post a new squad of `type` takes: the first of its own kind in the layout's order, else any.
         public SquadPost FreePostFor(SquadDefinition type)
         {
+            if (type == null) return null;
+            SquadPost any = null;
             foreach (SquadPost post in this.squadPosts)
             {
-                if (post != null && post.IsFree && type != null && post.Kind == type.PostKind) return post;
+                if (post == null || !post.IsFree) continue;
+                if (post.Kind == type.PostKind) return post;
+                if (any == null) any = post;
             }
-            return null;
+            return any;
         }
 
         public bool CanTrain(Squad prefab) =>
             prefab != null && IsUnlocked(prefab.Definition) && this.CanBuild && this.HasSquadRoom && CanAfford(prefab.Definition.TrainCost)
             && !HasSquadOf(prefab.Definition) && FreePostFor(prefab.Definition) != null;
 
-        // Trains a new squad at rank 1 (GDD 4.5) and stands it on the first free post of its kind.
+        // Trains a new squad at rank 1 (GDD 4.5) and stands it on a free post.
         public Squad Train(Squad prefab)
         {
             if (!CanTrain(prefab)) return null;
@@ -555,26 +581,41 @@ namespace GuardianOfDawn
             return true;
         }
 
-        // Whether `squad` can be sent to another post now: any time at night; in the day only the squads
-        // that move in the day (not Lính trấn thủ, GDD 4.6).
+        // Whether `squad` can be sent somewhere else now: any time, day or night.
         public bool CanMoveSquad(Squad squad) =>
-            squad != null && !squad.IsWiped && this.squads.Contains(squad) && !this.IsOver
-            && (this.Phase == LevelPhase.Night || (this.Phase == LevelPhase.Day && squad.Definition.MovesInDay));
+            squad != null && !squad.IsWiped && this.squads.Contains(squad) && (this.Phase == LevelPhase.Night || this.Phase == LevelPhase.Day);
 
-        // Moves a squad to another free post of its kind: at once at night, walking in the day. Công binh out on
-        // a repair finish it first, then walk to the new post.
+        // Sends a squad walking along the road to another free post, day or night.
         public bool MoveSquad(Squad squad, SquadPost post)
         {
             if (!CanMoveSquad(squad) || post == null || !post.IsFree || !post.Accepts(squad)) return false;
-            if (this.Phase == LevelPhase.Night && !squad.IsMoving && !squad.IsRepairing) squad.Station(post);
-            else squad.WalkTo(post);
-            return true;
+            return squad.WalkTo(post);
+        }
+
+        // Sends a squad to the place on a road at `point`, off the marked posts. False when no road is that close,
+        // or another squad stands (or is heading) there.
+        public bool MoveSquadTo(Squad squad, Vector2 point, float reach)
+        {
+            if (!CanMoveSquad(squad)) return false;
+            RoadLine road = this.Roads.Nearest(point, out float distance, out float offRoad);
+            if (road == null || offRoad > reach) return false;
+            distance = KeepOffEnds(road, distance);
+            Vector2 spot = road.PointAt(distance);
+            foreach (Squad other in this.squads)
+            {
+                if (other != null && other != squad && other.Post != null && Vector2.Distance(other.Post.Position, spot) < SquadLength) return false;
+            }
+            SquadPost post = SquadPost.ForOneStay(spot, ByTheWall(road, distance));
+            if (MoveSquad(squad, post)) return true;
+            Destroy(post.gameObject);
+            return false;
         }
 
         private Squad Join(Squad prefab, SquadPost post)
         {
             Squad squad = Instantiate(prefab, post != null ? (Vector3)post.Position : Vector3.zero, Quaternion.identity);
             squad.name = prefab.Definition.DisplayName;
+            squad.Enter(this);
             squad.Station(post);
             this.squads.Add(squad);
             GuardWall(squad);

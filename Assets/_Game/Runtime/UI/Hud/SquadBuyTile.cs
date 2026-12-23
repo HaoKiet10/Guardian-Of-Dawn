@@ -61,7 +61,7 @@ namespace GuardianOfDawn.UI
             bool ready = run.CanTrain(prefab);
 
             this.button.interactable = ready;
-            this.portrait.sprite = type.Sprite;
+            this.portrait.sprite = type.Portrait;
             this.portrait.color = new Color(1f, 1f, 1f, ready ? 1f : this.offAlpha);
             this.priceStrip.color = ready ? this.stripReady : this.stripOff;
             Write(this.priceLabel, unlocked ? "MUA " + type.TrainCost : "KHÓA");
@@ -69,8 +69,8 @@ namespace GuardianOfDawn.UI
 
             this.details.alpha = this.hovered ? 1f : 0f;
             Write(this.nameLabel, type.DisplayName.ToUpperInvariant());
-            Write(this.placeLabel, type.PostKind == SquadPostKind.Wall ? "Đứng trên tường"
-                : type.PostKind == SquadPostKind.Support ? "Sát tường, tự đi sửa" : "Đứng dọc đường");
+            Write(this.placeLabel, type.PostKind == SquadPostKind.Wall ? "Chặn đường sát tường"
+                : type.PostKind == SquadPostKind.Support ? "Tự đi sửa tháp gần đó" : "Chặn dọc đường");
             Write(this.noteLabel, ready ? "BẤM ĐỂ MUA"
                 : !unlocked ? "CẦN NGHIÊN CỨU " + type.Research
                 : !run.CanBuild ? "CHỈ MUA BAN ĐÊM"

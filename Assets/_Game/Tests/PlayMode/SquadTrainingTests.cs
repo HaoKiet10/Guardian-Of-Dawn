@@ -171,8 +171,10 @@ namespace GuardianOfDawn.Tests
             var places = new System.Collections.Generic.List<Vector3>();
             foreach (Soldier soldier in squad.Members) places.Add(soldier.transform.localPosition);
             // The first one falls, so the replacement has to find his place rather than the end of the row.
-            squad.TakeDamage(squad.MaxHp * 0.5f, squad.Members[0]);
+            squad.Members[0].TakeDamage(squad.MaxHpEach);
+            squad.Members[0].TakeDamage(squad.MaxHpEach * 0.5f);
             Assert.AreEqual(2, squad.AliveCount);
+            Assert.AreEqual(squad.MaxHp * 0.5f, squad.Hp, 0.01f);
             int before = run.Resources;
             int cost = run.HealCost(squad);
             Assert.AreEqual(Mathf.CeilToInt(Cost * 0.5f * 0.5f), cost, "half the training price for a squad all but gone, so a quarter at half health");
@@ -188,7 +190,7 @@ namespace GuardianOfDawn.Tests
                 Assert.IsTrue(System.Linq.Enumerable.Any(squad.Members, s => (s.transform.localPosition - place).sqrMagnitude < 1e-6f), "every place in the row is filled");
             }
 
-            // The new soldier shares the health like the others.
+            // The new soldier has health like the others.
             squad.TakeDamage(squad.MaxHp * 0.4f);
             Assert.AreEqual(2, squad.AliveCount);
             Assert.IsTrue(run.HealSquad(squad), "and can be healed again");
@@ -267,6 +269,11 @@ namespace GuardianOfDawn.Tests
             Assert.IsNotNull(run.Train(warden), "another type can still join");
             Assert.IsFalse(run.CanTrain(engineer), "no post of its kind");
             Assert.AreEqual(2, run.Squads.Count);
+
+            LevelRun full = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(9f, 0f)) });
+            yield return null;
+            Assert.IsNotNull(full.Train(hunter));
+            Assert.IsFalse(full.CanTrain(hunter), "no post is free");
 
             LevelRun poor = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(9f, 0f)) }, resources: Cost - 1);
             yield return null;
@@ -371,7 +378,7 @@ namespace GuardianOfDawn.Tests
         }
 
         [UnityTest]
-        public IEnumerator MoveSquad_GoesToAFreePostOfItsKindOnly()
+        public IEnumerator MoveSquad_GoesToAnyFreePost_ButNotATakenOne()
         {
             Squad hunter = Prefab("Hunter", SquadPostKind.Road);
             Squad engineer = Prefab("Engineer", SquadPostKind.Support);
@@ -385,16 +392,17 @@ namespace GuardianOfDawn.Tests
             Squad builder = run.Train(engineer);
             Assert.AreSame(support, builder.Post, "an engineer stands on a support post");
 
-            Assert.IsFalse(run.MoveSquad(squad, wallPost), "a road squad can't stand on the wall");
-            Assert.IsFalse(run.MoveSquad(squad, support), "nor on an engineer's post");
+            Assert.IsFalse(run.MoveSquad(squad, support), "the engineers stand there");
+            Assert.IsTrue(run.MoveSquad(squad, wallPost), "every post is on the road now, open to any squad");
             Assert.IsTrue(run.MoveSquad(squad, road2));
             Assert.AreSame(road2, squad.Post);
             Assert.IsTrue(road1.IsFree, "the old post is free again");
-            Assert.AreEqual((Vector2)road2.transform.position, (Vector2)squad.transform.position, "at night it moves at once");
+            Assert.IsTrue(squad.IsMoving, "at night it walks too");
+            Assert.AreEqual((Vector2)road1.transform.position, (Vector2)squad.transform.position, "and has not left yet");
         }
 
         [UnityTest]
-        public IEnumerator MoveSquad_InTheDay_RoadSquadsWalk_WallSquadsHold()
+        public IEnumerator MoveSquad_InTheDay_EverySquadWalks()
         {
             Squad hunter = Prefab("Hunter", SquadPostKind.Road);
             Squad warden = Prefab("Warden", SquadPostKind.Wall);
@@ -410,7 +418,8 @@ namespace GuardianOfDawn.Tests
             run.BeginDay();
             Wax keepsDayGoing = Park(WaxDef(maxHp: 100000f), new Vector2(30f, 30f));
 
-            Assert.IsFalse(run.MoveSquad(holder, wall2), "Lính trấn thủ hold the wall in the day (GDD 4.6)");
+            Assert.IsTrue(run.MoveSquad(holder, wall2));
+            Assert.IsTrue(holder.IsMoving);
             Assert.IsTrue(run.MoveSquad(walker, road2));
             Assert.AreSame(road2, walker.Post, "the post is taken at once");
             Assert.IsTrue(road1.IsFree);

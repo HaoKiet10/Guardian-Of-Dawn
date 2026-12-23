@@ -9,6 +9,9 @@ namespace GuardianOfDawn
         [SerializeField] private string displayName = "Structure";
         [SerializeField, Min(1)] private int buildCost = 50;
 
+        // How much wax throws it takes before it is destroyed (StructureHealth); each upgrade adds to it.
+        [SerializeField, Min(1f)] private float maxHp = 100f;
+
         // Tier 0 stats
         [SerializeField, Min(0.1f)] private float range = 5f;
         //tba = time between attack
@@ -44,6 +47,7 @@ namespace GuardianOfDawn
 
         public string DisplayName => displayName;
         public int BuildCost => buildCost;
+        public float MaxHp => this.maxHp;
         public float Range => range;
         public float TBA => tba;
         public float Damage => damage;

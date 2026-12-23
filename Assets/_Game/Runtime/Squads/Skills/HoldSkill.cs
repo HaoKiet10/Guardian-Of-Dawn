@@ -2,7 +2,8 @@ using UnityEngine;
 
 namespace GuardianOfDawn
 {
-    // Lính trấn thủ – Giữ vững (GDD 4.6): the whole wall takes no damage for a few seconds.
+    // Lính trấn thủ – Giữ vững (GDD 4.6): the whole wall takes no damage for a few seconds, and
+    // neither does the squad, which lets nothing past it meanwhile.
     // Time it for the boss reaching the wall or its charge. The shields it shows are set per map in the level
     // asset (LevelDefinition.WallShields); a map without any gets one at the wall's centre.
     public class HoldSkill : SquadSkill
@@ -30,6 +31,7 @@ namespace GuardianOfDawn
             Wall wall = Wall;
             if (wall == null) return false;
             wall.HoldFor(Seconds);
+            Squad.HoldFor(Seconds);
             LevelDefinition.WallShield[] shields = Squad.Run != null && Squad.Run.Definition != null ? Squad.Run.Definition.WallShields : null;
             if (shields == null || shields.Length == 0)
             {
