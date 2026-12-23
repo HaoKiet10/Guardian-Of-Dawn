@@ -199,7 +199,9 @@ namespace GuardianOfDawn.UI
                     // The last map won: the campaign ends with "Bình Minh Trở Lại" (it plays its own sounds).
                     this.Selector.Select(null);
                     if (this.pauseMenu != null) this.pauseMenu.Show(false);
-                    this.ending.Play("CHIẾN DỊCH HOÀN TẤT  ·  TRẬN CUỐI: HẠ " + level.Kills + " DỊ THỂ SÁP  ·  ĐÃ LƯU TIẾN TRÌNH");
+                    int finalKills = level.Kills;
+                    // The map's story scene first (GDD 7.6), then the ending.
+                    AfterStory(() => this.ending.Play("CHIẾN DỊCH HOÀN TẤT  ·  TRẬN CUỐI: HẠ " + finalKills + " DỊ THỂ SÁP  ·  ĐÃ LƯU TIẾN TRÌNH"));
                     break;
                 case LevelPhase.Won:
                     UiAudio.Play(UiCue.Victory);
@@ -208,14 +210,30 @@ namespace GuardianOfDawn.UI
                     string next = this.NextMapScene;
                     // The win is the checkpoint (LevelRun wrote it before this event), so the player is told it is safe.
                     string saved = !campaign ? "" : string.IsNullOrEmpty(next) ? "\nĐã lưu tiến trình · Chiến dịch hoàn tất." : "\nĐã lưu tiến trình · Bản đồ tiếp theo đã mở.";
-                    ShowEnd("BÌNH MINH ĐÃ QUA", level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
-                        + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward) + saved, !string.IsNullOrEmpty(next));
+                    string wonBody = level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
+                        + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward) + saved;
+                    bool offerNext = !string.IsNullOrEmpty(next);
+                    // The map's story scene first (GDD 7.6), if it has one, then the end screen.
+                    this.Selector.Select(null);
+                    AfterStory(() => ShowEnd("BÌNH MINH ĐÃ QUA", wonBody, offerNext));
                     break;
                 case LevelPhase.Lost:
                     UiAudio.Play(UiCue.Defeat);
                     ShowEnd("DAWNHOLD ĐÃ THẤT THỦ", "Tường thành sụp đổ ở ngày " + level.Day + " / " + level.DayCount + ".\nĐã hạ " + level.Kills + " Dị Thể Sáp."
                         + (level.IsTutorial ? "\nChơi lại để hoàn tất huấn luyện." : ""));
                     break;
+            }
+        }
+
+        // Plays the story scene of this map (StoryLibrary) over the HUD, under the screen fade, then `then`;
+        // straight to `then` if the map has none.
+        private void AfterStory(System.Action then)
+        {
+            StoryScene story = StoryLibrary.AfterMap(SceneManager.GetActiveScene().name);
+            StoryPlayer player = StoryPlayer.Play(this.transform, story, this.transform, then);
+            if (player != null && this.fade != null && this.fade.transform.parent == this.transform)
+            {
+                player.transform.SetSiblingIndex(this.fade.transform.GetSiblingIndex());
             }
         }
 
