@@ -1,4 +1,5 @@
 using System.Collections;
+using GuardianOfDawn.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -6,7 +7,7 @@ using UnityEngine.TestTools;
 namespace GuardianOfDawn.Tests
 {
     // Bringing squads into a level (GDD 4.5, 4.6, 4.9): training at night onto posts, moving between posts,
-    // the three-squad cap, dismissing wiped squads, and carrying squads to the next map.
+    // one squad of each type, dismissing wiped squads, and carrying squads to the next map.
     public class SquadTrainingTests : GameplayTestBase
     {
         private const int Cost = 60;
@@ -91,6 +92,133 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(1, run.Squads.Count);
         }
 
+        // ── squads on the wall lend it their health ──
+
+        [UnityTest]
+        public IEnumerator Warden_AddsItsHealthToTheWall_GrowingWithItsRank()
+        {
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            SetField(warden.Definition, "maxHp", 120f);
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            LevelRun run = Run(new[] { warden, hunter }, new[]
+            {
+                Post(SquadPostKind.Wall, new Vector2(5f, -4f)), Post(SquadPostKind.Road, new Vector2(2f, 1f)),
+            }, resources: 1000);
+            yield return null;
+            Wall wall = run.Wall;
+            wall.TakeDamage(40f);
+
+            run.Train(hunter);
+            Assert.AreEqual(100f, wall.MaxHp, "squads on the road leave the wall as it is");
+
+            Squad first = run.Train(warden);
+            Assert.AreEqual(220f, wall.MaxHp, 0.01f);
+            Assert.AreEqual(180f, wall.Hp, 0.01f, "the wall gains the health at once, but its damage stays");
+
+            first.AddXp(1000);
+            Assert.AreEqual(100f + first.MaxHp, wall.MaxHp, 0.01f, "a rank up raises it");
+            Assert.Greater(first.MaxHp, 120f);
+
+            Assert.IsTrue(run.RepairWall());
+            Assert.AreEqual(wall.MaxHp, wall.Hp, 0.01f, "repairs fill the added part too");
+        }
+
+        [UnityTest]
+        public IEnumerator Warden_BroughtFromTheLastMap_AddsItsHealth_AndAWallUpgradeKeepsIt()
+        {
+            var wall = MakeWall(new Vector2(20f, 0f));
+            var guard = Track(new GameObject("Guard"));
+            wall.SetGuard(guard, 120f);
+            wall.Reinforce(180f);
+            Assert.AreEqual(300f, wall.MaxHp, 0.01f, "the upgrade raises the wall's own part");
+            Assert.AreEqual(300f, wall.Hp, 0.01f);
+            wall.TakeDamage(50f);
+            wall.SetGuard(guard, 0f);
+            Assert.AreEqual(180f, wall.MaxHp, 0.01f);
+            Assert.AreEqual(180f, wall.Hp, 0.01f, "taking it back only trims what is above the new maximum");
+
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            LevelRun first = Run(new[] { warden }, new[] { Post(SquadPostKind.Wall, new Vector2(5f, -4f)) }, days: 1, resources: 1000, roster: true);
+            yield return null;
+            Squad veteran = first.Train(warden);
+            veteran.AddXp(1000);
+            first.BeginDay();
+            yield return Until(() => first.Phase == LevelPhase.Won, 3f);
+            Assert.AreEqual(LevelPhase.Won, first.Phase);
+
+            LevelRun next = Run(new[] { warden }, new[] { Post(SquadPostKind.Wall, new Vector2(5f, 4f)) }, roster: true);
+            yield return null;
+            Assert.AreEqual(1, next.Squads.Count);
+            Assert.AreEqual(100f + next.Squads[0].MaxHp, next.Wall.MaxHp, 0.01f, "with the rank it kept");
+            Assert.AreEqual(next.Wall.MaxHp, next.Wall.Hp, 0.01f);
+        }
+
+        // ── healing at night (GDD 4.5, 4.9) ──
+
+        [UnityTest]
+        public IEnumerator Heal_CostsByHowHurtTheSquadIs_BringsBackTheFallen_AndKeepsTheRank()
+        {
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            LevelRun run = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(2f, 1f)) }, resources: 1000);
+            yield return null;
+            Squad squad = run.Train(hunter);
+            squad.AddXp(1000);
+            int rank = squad.Rank;
+            Assert.Greater(rank, 1);
+            Assert.AreEqual(0, run.HealCost(squad), "nothing to pay for a healthy squad");
+            Assert.IsFalse(run.HealSquad(squad));
+
+            var places = new System.Collections.Generic.List<Vector3>();
+            foreach (Soldier soldier in squad.Members) places.Add(soldier.transform.localPosition);
+            // The first one falls, so the replacement has to find his place rather than the end of the row.
+            squad.TakeDamage(squad.MaxHp * 0.5f, squad.Members[0]);
+            Assert.AreEqual(2, squad.AliveCount);
+            int before = run.Resources;
+            int cost = run.HealCost(squad);
+            Assert.AreEqual(Mathf.CeilToInt(Cost * 0.5f * 0.5f), cost, "half the training price for a squad all but gone, so a quarter at half health");
+
+            Assert.IsTrue(run.HealSquad(squad));
+            yield return null;
+            Assert.AreEqual(before - cost, run.Resources);
+            Assert.AreEqual(squad.MaxHp, squad.Hp, 0.01f);
+            Assert.AreEqual(3, squad.AliveCount);
+            Assert.AreEqual(rank, squad.Rank, "the rank stays");
+            foreach (Vector3 place in places)
+            {
+                Assert.IsTrue(System.Linq.Enumerable.Any(squad.Members, s => (s.transform.localPosition - place).sqrMagnitude < 1e-6f), "every place in the row is filled");
+            }
+
+            // The new soldier shares the health like the others.
+            squad.TakeDamage(squad.MaxHp * 0.4f);
+            Assert.AreEqual(2, squad.AliveCount);
+            Assert.IsTrue(run.HealSquad(squad), "and can be healed again");
+            Assert.AreEqual(3, squad.AliveCount);
+        }
+
+        [UnityTest]
+        public IEnumerator Heal_OnlyAtNight_WithEnoughResources_AndNotAWipedSquad()
+        {
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            LevelRun run = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(2f, 1f)) }, resources: Cost);
+            yield return null;
+            Squad squad = run.Train(hunter);
+            squad.TakeDamage(squad.MaxHp * 0.5f);
+            Assert.Greater(run.HealCost(squad), run.Resources);
+            Assert.IsFalse(run.HealSquad(squad), "can't pay");
+            Assert.AreEqual(2, squad.AliveCount);
+
+            LevelRun rich = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(-2f, 1f)) }, resources: 1000);
+            yield return null;
+            Squad other = rich.Train(hunter);
+            other.TakeDamage(other.MaxHp * 0.5f);
+            Assert.IsFalse(rich.HealSquad(squad), "not this level's squad");
+            Park(WaxDef(maxHp: 100000f), new Vector2(40f, 40f));
+            rich.BeginDay();
+            Assert.IsFalse(rich.HealSquad(other), "not during the day");
+            other.TakeDamage(1000f);
+            Assert.AreEqual(0, rich.HealCost(other), "a wiped squad is gone");
+        }
+
         [UnityTest]
         public IEnumerator Train_PaysAndStandsOnTheFirstFreePostOfItsKind()
         {
@@ -109,34 +237,36 @@ namespace GuardianOfDawn.Tests
             Assert.AreSame(trained, field1.Occupant);
             Assert.AreEqual((Vector2)field1.transform.position, (Vector2)trained.transform.position);
 
-            Squad second = run.Train(hunter);
-            Assert.AreSame(field2, second.Post, "the next squad of that kind takes the next free post");
             Squad onWall = run.Train(warden);
             Assert.AreSame(wallPost, onWall.Post, "a wall squad stands on a wall post");
-            Assert.AreEqual(3, run.Squads.Count);
+            Assert.IsTrue(field2.IsFree);
+            Assert.AreEqual(2, run.Squads.Count);
         }
 
         [UnityTest]
-        public IEnumerator Train_NeedsNightMoneyRoomAndAPost()
+        public IEnumerator Train_OnlyOneOfEachType_AndNeedsNightMoneyAndAPost()
         {
             Squad hunter = Prefab("Hunter", SquadPostKind.Road);
             Squad warden = Prefab("Warden", SquadPostKind.Wall);
             SquadPost[] posts =
             {
                 Post(SquadPostKind.Road, new Vector2(1f, 0f)), Post(SquadPostKind.Road, new Vector2(2f, 0f)),
-                Post(SquadPostKind.Road, new Vector2(3f, 0f)), Post(SquadPostKind.Road, new Vector2(4f, 0f)),
                 Post(SquadPostKind.Wall, new Vector2(0f, -4f)),
             };
-            LevelRun run = Run(new[] { hunter, warden }, posts, resources: Cost * 5);
+            Squad engineer = Prefab("Engineer", SquadPostKind.Support);
+            LevelRun run = Run(new[] { hunter, warden, engineer }, posts, resources: Cost * 5);
             yield return null;
 
-            Assert.IsNotNull(run.Train(warden));
-            Assert.IsFalse(run.CanTrain(warden), "the only wall post is taken");
+            Assert.IsFalse(run.HasSquadOf(hunter.Definition));
             Assert.IsNotNull(run.Train(hunter));
-            Assert.IsNotNull(run.Train(hunter));
-            Assert.IsFalse(run.CanTrain(hunter), "three squads at most (GDD 4.5)");
+            Assert.IsTrue(run.HasSquadOf(hunter.Definition));
+            Assert.IsNotNull(run.FreePostFor(hunter.Definition));
+            Assert.IsFalse(run.CanTrain(hunter), "one of each type, though there is room, money and a free post");
             Assert.IsNull(run.Train(hunter));
-            Assert.AreEqual(3, run.Squads.Count);
+            Assert.AreEqual(Cost * 4, run.Resources, "a refused squad costs nothing");
+            Assert.IsNotNull(run.Train(warden), "another type can still join");
+            Assert.IsFalse(run.CanTrain(engineer), "no post of its kind");
+            Assert.AreEqual(2, run.Squads.Count);
 
             LevelRun poor = Run(new[] { hunter }, new[] { Post(SquadPostKind.Road, new Vector2(9f, 0f)) }, resources: Cost - 1);
             yield return null;
@@ -146,6 +276,98 @@ namespace GuardianOfDawn.Tests
             yield return null;
             daytime.BeginDay();
             Assert.IsFalse(daytime.CanTrain(hunter), "training is a night action");
+        }
+
+        [UnityTest]
+        public IEnumerator DeletedSquads_NoLongerCount_AndCanBeTrainedAgain()
+        {
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            Squad engineer = Prefab("Engineer", SquadPostKind.Support);
+            LevelRun run = Run(new[] { warden, hunter, engineer }, new[]
+            {
+                Post(SquadPostKind.Wall, new Vector2(0f, -4f)), Post(SquadPostKind.Road, new Vector2(1f, 0f)), Post(SquadPostKind.Support, new Vector2(2f, -4f)),
+            }, resources: Cost * 10);
+            yield return null;
+            Squad first = run.Train(warden);
+            Squad second = run.Train(hunter);
+            Assert.IsNotNull(run.Train(engineer));
+            float guarded = run.Wall.MaxHp;
+            Assert.Greater(guarded, 100f);
+
+            // As when someone deletes them in the Hierarchy.
+            Object.Destroy(first.gameObject);
+            Object.Destroy(second.gameObject);
+            yield return null;
+            Assert.AreEqual(1, run.Squads.Count);
+            Assert.AreEqual(100f, run.Wall.MaxHp, 0.01f, "the wall loses the health it lent");
+            Assert.IsNotNull(run.Train(warden));
+            Assert.IsNotNull(run.Train(hunter));
+            Assert.AreEqual(guarded, run.Wall.MaxHp, 0.01f);
+            Assert.AreEqual(3, run.Squads.Count);
+        }
+
+        // ── the buy tiles on the HUD ──
+
+        [UnityTest]
+        public IEnumerator BuyTile_OneClickBuysTheSquad_AndTheTileGoesAway()
+        {
+            Squad warden = Prefab("Warden", SquadPostKind.Wall);
+            Squad hunter = Prefab("Hunter", SquadPostKind.Road);
+            SetField(hunter.Definition, "research", ResearchState.LightSurvival);
+            LevelRun run = Run(new[] { warden, hunter }, new[] { Post(SquadPostKind.Wall, new Vector2(0f, -4f)), Post(SquadPostKind.Road, new Vector2(1f, 0f)) },
+                resources: Cost * 2 - 1);
+
+            var hud = Track(new GameObject("Hud", typeof(RectTransform)));
+            hud.SetActive(false);
+            var tiles = new[] { Tile(hud.transform), Tile(hud.transform) };
+            SquadCardPanel panel = hud.AddComponent<SquadCardPanel>();
+            SetField(panel, "run", run);
+            SetField(panel, "buyTiles", tiles);
+            hud.SetActive(true);
+            yield return null;
+            yield return null;
+
+            Assert.IsTrue(tiles[0].gameObject.activeSelf);
+            Assert.AreEqual("MUA " + Cost, tiles[0].Price);
+            Assert.IsTrue(tiles[0].Button.interactable);
+            Assert.AreEqual("KHÓA", tiles[1].Price, "not researched yet");
+            Assert.IsFalse(tiles[1].Button.interactable);
+
+            tiles[0].Button.onClick.Invoke();
+            Assert.IsTrue(run.HasSquadOf(warden.Definition), "one click buys it");
+            Assert.AreEqual(Cost - 1, run.Resources);
+            yield return null;
+            Assert.IsFalse(tiles[0].gameObject.activeSelf, "its card takes the place");
+            tiles[0].Button.onClick.Invoke();
+            Assert.AreEqual(1, run.Squads.Count, "a late second click buys nothing");
+            Assert.AreEqual(Cost - 1, run.Resources);
+
+            run.Research.Complete(ResearchState.LightSurvival);
+            yield return null;
+            Assert.AreEqual("MUA " + Cost, tiles[1].Price);
+            Assert.IsFalse(tiles[1].Button.interactable, "too expensive");
+            Assert.AreEqual("THIẾU TÀI NGUYÊN", tiles[1].Note);
+        }
+
+        private static SquadBuyTile Tile(Transform parent)
+        {
+            var go = new GameObject("Tile", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            go.SetActive(false);
+            T Part<T>() where T : Component
+            {
+                var part = new GameObject(typeof(T).Name, typeof(RectTransform));
+                part.transform.SetParent(go.transform, false);
+                return part.AddComponent<T>();
+            }
+            SquadBuyTile tile = go.AddComponent<SquadBuyTile>();
+            SetField(tile, "button", Part<UnityEngine.UI.Button>());
+            SetField(tile, "portrait", Part<UnityEngine.UI.Image>());
+            SetField(tile, "priceStrip", Part<UnityEngine.UI.Image>());
+            SetField(tile, "details", Part<CanvasGroup>());
+            foreach (string label in new[] { "priceLabel", "nameLabel", "placeLabel", "noteLabel" }) SetField(tile, label, Part<TMPro.TextMeshProUGUI>());
+            return tile;
         }
 
         [UnityTest]
@@ -257,6 +479,22 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(carried.MaxHp, carried.Hp, "at full health");
             Assert.IsNotNull(carried.Post);
             Assert.AreEqual(resources, next.Resources, "carried squads are free");
+        }
+
+        [UnityTest]
+        public IEnumerator Roster_WithTwoOfAType_BringsTheMostExperiencedOne()
+        {
+            PlayerPrefs.SetString(SquadRoster.SaveKey,
+                "{\"squads\":[{\"type\":\"Hunter\",\"xp\":3},{\"type\":\"Hunter\",\"xp\":15},{\"type\":\"Warden\",\"xp\":4}]}");
+            LevelRun run = Run(new[] { Prefab("Warden", SquadPostKind.Wall), Prefab("Hunter", SquadPostKind.Road) }, new[]
+            {
+                Post(SquadPostKind.Road, new Vector2(1f, 0f)), Post(SquadPostKind.Road, new Vector2(2f, 0f)), Post(SquadPostKind.Wall, new Vector2(0f, -4f)),
+            }, roster: true);
+            yield return null;
+            Assert.AreEqual(2, run.Squads.Count);
+            Assert.AreEqual("Hunter", run.Squads[0].Definition.name);
+            Assert.AreEqual(15, run.Squads[0].Xp);
+            Assert.AreEqual(4, run.Squads[1].Xp);
         }
 
         [UnityTest]

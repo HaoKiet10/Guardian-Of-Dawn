@@ -477,11 +477,10 @@ namespace GuardianOfDawn.UI
 
             this.footer = Group("Footer", this.finale.transform);
             Stretch((RectTransform)this.footer.transform);
-            TMP_Text stats = this.stats = NewText("Stats", this.footer.transform, "", this.labelFont, 24f, SunWhite);
+            // Dark on the risen sun and the bright horizon behind it, where light text would vanish.
+            TMP_Text stats = this.stats = NewText("Stats", this.footer.transform, "", this.labelFont, 26f, Violet);
             stats.characterSpacing = 3f;
             stats.alignment = TextAlignmentOptions.Center;
-            stats.outlineColor = (Color32)Violet;
-            stats.outlineWidth = 0.2f;
             Place(stats.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 170f), new Vector2(1600f, 32f));
 
             // The buttons side by side, centred, 340 apart.

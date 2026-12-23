@@ -8,9 +8,11 @@ namespace GuardianOfDawn.Tests
     // Every research node a map sells must do something, or the player spends samples on nothing.
     public class ResearchDataTests
     {
-        // Nodes whose effect is in code. All others must unlock a structure.
+        // Nodes whose effect is in code (squads, passives). All others must unlock a structure.
         private static readonly string[] EffectInCode =
-            { ResearchState.AntiWaxSolvent, ResearchState.ReflectivePlating, ResearchState.FieldWorkshop };
+            {
+                ResearchState.LightSurvival, ResearchState.HunterTraining, ResearchState.EngineerTraining,
+                ResearchState.AntiWaxSolvent, ResearchState.ReflectivePlating, ResearchState.FieldWorkshop };
 
         private static IEnumerable<string> Levels() =>
             AssetDatabase.FindAssets("t:LevelDefinition", new[] { "Assets/_Game/Data/Levels" }).Select(AssetDatabase.GUIDToAssetPath);

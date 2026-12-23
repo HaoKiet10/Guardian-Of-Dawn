@@ -8,8 +8,8 @@ namespace GuardianOfDawn.UI
     // One squad on the HUD (GDD 9.1, item 6), as a small tile: the portrait is the skill button, with the rank
     // stars above it and the health (split by soldier) and XP below. The portrait sweeps while the skill
     // recharges, glows when it is ready and fires it on click. The name and XP numbers show in a tag above the
-    // tile while it is hovered or selected. Display only, apart from the click: it reads the Squad and its
-    // SquadSkill.
+    // tile while it is hovered or selected. At night a hurt squad has a button on its portrait that heals it for
+    // its price. Display only, apart from the clicks: it reads the Squad and its SquadSkill.
     public class SquadCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         // The name and XP tag; hidden unless the tile is hovered or selected.
@@ -29,27 +29,60 @@ namespace GuardianOfDawn.UI
         [SerializeField] private TMP_Text cooldownLabel;
         [SerializeField] private TMP_Text skillLabel;
         [SerializeField] private Image readyGlow;
+        // At night, on a hurt squad: heals it and replaces its fallen soldiers.
+        [SerializeField] private Button healButton;
+        [SerializeField] private TMP_Text healLabel;
 
         [SerializeField] private Color starOff = new Color(1f, 1f, 1f, 0.18f);
         [SerializeField] private Color health = new Color(0.45f, 0.9f, 0.35f, 1f);
+        [SerializeField] private Color costOk = new Color32(0xe9, 0xe4, 0xda, 0xff);
+        [SerializeField] private Color costShort = new Color32(0xff, 0x4a, 0x2e, 0xff);
         [SerializeField] private Color healthLow = new Color(1f, 0.29f, 0.18f, 1f);
 
         private Squad squad;
         private SquadSkill skill;
         private bool selected;
         private bool hovered;
+        private bool tagHidden;
 
         public Squad Squad => this.squad;
         public SquadSkill Skill => this.skill;
         public Button SkillButton => this.skillButton;
+        public Button HealButton => this.healButton;
+        // The level that pays for healing; set by the panel. Without one (tests) there is no heal button.
+        public LevelRun Run { get; set; }
         public bool Selected => this.selected;
+        public bool Hovered => this.hovered && this.gameObject.activeInHierarchy;
         // A click on the card that did not fire the skill (it is not ready, or it is night): select the squad.
         public event System.Action Clicked;
 
         private void Awake()
         {
             if (this.skillButton != null) this.skillButton.onClick.AddListener(OnPortraitClicked);
+            if (this.healButton != null)
+            {
+                this.healButton.onClick.AddListener(Heal);
+                this.healButton.gameObject.SetActive(false);
+            }
             ShowDetails();
+        }
+
+        private void Heal()
+        {
+            if (this.Run != null && this.Run.HealSquad(this.squad)) RefreshHeal();
+        }
+
+        private void RefreshHeal()
+        {
+            if (this.healButton == null) return;
+            int cost = this.Run != null && this.Run.CanBuild ? this.Run.HealCost(this.squad) : 0;
+            if (this.healButton.gameObject.activeSelf != cost > 0) this.healButton.gameObject.SetActive(cost > 0);
+            if (cost <= 0) return;
+            bool canPay = this.Run.CanAfford(cost);
+            string label = "HỒI MÁU " + cost;
+            if (this.healLabel.text != label) this.healLabel.text = label;
+            this.healLabel.color = canPay ? this.costOk : this.costShort;
+            this.healButton.interactable = canPay;
         }
 
         // Shows `squad` on this card, or hides the card when null.
@@ -88,11 +121,19 @@ namespace GuardianOfDawn.UI
             ShowDetails();
         }
 
+        // Another tile is hovered: a selected card's tag makes room for that one's.
+        public void HideTag(bool hide)
+        {
+            if (this.tagHidden == hide) return;
+            this.tagHidden = hide;
+            ShowDetails();
+        }
+
         public bool DetailsShown => this.details == null || this.details.alpha > 0f;
 
         private void ShowDetails()
         {
-            if (this.details != null) this.details.alpha = this.hovered || this.selected ? 1f : 0f;
+            if (this.details != null) this.details.alpha = this.hovered || (this.selected && !this.tagHidden) ? 1f : 0f;
         }
 
         public void UseSkill()
@@ -113,6 +154,7 @@ namespace GuardianOfDawn.UI
 
         private void Refresh()
         {
+            RefreshHeal();
             bool wiped = this.squad.IsWiped;
             this.group.alpha = wiped ? 0.45f : 1f;
 

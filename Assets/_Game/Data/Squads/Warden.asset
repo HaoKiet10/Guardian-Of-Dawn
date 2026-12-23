@@ -14,17 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SquadDefinition
   displayName: "L\xEDnh tr\u1EA5n th\u1EE7"
   research: R03
-  trainCost: 60
+  trainCost: 40
   memberCount: 3
   postKind: 1
+  moveSpeed: 1.6
   maxHp: 120
-  range: 3
-  tba: 0.6
-  damage: 3
+  range: 4
+  tba: 1
+  damage: 6
   damageType: 0
   spacing: 0.35
   rowDepth: 0.25
   sprite: {fileID: 596939423, guid: 7240a292ad12e2d4e9ac577d651b962a, type: 3}
+  healBlockSeconds: 0
+  blocksPerSoldier: 0
+  blockRadius: 0.6
+  wallRepairPerSecond: 0
+  rebuildSeconds: 0
   poses:
     idle:
     - {fileID: 596939423, guid: 7240a292ad12e2d4e9ac577d651b962a, type: 3}
@@ -89,8 +95,10 @@ MonoBehaviour:
   - {x: 0.19, y: 0.26}
   - {x: -0.16, y: 0.35}
   rankXp: 0a0000001e000000i
-  rankHpBonus: 0.15
-  rankDamageBonus: 0.15
+  rankHpBonus: 0.3
+  rankDamageBonus: 0.3
   xpPerKill: 0
-  xpPerWave: 5
-  xpFlawlessWave: 3
+  xpPerWave: 1
+  xpFlawlessWave: 1
+  wallHpPerXp: 10
+  xpPerRebuild: 0

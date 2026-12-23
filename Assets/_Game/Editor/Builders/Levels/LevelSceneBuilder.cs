@@ -128,7 +128,7 @@ namespace GuardianOfDawn.Editor
             Wall wall = BuildWall(level, layout.WallCenter);
             WaxPath[] routes = BuildRoutes(layout, wall);
             BuildPlot[] plots = BuildPlots(layout);
-            SquadPost[] posts = BuildSquadPosts(level, layout);
+            SquadPost[] posts = BuildSquadPosts(level);
 
             var levelGo = new GameObject("Level");
             // Runs the day's storm on maps that have storms (LevelDefinition.StormChance); idle elsewhere.
@@ -371,7 +371,7 @@ namespace GuardianOfDawn.Editor
             return plots.ToArray();
         }
 
-        // The squad types a player can train, in the order the training menu lists them.
+        // The squad types a player can train, in the order of their places on the HUD.
         private static readonly string[] SquadPrefabPaths =
         {
             "Assets/_Game/Prefabs/Squads/Warden Squad.prefab",
@@ -379,16 +379,13 @@ namespace GuardianOfDawn.Editor
             "Assets/_Game/Prefabs/Squads/Engineer Squad.prefab",
         };
 
-        // The squad types the HUD's training menu offers (the same on every level).
-        internal static Squad[] SquadPrefabsForHud() => LoadSquadPrefabs();
-
         private static Squad[] LoadSquadPrefabs() =>
             SquadPrefabPaths.Select(path => AssetDatabase.LoadAssetAtPath<Squad>(path)).Where(squad => squad != null).ToArray();
 
         // Where squads stand: one SquadPost per spot in the level asset (LevelDefinition.SquadSpots), in its order
         // (SquadSpotHandles matches them by index). Each post has a ground ring, shown while a squad that could
         // move there is selected.
-        private static SquadPost[] BuildSquadPosts(LevelDefinition level, MapLayout layout)
+        private static SquadPost[] BuildSquadPosts(LevelDefinition level)
         {
             var root = new GameObject(SquadPostsRoot);
             var posts = new List<SquadPost>();
@@ -405,29 +402,16 @@ namespace GuardianOfDawn.Editor
                 {
                     so.FindProperty("kind").enumValueIndex = (int)spot.kind;
                     so.FindProperty("marker").objectReferenceValue = marker;
-                    so.FindProperty("nearWall").boolValue = NearWall(layout, spot.position);
                 });
                 posts.Add(post);
             }
             return posts.ToArray();
         }
 
-        // A wall cell within this distance of a post's feet puts the post next to the wall: a Công binh there
-        // repairs it. Generous because the grid's wall cells are coarse and sit inside the drawn wall.
-        private const float NearWallDistance = 3f;
-
         internal const string SquadPostsRoot = "Squad Posts";
 
-        internal static string SquadPostName(SquadPostKind kind, int index) => kind + " Post " + (index + 1);
-
-        internal static bool NearWall(MapLayout layout, Vector2 position)
-        {
-            foreach (Vector2 cell in layout.WallCells)
-            {
-                if (Vector2.Distance(cell, position) <= NearWallDistance) return true;
-            }
-            return false;
-        }
+        internal static string SquadPostName(SquadPostKind kind, int index) =>
+            (kind == SquadPostKind.Support ? "Engineer Home" : kind + " Post") + " " + (index + 1);
 
         // A spot's marker, shown while a squad that could move there is selected: the plot selection ring (light
         // inside, ring, ripple, turning arcs, animated by SelectionRingFx), a little wider than the squad's three

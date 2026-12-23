@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using GuardianOfDawn.UI;
 using TMPro;
 using UnityEditor;
@@ -25,7 +24,7 @@ namespace GuardianOfDawn.Editor
 
         // Call after PrepareUi (fonts and sprites).
         // The panels find the level through the HUD when it starts, so nothing here links to a scene.
-        internal static SquadCardPanel Build(Transform hudRoot, IReadOnlyList<Squad> squadPrefabs)
+        internal static SquadCardPanel Build(Transform hudRoot)
         {
             Sprite solid = NewSprite("ui_solid", 4, 4, 0, (x, y) => 1f);
             Sprite star = AssetDatabase.LoadAssetAtPath<Sprite>(StarSprite);
@@ -43,131 +42,85 @@ namespace GuardianOfDawn.Editor
                 cards[i].gameObject.SetActive(false);
             }
             Set(panel, so => SetArray(so.FindProperty("cards"), cards));
-            TrainTile(panelRect, squadPrefabs);
+            BuyTiles(panel);
             return panel;
         }
 
-        // A "+" tile in every card slot, shown while the slot has no squad, and the menu of squad types it
-        // opens (SquadTrainPanel).
-        private static void TrainTile(RectTransform panelRect, IReadOnlyList<Squad> prefabs)
+        // Under every card, the tile that buys the squad while the player doesn't have it (SquadBuyTile): the soldier
+        // like on the card, the price on a strip along the bottom, and a tag above it. Also adds them to a panel that
+        // is already in the prefab.
+        internal static void BuyTiles(SquadCardPanel panel)
         {
             var bottomLeft = Vector2.zero;
+            var topLeft = new Vector2(0f, 1f);
+            var centre = new Vector2(0.5f, 0.5f);
             Color quiet = TextLight;
             quiet.a = 0.75f;
 
-            var slots = new SquadTrainPanel.Slot[MaxCards];
+            var tiles = new SquadBuyTile[MaxCards];
             for (int i = 0; i < MaxCards; i++)
             {
-                RectTransform tile = Child("Empty Slot " + (i + 1), panelRect);
+                RectTransform tile = Child("Buy " + (i + 1), panel.transform);
                 Place(tile, bottomLeft, bottomLeft, new Vector2(i * (Tile + TileGap), BarsHeight), new Vector2(Tile, Tile));
-                UnityEngine.UI.Image tileBack = NewImage(tile, frameFill, new Color(Night.r, Night.g, Night.b, 0.75f), true);
-                tileBack.raycastTarget = true;
-                var addButton = tile.gameObject.AddComponent<UnityEngine.UI.Button>();
-                addButton.targetGraphic = tileBack;
-                addButton.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
-                var group = tile.gameObject.AddComponent<CanvasGroup>();
-                RectTransform tileLine = Child("Outline", tile);
-                Stretch(tileLine);
-                NewImage(tileLine, frameLine, Amber, true);
-                TMP_Text plus = NewText("Plus", tile, "+", titleFont, 54f, Amber);
-                plus.alignment = TextAlignmentOptions.Center;
-                Place(plus.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 10f), new Vector2(Tile, 56f));
-                TMP_Text caption = NewText("Caption", tile, "ĐỘI MỚI", labelFont, 15f, quiet);
-                caption.alignment = TextAlignmentOptions.Center;
-                caption.characterSpacing = 2f;
-                Place(caption.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 8f), new Vector2(Tile, 20f));
-                TMP_Text key = NewText("Key", tile, (i + 1).ToString(), labelFont, 18f, quiet);
-                key.alignment = TextAlignmentOptions.TopLeft;
-                Place(key.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(9f, -5f), new Vector2(24f, 24f));
-                slots[i] = new SquadTrainPanel.Slot { button = addButton, group = group };
-            }
-            // Empty slots sit under the squad cards, so a card that takes the slot covers its tile.
-            for (int i = MaxCards - 1; i >= 0; i--) slots[i].button.transform.SetAsFirstSibling();
-
-            // The menu stands above the tile: one row per squad type, the first type on top.
-            const float rowHeight = 68f;
-            const float rowGap = 6f;
-            const float rowWidth = 300f;
-            RectTransform chooser = Child("Chooser", panelRect);
-            float menuHeight = prefabs.Count * rowHeight + (prefabs.Count - 1) * rowGap + 44f;
-            Place(chooser, bottomLeft, bottomLeft, new Vector2(0f, BarsHeight + Tile + 34f), new Vector2(rowWidth, menuHeight));
-            Color fill = Panel;
-            fill.a = 0.94f;
-            NewImage(chooser, frameFill, fill, true);
-            RectTransform chooserLine = Child("Outline", chooser);
-            Stretch(chooserLine);
-            NewImage(chooserLine, frameLine, Steel, true);
-            TMP_Text title = NewText("Title", chooser, "HUẤN LUYỆN ĐỘI", labelFont, 18f, TextLight);
-            title.characterSpacing = 3f;
-            Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -8f), new Vector2(rowWidth - 28f, 26f));
-
-            var options = new SquadTrainPanel.Option[prefabs.Count];
-            for (int i = 0; i < prefabs.Count; i++)
-            {
-                SquadDefinition type = prefabs[i].Definition;
-                RectTransform row = Child(type.name, chooser);
-                Place(row, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(8f, -38f - i * (rowHeight + rowGap)), new Vector2(rowWidth - 16f, rowHeight));
-                UnityEngine.UI.Image rowBack = NewImage(row, frameFill, new Color(Steel.r, Steel.g, Steel.b, 0.35f), true);
-                rowBack.raycastTarget = true;
-                var button = row.gameObject.AddComponent<UnityEngine.UI.Button>();
-                button.targetGraphic = rowBack;
+                UnityEngine.UI.Image back = NewImage(tile, frameFill, Night, true);
+                back.raycastTarget = true;
+                var button = tile.gameObject.AddComponent<UnityEngine.UI.Button>();
+                button.targetGraphic = back;
                 button.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
-                var group = row.gameObject.AddComponent<CanvasGroup>();
 
-                // The soldier, framed and trimmed like on the cards.
-                RectTransform face = Child("Face", row);
-                Place(face, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(6f, 0f), new Vector2(rowHeight - 12f, rowHeight - 12f));
-                NewImage(face, frameFill, Night, true);
-                face.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
-                RectTransform art = Child("Portrait", face);
-                Place(art, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 9f), new Vector2(110f, 110f));
-                UnityEngine.UI.Image portrait = NewImage(art, type.Sprite, Color.white, false);
+                RectTransform mask = Child("Mask", tile);
+                Stretch(mask);
+                mask.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
+                RectTransform art = Child("Portrait", mask);
+                // Higher than on the card: the price covers the legs.
+                Place(art, centre, centre, new Vector2(0f, 27f), new Vector2(170f, 170f));
+                UnityEngine.UI.Image portrait = NewImage(art, null, Color.white, false);
                 portrait.preserveAspect = true;
+                RectTransform strip = Child("Price", tile);
+                Place(strip, bottomLeft, bottomLeft, new Vector2(9f, 8f), new Vector2(Tile - 18f, 22f));
+                UnityEngine.UI.Image stripImage = NewImage(strip, NewSprite("ui_solid", 4, 4, 0, (x, y) => 1f), Amber, false);
+                TMP_Text price = NewText("Label", strip, "MUA 60", labelFont, 17f, Night);
+                price.alignment = TextAlignmentOptions.Center;
+                Stretch(price.rectTransform);
+                RectTransform line = Child("Outline", tile);
+                Stretch(line);
+                NewImage(line, frameLine, Steel, true);
 
-                float textX = rowHeight + 4f;
-                TMP_Text name = NewText("Name", row, type.DisplayName.ToUpperInvariant(), labelFont, 19f, TextLight);
-                name.characterSpacing = 2f;
-                Place(name.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(textX, -8f), new Vector2(150f, 24f));
-                string where = type.PostKind == SquadPostKind.Wall ? "Đứng trên tường"
-                    : type.PostKind == SquadPostKind.Support ? "Đứng cạnh tháp và tường" : "Đứng dọc đường";
-                TMP_Text role = NewText("Post", row, where, bodyFont, 14f, quiet);
-                Place(role.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(textX, -34f), new Vector2(150f, 20f));
-                TMP_Text cost = NewText("Cost", row, type.TrainCost.ToString(), titleFont, 28f, Amber);
-                cost.alignment = TextAlignmentOptions.Right;
-                Place(cost.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-12f, -8f), new Vector2(70f, 32f));
-                TMP_Text note = NewText("Note", row, "", bodyFont, 12f, Danger);
-                note.alignment = TextAlignmentOptions.Right;
-                Place(note.rectTransform, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-12f, 6f), new Vector2(110f, 18f));
+                RectTransform tag = Child("Details", tile);
+                Place(tag, topLeft, bottomLeft, new Vector2(0f, 14f), new Vector2(200f, 70f));
+                var details = tag.gameObject.AddComponent<CanvasGroup>();
+                details.blocksRaycasts = false;
+                details.interactable = false;
+                details.alpha = 0f;
+                Color fill = Panel;
+                fill.a = 0.92f;
+                NewImage(tag, frameFill, fill, true);
+                TMP_Text name = NewText("Name", tag, "SQUAD", labelFont, 20f, TextLight);
+                name.characterSpacing = 3f;
+                Place(name.rectTransform, topLeft, topLeft, new Vector2(12f, -6f), new Vector2(180f, 24f));
+                TMP_Text place = NewText("Place", tag, "", bodyFont, 15f, quiet);
+                Place(place.rectTransform, topLeft, topLeft, new Vector2(12f, -28f), new Vector2(180f, 20f));
+                TMP_Text note = NewText("Note", tag, "", bodyFont, 15f, Amber);
+                note.characterSpacing = 1f;
+                Place(note.rectTransform, topLeft, topLeft, new Vector2(12f, -46f), new Vector2(180f, 20f));
 
-                options[i] = new SquadTrainPanel.Option { prefab = prefabs[i], button = button, group = group, cost = cost, note = note };
+                tiles[i] = tile.gameObject.AddComponent<SquadBuyTile>();
+                Set(tiles[i], so =>
+                {
+                    so.FindProperty("button").objectReferenceValue = button;
+                    so.FindProperty("portrait").objectReferenceValue = portrait;
+                    so.FindProperty("priceStrip").objectReferenceValue = stripImage;
+                    so.FindProperty("priceLabel").objectReferenceValue = price;
+                    so.FindProperty("details").objectReferenceValue = details;
+                    so.FindProperty("nameLabel").objectReferenceValue = name;
+                    so.FindProperty("placeLabel").objectReferenceValue = place;
+                    so.FindProperty("noteLabel").objectReferenceValue = note;
+                });
+                tile.gameObject.SetActive(false);
             }
-
-            var train = panelRect.gameObject.AddComponent<SquadTrainPanel>();
-            Set(train, so =>
-            {
-                so.FindProperty("chooser").objectReferenceValue = chooser;
-                SerializedProperty slotList = so.FindProperty("slots");
-                slotList.arraySize = slots.Length;
-                for (int i = 0; i < slots.Length; i++)
-                {
-                    SerializedProperty item = slotList.GetArrayElementAtIndex(i);
-                    item.FindPropertyRelative("button").objectReferenceValue = slots[i].button;
-                    item.FindPropertyRelative("group").objectReferenceValue = slots[i].group;
-                }
-                so.FindProperty("slotStep").floatValue = Tile + TileGap;
-                SerializedProperty list = so.FindProperty("options");
-                list.arraySize = options.Length;
-                for (int i = 0; i < options.Length; i++)
-                {
-                    SerializedProperty item = list.GetArrayElementAtIndex(i);
-                    item.FindPropertyRelative("prefab").objectReferenceValue = options[i].prefab;
-                    item.FindPropertyRelative("button").objectReferenceValue = options[i].button;
-                    item.FindPropertyRelative("group").objectReferenceValue = options[i].group;
-                    item.FindPropertyRelative("cost").objectReferenceValue = options[i].cost;
-                    item.FindPropertyRelative("note").objectReferenceValue = options[i].note;
-                }
-            });
-            chooser.gameObject.SetActive(false);
+            // Under the cards, so a card's tag is drawn over the tile next to it.
+            for (int i = MaxCards - 1; i >= 0; i--) tiles[i].transform.SetAsFirstSibling();
+            Set(panel, so => SetArray(so.FindProperty("buyTiles"), tiles));
         }
 
         private static SquadCard Card(RectTransform parent, int index, Sprite solid, Sprite star)
@@ -294,7 +247,34 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("skillLabel").objectReferenceValue = skillName;
                 so.FindProperty("readyGlow").objectReferenceValue = glow;
             });
+            HealButton(squadCard);
             return squadCard;
+        }
+
+        // A strip along the bottom of the portrait, shown at night while the squad is hurt: heals it for the price
+        // written on it. Also adds it to a card that is already in the prefab.
+        internal static void HealButton(SquadCard card)
+        {
+            RectTransform strip = Child("Heal", card.transform);
+            Place(strip, Vector2.zero, Vector2.zero, new Vector2(3f, BarsHeight + 3f), new Vector2(Tile - 6f, 28f));
+            UnityEngine.UI.Image back = NewImage(strip, NewSprite("ui_solid", 4, 4, 0, (x, y) => 1f), new Color32(0x2a, 0x6b, 0x2f, 0xf2), false);
+            back.raycastTarget = true;
+            var button = strip.gameObject.AddComponent<UnityEngine.UI.Button>();
+            button.targetGraphic = back;
+            button.navigation = new UnityEngine.UI.Navigation { mode = UnityEngine.UI.Navigation.Mode.None };
+            // Too expensive: a dark strip, still solid, so the red price stays readable.
+            UnityEngine.UI.ColorBlock colors = button.colors;
+            colors.disabledColor = new Color(0.3f, 0.12f, 0.35f, 1f);
+            button.colors = colors;
+            TMP_Text label = NewText("Label", strip, "HỒI MÁU 30", labelFont, 16f, TextLight);
+            label.alignment = TextAlignmentOptions.Center;
+            Stretch(label.rectTransform);
+            Set(card, so =>
+            {
+                so.FindProperty("healButton").objectReferenceValue = button;
+                so.FindProperty("healLabel").objectReferenceValue = label;
+            });
+            strip.gameObject.SetActive(false);
         }
 
         private static UnityEngine.UI.Image Filled(RectTransform rt, Sprite sprite, Color color, UnityEngine.UI.Image.FillMethod method)

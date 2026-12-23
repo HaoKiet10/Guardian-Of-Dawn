@@ -44,6 +44,12 @@ namespace GuardianOfDawn
             public string research = "";
         }
 
+        [Serializable]
+        public class Footpath
+        {
+            public Vector2[] points = new Vector2[0];
+        }
+
         // Where a squad can stand (GDD 4.6). The level builder puts a SquadPost on each; drag them in the Scene
         // view with this asset, the Level or the Squad Posts selected (SquadSpotHandles).
         [Serializable]
@@ -113,9 +119,11 @@ namespace GuardianOfDawn
         [SerializeField] private ResearchNode[] researchNodes = new ResearchNode[0];
 
         [Header("Squads (GDD 4.6): where they stand, taken in this order by new squads. None = no squads here")]
-        // At least 3 of a kind for 3 squads of that kind. Drag them in the Scene view; adding or removing one
-        // needs the scene rebuilt.
+        // Support is the engineers' place at the wall: they walk out from it to repair and come back.
+        // Drag them in the Scene view.
         [SerializeField] private SquadSpot[] squadSpots = new SquadSpot[0];
+        // Extra roads engineers may walk along, where the wax routes alone don't join up.
+        [SerializeField] private Footpath[] footpaths = new Footpath[0];
         // The Warden's shields. None = one at the wall's centre.
         [SerializeField] private WallShield[] wallShields = new WallShield[0];
 
@@ -161,6 +169,7 @@ namespace GuardianOfDawn
         public ResearchNode[] ResearchNodes => this.researchNodes;
         public string Reward => this.reward;
         public SquadSpot[] SquadSpots => this.squadSpots;
+        public Footpath[] Footpaths => this.footpaths;
         public WallShield[] WallShields => this.wallShields;
         public LevelDefinition TutorialLevel => this.tutorialLevel;
         public bool IsGuided => this.guided;

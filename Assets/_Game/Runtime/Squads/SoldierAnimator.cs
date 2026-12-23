@@ -84,9 +84,8 @@ namespace GuardianOfDawn
         public bool IsDying { get; private set; }
         // True while the Walk state plays.
         public bool Walking { get; private set; }
-        // A shot was just fired or its clip is still playing (the Animator only picks up the Fire trigger on
-        // its next update, so the time covers that frame too).
-        public bool InShot => !IsDying && (Time.time < this.fireUntil || Pose == SoldierPose.Fire);
+        // Loops the skill pose for as long as it is set (Công binh repairing a structure).
+        public bool Working { get; set; }
         // The Animator on the body, or null when the squad has no controller.
         public Animator Animator => this.animator;
         public float DeathDuration => this.animator != null
@@ -213,7 +212,7 @@ namespace GuardianOfDawn
         private void Apply()
         {
             float t = Time.time;
-            bool skilling = t < this.skillUntil;
+            bool skilling = this.Working || t < this.skillUntil;
             bool moving = this.velocity.sqrMagnitude > 1e-4f;
 
             if (this.animator != null)

@@ -208,8 +208,11 @@ namespace GuardianOfDawn.UI
                     // The last map won: the campaign ends with "Bình Minh Trở Lại" (it plays its own sounds).
                     this.Selector.Select(null);
                     if (this.pauseMenu != null) this.pauseMenu.Show(false);
-                    this.ending.Play("CHIẾN DỊCH HOÀN TẤT  ·  TRẬN CUỐI: HẠ " + level.Kills + " DỊ THỂ SÁP"
-                        + (level.PartsEarned > 0 ? "  ·  +" + level.PartsEarned + " LINH KIỆN" : "") + "  ·  ĐÃ LƯU TIẾN TRÌNH");
+                    int finalKills = level.Kills;
+                    int finalParts = level.PartsEarned;
+                    // The map's story scene first (GDD 7.6), then the ending.
+                    AfterStory(() => this.ending.Play("CHIẾN DỊCH HOÀN TẤT  ·  TRẬN CUỐI: HẠ " + finalKills + " DỊ THỂ SÁP"
+                        + (finalParts > 0 ? "  ·  +" + finalParts + " LINH KIỆN" : "") + "  ·  ĐÃ LƯU TIẾN TRÌNH"));
                     break;
                 case LevelPhase.Won:
                     UiAudio.Play(UiCue.Victory);
@@ -220,12 +223,19 @@ namespace GuardianOfDawn.UI
                     string saved = !campaign ? "" : string.IsNullOrEmpty(next) ? "\nĐã lưu tiến trình · Chiến dịch hoàn tất." : "\nĐã lưu tiến trình · Bản đồ tiếp theo đã mở.";
                     // The towers the next map adds, and what they are for, so the player can plan before going on.
                     string towers = campaign ? TowerUnlocks.NextMapLine(SceneManager.GetActiveScene().name) : "";
-                    ShowEnd("BÌNH MINH ĐÃ QUA", level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
+                    string wonBody = level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
                         + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward)
                         + (string.IsNullOrEmpty(towers) ? "" : "\n<color=#8ff07a>Mở khóa tháp mới: " + towers + "</color>")
-                        + PartsLine(level) + saved, !string.IsNullOrEmpty(next));
-                    // The reward card with the next map's new towers comes up over it; "TIẾP TỤC" leaves the end screen.
-                    if (campaign && this.rewards != null) this.rewards.Show();
+                        + PartsLine(level) + saved;
+                    bool offerNext = !string.IsNullOrEmpty(next);
+                    // The map's story scene first (GDD 7.6), if it has one, then the end screen, with the reward card
+                    // of the next map's new towers over it ("TIẾP TỤC" leaves the end screen).
+                    this.Selector.Select(null);
+                    AfterStory(() =>
+                    {
+                        ShowEnd("BÌNH MINH ĐÃ QUA", wonBody, offerNext);
+                        if (campaign && this.rewards != null) this.rewards.Show();
+                    });
                     break;
                 case LevelPhase.Lost:
                     UiAudio.Play(UiCue.Defeat);
@@ -239,6 +249,18 @@ namespace GuardianOfDawn.UI
         private static string PartsLine(LevelRun level) =>
             level.PartsEarned <= 0 ? "" : "\n<color=#f2a33a>+" + level.PartsEarned + " linh kiện (có " + TowerWorkshop.Load().parts
                 + ") · mở cấp tháp ở Bộ sưu tập</color>";
+
+        // Plays the story scene of this map (StoryLibrary) over the HUD, under the screen fade, then `then`;
+        // straight to `then` if the map has none.
+        private void AfterStory(System.Action then)
+        {
+            StoryScene story = StoryLibrary.AfterMap(SceneManager.GetActiveScene().name);
+            StoryPlayer player = StoryPlayer.Play(this.transform, story, this.transform, then);
+            if (player != null && this.fade != null && this.fade.transform.parent == this.transform)
+            {
+                player.transform.SetSiblingIndex(this.fade.transform.GetSiblingIndex());
+            }
+        }
 
         // The ending, over every other panel and under the screen fade (so leaving still fades to black), its
         // buttons copied from the pause menu's.

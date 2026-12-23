@@ -3,7 +3,7 @@ using UnityEngine;
 namespace GuardianOfDawn
 {
     // One member of a squad (the Soldier prefab: this root, and a "Body" child with the sprite). It
-    // shoots the wax closest to the wall within range, like a small tower. It has no health of its own:
+    // shoots the wax its squad is holding, else the one closest to the wall within range, like a small tower. It has no health of its own:
     // hits go to the squad, which decides when a soldier falls. The Squad spawns soldiers and calls
     // Init; nothing else should.
     public class Soldier : MonoBehaviour
@@ -71,11 +71,14 @@ namespace GuardianOfDawn
             if (this.definition == null || !IsAlive) return;
 
             this.cooldown -= Time.deltaTime;
-            // Walking (to another post, or a Thợ săn after wax): no shooting until the squad stands again.
-            if (this.squad != null && this.squad.HoldsFire) return;
+            // Walking to another post: no shooting until the squad stands again.
+            // Nor while Công binh have their hands full with a structure.
+            if (this.squad != null && (this.squad.IsMoving || this.squad.IsRepairing)) return;
             if (this.cooldown > 0f) return;
 
-            Wax target = TargetSelector.ClosestToWall(this.transform.position, this.definition.Range);
+            // The wax the squad is holding come first: that ends the fight and frees a soldier for the next one.
+            Wax target = this.squad != null ? this.squad.HeldWax : null;
+            if (target == null) target = TargetSelector.ClosestToWall(this.transform.position, this.definition.Range);
             if (target == null) return;
 
             Vector2 direction = ((Vector2)(target.transform.position - this.transform.position)).normalized;
@@ -117,13 +120,18 @@ namespace GuardianOfDawn
             this.squad.TakeDamage(amount, this);
         }
 
-        // True while the soldier plays a shot.
-        public bool IsFiring => this.animator != null && this.animator.InShot;
-
         // The squad's walking velocity (zero when it stands): plays the walk and turns the soldier.
         public void SetVelocity(Vector2 velocity)
         {
             if (this.animator != null) this.animator.SetVelocity(velocity);
+        }
+
+        // Công binh at a structure: turned to it, in the working pose until it is done.
+        public void SetWorking(bool working, Vector2 target)
+        {
+            if (this.animator == null) return;
+            if (working) this.animator.Face(target - (Vector2)this.transform.position);
+            this.animator.Working = working;
         }
 
         // Called by the Squad when a hit landed on this soldier.

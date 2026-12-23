@@ -98,9 +98,16 @@ namespace GuardianOfDawn.UI
             var rect = (RectTransform)copy.transform;
             var backRect = (RectTransform)back;
             rect.anchoredPosition = backRect.anchoredPosition + new Vector2(backRect.sizeDelta.x + 24f, 0f);
-            rect.sizeDelta = new Vector2(320f, backRect.sizeDelta.y);
+            // As wide as the room left under the list, so it stops short of the detail panel.
+            rect.sizeDelta = new Vector2(236f, backRect.sizeDelta.y);
             TMP_Text label = copy.GetComponentInChildren<TMP_Text>(true);
-            if (label != null) label.text = "XEM LẠI MÀN KẾT";
+            if (label != null)
+            {
+                label.text = "XEM LẠI MÀN KẾT";
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 16f;
+                label.fontSizeMax = label.fontSize;
+            }
             this.endingButton = copy.GetComponent<Button>();
             this.endingButton.onClick.RemoveAllListeners();
             this.endingButton.onClick.AddListener(this.PlayEnding);
@@ -133,7 +140,18 @@ namespace GuardianOfDawn.UI
 
         private void Hook(Entry entry)
         {
-            if (entry.button != null) entry.button.onClick.AddListener(() => this.Select(entry));
+            if (entry.button == null) return;
+            entry.button.onClick.AddListener(() => this.Select(entry));
+            // The price comes from the definition, so the list follows a retuned cost.
+            TMP_Text label = entry.button.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = RowText(entry);
+        }
+
+        // What an entry's row in the list says: its name and, to the right, its price.
+        public static string RowText(Entry entry)
+        {
+            int cost = entry.structure != null ? entry.structure.BuildCost : entry.squad != null ? entry.squad.TrainCost : 0;
+            return entry.name.ToUpperInvariant() + "<pos=80%><size=85%>" + cost + "</size>";
         }
 
         // Opening the screen starts on the towers tab, first tower.
@@ -226,7 +244,7 @@ namespace GuardianOfDawn.UI
                 ShowPicture(card, entry, i);
 
                 var stats = new StringBuilder();
-                Line(stats, "Máu cả đội", Number(definition.MaxHpAt(rank)));
+                Line(stats, definition.PostKind == SquadPostKind.Wall ? "Máu cho tường" : "Máu cả đội", Number(definition.MaxHpAt(rank)));
                 Line(stats, "Sát thương", Number(definition.DamageAt(rank)));
                 Line(stats, "ST mỗi giây", Number(definition.DamageAt(rank) / definition.TBA));
                 Line(stats, "Tầm", Number(definition.Range));
@@ -459,7 +477,7 @@ namespace GuardianOfDawn.UI
             switch (kind)
             {
                 case SquadPostKind.Wall: return "Đứng trên tường";
-                case SquadPostKind.Support: return "Đứng cạnh công trình";
+                case SquadPostKind.Support: return "Đứng sát tường";
                 default: return "Đứng dọc đường";
             }
         }
@@ -469,16 +487,16 @@ namespace GuardianOfDawn.UI
         {
             var parts = new System.Collections.Generic.List<string>();
             if (definition.HealBlockSeconds > 0f) parts.Add("Mỗi phát chặn hồi máu " + Number(definition.HealBlockSeconds) + " giây");
-            if (definition.HuntRadius > 0f) parts.Add("Đuổi quái trong bán kính " + Number(definition.HuntRadius));
+            if (definition.BlocksPerSoldier > 0) parts.Add("Chặn tối đa " + definition.BlocksPerSoldier * definition.MemberCount + " quái trên đường (trừ trùm)");
             if (definition.WallRepairPerSecond > 0f) parts.Add("Sửa tường " + Number(definition.WallRepairPerSecond) + " máu/giây");
-            if (definition.RebuildSeconds > 0f) parts.Add("Dựng lại công trình trong " + Number(definition.RebuildSeconds) + " giây");
+            if (definition.RebuildSeconds > 0f) parts.Add("Dựng lại công trình " + Number(definition.RebuildSeconds) + " giây, làm nguội " + Number(definition.CoolSeconds) + " giây");
 
             var xp = new System.Collections.Generic.List<string>();
             if (definition.XpPerKill > 0) xp.Add(definition.XpPerKill + " XP mỗi con hạ được");
             if (definition.XpPerWave > 0) xp.Add(definition.XpPerWave + " XP mỗi đợt sống sót");
             if (definition.XpFlawlessWave > 0) xp.Add("+" + definition.XpFlawlessWave + " XP nếu không ai ngã");
-            if (definition.WallHpPerXp > 0f) xp.Add("1 XP mỗi " + Number(definition.WallHpPerXp) + " máu tường sửa");
-            if (definition.XpPerRebuild > 0) xp.Add(definition.XpPerRebuild + " XP mỗi công trình dựng lại");
+            if (definition.WallHpPerXp > 0f && definition.WallRepairPerSecond > 0f) xp.Add("1 XP mỗi " + Number(definition.WallHpPerXp) + " máu tường sửa");
+            if (definition.XpPerRebuild > 0) xp.Add(definition.XpPerRebuild + " XP mỗi công trình sửa xong");
             if (xp.Count > 0) parts.Add("Lên bậc: " + string.Join(", ", xp));
             return string.Join("   ·   ", parts);
         }

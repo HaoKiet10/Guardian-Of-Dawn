@@ -3,17 +3,20 @@ using UnityEngine.InputSystem;
 
 namespace GuardianOfDawn.UI
 {
-    // The squad cards at the bottom left of the HUD (GDD 9.1, item 6): one card per squad in the level, in
-    // the order they joined, up to three. Keys 1/2/3 or a click on a card select its squad (SquadCommand);
+    // The squad cards at the bottom left of the HUD (GDD 9.1, item 6): one place per squad type, in the
+    // level's order. A squad the player has shows its card there; one it doesn't have, the tile that buys it. Keys 1/2/3 or a click on a card select its squad (SquadCommand);
     // Q fires the selected squad's skill (GDD 9.3), and so does a click on a card whose skill is ready.
     public class SquadCardPanel : MonoBehaviour
     {
         [SerializeField] private SquadCard[] cards = new SquadCard[0];
+        // One per card, in the same place.
+        [SerializeField] private SquadBuyTile[] buyTiles = new SquadBuyTile[0];
         [SerializeField] private LevelRun run;
         [SerializeField] private SquadCommand command;
 
         public SquadCard Card(int index) => this.cards[index];
         public int CardCount => this.cards.Length;
+        public SquadBuyTile BuyTile(int index) => this.buyTiles[index];
 
         private void Awake()
         {
@@ -24,7 +27,13 @@ namespace GuardianOfDawn.UI
             for (int i = 0; i < this.cards.Length; i++)
             {
                 int index = i;
+                this.cards[i].Run = this.run;
                 this.cards[i].Clicked += () => Select(index);
+            }
+            for (int i = 0; i < this.buyTiles.Length; i++)
+            {
+                int index = i;
+                this.buyTiles[i].Clicked += () => Buy(index);
             }
         }
 
@@ -38,6 +47,14 @@ namespace GuardianOfDawn.UI
                 bool on = squad != null && squad == selected;
                 if (this.cards[i].Selected != on) this.cards[i].SetSelected(on);
             }
+
+            for (int i = 0; i < this.buyTiles.Length; i++) this.buyTiles[i].Show(this.run, ForSale(i));
+
+            // One tag at a time: the hovered tile's, else the selected card's.
+            bool anyHovered = false;
+            foreach (SquadBuyTile tile in this.buyTiles) anyHovered |= tile.Hovered;
+            foreach (SquadCard card in this.cards) anyHovered |= card.Hovered;
+            foreach (SquadCard card in this.cards) card.HideTag(anyHovered);
 
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return;
@@ -53,10 +70,32 @@ namespace GuardianOfDawn.UI
             }
         }
 
-        // The level's squads when there is a level; otherwise every squad in the scene (tests).
+        private Squad PrefabAt(int index) =>
+            this.run != null && index < this.run.SquadPrefabs.Count ? this.run.SquadPrefabs[index] : null;
+
+        // The squad place `index` offers, or null: the player has it, or there are no squads on this map yet.
+        private Squad ForSale(int index)
+        {
+            Squad prefab = PrefabAt(index);
+            return prefab != null && this.run.HasSquads && !this.run.IsOver && !this.run.HasSquadOf(prefab.Definition) ? prefab : null;
+        }
+
+        // Buys the squad and selects it, so the posts it can stand on light up straight away.
+        private void Buy(int index)
+        {
+            Squad prefab = ForSale(index);
+            Squad squad = prefab != null ? this.run.Train(prefab) : null;
+            if (squad != null && this.command != null) this.command.Select(squad);
+        }
+
+        // The level's squad of that place when there is a level; otherwise every squad in the scene (tests).
         private Squad SquadAt(int index)
         {
-            if (this.run != null) return index < this.run.Squads.Count ? this.run.Squads[index] : null;
+            if (this.run != null)
+            {
+                Squad prefab = PrefabAt(index);
+                return prefab != null ? this.run.SquadOf(prefab.Definition) : null;
+            }
             return index < Squad.All.Count ? Squad.All[index] : null;
         }
 

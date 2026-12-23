@@ -913,6 +913,7 @@ GameObject:
   - component: {fileID: 2021077368145228541}
   - component: {fileID: 7117204338282157721}
   - component: {fileID: 2224300789845801531}
+  - component: {fileID: 5845928122619594051}
   m_Layer: 0
   m_Name: Engineer Squad
   m_TagString: Untagged
@@ -1010,6 +1011,24 @@ MonoBehaviour:
   beamSeconds: 0.6
   noTargetHint: "CH\u01AFA C\xD3 \u0110\u1ED4 N\xC1T"
   boostedTiers: 1
+--- !u!114 &5845928122619594051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7410536456306969013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a1686690344e7543a3bc444d882f41b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.RepairVisual
+  sparkEvery: 0.18
+  sparksEach: 7
+  sparkColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  flashColor: {r: 0.75, g: 0.92, b: 1, a: 0.9}
+  workHeight: {x: 0.15, y: 0.7}
+  barHeight: 1.25
 --- !u!1 &8009694383654412406
 GameObject:
   m_ObjectHideFlags: 0

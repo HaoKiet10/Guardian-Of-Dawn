@@ -655,7 +655,20 @@ MonoBehaviour:
   - R17
   - R24
   researchNodes: []
-  squadSpots: []
+  squadSpots:
+  - kind: 1
+    position: {x: 4.25, y: 7.3}
+  - kind: 0
+    position: {x: 6.4500003, y: 5.9}
+  - kind: 0
+    position: {x: 9, y: 10.1}
+  - kind: 0
+    position: {x: 13.5, y: 3.3}
+  - kind: 0
+    position: {x: 13.85, y: 7.85}
+  - kind: 2
+    position: {x: 3.5, y: 5.25}
+  footpaths: []
   wallShields:
   - position: {x: 3.8, y: 5.95}
     faceRight: 0

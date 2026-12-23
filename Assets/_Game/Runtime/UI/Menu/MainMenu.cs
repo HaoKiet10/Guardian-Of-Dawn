@@ -171,7 +171,12 @@ namespace GuardianOfDawn.UI
         private void PickLevel(string scene)
         {
             if (this.busy || string.IsNullOrEmpty(scene)) return;
-            if (scene == this.FirstCampaignMap()) CampaignSave.StartNew();
+            if (scene == this.FirstCampaignMap())
+            {
+                CampaignSave.StartNew();
+                this.PlayOpeningThen(() => this.StartLevel(scene));
+                return;
+            }
             this.StartLevel(scene);
         }
 
@@ -191,7 +196,27 @@ namespace GuardianOfDawn.UI
         {
             if (this.busy) return;
             CampaignSave.StartNew();
-            this.StartLevel(Loadable(this.FirstCampaignMap(), this.gameplayScene));
+            string first = Loadable(this.FirstCampaignMap(), this.gameplayScene);
+            this.PlayOpeningThen(() => this.StartLevel(first));
+        }
+
+        // A new campaign opens on its story scene (GDD 7.6: the catastrophe, Dawnhold, the expedition), over
+        // the whole menu; the menu takes no clicks meanwhile. Straight on if there is none.
+        private void PlayOpeningThen(Action then)
+        {
+            StoryScene opening = StoryLibrary.OpeningScene;
+            Canvas canvas = this.mainGroup != null ? this.mainGroup.GetComponentInParent<Canvas>(true) : null;
+            if (opening == null || canvas == null)
+            {
+                then();
+                return;
+            }
+            this.busy = true;
+            StoryPlayer.Play(canvas.rootCanvas.transform, opening, this.mainGroup.transform, () =>
+            {
+                this.busy = false;
+                then();
+            });
         }
 
         // The campaign's scenes in order: the cards' scenes when the menu has them (the builder writes them
@@ -240,6 +265,8 @@ namespace GuardianOfDawn.UI
         {
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+            // A story scene takes Escape for nothing (it has its own skip).
+            if (StoryPlayer.Showing != null) return;
             // The ending replayed from the collection screen closes first.
             if (CampaignEnding.Showing != null)
             {

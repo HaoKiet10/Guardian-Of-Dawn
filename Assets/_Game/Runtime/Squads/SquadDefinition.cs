@@ -27,7 +27,7 @@ namespace GuardianOfDawn
         // Walking speed when sent to another post in the day, in units a second.
         [SerializeField, Min(0.1f)] private float moveSpeed = 1.6f;
 
-        // Health of the whole squad, shared by its soldiers.
+        // Health of the whole squad, shared by its soldiers. A squad on the wall lends all of it to the wall.
         [SerializeField, Min(1f)] private float maxHp = 90f;
         [SerializeField, Min(0.1f)] private float range = 3f;
         //tba = time between attack
@@ -45,13 +45,18 @@ namespace GuardianOfDawn
         [Header("Role (GDD 4.6)")]
         // Thợ săn: each hit stops the wax healing for this long (solvent-dipped rounds). 0 = no effect.
         [SerializeField, Min(0f)] private float healBlockSeconds;
-        // Thợ săn: leaves its post to chase wax up to this far from it, then walks back. 0 = holds its post.
-        [SerializeField, Min(0f)] private float huntRadius;
-        // Công binh: wall health repaired a second while it stands at a post next to the wall in the day.
+        // Thợ săn: how many wax each standing soldier stops on the road (they fight the squad instead of walking
+        // on). Wax past that number walk by, and bosses are never stopped. 0 = does not block.
+        [SerializeField, Min(0)] private int blocksPerSoldier;
+        // How close to the squad a wax has to come to be stopped.
+        [SerializeField, Min(0.1f)] private float blockRadius = 0.6f;
+        // Công binh: wall health repaired a second in the day, while it stands at its place beside the wall.
         [SerializeField, Min(0f)] private float wallRepairPerSecond;
-        // Công binh: how long it takes to put up a ruined structure within its range in the day (it still
-        // pays the rebuild price). 0 = does not rebuild.
+        // Công binh: how long it takes to put up a ruined structure in the day. It walks there from the wall,
+        // however far, does it for free and comes back. 0 = does not go out to repair.
         [SerializeField, Min(0f)] private float rebuildSeconds;
+        // The same for cooling down an overheated one.
+        [SerializeField, Min(0f)] private float coolSeconds = 4f;
 
         [Header("Look")]
         [SerializeField] private SoldierPoses poses = new SoldierPoses();
@@ -101,9 +106,11 @@ namespace GuardianOfDawn
         public RuntimeAnimatorController Animator => this.animator;
         public Sprite MuzzleFlash => this.muzzleFlash;
         public float HealBlockSeconds => this.healBlockSeconds;
-        public float HuntRadius => this.huntRadius;
+        public int BlocksPerSoldier => this.blocksPerSoldier;
+        public float BlockRadius => this.blockRadius;
         public float WallRepairPerSecond => this.wallRepairPerSecond;
         public float RebuildSeconds => this.rebuildSeconds;
+        public float CoolSeconds => this.coolSeconds;
         public float WallHpPerXp => this.wallHpPerXp;
         public int XpPerRebuild => this.xpPerRebuild;
         public int XpPerKill => this.xpPerKill;

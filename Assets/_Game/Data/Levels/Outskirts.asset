@@ -177,8 +177,34 @@ MonoBehaviour:
   stormDelaySeconds: 12
   stormWarningSeconds: 10
   startingResearch: []
-  researchNodes: []
-  squadSpots: []
+  researchNodes:
+  - id: R03
+    displayName: "Sinh t\u1ED3n d\u01B0\u1EDBi \xE1nh s\xE1ng"
+    effect: "\u0110\u1ED3 b\u1EA3o h\u1ED9 cho binh l\xEDnh ra tr\u1EADn d\u01B0\u1EDBi \xE1nh m\u1EB7t tr\u1EDDi. M\u1EDF kh\xF3a \u0111\u1ED9i l\xEDnh v\xE0 L\xEDnh tr\u1EA5n th\u1EE7."
+    sampleTier: 1
+    sampleCost: 4
+    requires: []
+  - id: R04
+    displayName: "Hu\u1EA5n luy\u1EC7n Th\u1EE3 s\u0103n"
+    effect: "M\u1EDF kh\xF3a Th\u1EE3 s\u0103n, s\u1EB5n s\xE0ng tr\u01B0\u1EDBc D\u1ECB Th\u1EC3 S\xE1p h\u1ED5 \u1EDF C\u1EA7u c\u1EA3ng."
+    sampleTier: 1
+    sampleCost: 6
+    requires:
+    - R03
+  squadSpots:
+  - kind: 1
+    position: {x: 16.25, y: 1.8000001}
+  - kind: 0
+    position: {x: 10.25, y: 1.5}
+  - kind: 0
+    position: {x: 4.8, y: 6.9500003}
+  - kind: 0
+    position: {x: 14.900001, y: 6.9500003}
+  - kind: 0
+    position: {x: 10.6, y: 9.95}
+  - kind: 2
+    position: {x: 14.400001, y: 0.55}
+  footpaths: []
   wallShields:
   - position: {x: 14.7, y: 1.5}
     faceRight: 1

@@ -18,7 +18,7 @@ namespace GuardianOfDawn.Editor
         private static readonly string[] StartingResearch =
             { "R01", "R02", "R03", "R04", "R05", ResearchState.SunRod, "R08", "R09", "R20", "R21" };
 
-        // Tier 3 nodes that do something in the game. R12 (wall Hồi phục branch), R13 (squad healing at night)
+        // Tier 3 nodes that do something in the game. R12 (wall Hồi phục branch), R13 (cheaper squad healing)
         // and C2 (cure milestone) wait for the systems they need. Sample costs are playtest starting points.
         private static readonly (string id, string name, string effect, int cost, string requires)[] Nodes =
         {
@@ -124,13 +124,14 @@ namespace GuardianOfDawn.Editor
             }
         }
 
-        // GDD 4.6: Thợ săn's solvent rounds and hunting radius, Công binh's wall repair and day rebuilds.
+        // GDD 4.6: Thợ săn's solvent rounds and blocking, Công binh's wall repair and repair trips.
         private static void ApplySquadRoles()
         {
             SetSquad("Hunter", so =>
             {
                 so.FindProperty("healBlockSeconds").floatValue = 2.5f;
-                so.FindProperty("huntRadius").floatValue = 2.5f;
+                so.FindProperty("blocksPerSoldier").intValue = 1;
+                so.FindProperty("blockRadius").floatValue = 0.6f;
             });
             SetSquad("Engineer", so =>
             {

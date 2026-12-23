@@ -144,7 +144,7 @@ namespace GuardianOfDawn
                 this.idleClock += delta;
                 Show(this.entry.idle, this.entry.idleColumns, Mathf.FloorToInt(this.idleClock * this.entry.idleFps));
             }
-            else if (this.wax.State == WaxState.AttackingTheWall)
+            else if (this.wax.State == WaxState.AttackingTheWall || this.wax.IsFightingSquad)
             {
                 Attack(delta * pace, order);
             }
@@ -201,7 +201,8 @@ namespace GuardianOfDawn
 
         private void Attack(float delta, int order)
         {
-            if (!this.facingWall) FaceWall();
+            if (this.wax.IsFightingSquad) FaceSquad();
+            else if (!this.facingWall) FaceWall();
             if (this.entry.attack.Length == 0)
             {
                 Show(this.entry.walk, this.entry.walkColumns, 0);
@@ -327,14 +328,25 @@ namespace GuardianOfDawn
         private void FaceWall()
         {
             this.facingWall = true;
-            Vector2 toWall = this.wax.WallDirection;
-            if (toWall == Vector2.zero) return;
-            this.sideways = toWall.x;
-            this.upward = toWall.y;
-            if (Mathf.Abs(toWall.x) > 0.05f) this.facingRight = toWall.x > 0f;
+            Face(this.wax.WallDirection);
+        }
+
+        // Turns to the squad that stopped it.
+        private void FaceSquad()
+        {
+            this.facingWall = false;
+            Face(((Vector2)(this.wax.Blocker.transform.position - this.wax.transform.position)).normalized);
+        }
+
+        private void Face(Vector2 direction)
+        {
+            if (direction == Vector2.zero) return;
+            this.sideways = direction.x;
+            this.upward = direction.y;
+            if (Mathf.Abs(direction.x) > 0.05f) this.facingRight = direction.x > 0f;
             if (this.entry.directional)
             {
-                this.row = Mathf.Abs(toWall.y) > FaceVerticalAbove ? (toWall.y > 0f ? RowN : RowS) : RowE;
+                this.row = Mathf.Abs(direction.y) > FaceVerticalAbove ? (direction.y > 0f ? RowN : RowS) : RowE;
             }
         }
 

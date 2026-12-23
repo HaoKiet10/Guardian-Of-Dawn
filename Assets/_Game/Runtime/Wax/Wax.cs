@@ -33,10 +33,21 @@ namespace GuardianOfDawn
         // Wax at the wall queue in rows this far apart, five to a row, so none hides behind another.
         private const float WallRowDepth = 0.4f;
         private const int WallRowSize = 5;
+        // The squad standing in its way (Thợ săn), and the time to its next blow at them.
+        private Squad blocker;
+        private float strikeIn;
+        private const float StrikeSeconds = 1f;
         private readonly HashSet<object> channelSources = new HashSet<object>();
 
         // True while a trait focuses light (lens convergence, the Living Prism's beams). The prism's core opens then.
         public bool IsChannelingLight => this.channelSources.Count > 0;
+
+        // Stopped on the road by a squad, and fighting it (not while it stands healing or focusing light).
+        public bool IsFightingSquad => this.blocker != null && this.state == WaxState.Walking && this.holdTimeLeft <= 0f;
+        public Squad Blocker => this.blocker;
+        // A squad can stop anything still on the road but a boss. One being shoved back or drawn to a lure slips away.
+        public bool CanBeBlocked => this.state == WaxState.Walking && !this.definition.IsBoss
+                                    && this.knockbackLeft <= 0f && this.lureTimeLeft <= 0f;
 
         public WaxDefinition Definition => definition;
         public WaxPath Path => path;
@@ -209,6 +220,11 @@ namespace GuardianOfDawn
 
         private void Walk()
         {
+            Squad was = this.blocker;
+            this.blocker = Squad.BlockerOf(this);
+            // Half a beat before the first blow, so meeting a squad does not hurt it at once.
+            if (this.blocker != was) this.strikeIn = StrikeSeconds * 0.5f;
+
             if (this.holdTimeLeft > 0f)
             {
                 this.holdTimeLeft -= Time.deltaTime;
@@ -221,6 +237,13 @@ namespace GuardianOfDawn
                 float back = Mathf.Min(this.knockbackLeft, KnockbackSpeed * Time.deltaTime);
                 this.knockbackLeft -= back;
                 StepBack(back);
+                return;
+            }
+
+            if (this.blocker != null)
+            {
+                this.moveDirection = Vector2.zero;
+                StrikeSquad();
                 return;
             }
 
@@ -262,8 +285,21 @@ namespace GuardianOfDawn
             }
         }
 
+        // One blow a second, as strong as a second of clawing at the wall.
+        private void StrikeSquad()
+        {
+            // Netted or frozen wax can't strike, as at the wall.
+            if (this.SpeedMultiplier <= 0f) return;
+            this.strikeIn -= Time.deltaTime;
+            if (this.strikeIn > 0f) return;
+            this.strikeIn += StrikeSeconds;
+            Soldier soldier = this.blocker.NearestSoldier(this.transform.position);
+            if (soldier != null) soldier.TakeDamage(this.definition.WallDamagePerSecond * StrikeSeconds);
+        }
+
         private void ReachWall()
         {
+            this.blocker = null;
             this.nextWayPoint = this.path.Count;
             this.state = WaxState.AttackingTheWall;
             Debug.Log(this.definition.DisplayName + " has reached the wall");

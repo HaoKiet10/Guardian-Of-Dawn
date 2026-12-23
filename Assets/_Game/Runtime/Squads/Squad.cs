@@ -24,6 +24,16 @@ namespace GuardianOfDawn
 
         private readonly List<Soldier> members = new List<Soldier>();
         private int startCount;
+        // Where each soldier stands in the squad, so a replacement takes a fallen one's place.
+        private readonly List<Place> places = new List<Place>();
+
+        private class Place
+        {
+            public Soldier soldier;
+            public string name;
+            public Vector3 position;
+            public int sortingOrder;
+        }
         private float hp;
         private int xp;
         private int rank = 1;
@@ -65,18 +75,28 @@ namespace GuardianOfDawn
         public SquadPost Post { get; private set; }
         // True while the squad walks to its post; its soldiers hold fire until they get there.
         public bool IsMoving { get; private set; }
-        // Thợ săn: true while it is off its post chasing wax.
-        public bool IsHunting { get; private set; }
-        // True while the squad walks, to its post or after wax: its soldiers hold fire, so they never walk and
-        // shoot at once. A hunting squad stops to shoot whenever wax are in range.
-        public bool HoldsFire => this.IsMoving || this.huntWalking;
-        // Công binh: the plot it is rebuilding in the day, or null.
-        public BuildPlot Rebuilding => this.rebuilding;
+        // Công binh: the damaged structure's plot it is walking to or working on, or null.
+        public BuildPlot RepairTarget => this.job;
+        // Công binh: true while it stands at that structure and works on it.
+        public bool IsRepairing { get; private set; }
+        // How far it is with cooling down an overheated structure, 0 to 1.
+        public float CoolingProgress => this.definition.CoolSeconds <= 0f ? 1f : Mathf.Clamp01(this.workTime / this.definition.CoolSeconds);
+        // Raised when it finished one; true if it was overheated, false if it was a ruin.
+        public event System.Action<Structure, bool> Repaired;
 
-        private Wax quarry;
-        // Thợ săn: walking after its quarry or back to its post (not shooting).
-        private bool huntWalking;
-        private BuildPlot rebuilding;
+        // Thợ săn: the wax it is stopping right now.
+        private readonly List<Wax> blocked = new List<Wax>();
+        // A stopped wax can be this much further off than the block radius before it gets loose.
+        private const float BlockSlack = 0.3f;
+
+        // How close to a structure Công binh stand to work on it.
+        private const float WorkDistance = 0.95f;
+        private BuildPlot job;
+        private float workTime;
+        private bool rebuilt;
+        private readonly List<Vector2> way = new List<Vector2>();
+        private int wayIndex;
+        private bool headingHome;
         // Wall health repaired toward the next XP point.
         private float repairedTowardXp;
 
@@ -87,6 +107,8 @@ namespace GuardianOfDawn
 
         // Raised when the last soldier dies (GDD 4.9: the squad loses its rank).
         public event System.Action<Squad> Wiped;
+        // Raised when its object goes away, also when someone deletes it in the Hierarchy.
+        public event System.Action<Squad> Removed;
 
         // Awake, not Start: the soldiers' Start reads the definition Init gives them, and every Awake
         // runs before any Start.
@@ -102,6 +124,17 @@ namespace GuardianOfDawn
             GatherMembers();
             if (this.members.Count == 0) SpawnMembers();
             this.startCount = this.members.Count;
+            foreach (Soldier soldier in this.members)
+            {
+                SpriteRenderer body = soldier.GetComponentInChildren<SpriteRenderer>(true);
+                this.places.Add(new Place
+                {
+                    soldier = soldier,
+                    name = soldier.name,
+                    position = soldier.transform.localPosition,
+                    sortingOrder = body != null ? body.sortingOrder : 0,
+                });
+            }
             this.membersAtDawn = this.members.Count;
         }
 
@@ -126,6 +159,7 @@ namespace GuardianOfDawn
         {
             if (this.run != null) this.run.PhaseChanged -= OnPhaseChanged;
             if (this.Post != null && this.Post.Occupant == this) this.Post.SetOccupant(null);
+            Removed?.Invoke(this);
         }
 
         // Stands the squad on `post` at once (null leaves it where it is, off any post), freeing the post it had.
@@ -142,10 +176,9 @@ namespace GuardianOfDawn
         {
             if (post == null) return;
             Claim(post);
-            this.quarry = null;
-            this.huntWalking = false;
-            this.IsHunting = false;
-            this.IsMoving = true;
+            // Công binh plan their way there once they are done.
+            this.headingHome = false;
+            if (!this.IsRepairing) this.IsMoving = true;
         }
 
         private void Claim(SquadPost post)
@@ -161,17 +194,19 @@ namespace GuardianOfDawn
             if (IsWiped)
             {
                 StopMoving();
+                if (this.IsRepairing) EndWork();
                 return;
             }
-            if (this.IsMoving)
+            if (this.definition.RebuildSeconds > 0f && this.run != null)
+            {
+                if (GoOnRepairs()) return;
+            }
+            else if (this.IsMoving)
             {
                 if (StepTo(this.Post.Position)) StopMoving();
                 return;
             }
-            if (!InDayFight) return;
-            if (this.definition.HuntRadius > 0f) Hunt();
-            if (this.definition.WallRepairPerSecond > 0f) RepairWall();
-            if (this.definition.RebuildSeconds > 0f) RebuildRuins();
+            if (InDayFight && this.definition.WallRepairPerSecond > 0f) RepairWall();
         }
 
         // The day's fight is on and the squad belongs to a level.
@@ -190,101 +225,81 @@ namespace GuardianOfDawn
 
         // ── role (GDD 4.6) ──
 
-        // Thợ săn: chases wax within its hunting radius of the post and walks back to the post when none are
-        // left. Tigers, healers and lenses come first. It either walks or stands and shoots: it stops as soon as
-        // any wax is in range, and once walking after its quarry it keeps going until the quarry is well inside
-        // its range, so a wax at the edge of its range doesn't make it stop and start every frame.
-        private void Hunt()
+        // How many wax the squad can stop at once: fewer as its soldiers fall.
+        public int BlockCapacity => this.definition != null ? this.definition.BlocksPerSoldier * this.members.Count : 0;
+
+        public bool IsBlocking
         {
-            Vector2 home = this.Post.Position;
-            float reach = this.definition.HuntRadius + this.definition.Range;
-            if (!IsQuarry(this.quarry, home, reach)) this.quarry = FindQuarry(home, reach);
-
-            Vector2 at = this.transform.position;
-            float range = this.definition.Range;
-            float keep = range * 0.8f;
-            Vector2 goal = home;
-            bool closingIn = false;
-            if (this.quarry != null)
+            get
             {
-                Vector2 wax = this.quarry.transform.position;
-                closingIn = true;
-                goal = (wax - at).magnitude <= keep ? at : wax + (at - wax).normalized * keep;
-                Vector2 leash = goal - home;
-                if (leash.magnitude > this.definition.HuntRadius) goal = home + leash.normalized * this.definition.HuntRadius;
+                DropLost();
+                return this.blocked.Count > 0;
             }
-
-            bool waxInRange = AnyWaxWithin(at, range);
-            // Standing and shooting: stay put while there is something to shoot.
-            // Walking after the quarry: carry on until it is within keep (or the leash stops us), then shoot.
-            bool walk = (goal - at).sqrMagnitude > 1e-6f &&
-                        ((this.huntWalking && closingIn) || !waxInRange);
-            // Setting off: first let every soldier finish the shot it is playing, so none slides in its fire pose.
-            if (walk && !this.huntWalking && AnyFiring()) walk = false;
-            if (walk)
-            {
-                bool there = StepTo(goal);
-                this.huntWalking = !there;
-            }
-            else
-            {
-                this.huntWalking = false;
-                foreach (Soldier soldier in this.members) soldier.SetVelocity(Vector2.zero);
-            }
-            this.IsHunting = ((Vector2)this.transform.position - home).sqrMagnitude > 1e-4f || this.huntWalking;
         }
 
-        private bool AnyFiring()
+        // The wax it has held the longest, or null.
+        public Wax HeldWax => IsBlocking ? this.blocked[0] : null;
+
+        // The squad stopping `wax`, or null when its way is free.
+        public static Squad BlockerOf(Wax wax)
         {
+            foreach (Squad squad in all)
+            {
+                if (squad.Blocks(wax)) return squad;
+            }
+            return null;
+        }
+
+        // Stops `wax` if it is close enough and a soldier is free for it; one already stopped stays stopped.
+        private bool Blocks(Wax wax)
+        {
+            int capacity = BlockCapacity;
+            if (capacity <= 0) return false;
+            if (!CanHold(wax, this.blocked.Contains(wax) ? BlockSlack : 0f)) return false;
+            DropLost();
+            // The first ones stopped are the last to get loose when a soldier falls.
+            while (this.blocked.Count > capacity) this.blocked.RemoveAt(this.blocked.Count - 1);
+            if (this.blocked.Contains(wax)) return true;
+            if (this.blocked.Count >= capacity) return false;
+            this.blocked.Add(wax);
+            return true;
+        }
+
+        // Forgets the wax that died or got away.
+        private void DropLost()
+        {
+            for (int i = this.blocked.Count - 1; i >= 0; i--)
+            {
+                if (!CanHold(this.blocked[i], BlockSlack)) this.blocked.RemoveAt(i);
+            }
+        }
+
+        // A squad walking to another post lets everything go.
+        private bool CanHold(Wax wax, float slack) =>
+            !this.IsMoving && wax != null && wax.CanBeBlocked &&
+            Vector2.Distance(this.transform.position, wax.transform.position) <= this.definition.BlockRadius + slack;
+
+        // The soldier standing closest to `at`: the one a stopped wax strikes.
+        public Soldier NearestSoldier(Vector2 at)
+        {
+            Soldier best = null;
+            float bestDistance = float.PositiveInfinity;
             foreach (Soldier soldier in this.members)
             {
-                if (soldier != null && soldier.IsFiring) return true;
-            }
-            return false;
-        }
-
-        private static bool AnyWaxWithin(Vector2 at, float range)
-        {
-            foreach (Wax wax in WaxRegistry.Waxes)
-            {
-                if (wax != null && wax.State != WaxState.Dead && Vector2.Distance(at, wax.transform.position) <= range) return true;
-            }
-            return false;
-        }
-
-        private static bool IsQuarry(Wax wax, Vector2 home, float reach) =>
-            wax != null && wax.State != WaxState.Dead && Vector2.Distance(home, wax.transform.position) <= reach;
-
-        // The wax to chase: a priority one if any (GDD 4.6), else the one closest to the wall.
-        private static Wax FindQuarry(Vector2 home, float reach)
-        {
-            Wax best = null;
-            bool bestPriority = false;
-            foreach (Wax wax in WaxRegistry.Waxes)
-            {
-                if (!IsQuarry(wax, home, reach)) continue;
-                bool priority = IsPriority(wax);
-                if (best == null || (priority && !bestPriority) || (priority == bestPriority && wax.DistanceTraveled > best.DistanceTraveled))
-                {
-                    best = wax;
-                    bestPriority = priority;
-                }
+                if (soldier == null) continue;
+                float distance = Vector2.Distance(at, soldier.transform.position);
+                if (distance >= bestDistance) continue;
+                best = soldier;
+                bestDistance = distance;
             }
             return best;
         }
 
-        // Tigers (tier 2), healers (tier 3) and lenses (tier 4), and anything that heals.
-        private static bool IsPriority(Wax wax)
-        {
-            int tier = wax.Definition != null ? wax.Definition.SampleTier : 0;
-            return (tier >= 2 && tier <= 4) || wax.HasTrait<HealAura>() || wax.HasTrait<SelfRegen>();
-        }
-
-        // Công binh: mends the wall while it stands at a post next to it.
+        // Công binh: mends the wall while it stands at its place beside it.
         private void RepairWall()
         {
             Wall wall = this.run.Wall;
-            if (!this.Post.NearWall || wall == null || wall.IsDestroyed || wall.Hp >= wall.MaxHp) return;
+            if (wall == null || wall.IsDestroyed || wall.Hp >= wall.MaxHp) return;
             float before = wall.Hp;
             wall.Heal(this.definition.WallRepairPerSecond * Time.deltaTime);
             if (this.definition.WallHpPerXp <= 0f) return;
@@ -295,37 +310,164 @@ namespace GuardianOfDawn
             AddXp(earned);
         }
 
-        // Công binh: puts up ruined structures within its range, one at a time, slowly and at the rebuild price.
-        private void RebuildRuins()
+        // Công binh: in the day it goes out to the nearest ruined or overheated structure, wherever it is, repairs
+        // it for free and takes the next one, or walks back to its place at the wall. False: standing there with
+        // nothing to repair.
+        private bool GoOnRepairs()
         {
-            if (this.rebuilding != null)
+            if (this.IsRepairing)
             {
-                Structure structure = this.rebuilding.Occupant;
-                if (structure != null && structure.IsBuilding) return;
-                this.rebuilding = null;
-                AddXp(this.definition.XpPerRebuild);
-                return;
+                Work();
+                return true;
             }
-            Vector2 at = this.transform.position;
+            if (this.job != null && (!InDayFight || !NeedsRepair(this.job))) this.job = null;
+            if (this.job == null && InDayFight)
+            {
+                this.job = NearestDamaged();
+                if (this.job != null) SetOut(this.job.Occupant.transform.position, WorkDistance);
+            }
+            if (this.job == null && !this.headingHome)
+            {
+                if (Vector2.Distance(this.transform.position, this.Post.Position) < 0.01f) return false;
+                SetOut(this.Post.Position, 0f);
+                this.headingHome = true;
+            }
+            if (!FollowWay()) return true;
+
+            StopMoving();
+            this.headingHome = false;
+            if (this.job == null) return false;
+            this.IsRepairing = true;
+            this.workTime = 0f;
+            this.rebuilt = false;
+            foreach (Soldier soldier in this.members) soldier.SetWorking(true, this.job.Occupant.transform.position);
+            return true;
+        }
+
+        private static bool NeedsRepair(BuildPlot plot) =>
+            plot != null && plot.Occupant != null &&
+            (plot.Occupant.State == StructureState.Rubble || plot.Occupant.State == StructureState.Overheated);
+
+        private BuildPlot NearestDamaged()
+        {
+            BuildPlot best = null;
+            float bestDistance = float.PositiveInfinity;
             foreach (BuildPlot plot in this.run.Plots)
             {
-                if (plot == null || plot.Occupant == null || plot.Occupant.State != StructureState.Rubble) continue;
-                if (Vector2.Distance(at, plot.Occupant.transform.position) > this.definition.Range) continue;
-                if (this.run.RebuildInDay(plot, this.definition.RebuildSeconds))
+                if (!NeedsRepair(plot) || TakenByOthers(plot)) continue;
+                float distance = Vector2.Distance(this.transform.position, plot.Occupant.transform.position);
+                if (distance >= bestDistance) continue;
+                best = plot;
+                bestDistance = distance;
+            }
+            return best;
+        }
+
+        private bool TakenByOthers(BuildPlot plot)
+        {
+            foreach (Squad squad in all)
+            {
+                if (squad != this && !squad.IsWiped && squad.job == plot) return true;
+            }
+            return false;
+        }
+
+        // Plans the way along the roads to `to`, stopping `distance` short of it.
+        private void SetOut(Vector2 to, float distance)
+        {
+            this.headingHome = false;
+            this.way.Clear();
+            this.wayIndex = 0;
+            this.IsMoving = true;
+            Vector2 at = this.transform.position;
+            if (distance > 0f && Vector2.Distance(at, to) <= distance) return;
+            foreach (Vector2 point in this.run.Roads.Find(at, to))
+            {
+                if (distance > 0f && Vector2.Distance(point, to) < distance)
                 {
-                    this.rebuilding = plot;
+                    // The step that comes close enough: go only as far as the edge.
+                    Vector2 outside = at - to;
+                    Vector2 step = point - at;
+                    float a = step.sqrMagnitude, b = Vector2.Dot(outside, step), c = outside.sqrMagnitude - distance * distance;
+                    float t = a > 0f ? (-b - Mathf.Sqrt(Mathf.Max(0f, b * b - a * c))) / a : 0f;
+                    this.way.Add(at + step * Mathf.Clamp01(t));
                     return;
                 }
+                this.way.Add(point);
+                at = point;
             }
         }
 
-        // At dusk a squad that chased or walked off is back on its post (GDD 4.6: posts are set at night).
+        // Walks one frame along the way; true at its end.
+        private bool FollowWay()
+        {
+            Vector2 from = this.transform.position;
+            Vector2 at = from;
+            float left = this.definition.MoveSpeed * Time.deltaTime;
+            while (left > 0f && this.wayIndex < this.way.Count)
+            {
+                Vector2 next = Vector2.MoveTowards(at, this.way[this.wayIndex], left);
+                left -= Vector2.Distance(at, next);
+                at = next;
+                if (at != this.way[this.wayIndex]) break;
+                this.wayIndex++;
+            }
+            this.transform.position = at;
+            Vector2 velocity = Time.deltaTime > 0f ? (at - from) / Time.deltaTime : Vector2.zero;
+            foreach (Soldier soldier in this.members) soldier.SetVelocity(velocity);
+            return this.wayIndex >= this.way.Count;
+        }
+
+        // A ruin goes up again at tier 0; an overheated structure cools down and keeps its tier.
+        private void Work()
+        {
+            Structure structure = this.job != null ? this.job.Occupant : null;
+            if (structure == null)
+            {
+                EndWork();
+                return;
+            }
+            if (structure.State == StructureState.Rubble)
+            {
+                // Also when light struck it again before it was done.
+                structure.Rebuild();
+                structure.StartConstruction(this.definition.RebuildSeconds);
+                this.rebuilt = true;
+                return;
+            }
+            if (structure.State == StructureState.Overheated)
+            {
+                this.workTime += Time.deltaTime;
+                if (this.workTime < this.definition.CoolSeconds) return;
+                structure.CoolDown();
+                Finish(structure, true);
+                return;
+            }
+            if (structure.IsBuilding) return;
+            if (this.rebuilt) Finish(structure, false);
+            // The night cooled it down before the squad did.
+            else EndWork();
+        }
+
+        private void Finish(Structure structure, bool cooled)
+        {
+            EndWork();
+            AddXp(this.definition.XpPerRebuild);
+            Repaired?.Invoke(structure, cooled);
+        }
+
+        private void EndWork()
+        {
+            this.IsRepairing = false;
+            this.job = null;
+            foreach (Soldier soldier in this.members) soldier.SetWorking(false, Vector2.zero);
+        }
+
+        // At dusk a squad still walking is put on its post (GDD 4.6: posts are set at night).
         private void ReturnToPost()
         {
-            this.quarry = null;
-            this.huntWalking = false;
-            this.rebuilding = null;
-            this.IsHunting = false;
+            // Công binh finish what they are doing and walk back.
+            if (this.definition.RebuildSeconds > 0f) return;
             if (this.Post != null) Station(this.Post);
         }
 
@@ -343,6 +485,26 @@ namespace GuardianOfDawn
             this.xp = Mathf.Max(0, savedXp);
             SetRank(this.definition.RankFor(this.xp));
             this.hp = MaxHp;
+            HealthChanged?.Invoke(this);
+        }
+
+        // Full health and a new soldier for each one that fell; the rank stays (GDD 4.9). A wiped squad is past help.
+        public void Heal()
+        {
+            if (this.definition == null || IsWiped) return;
+            foreach (Place place in this.places)
+            {
+                if (this.members.Contains(place.soldier)) continue;
+                Soldier soldier = NewSoldier();
+                soldier.name = place.name;
+                soldier.transform.localPosition = place.position;
+                SpriteRenderer body = soldier.GetComponentInChildren<SpriteRenderer>();
+                if (body != null) body.sortingOrder = place.sortingOrder;
+                place.soldier = soldier;
+                AddMember(soldier);
+            }
+            this.hp = MaxHp;
+            this.membersAtDawn = this.members.Count;
             HealthChanged?.Invoke(this);
         }
 
@@ -435,9 +597,7 @@ namespace GuardianOfDawn
             int count = this.definition.MemberCount;
             for (int i = 0; i < count; i++)
             {
-                Soldier soldier = this.soldierPrefab != null
-                    ? Instantiate(this.soldierPrefab, this.transform, false)
-                    : BuildSoldier();
+                Soldier soldier = NewSoldier();
                 soldier.name = $"{this.definition.DisplayName} {i + 1}";
                 soldier.transform.localPosition = FormationOffset(i, count, this.definition);
                 // Soldiers standing lower in the row draw in front.
@@ -447,6 +607,9 @@ namespace GuardianOfDawn
                 AddMember(soldier);
             }
         }
+
+        private Soldier NewSoldier() =>
+            this.soldierPrefab != null ? Instantiate(this.soldierPrefab, this.transform, false) : BuildSoldier();
 
         private void AddMember(Soldier soldier)
         {

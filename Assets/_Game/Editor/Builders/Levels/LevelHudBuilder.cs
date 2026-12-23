@@ -283,7 +283,7 @@ namespace GuardianOfDawn.Editor
             BuildTowerPanel(root);
 
             // ----- bottom left, above the wall actions: the squad cards -----
-            SquadCardBuilder.Build(root, LevelSceneBuilder.SquadPrefabsForHud());
+            SquadCardBuilder.Build(root);
 
             BuildResearch(root);
 

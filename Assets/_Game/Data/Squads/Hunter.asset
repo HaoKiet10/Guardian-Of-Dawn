@@ -17,17 +17,18 @@ MonoBehaviour:
   trainCost: 60
   memberCount: 3
   postKind: 0
-  moveSpeed: 1.6
+  moveSpeed: 2
   maxHp: 90
-  range: 3.5
-  tba: 0.8
+  range: 3
+  tba: 1
   damage: 8
   damageType: 0
   spacing: 0.35
   rowDepth: 0.25
   sprite: {fileID: 804302999, guid: 05dbc3db0e74bea4aab862387cf59c08, type: 3}
   healBlockSeconds: 2.5
-  huntRadius: 2.5
+  blocksPerSoldier: 1
+  blockRadius: 0.6
   wallRepairPerSecond: 0
   rebuildSeconds: 0
   poses:
@@ -93,11 +94,11 @@ MonoBehaviour:
   - {x: 0.21, y: 0.22}
   - {x: 0.24, y: 0.29}
   - {x: -0.13, y: 0.34}
-  rankXp: 0f00000028000000i
-  rankHpBonus: 0.15
-  rankDamageBonus: 0.15
+  rankXp: 4600000078000000i
+  rankHpBonus: 0.2
+  rankDamageBonus: 0.35
   xpPerKill: 1
-  xpPerWave: 0
+  xpPerWave: 1
   xpFlawlessWave: 0
   wallHpPerXp: 0
   xpPerRebuild: 0

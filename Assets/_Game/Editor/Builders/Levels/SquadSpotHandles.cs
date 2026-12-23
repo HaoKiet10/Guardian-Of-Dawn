@@ -25,7 +25,6 @@ namespace GuardianOfDawn.Editor
         // Dragged spots land on this grid, in map units.
         private const float Snap = 0.05f;
 
-        private static readonly Dictionary<string, MapLayout> Layouts = new Dictionary<string, MapLayout>();
         private static readonly Dictionary<Color, GUIStyle> Styles = new Dictionary<Color, GUIStyle>();
 
         static SquadSpotHandles()
@@ -186,7 +185,7 @@ namespace GuardianOfDawn.Editor
             }
         }
 
-        // Keeps the scene's posts where the asset says, with the same kind, name and next-to-the-wall flag.
+        // Keeps the scene's posts where the asset says, with the same kind and name.
         private static void PushToScene(LevelDefinition level, IReadOnlyList<SquadPost> posts)
         {
             LevelDefinition.SquadSpot[] spots = level.SquadSpots;
@@ -205,22 +204,8 @@ namespace GuardianOfDawn.Editor
                 post.gameObject.name = name;
                 var so = new SerializedObject(post);
                 so.FindProperty("kind").enumValueIndex = (int)spot.kind;
-                MapLayout layout = LayoutOf(level);
-                if (layout != null) so.FindProperty("nearWall").boolValue = LevelSceneBuilder.NearWall(layout, spot.position);
                 so.ApplyModifiedProperties();
             }
-        }
-
-        private static MapLayout LayoutOf(LevelDefinition level)
-        {
-            if (string.IsNullOrEmpty(level.MapFolder)) return null;
-            if (!Layouts.TryGetValue(level.MapFolder, out MapLayout layout))
-            {
-                try { layout = MapLayout.Load(level.MapFolder); }
-                catch (System.Exception e) { Debug.LogWarning("SquadSpotHandles: can't read the layout in " + level.MapFolder + ": " + e.Message); }
-                Layouts[level.MapFolder] = layout;
-            }
-            return layout;
         }
 
         private static void DrawFootprint(Vector3 feet, Color color)
