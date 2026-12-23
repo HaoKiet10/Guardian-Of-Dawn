@@ -155,17 +155,17 @@ namespace GuardianOfDawn.Editor
             });
 
             // Evolution tiers (map N introduces tier N)
-            Wax("Standard Wax", "Dị Thể Sáp tiêu chuẩn", 30f, 2f, 1f, 7, false);
-            Wax("Tiger Wax", "Dị Thể Sáp hổ", 18f, 4f, 1f, 6, false);
-            Wax("Healer Wax", "Dị Thể Sáp hồi phục", 45f, 1.6f, 1.5f, 10, false, healAura);
-            Wax("Lens Wax", "Dị Thể Sáp thấu kính", 53f, 1.8f, 1.5f, 11, false, convergence);
+            Wax("Standard Wax", "Dị Thể Sáp tiêu chuẩn", 30f, 2f, 1f, 10, false);
+            Wax("Tiger Wax", "Dị Thể Sáp hổ", 18f, 4f, 1f, 8, false);
+            Wax("Healer Wax", "Dị Thể Sáp hồi phục", 45f, 1.6f, 1.5f, 13, false, healAura);
+            Wax("Lens Wax", "Dị Thể Sáp thấu kính", 53f, 1.8f, 1.5f, 14, false, convergence);
             Wax("Ultimate Wax", "Dị Thể Sáp tối thượng", 225f, 0.8f, 4f, 15, true, selfRegen);
 
             // Variants (one per map)
-            Wax("Shell Wax", "Sáp vỏ cua", 38f, 1.2f, 1f, 8, false, frontShell);
-            Wax("Spore Wax", "Sáp bào tử", 30f, 1.6f, 1f, 7, false, splitOnDeath);
-            Wax("Mirror Wax", "Sáp gương", 45f, 1.8f, 1.5f, 10, false, mirror);
-            Wax("Rally Wax", "Sáp kích động", 23f, 3.5f, 1f, 7, false, rally);
+            Wax("Shell Wax", "Sáp vỏ cua", 38f, 1.2f, 1f, 11, false, frontShell);
+            Wax("Spore Wax", "Sáp bào tử", 30f, 1.6f, 1f, 10, false, splitOnDeath);
+            Wax("Mirror Wax", "Sáp gương", 45f, 1.8f, 1.5f, 13, false, mirror);
+            Wax("Rally Wax", "Sáp kích động", 23f, 3.5f, 1f, 9, false, rally);
 
             // Bosses: Dị Thể Sáp nguồn, a large version of each map's new tier. The map 3 boss never stops
             // moving (GDD: "Trùm luôn di chuyển, không đứng yên"), so it regenerates instead of using the healing aura.

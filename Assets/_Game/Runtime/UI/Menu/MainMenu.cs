@@ -97,6 +97,7 @@ namespace GuardianOfDawn.UI
             // Without a save the label keeps the builder's "no campaign saved" line; with one it shows how far it got.
             if (HasSave) this.progressLabel.text = "CHIẾN DỊCH ĐÃ LƯU · ĐÃ QUA " + this.ClearedInOrder() + " / " + this.CampaignOrder().Count + " BẢN ĐỒ";
             this.versionLabel.text = "v" + Application.version;
+            this.ShowParts();
 
             this.continueButton.onClick.AddListener(this.StartGame);
             if (this.campaignGroup != null) this.newCampaignButton.onClick.AddListener(this.OpenCampaignMap);
@@ -302,7 +303,27 @@ namespace GuardianOfDawn.UI
                 return;
             }
             this.Screen = MenuScreen.Main;
+            // Levels bought in the collection spent linh kiện: the line under the buttons shows what is left.
+            this.ShowParts();
             this.StartCoroutine(this.Swap(this.collectionGroup, this.mainGroup));
+        }
+
+        private TMP_Text partsLabel;
+
+        // Under the campaign line: the linh kiện saved up (TowerWorkshop) and where they are spent. Made once,
+        // a copy of the progress label one line down, in amber.
+        private void ShowParts()
+        {
+            if (this.progressLabel == null) return;
+            if (this.partsLabel == null)
+            {
+                this.partsLabel = Instantiate(this.progressLabel, this.progressLabel.transform.parent);
+                this.partsLabel.name = "PartsLabel";
+                this.partsLabel.rectTransform.anchoredPosition = this.progressLabel.rectTransform.anchoredPosition + new Vector2(0f, -32f);
+                this.partsLabel.color = new Color32(0xf2, 0xa3, 0x3a, 0xff);
+                this.partsLabel.gameObject.SetActive(true);
+            }
+            this.partsLabel.text = "LINH KIỆN: " + TowerWorkshop.Load().parts + " · MỞ CẤP 2, 3 CHO THÁP Ở BỘ SƯU TẬP";
         }
 
         public void OpenSettings()
