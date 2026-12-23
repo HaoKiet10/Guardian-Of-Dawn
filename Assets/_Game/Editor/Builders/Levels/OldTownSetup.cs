@@ -49,7 +49,7 @@ namespace GuardianOfDawn.Editor
             Set(level, so =>
             {
                 // GDD 5.3: 12% a day; no storm on the day the spore wax arrive (6) nor on the boss day (12).
-                so.FindProperty("stormChance").floatValue = 0.12f;
+                so.FindProperty("stormChance").floatValue = 0.3f;
                 SerializedProperty free = so.FindProperty("stormFreeDays");
                 free.arraySize = 2;
                 free.GetArrayElementAtIndex(0).intValue = 6;

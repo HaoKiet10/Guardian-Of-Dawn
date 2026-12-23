@@ -4793,7 +4793,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f569d7052d9d02a42b6d077220f80766, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SolarStorm
-  twoTargetChance: 0.4
+  twoTargetChance: 0.6
 --- !u!4 &1530919005
 Transform:
   m_ObjectHideFlags: 0

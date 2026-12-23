@@ -54,7 +54,7 @@ namespace GuardianOfDawn.Tests
             LevelDefinition level = run.Definition;
 
             Assert.IsNotNull(run.Storm, "no SolarStorm on the level");
-            Assert.AreEqual(0.15f, level.StormChance, 1e-4f);
+            Assert.AreEqual(0.3f, level.StormChance, 1e-4f);
             CollectionAssert.AreEquivalent(new[] { 6, 12 }, level.StormFreeDays);
             Assert.AreEqual(3, level.ResearchNodes.Length);
             Assert.IsTrue(level.BuildOptions.Any(o => o.prefab != null && o.prefab.GetComponent<LightningRod>() != null), "no Cột thu sáng to build");

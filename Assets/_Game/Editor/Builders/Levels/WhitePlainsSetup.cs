@@ -48,7 +48,7 @@ namespace GuardianOfDawn.Editor
                 so.FindProperty("startResources").intValue = 150;
 
                 // GDD 5.3: 15% a day; quick spec Q4: no storm on the bottleneck days 6 and 12.
-                so.FindProperty("stormChance").floatValue = 0.15f;
+                so.FindProperty("stormChance").floatValue = 0.3f;
                 SerializedProperty free = so.FindProperty("stormFreeDays");
                 free.arraySize = 2;
                 free.GetArrayElementAtIndex(0).intValue = 6;
