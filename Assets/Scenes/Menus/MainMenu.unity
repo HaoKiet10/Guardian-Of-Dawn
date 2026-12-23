@@ -28661,7 +28661,7 @@ MonoBehaviour:
     scene: Observatory
     button: {fileID: 12299000}
     status: {fileID: 1274678338}
-  unlockAllLevels: 1
+  openEveryMap: 0
   collectionGroup: {fileID: 772457607}
   collectionBackButton: {fileID: 1439088346}
   fade: {fileID: 1967144957}

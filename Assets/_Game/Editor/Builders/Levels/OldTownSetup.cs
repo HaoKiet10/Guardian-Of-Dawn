@@ -6,8 +6,7 @@ using static GuardianOfDawn.Editor.UiKit;
 namespace GuardianOfDawn.Editor
 {
     // Map 3, Phố cổ đổ nát (GDD 5.3): adds what map 3 needs on top of the level the team made: solar storms,
-    // tier 3 research paid in M3 samples (with Tháp làm lạnh, Tháp phun dung môi and Mồi nhiệt locked until
-    // researched), the NL3 reward, and a forecast that names the map's two attack directions. Also gives the
+    // tier 3 research paid in M3 samples, the NL3 reward, and a forecast that names the map's two attack directions. Also gives the
     // Thợ săn and Công binh their role numbers (GDD 4.6). Leaves the waves and the wax alone. Safe to run again.
     public static class OldTownSetup
     {
@@ -24,18 +23,11 @@ namespace GuardianOfDawn.Editor
         private static readonly (string id, string name, string effect, int cost, string requires)[] Nodes =
         {
             (ResearchState.AntiWaxSolvent, "Dung môi chống sáp", "Đạn dung môi của Thợ săn và lửa của Súng phun lửa ngăn Dị Thể Sáp hồi máu lâu gấp đôi.", 4, "R04"),
-            (ResearchState.SolventSprayer, "Tháp phun dung môi", "Mở khóa Tháp phun dung môi: khắc chế Dị Thể Sáp hồi phục và Sáp bào tử.", 4, ResearchState.AntiWaxSolvent),
-            (ResearchState.HeatDecoy, "Mồi nhiệt", "Mở khóa Mồi nhiệt: kéo Dị Thể Sáp ra khỏi vòng hồi máu.", 4, "R21"),
-            (ResearchState.CryoTower, "Tháp làm lạnh", "Mở khóa Tháp làm lạnh: sẵn sàng trước Dị Thể Sáp thấu kính ở bản đồ 4.", 5, "R02"),
         };
 
-        // Build options locked behind research on this map, by prefab name.
-        private static readonly Dictionary<string, string> Locks = new Dictionary<string, string>
-        {
-            { "Cryo Aura", ResearchState.CryoTower },
-            { "Solvent Sprayer", ResearchState.SolventSprayer },
-            { "Heat Decoy", ResearchState.HeatDecoy },
-        };
+        // Build options locked behind research on this map, by prefab name. None: towers now come with the map
+        // (TowerUnlocks): Tháp phun dung môi and Mồi nhiệt are map 3's new towers, ready from its first night.
+        private static readonly Dictionary<string, string> Locks = new Dictionary<string, string>();
 
         [MenuItem("Guardian Of Dawn/Levels/Set Up Old Town (Map 3)")]
         public static void Run()

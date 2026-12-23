@@ -441,7 +441,7 @@ namespace GuardianOfDawn.UI
             return any;
         }
 
-        private static Sprite White
+        internal static Sprite White
         {
             get
             {
@@ -456,7 +456,7 @@ namespace GuardianOfDawn.UI
         }
 
         // A round glow, white in the middle fading to nothing at the edge.
-        private static Sprite GlowSprite
+        internal static Sprite GlowSprite
         {
             get
             {
@@ -477,14 +477,14 @@ namespace GuardianOfDawn.UI
             }
         }
 
-        private static RectTransform Child(string name, Transform parent)
+        internal static RectTransform Child(string name, Transform parent)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             return (RectTransform)go.transform;
         }
 
-        private static void Place(RectTransform rect, Vector2 anchor, Vector2 position, Vector2 size, Vector2? pivot = null)
+        internal static void Place(RectTransform rect, Vector2 anchor, Vector2 position, Vector2 size, Vector2? pivot = null)
         {
             rect.anchorMin = anchor;
             rect.anchorMax = anchor;
@@ -493,7 +493,7 @@ namespace GuardianOfDawn.UI
             rect.sizeDelta = size;
         }
 
-        private static void Stretch(RectTransform rect)
+        internal static void Stretch(RectTransform rect)
         {
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
@@ -501,7 +501,7 @@ namespace GuardianOfDawn.UI
             rect.offsetMax = Vector2.zero;
         }
 
-        private static Image NewImage(string name, Transform parent, Color color)
+        internal static Image NewImage(string name, Transform parent, Color color)
         {
             RectTransform rect = Child(name, parent);
             Image image = rect.gameObject.AddComponent<Image>();
@@ -510,7 +510,7 @@ namespace GuardianOfDawn.UI
             return image;
         }
 
-        private static TMP_Text NewText(string name, Transform parent, string text, TMP_FontAsset font, float size, Color color)
+        internal static TMP_Text NewText(string name, Transform parent, string text, TMP_FontAsset font, float size, Color color)
         {
             RectTransform rect = Child(name, parent);
             TextMeshProUGUI label = rect.gameObject.AddComponent<TextMeshProUGUI>();

@@ -347,18 +347,14 @@ MonoBehaviour:
     prefab: {fileID: 3572486555896096448, guid: 4a6af07be6f9f684db4c11d2ce30d493, type: 3}
     description: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng. B\u1EAFn l\u01B0\u1EDBi tr\xF3i m\u1ED9t con \u0111\u1EE9ng y\xEAn 2 gi\xE2y; tr\xF9m ch\u1EC9 b\u1ECB ch\u1EADm l\u1EA1i. \u0110\u1EB7t tr\u01B0\u1EDBc c\xE1c th\xE1p g\xE2y s\xE1t th\u01B0\u01A1ng \u0111\u1EC3 gi\u1EEF S\xE1p h\u1ED5 l\u1EA1i trong v\xF9ng h\u1ECFa l\u1EF1c."
     research: 
-  - label: "Th\xE1p l\xE0m l\u1EA1nh"
-    prefab: {fileID: 4580182665239163672, guid: 208611a3cc9fe472194b32b5e3a77036, type: 3}
-    description: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng. Th\u1ED5i kh\xED l\u1EA1nh l\xE0m ch\u1EADm m\u1ED9t n\u1EEDa m\u1ECDi D\u1ECB Th\u1EC3 S\xE1p trong v\xF9ng. \u0110\u1EB7t \u1EDF kh\xFAc cua ho\u1EB7c tr\u01B0\u1EDBc v\xF9ng h\u1ECFa l\u1EF1c \u0111\u1EC3 qu\xE1i \u0111\u1EE9ng l\xE2u h\u01A1n d\u01B0\u1EDBi l\xE0n \u0111\u1EA1n. M\u1EA1nh v\u1EDBi S\xE1p h\u1ED5."
-    research: R10
   - label: "Th\xE1p phun dung m\xF4i"
     prefab: {fileID: 794336834811705165, guid: 08b1e5f38a4f1e946ac86ea564d0be66, type: 3}
     description: "Phun v\u0169ng dung m\xF4i l\xEAn l\u1ED1i \u0111i: qu\xE1i \u0111i qua m\u1EA5t m\xE1u d\u1EA7n, kh\xF4ng h\u1ED3i m\xE1u \u0111\u01B0\u1EE3c v\xE0 b\u1ECB l\xE0m tan gi\xE1p. Kh\u1EAFc ch\u1EBF D\u1ECB Th\u1EC3 S\xE1p h\u1ED3i ph\u1EE5c v\xE0 S\xE1p b\xE0o t\u1EED. Y\u1EBFu v\u1EDBi S\xE1p h\u1ED5 v\xEC ch\xFAng \u0111i qua v\u0169ng qu\xE1 nhanh."
-    research: R22
+    research: 
   - label: "M\u1ED3i nhi\u1EC7t"
     prefab: {fileID: 8093869449030202474, guid: 19f7b9af8fe0b1640b41a9b2af93b294, type: 3}
     description: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng. T\u1ECFa h\u01A1i \u1EA5m gi\u1EA3 k\xE9o qu\xE1i trong v\xF9ng r\u1EDDi \u0111\u01B0\u1EDDng \u0111i v\u1EC1 ph\xEDa m\u1ED3i v\xE0i gi\xE2y, r\u1ED3i ph\u1EA3i ngu\u1ED9i l\u1EA1i. \u0110\u1EB7t c\u1EA1nh c\xE1c th\xE1p m\u1EA1nh \u0111\u1EC3 k\xE9o qu\xE1i v\xE0o v\xF9ng h\u1ECFa l\u1EF1c v\xE0 gi\u1EEF ch\xFAng xa t\u01B0\u1EDDng."
-    research: R23
+    research: 
   wallLevels:
   - label: "R\xE0o ph\u1EBF li\u1EC7u"
     maxHp: 100
@@ -396,27 +392,6 @@ MonoBehaviour:
     sampleCost: 4
     requires:
     - R04
-  - id: R22
-    displayName: "Th\xE1p phun dung m\xF4i"
-    effect: "M\u1EDF kh\xF3a Th\xE1p phun dung m\xF4i: kh\u1EAFc ch\u1EBF D\u1ECB Th\u1EC3 S\xE1p h\u1ED3i ph\u1EE5c v\xE0 S\xE1p b\xE0o t\u1EED."
-    sampleTier: 3
-    sampleCost: 4
-    requires:
-    - R11
-  - id: R23
-    displayName: "M\u1ED3i nhi\u1EC7t"
-    effect: "M\u1EDF kh\xF3a M\u1ED3i nhi\u1EC7t: k\xE9o D\u1ECB Th\u1EC3 S\xE1p ra kh\u1ECFi v\xF2ng h\u1ED3i m\xE1u."
-    sampleTier: 3
-    sampleCost: 4
-    requires:
-    - R21
-  - id: R10
-    displayName: "Th\xE1p l\xE0m l\u1EA1nh"
-    effect: "M\u1EDF kh\xF3a Th\xE1p l\xE0m l\u1EA1nh: s\u1EB5n s\xE0ng tr\u01B0\u1EDBc D\u1ECB Th\u1EC3 S\xE1p th\u1EA5u k\xEDnh \u1EDF b\u1EA3n \u0111\u1ED3 4."
-    sampleTier: 3
-    sampleCost: 5
-    requires:
-    - R02
   squadSpots:
   - kind: 1
     position: {x: 18.75, y: 4.33}

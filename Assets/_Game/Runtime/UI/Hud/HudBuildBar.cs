@@ -37,6 +37,11 @@ namespace GuardianOfDawn.UI
         private void Awake()
         {
             this.template.gameObject.SetActive(false);
+            // A long hint (description and the numbers line) shrinks its type to stay inside the box.
+            this.hintBody.enableAutoSizing = true;
+            this.hintBody.fontSizeMax = this.hintBody.fontSize;
+            this.hintBody.fontSizeMin = Mathf.Min(this.hintBody.fontSize, 15f);
+            this.hintBody.overflowMode = TextOverflowModes.Truncate;
             LevelDefinition.BuildOption[] options = this.Run.Definition.BuildOptions;
             for (int i = 0; i < options.Length; i++)
             {

@@ -67,7 +67,7 @@ namespace GuardianOfDawn.Editor
                 {
                     (ResearchState.ReflectivePlating, "Giáp phản quang", "Công trình bị bão hoặc tia hội tụ đánh trúng chỉ quá nhiệt: nghỉ tới đêm, giữ nguyên cấp. Trúng lần hai trong ngày mới bị phá.", 6, ResearchState.SunRod),
                     (ResearchState.FieldWorkshop, "Xưởng dã chiến", "Xây lại công trình bị phá chỉ tốn 25% giá xây thay vì 50%.", 5, "R08"),
-                    (ResearchState.PiercingCannon, "Pháo xuyên giáp", "Đạn xuyên giáp mạnh hơn, chuẩn bị cho Dị Thể Sáp tối thượng ở bản đồ 5.", 6, "R02"),
+                    // No Pháo xuyên giáp node: it is map 5's new tower (TowerUnlocks), given when map 4 is cleared.
                 };
                 SerializedProperty nodeProp = so.FindProperty("researchNodes");
                 nodeProp.arraySize = nodes.Length;

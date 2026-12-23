@@ -33,6 +33,30 @@ namespace GuardianOfDawn.UI
             });
             this.menuButton.onClick.AddListener(() => this.Hud.ToMenu());
             this.panel.SetActive(false);
+            FitBody();
+        }
+
+        // A win can carry several lines (reward, the next map's new towers, the save note): the body reaches down
+        // to just above the buttons and shrinks its type to fit rather than running over them.
+        private void FitBody()
+        {
+            float size = this.body.fontSize;
+            this.body.enableAutoSizing = true;
+            this.body.fontSizeMax = size;
+            this.body.fontSizeMin = Mathf.Min(size, 18f);
+            this.body.overflowMode = TextOverflowModes.Truncate;
+            RectTransform box = this.body.rectTransform;
+            RectTransform button = (RectTransform)this.restartButton.transform;
+            RectTransform parent = box.parent as RectTransform;
+            if (parent == null || button.parent != parent) return;
+            // Both live in the panel's box: stretch the body's bottom edge to a little above the buttons' top.
+            Vector3[] b = new Vector3[4];
+            Vector3[] r = new Vector3[4];
+            box.GetWorldCorners(b);
+            button.GetWorldCorners(r);
+            float scale = parent.lossyScale.y > 1e-5f ? parent.lossyScale.y : 1f;
+            float room = (b[0].y - r[1].y) / scale - 12f;
+            if (room > 0f) box.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, box.rect.height + room);
         }
 
         public void Show(string titleText, string bodyText) => Show(titleText, bodyText, false);

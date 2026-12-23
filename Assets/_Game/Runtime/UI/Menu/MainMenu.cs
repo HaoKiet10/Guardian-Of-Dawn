@@ -63,9 +63,10 @@ namespace GuardianOfDawn.UI
         [SerializeField] private CanvasGroup campaignGroup;
         [SerializeField] private UnityEngine.UI.Button campaignBackButton;
         [SerializeField] private LevelEntry[] levels = new LevelEntry[0];
-        // Development: every built map is open. Off (the real build), the cleared maps and the first map not
-        // cleared yet are open, in campaign order (CampaignSave).
-        [SerializeField] private bool unlockAllLevels = true;
+        // Development only: every built map is open. Off (the default, and the real build), the cleared maps and the
+        // first map not cleared yet are open, in campaign order (CampaignSave). Was "unlockAllLevels" (on by default):
+        // renamed so a menu still holding the old value starts locked.
+        [SerializeField] private bool openEveryMap = false;
 
         [Header("Collection screen")]
         // Every structure and squad with its stats by level (CollectionScreen). Empty: the button is hidden.
@@ -139,7 +140,7 @@ namespace GuardianOfDawn.UI
         }
 
         // A map is playable when it has a scene that is in the build list and the campaign has reached it: every
-        // cleared map, plus the first built map not cleared yet (all of them with unlockAllLevels). Locked maps
+        // cleared map, plus the first built map not cleared yet (all of them with openEveryMap). Locked maps
         // stay visible but dimmed. A card that isn't cleared keeps the builder's day count as its status.
         private void SetUpLevels()
         {
@@ -152,7 +153,7 @@ namespace GuardianOfDawn.UI
                 if (entry.button == null) continue;
                 bool built = !string.IsNullOrEmpty(entry.scene) && Application.CanStreamedLevelBeLoaded(entry.scene);
                 bool cleared = progress.IsCleared(entry.scene);
-                bool open = built && (this.unlockAllLevels || reached || cleared);
+                bool open = built && (this.openEveryMap || reached || cleared);
                 if (built && !cleared) reached = false;
 
                 entry.button.interactable = open;

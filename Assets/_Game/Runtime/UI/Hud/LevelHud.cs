@@ -22,6 +22,7 @@ namespace GuardianOfDawn.UI
         private HudBanner banner;
         private HudPauseMenu pauseMenu;
         private HudEndScreen endScreen;
+        private HudVictoryRewards rewards;
         private HudDawn dawn;
         private ScreenFade fade;
         private bool leaving;
@@ -54,6 +55,14 @@ namespace GuardianOfDawn.UI
                 var intro = new GameObject("WaxIntro", typeof(RectTransform));
                 intro.transform.SetParent(this.transform, false);
                 intro.AddComponent<HudWaxIntro>();
+            }
+            // So is the reward card a won campaign map shows over the end screen.
+            this.rewards = GetComponentInChildren<HudVictoryRewards>(true);
+            if (this.rewards == null)
+            {
+                var part = new GameObject("VictoryRewards", typeof(RectTransform));
+                part.transform.SetParent(this.transform, false);
+                this.rewards = part.AddComponent<HudVictoryRewards>();
             }
         }
 
@@ -187,8 +196,14 @@ namespace GuardianOfDawn.UI
                     string next = this.NextMapScene;
                     // The win is the checkpoint (LevelRun wrote it before this event), so the player is told it is safe.
                     string saved = !campaign ? "" : string.IsNullOrEmpty(next) ? "\nĐã lưu tiến trình · Chiến dịch hoàn tất." : "\nĐã lưu tiến trình · Bản đồ tiếp theo đã mở.";
+                    // The towers the next map adds, and what they are for, so the player can plan before going on.
+                    string towers = campaign ? TowerUnlocks.NextMapLine(SceneManager.GetActiveScene().name) : "";
                     ShowEnd("BÌNH MINH ĐÃ QUA", level.Definition.DisplayName + " đứng vững sau " + level.DayCount + " ngày.\nĐã hạ " + level.Kills + " Dị Thể Sáp."
-                        + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward) + saved, !string.IsNullOrEmpty(next));
+                        + (string.IsNullOrEmpty(reward) ? "" : "\nNhận nguyên liệu: " + reward)
+                        + (string.IsNullOrEmpty(towers) ? "" : "\n<color=#8ff07a>Mở khóa tháp mới: " + towers + "</color>")
+                        + saved, !string.IsNullOrEmpty(next));
+                    // The reward card with the next map's new towers comes up over it; "TIẾP TỤC" leaves the end screen.
+                    if (campaign && this.rewards != null) this.rewards.Show();
                     break;
                 case LevelPhase.Lost:
                     UiAudio.Play(UiCue.Defeat);
