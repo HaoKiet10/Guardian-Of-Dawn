@@ -3,15 +3,17 @@ using UnityEngine;
 namespace GuardianOfDawn.UI
 {
     // Pictures for the ability tiles that have no painted art yet, drawn once in code: a glowing plus sign for
-    // Hồi máu toàn quân, on its own dark backdrop.
+    // Hồi máu toàn quân and a sphere of light over a small tower for Khiên cầu, each on its own dark backdrop.
     public static class AbilityIcons
     {
         private const int Size = 128;
 
-        private static Sprite healIcon, healBack;
+        private static Sprite healIcon, healBack, shieldIcon, shieldBack;
 
         public static Sprite HealIcon => healIcon != null ? healIcon : healIcon = Draw(HealPixel);
         public static Sprite HealBack => healBack != null ? healBack : healBack = Draw((x, y) => Backdrop(x, y, new Color(0.05f, 0.2f, 0.1f), new Color(0.02f, 0.06f, 0.04f)));
+        public static Sprite ShieldIcon => shieldIcon != null ? shieldIcon : shieldIcon = Draw(ShieldPixel);
+        public static Sprite ShieldBack => shieldBack != null ? shieldBack : shieldBack = Draw((x, y) => Backdrop(x, y, new Color(0.06f, 0.14f, 0.26f), new Color(0.02f, 0.04f, 0.08f)));
 
         private delegate Color Pixel(float x, float y);
 
@@ -63,6 +65,34 @@ namespace GuardianOfDawn.UI
                 Color sign = Color.Lerp(green, Color.white, Mathf.Clamp01(inner / 0.12f));
                 sign.a = Mathf.Clamp01((0.02f - outside) / 0.02f);
                 c = Over(c, sign);
+            }
+            return c;
+        }
+
+        private static Color ShieldPixel(float x, float y)
+        {
+            Color blue = TowerShield.ShieldColor;
+            Color c = Color.clear;
+            // A small tower inside: a body, a wider top and a barrel.
+            bool body = Mathf.Abs(x) < 0.2f && y > -0.55f && y < 0.05f;
+            bool top = Mathf.Abs(x) < 0.3f && y >= 0.05f && y < 0.2f;
+            bool barrel = x > 0f && x < 0.42f && y > 0.1f && y < 0.17f;
+            bool foot = Mathf.Abs(x) < 0.34f && y > -0.62f && y <= -0.55f;
+            if (body || top || barrel || foot) c = new Color(0.85f, 0.78f, 0.62f, 1f);
+
+            float r = Mathf.Sqrt(x * x + (y + 0.05f) * (y + 0.05f));
+            if (r < 0.86f)
+            {
+                float film = 0.12f + 0.4f * Mathf.Pow(r / 0.86f, 4f);
+                float rim = 1f - Mathf.Abs(r - 0.8f) / 0.06f;
+                float a = Mathf.Max(film, rim > 0f ? rim : 0f);
+                Color sphere = Color.Lerp(blue, Color.white, rim > 0f ? rim * 0.5f : 0f);
+                sphere.a = Mathf.Clamp01(a) * Mathf.Clamp01((0.86f - r) / 0.02f);
+                c = Over(c, sphere);
+                // The highlight, top left.
+                float hx = (x + 0.38f) / 0.2f, hy = (y - 0.38f) / 0.12f;
+                float h = 1f - (hx * hx + hy * hy);
+                if (h > 0f) c = Over(c, new Color(1f, 1f, 1f, h * 0.7f));
             }
             return c;
         }
