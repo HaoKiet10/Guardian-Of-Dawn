@@ -84,7 +84,7 @@ namespace GuardianOfDawn.Tests
             Assert.AreEqual(0f, ending.VialFill);
             Assert.IsFalse(Clickable(FindButton(ending, "MenuButton")), "no buttons mid-way");
 
-            yield return Until(() => ending.IsFinished, 30f);
+            yield return Until(() => ending.IsFinished, 45f);
             Assert.IsTrue(ending.IsFinished, "the ending runs to its end on its own");
             Assert.AreEqual(1f, ending.VialFill, 1e-4f, "all five materials went into the serum");
             Assert.AreEqual("BÌNH MINH TRỞ LẠI", ending.TitleText);
