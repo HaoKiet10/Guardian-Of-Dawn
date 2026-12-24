@@ -18,21 +18,21 @@ MonoBehaviour:
   - backdrop: {fileID: 2800000, guid: 733be576c077745f4856be23288f69a0, type: 3}
     portrait: {fileID: 0}
     caption: "NHẬT KÝ DAWNHOLD · NGÀY 0"
-    text: "Mặt trời dị biến. Trong 24 giờ, ánh sáng của nó biến 6,8 tỷ người thành sáp."
+    text: "Mặt trời dị biến. Chỉ trong 24 giờ, ánh sáng của nó đã biến 6,8 tỷ người thành sáp."
   - backdrop: {fileID: 2800000, guid: 733be576c077745f4856be23288f69a0, type: 3}
     portrait: {fileID: 2800000, guid: bd217668e56e4fb4983c763fd7da3cfc, type: 3}
     caption: "HỒ SƠ DỊ THỂ · LOẠI TIÊU CHUẨN"
-    text: "Họ không chết. Họ trở thành Dị Thể Sáp: những hình hài chảy dở, lần theo hơi ấm của người còn sống."
+    text: "Họ không chết. Họ trở thành Dị Thể Sáp, những hình hài tan chảy dở dang, lần theo hơi ấm của người sống."
   - backdrop: {fileID: 2800000, guid: 733be576c077745f4856be23288f69a0, type: 3}
     portrait: {fileID: 0}
     caption: "VÙNG AN TOÀN DAWNHOLD"
-    text: "Dawnhold là một trong số ít nơi nhân loại còn bám trụ. Ban đêm, chúng ta dựng tường. Khi bình minh lên, chúng tới."
+    text: "Dawnhold là một trong những nơi hiếm hoi loài người còn trụ lại. Đêm xuống, chúng ta dựng tường. Trời vừa sáng, chúng kéo đến."
   - backdrop: {fileID: 2800000, guid: 156451b0b3fea90459198859477774fa, type: 3}
     portrait: {fileID: 0}
     caption: "BÁO CÁO NGHIÊN CỨU · KHẨN"
-    text: "Bộ phận nghiên cứu gửi lên bàn Chỉ huy trưởng một mẫu sáp lạ, lấy từ khu dân cư bỏ hoang ở rìa thành phố."
+    text: "Bộ phận nghiên cứu vừa trình lên Chỉ huy trưởng một mẫu sáp lạ, thu được ở khu dân cư bỏ hoang ngoài rìa thành phố."
   - backdrop: {fileID: 2800000, guid: 156451b0b3fea90459198859477774fa, type: 3}
     portrait: {fileID: 0}
     caption: "LỆNH CỦA CHỈ HUY TRƯỞNG"
-    text: "Lập đoàn viễn chinh. Dựng tiền đồn ở Ngoại ô, giữ vững 8 ngày và mang về mẫu sáp từ con Dị Thể đầu tiên."
+    text: "Thành lập đoàn viễn chinh. Dựng tiền đồn ở Ngoại ô, cầm cự 8 ngày và mang về mẫu sáp của con Dị Thể đầu tiên."
   video: {fileID: 32900000, guid: 5bf51d3dfb4a05f4da275d98a26642a5, type: 3}
