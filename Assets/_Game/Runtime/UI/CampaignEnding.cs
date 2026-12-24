@@ -12,6 +12,7 @@ namespace GuardianOfDawn.UI
     // one, each sends its light into the vial of Huyết thanh Bình Minh, the vial fills and flashes, the picture
     // of the finished serum comes alive (Resources/CureItems/Serum, skipped if missing), then the night sky
     // turns to dawn, the sun rises and the epilogue is told. It ends on the menu and replay buttons.
+    // It has its own music (Resources/EndingAudio): a tense loop in the lab, and the dawn theme from the flash on.
     //
     // A click anywhere skips to the last frame. It builds its own widgets at runtime, so no prefab or scene
     // holds it: whoever adds it calls Setup first with where to take the fonts from, a button to copy and the
@@ -57,6 +58,8 @@ namespace GuardianOfDawn.UI
         private const float VialWidth = 221f, VialHeight = 340f;
         // Where the glass starts and ends, up the vial's height (VIAL_BOX in build_cure_items.py).
         private const float GlassBottom = 0.19f, GlassTop = 0.67f;
+        // Under the sound effects, level with the maps' music.
+        private const float MusicVolume = 0.35f;
 
         // The ribbons of the serum picture, from each item into the vial, in shares of the picture (y up).
         private static readonly Vector2[,] Ribbons =
@@ -97,6 +100,8 @@ namespace GuardianOfDawn.UI
         private Image vialRing, serumRays, serumGlow, dawnRays;
         private RectTransform serumPicture, serumName;
         private float clock, ribbonClock, serumClock, vialPunch, vialShake;
+        private AudioSource labMusic, dawnMusic;
+        private float labVolume, dawnVolume;
         private TMP_Text vialLabel;
         private Transform fontSource;
         private Button buttonTemplate;
@@ -129,6 +134,8 @@ namespace GuardianOfDawn.UI
         private void Update()
         {
             float dt = Time.unscaledDeltaTime;
+            FadeMusic(this.labMusic, this.labVolume, dt);
+            FadeMusic(this.dawnMusic, this.dawnVolume, dt);
             if (!this.IsOpen) return;
             this.clock += dt;
 
@@ -196,6 +203,42 @@ namespace GuardianOfDawn.UI
         // How far up the vial the serum stands, 0 to 1 of the vial's height, at a fill from 0 to 1.
         private static float Level(float fill) => Mathf.Lerp(GlassBottom, GlassTop, fill);
 
+        private static void FadeMusic(AudioSource source, float target, float dt)
+        {
+            if (source == null || !source.isPlaying) return;
+            source.volume = Mathf.MoveTowards(source.volume, target, dt * MusicVolume / 0.9f);
+            if (target <= 0f && source.volume <= 0f) source.Stop();
+        }
+
+        // Fades the ending's music out (it is closing, or the level is being left).
+        public void StopMusic() => this.labVolume = this.dawnVolume = 0f;
+
+        // The dawn theme, from its first beat, over the end of the lab's; without it the plain victory sound.
+        private void StartDawnMusic()
+        {
+            this.labVolume = 0f;
+            if (this.dawnMusic.clip == null)
+            {
+                UiAudio.Play(UiCue.Victory);
+                return;
+            }
+            this.dawnVolume = this.dawnMusic.volume = MusicVolume;
+            this.dawnMusic.Play();
+        }
+
+        private AudioSource MusicSource(string clip)
+        {
+            var source = this.gameObject.AddComponent<AudioSource>();
+            source.clip = Resources.Load<AudioClip>("EndingAudio/" + clip);
+            source.loop = true;
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            source.volume = 0f;
+            source.priority = 0;
+            source.outputAudioMixerGroup = AudioVolumes.Group(AudioKind.Music);
+            return source;
+        }
+
         // Plays the ending from the start; `statsLine` is the line over the buttons.
         public void Play(string statsLine)
         {
@@ -213,6 +256,7 @@ namespace GuardianOfDawn.UI
             if (!this.IsOpen) return;
             StopAllCoroutines();
             this.playing = null;
+            StopMusic();
             if (Showing == this) Showing = null;
             StartCoroutine(CloseRoutine());
             Closed?.Invoke();
@@ -240,6 +284,11 @@ namespace GuardianOfDawn.UI
         {
             MusicPlayer music = FindAnyObjectByType<MusicPlayer>();
             if (music != null) music.FadeOut(1.5f);
+            if (this.labMusic.clip != null)
+            {
+                this.labVolume = MusicVolume;
+                this.labMusic.Play();
+            }
 
             // The night closes in over the map.
             yield return Tween(this.group, 0f, 1f, 1.0f);
@@ -285,8 +334,8 @@ namespace GuardianOfDawn.UI
                 float s = 1f + 0.8f * t;
                 this.vialGlow.rectTransform.localScale = new Vector3(s, s, 1f);
             });
-            UiAudio.Play(UiCue.Victory);
             yield return Animate(0.25f, t => this.flash.color = WithAlpha(SunWhite, t * 0.95f));
+            StartDawnMusic();
             this.lab.alpha = 0f;
             this.vialShake = 0f;
             this.labSparks.Clear();
@@ -335,6 +384,7 @@ namespace GuardianOfDawn.UI
             this.title.rectTransform.localScale = Vector3.one;
             foreach (TMP_Text line in this.lines) line.alpha = 1f;
             this.footer.alpha = 1f;
+            if (!this.dawnMusic.isPlaying) StartDawnMusic();
             Finish();
         }
 
@@ -374,6 +424,9 @@ namespace GuardianOfDawn.UI
             this.dawnSparks.Clear();
             this.dawnSparks.Rate = 0f;
             if (this.serum != null) this.serumSparks.Clear();
+            this.labMusic.Stop();
+            this.dawnMusic.Stop();
+            this.labMusic.volume = this.dawnMusic.volume = 0f;
             this.vialFill.color = TextLight;
             this.vialGlow.color = WithAlpha(Amber, 0.15f);
             this.vialGlow.rectTransform.localScale = Vector3.one;
@@ -476,6 +529,8 @@ namespace GuardianOfDawn.UI
             this.dawnSparks.Life = new Vector2(3f, 6f);
             this.dawnSparks.Rise = 110f;
             this.dawnSparks.Colors = new[] { SunWhite, Amber };
+            this.labMusic = MusicSource("ending_lab");
+            this.dawnMusic = MusicSource("ending_dawn");
 
             BuildLab();
             BuildSerum();

@@ -167,6 +167,7 @@ namespace GuardianOfDawn.UI
             if (this.leaving) return;
             this.leaving = true;
             this.music.Stop();
+            if (this.ending != null) this.ending.StopMusic();
             StartCoroutine(LeaveRoutine(scene));
         }
 
