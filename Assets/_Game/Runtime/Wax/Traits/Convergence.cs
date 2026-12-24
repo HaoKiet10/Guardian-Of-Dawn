@@ -25,11 +25,14 @@ namespace GuardianOfDawn
             private FocusBeam beam;
             private float progress;
             private float cooldownLeft;
+            private bool struck;
 
             public Instance(Convergence trait, Wax wax) : base(wax)
             {
                 this.trait = trait;
             }
+
+            public override float HpFloor => this.wax.State == WaxState.Walking && !this.struck ? 0.2f : 0f;
 
             public override void OnUpdate(float deltaTime)
             {
@@ -44,7 +47,9 @@ namespace GuardianOfDawn
                     return;
                 }
 
-                Structure nearest = NearestActiveStructure();
+                // Told to move on (Wax.BreaksFree): one beam, or one try cut short, is enough. Otherwise it would stand
+                // there for every rebuilt tower, or for ever beside a cryo tower.
+                Structure nearest = this.struck && this.wax.BreaksFree ? null : NearestActiveStructure();
                 if (nearest == null)
                 {
                     Reset();
@@ -53,10 +58,12 @@ namespace GuardianOfDawn
                 if (nearest != this.channelTarget)
                 {
                     Reset();
+                    if (this.struck && this.wax.BreaksFree) return;
                     this.channelTarget = nearest;
                     this.marker = TargetMarker.Show(nearest.transform, new Color(1f, 0.95f, 0.5f), this.trait.channelTime);
                     this.beam = FocusBeam.Show(this.wax.transform, nearest.transform, this.trait.channelTime, new Color(1f, 0.92f, 0.45f));
                     this.wax.SetChannelingLight(this, true);
+                    this.wax.ShowSkill(WaxSkill.Focus, 0f, this.trait.channelTime);
                 }
 
                 this.wax.HoldPosition(0.1f);
@@ -65,6 +72,7 @@ namespace GuardianOfDawn
                 if (this.progress >= this.trait.channelTime)
                 {
                     LightStrike.Hit(this.channelTarget, (Vector2)this.wax.transform.position + Vector2.up * 0.35f);
+                    this.struck = true;
                     Reset();
                     this.cooldownLeft = this.trait.cooldown;
                 }
@@ -74,6 +82,8 @@ namespace GuardianOfDawn
             {
                 Reset();
             }
+
+            public override void OnRemoved() => Reset();
 
             private Structure NearestActiveStructure()
             {
@@ -96,8 +106,10 @@ namespace GuardianOfDawn
 
             private void Reset()
             {
+                if (this.channelTarget != null && this.wax.BreaksFree) this.struck = true;
                 TargetMarker.Hide(this.marker);
                 this.marker = null;
+                if (this.channelTarget != null && this.wax.Skill == WaxSkill.Focus) this.wax.StopSkill();
                 FocusBeam.Hide(this.beam);
                 this.beam = null;
                 this.channelTarget = null;

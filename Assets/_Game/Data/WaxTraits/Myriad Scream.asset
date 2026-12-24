@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee3c564250413fc5e7d3807558afd33d, type: 3}
+  m_Name: Myriad Scream
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.SummonBrood
+  skill: 14
+  thresholds:
+  - 0.66
+  - 0.33
+  windUp: 2.5
+  standStill: 1
+  groups:
+  - wax: {fileID: 11400000, guid: 0c6a74c457be66e48baa2b485ca545fc, type: 2}
+    min: 4
+    max: 4
+  - wax: {fileID: 11400000, guid: 4cadc94f304917b43bf53ca60eb8924d, type: 2}
+    min: 3
+    max: 3
+  - wax: {fileID: 11400000, guid: e714946300b780846911a127a737275a, type: 2}
+    min: 2
+    max: 2
+  - wax: {fileID: 11400000, guid: 3485acd7480ce3f408d1d95528396490, type: 2}
+    min: 1
+    max: 1
+  - wax: {fileID: 11400000, guid: f99a63b57d37f2f4ca37de846a6fef5a, type: 2}
+    min: 2
+    max: 2
+  - wax: {fileID: 11400000, guid: 9a1d47e72ee100845a388dc328fd68ec, type: 2}
+    min: 1
+    max: 1
+  - wax: {fileID: 11400000, guid: dbdcbe6da0cc91244a2e40f1b6d49eb9, type: 2}
+    min: 1
+    max: 1
+  - wax: {fileID: 11400000, guid: 6e0f6599cc40ddb4a9882d95156a8592, type: 2}
+    min: 2
+    max: 2
+  spread: 0.9
+  fromEveryRoad: 0
+  color: {r: 0.75, g: 0.45, b: 1, a: 0.9}

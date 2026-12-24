@@ -19,6 +19,7 @@ namespace GuardianOfDawn
             private readonly FrontShell trait;
             // Last direction it walked; kept while it stands still so the shell still faces forward.
             private Vector2 facing;
+            private float nextPose;
 
             public Instance(FrontShell trait, Wax wax) : base(wax)
             {
@@ -28,6 +29,10 @@ namespace GuardianOfDawn
             public override void OnUpdate(float deltaTime)
             {
                 if (this.wax.MoveDirection != Vector2.zero) this.facing = this.wax.MoveDirection;
+                // A boss's bark hardens now and then even when nothing hits it.
+                if (!this.wax.Definition.IsBoss || Time.time < this.nextPose + 2f || this.wax.IsUsingSkill) return;
+                this.nextPose = Time.time + 6f;
+                this.wax.ShowPassive(WaxSkill.Bark, 1.5f);
             }
 
             public override Hit ModifyHit(Hit hit)
@@ -41,6 +46,11 @@ namespace GuardianOfDawn
                 // A shot from the front travels against the way the wax is facing.
                 if (Vector2.Angle(-hit.direction, this.facing) > this.trait.frontAngle / 2f) return hit;
 
+                if (Time.time >= this.nextPose)
+                {
+                    this.nextPose = Time.time + 6f;
+                    this.wax.ShowPassive(WaxSkill.Bark, 1.5f);
+                }
                 return hit.WithAmount(hit.amount * (1f - this.trait.frontReduction));
             }
         }

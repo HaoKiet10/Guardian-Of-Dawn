@@ -11,6 +11,11 @@ namespace GuardianOfDawn
         // Lets listeners hook its events without scanning every frame.
         public static event System.Action<Wax> Registered;
 
+        // Raised for every wax that is killed.
+        public static event System.Action<Wax> Died;
+
+        public static void ReportDeath(Wax wax) => Died?.Invoke(wax);
+
         // The boss on the map, or null. With several alive, the last to arrive.
         public static Wax Boss
         {

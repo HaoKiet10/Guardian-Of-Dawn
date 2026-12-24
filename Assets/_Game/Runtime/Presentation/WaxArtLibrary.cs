@@ -54,7 +54,23 @@ namespace GuardianOfDawn
             [Min(1f)] public float fps = 12f;
         }
 
+        // A boss skill's sheet, laid out like the others.
+        [Serializable]
+        public class SkillClip
+        {
+            public WaxDefinition wax;
+            public WaxSkill skill;
+            public Sprite[] frames = new Sprite[0];
+            [Min(1)] public int columns = 6;
+            [Min(1f)] public float fps = 8f;
+            // The frame on which the blow lands; the frames before it are spread over the wind-up.
+            [Min(0)] public int impactFrame;
+        }
+
         [SerializeField] private Entry[] entries = new Entry[0];
+        // Kept apart from the entries, which the level builder writes anew.
+        [SerializeField] private Entry[] extraEntries = new Entry[0];
+        [SerializeField] private SkillClip[] skills = new SkillClip[0];
 
         [Header("Footsteps, one per ground type")]
         public Effect stepDust;
@@ -98,6 +114,19 @@ namespace GuardianOfDawn
             foreach (Entry entry in this.entries)
             {
                 if (entry.wax == wax) return entry;
+            }
+            foreach (Entry entry in this.extraEntries)
+            {
+                if (entry.wax == wax) return entry;
+            }
+            return null;
+        }
+
+        public SkillClip FindSkill(WaxDefinition wax, WaxSkill skill)
+        {
+            foreach (SkillClip clip in this.skills)
+            {
+                if (clip.wax == wax && clip.skill == skill) return clip;
             }
             return null;
         }

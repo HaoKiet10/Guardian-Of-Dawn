@@ -33,12 +33,12 @@ namespace GuardianOfDawn
                 this.cooldown = this.trait.shoutInterval;
 
                 Vector2 center = this.wax.transform.position;
+                BossFx.Pulse(center, new Color(1f, 0.85f, 0.25f, 0.8f), this.trait.shoutRadius);
                 TargetSelector.InRange(center, this.trait.shoutRadius, this.nearby);
                 foreach (Wax other in this.nearby)
                 {
                     if (other == this.wax) continue;
                     other.AddEffect(new Hastened(this.trait.speedMultiplier, this.trait.boostDuration));
-                    Debug.DrawLine(center, other.transform.position, Color.yellow, 0.3f);
                 }
             }
         }
