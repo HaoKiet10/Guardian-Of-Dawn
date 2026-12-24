@@ -13,3 +13,14 @@ not required but given below.
 | `creak3.ogg` | [RPG Audio](https://kenney.nl/assets/rpg-audio) | Kenney | CC0 (`License-Kenney-RPG-Audio.txt`) |
 | `tesla_spark_bmaczero.wav`, `tesla_continuousspark_bmaczero.wav` | [Electricity Sound Effects](https://opengameart.org/content/electricity-sound-effects-0) (OpenGameArt), recorded from a small Tesla generator | Brian MacIntosh (BMacZero) | CC0 |
 | `electric_groundhit_faxcorp.wav`, `electric_snaploop_faxcorp.wav`, `electric_shieldhit_faxcorp.wav` | [Electricity Game Sound Pack](https://opengameart.org/content/electricity-game-sound-pack) (OpenGameArt) | faxcorp | CC0 |
+
+Gate scene transition (`assemble_gate_sounds.py` → `design/assets/transition/sfx/`):
+
+| File | Source | Author | License |
+|---|---|---|---|
+| `metal_slam_rubberduck.ogg` (metal_slam_01), `lock_open_rubberduck.ogg` (lock_open_01) | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) (OpenGameArt) | rubberduck | CC0 |
+| `rolling_rubberduck.ogg` (rolling), `ambient_hum_rubberduck.ogg` (ambient_03) | [30 CC0 SFX loops](https://opengameart.org/content/30-cc0-sfx-loops) (OpenGameArt) | rubberduck | CC0 |
+| `metal_thud_bmaczero.wav` (thud3), `metal_bong_bmaczero.wav` (bong1) | [Metal Impact Sounds](https://opengameart.org/content/metal-impact-sounds) (OpenGameArt) | Brian MacIntosh (BMacZero) | CC0 |
+| `mechanical_bmaczero.wav` (mechanical1), `clank_bmaczero.wav` (clank1), `lightclunk_bmaczero.wav` (lightclunk1) | [Mechanical Sounds](https://opengameart.org/content/mechanical-sounds) (OpenGameArt) | Brian MacIntosh (BMacZero) | CC0 |
+| `iron_door_themightyglider.ogg` | [Iron Door](https://opengameart.org/content/iron-door) (OpenGameArt) | themightyglider | CC0 |
+| `metalLatch.ogg` | [RPG Audio](https://kenney.nl/assets/rpg-audio) (via [OpenGameArt](https://opengameart.org/content/50-rpg-sound-effects)) | Kenney | CC0 (`License-Kenney-RPG-Audio.txt`) |

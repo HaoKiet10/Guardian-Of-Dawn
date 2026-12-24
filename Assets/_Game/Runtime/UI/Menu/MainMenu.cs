@@ -297,7 +297,10 @@ namespace GuardianOfDawn.UI
             {
                 return;
             }
-            this.StartCoroutine(this.FadeOutThen(() => SceneManager.LoadScene(scene)));
+            // Into a map through Dawnhold's gates (GateTransition); the menu theme fades out under the slam.
+            this.busy = true;
+            if (this.music != null && this.music.IsPlaying) this.music.FadeOut(this.musicFadeOutSeconds);
+            GateTransition.LoadScene(scene);
         }
 
         public void OpenCampaignMap()
