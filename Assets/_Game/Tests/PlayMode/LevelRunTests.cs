@@ -41,12 +41,20 @@ namespace GuardianOfDawn.Tests
             var plotGo = Track(new GameObject("Plot"));
             plot = plotGo.AddComponent<BuildPlot>();
 
+            // The prefab stand-in sits under an inactive parent, so it never runs itself but its clones are active.
+            var holder = Track(new GameObject("Prefab Holder"));
+            holder.SetActive(false);
+            var template = new GameObject("Wax Template");
+            template.transform.SetParent(holder.transform, false);
+            Wax waxPrefab = template.AddComponent<Wax>();
+
             var go = new GameObject("Test Level");
             go.SetActive(false);
             SolarStorm storm = go.AddComponent<SolarStorm>();
             SetField(storm, "twoTargetChance", 0f);
             LevelRun run = go.AddComponent<LevelRun>();
             SetField(run, "definition", level);
+            SetField(run, "waxPrefab", waxPrefab);
             SetField(run, "wall", wall);
             SetField(run, "routes", new[] { path });
             SetField(run, "plots", new[] { plot });

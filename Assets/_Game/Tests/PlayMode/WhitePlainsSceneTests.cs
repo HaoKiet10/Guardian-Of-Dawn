@@ -56,7 +56,8 @@ namespace GuardianOfDawn.Tests
             Assert.IsNotNull(run.Storm, "no SolarStorm on the level");
             Assert.AreEqual(0.3f, level.StormChance, 1e-4f);
             CollectionAssert.AreEquivalent(new[] { 6, 12 }, level.StormFreeDays);
-            Assert.AreEqual(3, level.ResearchNodes.Length);
+            // Giáp phản quang and Xưởng dã chiến; the piercing cannon (R24) is the Observatory's.
+            CollectionAssert.AreEquivalent(new[] { "R14", "R17" }, level.ResearchNodes.Select(n => n.Id));
             Assert.IsTrue(level.BuildOptions.Any(o => o.prefab != null && o.prefab.GetComponent<LightningRod>() != null), "no Cột thu sáng to build");
             Assert.IsTrue(run.Research.Has(ResearchState.SunRod), "starts with research from maps 1-3");
         }

@@ -29,5 +29,15 @@ namespace GuardianOfDawn
 
         // Runs once when the wax dies, before it is removed from the scene.
         public virtual void OnDeath() { }
+
+        // Runs instead of OnDeath when the wax is taken off the map without dying (demo mode skipping a day):
+        // clean up what the trait put on the map, nothing more.
+        public virtual void OnRemoved() { }
+
+        // A blow that breaks off what the wax is doing (Thợ săn's Hạ sát).
+        public virtual void OnInterrupted() { }
+
+        // For Wax.ShowsEverySkill: the share of the full health the wax is kept at until this skill has been seen.
+        public virtual float HpFloor => 0f;
     }
 }

@@ -49,6 +49,8 @@ namespace GuardianOfDawn
                 this.trait = trait;
             }
 
+            public override float HpFloor => this.charging ? this.trait.hpThreshold * 0.5f : this.used ? 0f : this.trait.hpThreshold * 0.97f;
+
             public override void OnHpChanged(float oldHp, float newHp)
             {
                 if (this.used || this.wax.MaxHp <= 0f) return;
@@ -83,6 +85,8 @@ namespace GuardianOfDawn
                 End();
             }
 
+            public override void OnRemoved() => End();
+
             private void Begin()
             {
                 this.used = true;
@@ -98,10 +102,12 @@ namespace GuardianOfDawn
                 this.charging = true;
                 this.charge = 0f;
                 this.wax.SetChannelingLight(this, true);
+                this.wax.ShowSkill(WaxSkill.MultiFocus, 0f, this.trait.chargeTime);
             }
 
             private void End()
             {
+                if (this.charging && this.wax.Skill == WaxSkill.MultiFocus) this.wax.StopSkill();
                 foreach (TargetMarker marker in this.markers) TargetMarker.Hide(marker);
                 this.markers.Clear();
                 foreach (FocusBeam beam in this.beams) FocusBeam.Hide(beam);

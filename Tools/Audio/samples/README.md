@@ -3,7 +3,7 @@
 Real recordings used for the sounds that synthesis can't make convincing (wood being sawn and
 hammered, a Tesla coil's discharge). `assemble_build_sounds.py` mixes them into
 `Assets/_Game/Audio/Structures/build_start.wav` and `build_done.wav`; `assemble_tesla_sound.py` into
-`chain_tesla.wav`. Everything here is public domain (CC0): free to use, change and ship, credit
+`chain_tesla.wav`; `assemble_ending_sounds.py` makes the campaign ending's sounds from `ending/`. Everything here is public domain (CC0): free to use, change and ship, credit
 not required but given below.
 
 | File | Source | Author | License |
@@ -13,6 +13,24 @@ not required but given below.
 | `creak3.ogg` | [RPG Audio](https://kenney.nl/assets/rpg-audio) | Kenney | CC0 (`License-Kenney-RPG-Audio.txt`) |
 | `tesla_spark_bmaczero.wav`, `tesla_continuousspark_bmaczero.wav` | [Electricity Sound Effects](https://opengameart.org/content/electricity-sound-effects-0) (OpenGameArt), recorded from a small Tesla generator | Brian MacIntosh (BMacZero) | CC0 |
 | `electric_groundhit_faxcorp.wav`, `electric_snaploop_faxcorp.wav`, `electric_shieldhit_faxcorp.wav` | [Electricity Game Sound Pack](https://opengameart.org/content/electricity-game-sound-pack) (OpenGameArt) | faxcorp | CC0 |
+| `ending/170237.mp3` | [Glass Ting](https://freesound.org/people/LuttoAudio/sounds/170237/) (Freesound) | LuttoAudio | CC0 |
+| `ending/879797.mp3` | [Shine Chime](https://freesound.org/people/Qvantor/sounds/879797/) (Freesound) | Qvantor | CC0 |
+| `ending/876167.mp3` | [Soft Magic Spell Cast Whoosh](https://freesound.org/people/Assetsmith/sounds/876167/) (Freesound) | Assetsmith | CC0 |
+| `ending/524222.mp3` | [Drip 5](https://freesound.org/people/magnuswaker/sounds/524222/) (Freesound) | magnuswaker | CC0 |
+| `ending/792925.mp3` | [Bottle Splash](https://freesound.org/people/qubodup/sounds/792925/) (Freesound) | qubodup | CC0 |
+| `ending/862159.mp3` | [Brewing a Magical Potion 2](https://freesound.org/people/qubodup/sounds/862159/) (Freesound) | qubodup | CC0 |
+| `ending/862161.mp3` | [Brewing a Magical Potion 4](https://freesound.org/people/qubodup/sounds/862161/) (Freesound) | qubodup | CC0 |
+| `ending/235779.mp3` | [Quick Pour](https://freesound.org/people/elliotlp/sounds/235779/) (Freesound) | elliotlp | CC0 |
+| `ending/886827.mp3` | [Dark Energy Build Up](https://freesound.org/people/Qvantor/sounds/886827/) (Freesound) | Qvantor | CC0 |
+| `ending/104363.mp3` | [Metal Glass Objects Rattling](https://freesound.org/people/RutgerMuller/sounds/104363/) (Freesound) | RutgerMuller | CC0 |
+| `ending/749465.mp3` | [Sound Design Elements Impact SFX PS 001](https://freesound.org/people/AudioPapkin/sounds/749465/) (Freesound) | AudioPapkin | CC0 |
+| `ending/880764.mp3` | [Holy Light Spell](https://freesound.org/people/Qvantor/sounds/880764/) (Freesound) | Qvantor | CC0 |
+| `ending/880771.mp3` | [Sparkle Burst](https://freesound.org/people/Qvantor/sounds/880771/) (Freesound) | Qvantor | CC0 |
+| `ending/361540.mp3` | [MagicCauldronBubbling](https://freesound.org/people/katzlbt/sounds/361540/) (Freesound) | katzlbt | CC0 |
+| `ending/145797.mp3` | [chemistry](https://freesound.org/people/211redman112/sounds/145797/) (Freesound) | 211redman112 | CC0 |
+| `ending/875330.mp3` | [Magic Fireflies](https://freesound.org/people/IENBA/sounds/875330/) (Freesound) | IENBA | CC0 |
+| `ending/878614.mp3` | [Gem Sparkle](https://freesound.org/people/Qvantor/sounds/878614/) (Freesound) | Qvantor | CC0 |
+| `ending/877981.mp3` | [Whoosh Magic Sparkle](https://freesound.org/people/Qvantor/sounds/877981/) (Freesound) | Qvantor | CC0 |
 
 Gate scene transition (`assemble_gate_sounds.py` → `design/assets/transition/sfx/`):
 

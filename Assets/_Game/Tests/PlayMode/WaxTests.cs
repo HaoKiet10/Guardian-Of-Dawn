@@ -7,6 +7,20 @@ namespace GuardianOfDawn.Tests
 {
     public class WaxTests : GameplayTestBase
     {
+        // A tower can fire in the frame a wax appears, before its Start gives it health.
+        [UnityTest]
+        public IEnumerator Wax_HitInTheFrameItAppears_IsNotKilled()
+        {
+            WaxPath path = MakePath(MakeWall(new Vector2(50f, 0f)), Vector2.zero, new Vector2(50f, 0f));
+            Wax wax = SpawnWax(MakeWaxDef(), path);
+            wax.TakeHit(new Hit(1f, DamageType.Bullet, Vector2.right));
+            yield return null;
+            yield return null;
+
+            Assert.IsFalse(IsGone(wax), "killed before it had any health");
+            Assert.AreEqual(wax.MaxHp, wax.Hp, 0.001f);
+        }
+
         [UnityTest]
         public IEnumerator Wax_WalksPath_AndDamagesWall()
         {

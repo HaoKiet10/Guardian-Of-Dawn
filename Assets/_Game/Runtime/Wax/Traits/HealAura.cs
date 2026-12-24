@@ -42,6 +42,7 @@ namespace GuardianOfDawn
                 if (this.cooldown > 0f || this.wax.State != WaxState.Walking) return;
 
                 this.healTimeLeft = this.trait.healDuration;
+                BossFx.Pulse(this.wax.transform.position, new Color(0.35f, 1f, 0.45f, 0.8f), this.trait.healRadius);
                 this.wax.HoldPosition(this.trait.healDuration);
                 this.cooldown = this.trait.healInterval;
             }
@@ -53,10 +54,7 @@ namespace GuardianOfDawn
                 foreach (Wax other in this.nearby)
                 {
                     if (other == this.wax) continue;
-                    if (other.Heal(this.trait.healPerSecond * deltaTime))
-                    {
-                        Debug.DrawLine(center, other.transform.position, Color.green);
-                    }
+                    other.Heal(this.trait.healPerSecond * deltaTime);
                 }
             }
         }

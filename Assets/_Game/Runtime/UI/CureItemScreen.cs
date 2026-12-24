@@ -32,9 +32,9 @@ namespace GuardianOfDawn.UI
         private const float InputDelay = 0.6f;
         private const float Margin = 70f;
         // Where the cut-out item sits on the picture, in shares of its size (ITEM_BOX in build_cure_items.py).
-        private static readonly Vector2 ItemMin = new Vector2(536f / 1672f, 1f - 710f / 940f);
-        private static readonly Vector2 ItemMax = new Vector2(1136f / 1672f, 1f - 30f / 940f);
-        private static readonly Vector2 HaloCenter = new Vector2(0.5f, 1f - 366f / 940f);
+        internal static readonly Vector2 ItemMin = new Vector2(536f / 1672f, 1f - 710f / 940f);
+        internal static readonly Vector2 ItemMax = new Vector2(1136f / 1672f, 1f - 30f / 940f);
+        internal static readonly Vector2 HaloCenter = new Vector2(0.5f, 1f - 366f / 940f);
         // The item springs out from here to here.
         private const float ItemStart = 0.3f, ItemSeconds = 0.6f;
 

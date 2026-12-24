@@ -94,7 +94,7 @@ namespace GuardianOfDawn.UI
             }
             // The day started before the card came up (dawn pressed quickly): they are here now, so they
             // count as met and the card is not shown late, on a later night.
-            if (phase == LevelPhase.Day && !this.Run.IsTutorial)
+            if (phase == LevelPhase.Day && !this.Run.IsTutorial && !this.Run.IsDemo)
             {
                 foreach (WaxDefinition wax in WaxCodex.NewOn(this.Run.Definition, this.Run.Day)) WaxCodex.MarkSeen(wax);
             }
@@ -110,16 +110,33 @@ namespace GuardianOfDawn.UI
         private bool CardDue()
         {
             LevelRun run = this.Run;
-            return run != null && !run.IsTutorial && !run.IsOver && WaxCodex.NewOn(run.Definition, run.Day).Count > 0;
+            return run != null && !run.IsTutorial && !run.IsDemo && !run.IsOver && WaxCodex.NewOn(run.Definition, run.Day).Count > 0;
         }
 
         // Shows the cards for tomorrow's wax types that have not been introduced yet, if any.
         public void TryShow()
         {
             LevelRun run = this.Run;
-            if (this.overlay == null || this.IsOpen || run == null || run.IsTutorial || run.IsOver || run.Phase != LevelPhase.Night) return;
-            List<WaxDefinition> fresh = WaxCodex.NewOn(run.Definition, run.Day);
-            if (fresh.Count == 0) return;
+            if (run == null || run.IsTutorial || run.IsDemo || run.IsOver || run.Phase != LevelPhase.Night) return;
+            Show(WaxCodex.NewOn(run.Definition, run.Day));
+        }
+
+        // Demo only, at night: the cards of every wax of the map, whether met or not.
+        public void ShowAll()
+        {
+            if (!this.Run.IsDemo || this.Run.Phase != LevelPhase.Night) return;
+            var all = new List<WaxDefinition>();
+            foreach (LevelDefinition.WaveEntry entry in this.Run.Definition.Days[this.Run.Day - 1].entries)
+            {
+                if (entry.wax != null && !all.Contains(entry.wax)) all.Add(entry.wax);
+            }
+            all.Sort((a, b) => a.IsBoss.CompareTo(b.IsBoss));
+            Show(all);
+        }
+
+        private void Show(List<WaxDefinition> fresh)
+        {
+            if (this.overlay == null || this.IsOpen || fresh.Count == 0) return;
 
             this.queue.Clear();
             this.queue.AddRange(fresh);
@@ -135,7 +152,7 @@ namespace GuardianOfDawn.UI
         public void Next()
         {
             if (!this.IsOpen || this.closing) return;
-            WaxCodex.MarkSeen(this.queue[this.shown]);
+            if (!this.Run.IsDemo) WaxCodex.MarkSeen(this.queue[this.shown]);
             this.shown++;
             StartCoroutine(this.shown < this.queue.Count ? Swap() : Close());
         }

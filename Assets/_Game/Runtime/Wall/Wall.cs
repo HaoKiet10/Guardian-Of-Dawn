@@ -18,6 +18,8 @@ namespace GuardianOfDawn
         // Structures such as the fortifier only repair the wall while this is on. A level turns it off
         // at night (GDD 3.2: structures fight during the day) so repairs at night are paid for.
         public bool StructureRepairAllowed { get; set; } = true;
+        // Demo mode: wax still strike the wall, but it loses no health.
+        public bool Invincible { get; set; }
         public float Hp => hp;
         public float MaxHp => this.maxHp + this.GuardHp;
         // The part of the maximum that comes from the squads on the wall.
@@ -61,7 +63,7 @@ namespace GuardianOfDawn
 
         public void TakeDamage(float amount)
         {
-            if (IsDestroyed || IsHeld) return;
+            if (IsDestroyed || IsHeld || this.Invincible) return;
             this.hp -= amount * (1f - this.DamageReduction);
             if (this.hp <= 0)
             {

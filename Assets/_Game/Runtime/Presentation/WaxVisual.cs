@@ -95,6 +95,7 @@ namespace GuardianOfDawn
 
             // The sheets are drawn at their real size.
             this.transform.localScale = Vector3.one;
+            this.artRest = this.art.transform.localPosition;
             Show(this.entry.walk, this.entry.walkColumns, 0);
             this.bodyHeight = this.art.sprite.bounds.max.y * 0.8f;
             this.strideLength = this.entry.walkStride * this.art.sprite.rect.width / this.art.sprite.pixelsPerUnit;
@@ -122,7 +123,8 @@ namespace GuardianOfDawn
             this.lastPosition = position;
             this.sinceHitEffect += delta;
             this.sinceFlinch += delta;
-            int order = SortOrder.ForY(this.transform.position.y);
+            // A demo's boss is drawn in front of the crowd around it, or its skills would not be seen.
+            int order = SortOrder.ForY(this.transform.position.y - (this.wax.ShowsEverySkill ? 1.2f : 0f));
             this.art.sortingOrder = order;
 
             float lost = this.lastHp - this.wax.Hp;
@@ -131,12 +133,21 @@ namespace GuardianOfDawn
 
             // A netted or frozen wax can neither walk nor strike, so its animation stops with it.
             float pace = Mathf.Min(1f, this.wax.SpeedMultiplier);
+            this.art.transform.localPosition = this.artRest + new Vector3(0f, this.wax.LeapHeight * LeapRise, 0f);
+            if (ShowSeed(order)) return;
+            WaxArtLibrary.SkillClip clip = SkillClip();
             if (this.spawnLeft > 0f)
             {
                 // Rising out of the ground: plays once, whatever the wax is doing meanwhile.
                 this.spawnLeft -= delta;
                 float played = this.entry.spawnColumns / this.entry.spawnFps - this.spawnLeft;
                 Show(this.entry.spawn, this.entry.spawnColumns, Mathf.Clamp(Mathf.FloorToInt(played * this.entry.spawnFps), 0, this.entry.spawnColumns - 1));
+            }
+            else if (clip != null)
+            {
+                this.flinchLeft = 0f;
+                if (this.wax.State == WaxState.AttackingTheWall && !this.facingWall) FaceWall();
+                Show(clip.frames, clip.columns, SkillFrame(clip));
             }
             else if (this.wax.State != WaxState.AttackingTheWall && this.wax.SpeedMultiplier < 0.05f && this.entry.idle.Length > 0)
             {
@@ -166,6 +177,72 @@ namespace GuardianOfDawn
             bool hurt = health < 1f;
             if (this.healthBar.gameObject.activeSelf != hurt) this.healthBar.gameObject.SetActive(hurt);
             if (hurt) this.healthFill.localScale = new Vector3(health, 1f, 1f);
+        }
+
+        private const float LeapRise = 1.4f;
+        private const string SeedName = "Seed";
+        private Vector3 artRest;
+        private SpriteRenderer seed;
+        private WaxArtLibrary.SkillClip clip;
+        private WaxSkill clipSkill;
+
+        private WaxArtLibrary.SkillClip SkillClip()
+        {
+            WaxSkill skill = this.wax.Skill;
+            if (skill != this.clipSkill)
+            {
+                this.clipSkill = skill;
+                this.clip = skill != WaxSkill.None ? this.library.FindSkill(this.wax.Definition, skill) : null;
+            }
+            return this.clip;
+        }
+
+        private int SkillFrame(WaxArtLibrary.SkillClip shown)
+        {
+            float windUp = this.wax.SkillWindUp, age = this.wax.SkillAge;
+            if (windUp <= 0f) return Mathf.FloorToInt(age * shown.fps) % shown.columns;
+            if (age < windUp) return Mathf.Min(shown.impactFrame, Mathf.FloorToInt(age / windUp * shown.impactFrame));
+            return Mathf.Min(shown.columns - 1, shown.impactFrame + Mathf.FloorToInt((age - windUp) * shown.fps));
+        }
+
+        // A seed that has not opened (Cây Sáp Mẹ's "Gieo hạt"): a blinking pod instead of the wax.
+        private bool ShowSeed(int order)
+        {
+            bool dormant = this.wax.IsDormant;
+            if (dormant && this.seed == null)
+            {
+                var go = new GameObject(SeedName);
+                go.transform.SetParent(this.transform, false);
+                go.transform.localPosition = new Vector3(0f, 0.15f, 0f);
+                this.seed = go.AddComponent<SpriteRenderer>();
+                this.seed.sprite = FxShapes.SoftDot;
+                this.art.enabled = false;
+            }
+            if (!dormant && this.seed != null)
+            {
+                Destroy(this.seed.gameObject);
+                this.seed = null;
+                this.art.enabled = true;
+                BossFx.Burst(this.transform.position, new Color(0.5f, 1f, 0.5f, 0.9f), 0.9f);
+                if (this.entry.spawn.Length > 0) this.spawnLeft = this.entry.spawnColumns / this.entry.spawnFps;
+            }
+            if (!dormant) return false;
+            float blink = 0.5f + 0.5f * Mathf.Sin(Time.time * 9f);
+            this.seed.sortingOrder = order;
+            this.seed.color = Color.Lerp(new Color(0.75f, 0.25f, 0.2f, 1f), new Color(1f, 0.75f, 0.85f, 1f), blink);
+            this.seed.transform.localScale = new Vector3(0.7f, 0.85f, 1f) * (1f + 0.12f * blink);
+            return true;
+        }
+
+        // This object is a copy of another wax's (Wax.SpawnChild): drop what that one had made for itself.
+        public void ClearCopied()
+        {
+            for (int i = this.transform.childCount - 1; i >= 0; i--)
+            {
+                GameObject child = this.transform.GetChild(i).gameObject;
+                if (child.name == BadgeName || child.name == SeedName) Destroy(child);
+            }
+            this.art.transform.localPosition = Vector3.zero;
         }
 
         private void Walk(float delta, int order)
@@ -296,6 +373,7 @@ namespace GuardianOfDawn
         private const float BadgeSpacing = 0.3f;
         private const float BadgeLift = 0.1f;
         private const float BadgeScale = 0.85f;
+        private const string BadgeName = "Status Badge";
         private readonly System.Collections.Generic.List<SpriteRenderer> badges = new System.Collections.Generic.List<SpriteRenderer>();
 
         private void Badge(int slot, int icon)
@@ -303,7 +381,7 @@ namespace GuardianOfDawn
             if (this.library.statusIcons == null || icon >= this.library.statusIcons.Length) return;
             while (this.badges.Count <= slot)
             {
-                var go = new GameObject("Status Badge");
+                var go = new GameObject(BadgeName);
                 go.transform.SetParent(this.transform, false);
                 go.transform.localScale = new Vector3(BadgeScale, BadgeScale, 1f);
                 var badge = go.AddComponent<SpriteRenderer>();

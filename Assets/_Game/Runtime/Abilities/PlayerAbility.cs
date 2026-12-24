@@ -20,6 +20,10 @@ namespace GuardianOfDawn
         public abstract int Cost { get; }
         // Seconds after a call before the next one (0 = none).
         public abstract float Cooldown { get; }
+        // The wait that applies on this map: a demo has none, so every ability can be shown again at once.
+        public float Wait => this.run != null && this.run.IsDemo ? 0f : Cooldown;
+        // Calls made on this map so far.
+        public int Calls { get; private set; }
         // True while a call is still playing out (the plane is out, the drone holds on...).
         public abstract bool Busy { get; }
         // Why it can't be used on this map at all, or null when it can (e.g. no sun to focus).
@@ -32,7 +36,7 @@ namespace GuardianOfDawn
         public bool CanAfford => this.run == null || this.run.CanAfford(Cost);
         public float CooldownLeft => this.heldLeft >= 0f ? this.heldLeft : Mathf.Max(0f, this.readyAt - Time.time);
         // 0 = ready, 1 = just used.
-        public float CooldownShare => Cooldown > 0f ? CooldownLeft / Cooldown : 0f;
+        public float CooldownShare => Wait > 0f ? CooldownLeft / Wait : 0f;
         public bool IsDaytime => this.run == null || this.run.Phase == LevelPhase.Day;
         public bool IsReady => IsDaytime && !Busy && Unavailable == null && CooldownLeft <= 0f && CanAfford
             && NotNow == null && (this.run == null || !this.run.IsOver);
@@ -71,7 +75,8 @@ namespace GuardianOfDawn
         {
             if (!IsReady) return false;
             if (this.run != null && !this.run.SpendOnAbility(Cost)) return false;
-            this.readyAt = Time.time + Cooldown;
+            this.readyAt = Time.time + Wait;
+            Calls++;
             return true;
         }
     }

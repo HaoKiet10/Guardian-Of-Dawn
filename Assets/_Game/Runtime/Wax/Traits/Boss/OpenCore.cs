@@ -14,10 +14,18 @@ namespace GuardianOfDawn
         private class Instance : WaxTraitInstance
         {
             private readonly OpenCore trait;
+            private bool open;
 
             public Instance(OpenCore trait, Wax wax) : base(wax)
             {
                 this.trait = trait;
+            }
+
+            public override void OnUpdate(float deltaTime)
+            {
+                if (this.open == this.wax.IsChannelingLight) return;
+                this.open = !this.open;
+                if (this.open) this.wax.ShowPassive(WaxSkill.OpenCore, 1.5f);
             }
 
             public override Hit ModifyHit(Hit hit)

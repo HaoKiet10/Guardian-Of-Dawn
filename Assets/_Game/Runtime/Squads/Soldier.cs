@@ -180,13 +180,14 @@ namespace GuardianOfDawn
             Vector2 direction = ((Vector2)(target.transform.position - this.transform.position)).normalized;
             if (this.animator != null) this.animator.PlayFire(direction);
             Shot?.Invoke(this);
+            target.Interrupt();
             Land(target, direction, damage);
         }
 
         private void Land(Wax target, Vector2 direction, float damage)
         {
             if (target == null || target.State == WaxState.Dead) return;
-            target.TakeHit(new Hit(damage, this.definition.DamageType, direction));
+            target.TakeHit(new Hit(damage, this.definition.DamageType, direction, true));
             if (this.definition.HealBlockSeconds > 0f && target.State != WaxState.Dead)
             {
                 // Dung môi chống sáp (R11) makes the solvent last twice as long.

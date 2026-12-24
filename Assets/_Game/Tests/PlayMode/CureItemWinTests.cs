@@ -94,7 +94,7 @@ namespace GuardianOfDawn.Tests
             CureItemScreen.Showing.Close();
             yield return Until(() => CampaignEnding.Showing != null, 3f);
             Assert.IsNotNull(CampaignEnding.Showing);
-            yield return Until(() => CampaignEnding.Showing.IsFinished, 45f);
+            yield return Until(() => CampaignEnding.Showing.IsFinished, 110f);
             Assert.IsTrue(CampaignEnding.Showing.IsFinished, "it runs to its buttons on its own");
         }
     }

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d96b4a6e3070660b72cc2c816104ec31, type: 3}
+  m_Name: Alpha Tiger Pounce
+  m_EditorClassIdentifier: GuardianOfDawn::GuardianOfDawn.Pounce
+  firstAfter: 3
+  interval: 15
+  crouchSeconds: 2
+  distance: 5
+  leapSeconds: 0.6
+  landingMark:
+  - {fileID: -714147324, guid: c3db7c87cd9cbc34691d045aa3007134, type: 3}
+  - {fileID: -66131430, guid: c3db7c87cd9cbc34691d045aa3007134, type: 3}
+  - {fileID: 1347573269, guid: c3db7c87cd9cbc34691d045aa3007134, type: 3}
+  - {fileID: -554211927, guid: c3db7c87cd9cbc34691d045aa3007134, type: 3}

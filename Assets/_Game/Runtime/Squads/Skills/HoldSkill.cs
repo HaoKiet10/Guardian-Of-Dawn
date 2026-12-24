@@ -17,6 +17,7 @@ namespace GuardianOfDawn
 
         public float Seconds => SecondsAt(IsBoosted ? SquadDefinition.MaxRank : 1);
         public float SecondsAt(int rank) => rank >= SquadDefinition.MaxRank ? this.boostedSeconds : this.seconds;
+        protected override float PlaySeconds => Seconds;
         public float FootHeight => this.footHeight;
         public float EffectScale => this.effectScale;
 

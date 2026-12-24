@@ -5,12 +5,12 @@ using UnityEngine.UI;
 
 namespace GuardianOfDawn.UI
 {
-    // One ability button in the column on the right of the HUD in the day (above where the dawn button sits at
-    // night), across from the squad cards, slot 0 on top: a square tile with the ability's picture, its key in the top right corner and
+    // One ability button in the column on the right of the HUD (above where the dawn button sits at night), across from the squad cards, slot 0 on top: a square tile with the ability's picture, its key in the top right corner and
     // its price in the bottom left. A click or the key starts aiming, again cancels.
     //
     // It moves so the player feels what it does:
-    //   hover     the tile grows a little and a card beside the column says what the ability does and its price;
+    //   hover     the tile grows a little; at night, while the player plans, a card beside the column also says
+    //             what the ability does and its price. Not in the day: it would cover the fight;
     //   press     it squashes and springs back;
     //   aiming    it stays lifted and enlarged, a glow in the ability's colour breathes round it, a shine runs
     //             across the picture, the picture itself moves (subclasses choose how), and the card turns
@@ -37,7 +37,7 @@ namespace GuardianOfDawn.UI
         private const int Slots = 5;
         // From the right edge to the card, which stands left of the column.
         private const float CardRight = RightMargin + TileSize + 20f;
-        private const float CardWidth = 600f, CardHover = 176f, CardAiming = 200f;
+        private const float CardWidth = 600f, CardHover = 206f, CardAiming = 200f;
 
         private static Sprite white;
         private static Sprite glowSprite;
@@ -69,7 +69,7 @@ namespace GuardianOfDawn.UI
         private bool hovered;
         private bool wasAiming;
         private bool wasBusy;
-        private bool wasRecharging;
+        private int wasCalls;
         private float hover;
         private float aimed;
         private float cardShown;
@@ -176,7 +176,7 @@ namespace GuardianOfDawn.UI
             On(events, EventTriggerType.PointerEnter, _ => this.hovered = true);
             On(events, EventTriggerType.PointerExit, _ => this.hovered = false);
             On(events, EventTriggerType.PointerDown, _ => this.pressAge = 0f);
-            On(events, EventTriggerType.PointerClick, _ => { if (!this.button.interactable) this.shakeAge = 0f; });
+            On(events, EventTriggerType.PointerClick, _ => { if (!this.button.interactable && this.Day) this.shakeAge = 0f; });
 
             this.frame = NewImage("Frame", this.tile, Amber);
             Stretch(this.frame.rectTransform, 0f);
@@ -370,7 +370,7 @@ namespace GuardianOfDawn.UI
                 this.ability = FindAbility();
                 this.aim = this.ability != null ? this.ability.GetComponent<IAbilityAim>() : null;
             }
-            bool show = this.ability != null && this.Day && !this.Run.IsOver;
+            bool show = this.ability != null && !this.Run.IsOver;
             SetActive(this.tile.parent.gameObject, show);
             if (!show)
             {
@@ -388,10 +388,10 @@ namespace GuardianOfDawn.UI
             // Edges: starting or dropping the aim (click or key) presses the tile; the call going out flashes it.
             if (aiming != this.wasAiming) this.pressAge = 0f;
             if (busy && !this.wasBusy) this.flashAge = 0f;
-            // An ability used at once (no aiming, nothing to play out) flashes as its cooldown starts.
+            // An ability used at once (no aiming, nothing to play out) flashes as it is called.
             bool recharging = !busy && this.ability.CooldownLeft > 0f;
-            if (recharging && !this.wasRecharging && this.Day) this.flashAge = 0f;
-            this.wasRecharging = recharging;
+            if (this.ability.Calls != this.wasCalls) this.flashAge = 0f;
+            this.wasCalls = this.ability.Calls;
             this.wasAiming = aiming;
             this.wasBusy = busy;
             this.pressAge += dt;
@@ -401,12 +401,12 @@ namespace GuardianOfDawn.UI
             // A free ability (its cooldown is the limit) shows no price.
             SetActive(this.price.transform.parent.gameObject, this.ability.Cost > 0);
             SetText(this.price, this.ability.Cost.ToString());
-            bool refused = this.shakeAge < 0.6f;
-            this.price.color = !this.ability.CanAfford || refused ? Danger : Amber;
+            bool refused = this.Day && this.shakeAge < 0.6f;
+            this.price.color = (this.Day && !this.ability.CanAfford) || refused ? Danger : Amber;
 
             this.frame.color = aiming ? AimColor : this.ability.IsReady ? Amber : Steel;
             this.button.interactable = this.ability.IsReady || aiming;
-            bool dim = busy || !this.ability.CanAfford || unavailable != null;
+            bool dim = busy || (this.Day && !this.ability.CanAfford) || unavailable != null;
             this.backdrop.color = dim ? new Color(1f, 1f, 1f, 0.35f) : Color.white;
             this.picture.color = dim ? new Color(1f, 1f, 1f, 0.45f) : Color.white;
             this.sweep.enabled = recharging;
@@ -414,7 +414,7 @@ namespace GuardianOfDawn.UI
             SetText(this.seconds, recharging ? Mathf.CeilToInt(this.ability.CooldownLeft).ToString() : "");
 
             // ---- motion ----
-            this.hover = Approach(this.hover, this.hovered && this.button.interactable ? 1f : 0f, 14f);
+            this.hover = Approach(this.hover, this.hovered && (this.button.interactable || !this.Day) ? 1f : 0f, 14f);
             this.aimed = Approach(this.aimed, aiming ? 1f : 0f, 10f);
             // Press: a quick squash that springs back past 1 and settles.
             float press = this.pressAge < 0.45f ? -0.1f * Mathf.Exp(-this.pressAge * 9f) * Mathf.Cos(this.pressAge * 22f) : 0f;
@@ -446,13 +446,13 @@ namespace GuardianOfDawn.UI
 
             this.whiteFlash.color = new Color(1f, 1f, 1f, this.flashAge < 0.35f ? 0.75f * (1f - this.flashAge / 0.35f) : 0f);
 
-            UpdateCard(aiming, unavailable, refused);
+            UpdateCard(aiming, unavailable);
         }
 
-        private void UpdateCard(bool aiming, string unavailable, bool refused)
+        private void UpdateCard(bool aiming, string unavailable)
         {
-            // Hover explains (unless another ability is being aimed); aiming guides. A refused click explains too.
-            bool explain = !aiming && (this.hovered || refused) && !AbilityAiming.Any;
+            // Hover explains at night only; aiming guides.
+            bool explain = !this.Day && this.hovered;
             bool want = aiming || explain;
             this.cardShown = Approach(this.cardShown, want ? 1f : 0f, want ? 16f : 22f);
             bool visible = this.cardShown > 0.01f;
@@ -462,27 +462,22 @@ namespace GuardianOfDawn.UI
             this.cardGroup.alpha = this.cardShown;
             // Rises into place as it fades in.
             this.card.anchoredPosition = new Vector2(-CardRight, Bottom - 18f * (1f - this.cardShown));
+            this.cancelGroup.alpha = this.cardShown;
+            // It fades out with the words it had.
+            if (!want) return;
             this.card.sizeDelta = new Vector2(CardWidth, aiming ? CardAiming : CardHover);
             this.cardAccent.color = AimColor;
             SetActive(this.cancel, aiming);
             SetActive(this.cardNote.gameObject, aiming);
-            this.cancelGroup.alpha = this.cardShown;
             // While aiming the body stops above the HUỶ row.
             this.cardBody.rectTransform.offsetMin = new Vector2(26f, aiming ? 68f : 14f);
 
             int cost = this.ability.Cost;
-            SetText(this.cardPrice, cost > 0 ? $"{cost} tài nguyên" : "Miễn phí · hồi " + CooldownText(this.ability.Cooldown));
-            this.cardPrice.color = this.ability.CanAfford ? Amber : Danger;
-            string body;
-            if (aiming) body = Instructions;
-            else if (unavailable != null) body = $"<color=#e2412f>{unavailable}</color>";
-            else if (!this.ability.CanAfford) body = $"{Description}\n<color=#e2412f>Không đủ tài nguyên: cần {cost}.</color>";
-            else if (this.ability.Busy) body = $"{Description}\n<color=#b4ada0>Đang hoạt động...</color>";
-            else if (this.ability.CooldownLeft > 0f) body = $"{Description}\n<color=#b4ada0>Dùng lại sau {Mathf.CeilToInt(this.ability.CooldownLeft)} giây.</color>";
-            else if (this.ability.NotNow != null) body = $"{Description}\n<color=#b4ada0>{this.ability.NotNow}</color>";
-            // Ready: just what it does (the key is already on the tile's corner).
-            else body = Description;
-            SetText(this.cardBody, body);
+            SetText(this.cardPrice, cost > 0 ? $"{cost} tài nguyên" : this.ability.Wait > 0f ? "Miễn phí · hồi " + CooldownText(this.ability.Wait) : "Miễn phí · dùng liên tục");
+            this.cardPrice.color = Amber;
+            SetText(this.cardBody, aiming ? Instructions
+                : unavailable != null ? $"{Description}\n<color=#e2412f>{unavailable}</color>"
+                : $"{Description}\n<color=#b4ada0>Dùng vào ban ngày: bấm ô này hoặc phím {Key}.</color>");
         }
     }
 }

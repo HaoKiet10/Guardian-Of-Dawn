@@ -14,6 +14,7 @@ namespace GuardianOfDawn.UI
     // list, and on the right which map gives it, what it is for and how to get it, with its numbers hidden.
     // A tower it has given shows the linh kiện workshop on its level cards (CollectionScreen.Workshop.cs).
     // A squad shows its bust, and its skill's guide on the cards (CollectionScreen.Squads.cs).
+    // A third tab, made at runtime, shows how far the cure has come (CollectionScreen.Cure.cs).
     public partial class CollectionScreen : MonoBehaviour
     {
         [Serializable]
@@ -87,6 +88,7 @@ namespace GuardianOfDawn.UI
             foreach (Entry entry in this.towers) Hook(entry);
             foreach (Entry entry in this.squads) Hook(entry);
             AddEndingButton();
+            AddCureTab();
         }
 
         // A copy of the back button, next to it (the scene is unchanged).
@@ -114,7 +116,11 @@ namespace GuardianOfDawn.UI
             this.endingButton.onClick.AddListener(this.PlayEnding);
         }
 
-        public static bool CampaignDone => CampaignSave.IsCleared(CampaignSave.Campaign[CampaignSave.Campaign.Length - 1]);
+        public static bool CampaignDone => Progress().IsCleared(CampaignSave.Campaign[CampaignSave.Campaign.Length - 1]);
+
+        // While demo mode is on, everything is open.
+        private static CampaignSave.Progress Progress() => DemoMode.Armed
+            ? new CampaignSave.Progress { cleared = new System.Collections.Generic.List<string>(CampaignSave.Campaign) } : CampaignSave.Load();
 
         // Plays "Bình Minh Trở Lại" over the whole menu, with a close button; the menu music pauses meanwhile.
         public void PlayEnding()
@@ -161,9 +167,10 @@ namespace GuardianOfDawn.UI
         // Opening the screen starts on the towers tab, first tower.
         private void OnEnable()
         {
-            this.progress = CampaignSave.Load();
+            this.progress = Progress();
             foreach (Entry entry in this.towers) this.ShowLock(entry);
             this.selected = null;
+            this.RefreshCure();
             this.ShowTab(false);
             if (this.endingButton != null) this.endingButton.gameObject.SetActive(CampaignDone);
         }
@@ -171,6 +178,7 @@ namespace GuardianOfDawn.UI
         private void ShowTab(bool squadsTab)
         {
             this.showingSquads = squadsTab;
+            this.HideCure();
             this.towerList.SetActive(!squadsTab);
             this.squadList.SetActive(squadsTab);
             this.towerTabMark.SetActive(!squadsTab);

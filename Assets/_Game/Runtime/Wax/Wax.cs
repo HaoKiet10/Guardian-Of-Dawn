@@ -50,7 +50,7 @@ namespace GuardianOfDawn
         public bool IsFightingSquad => this.blocker != null && this.state == WaxState.Walking && this.holdTimeLeft <= 0f;
         public Squad Blocker => this.blocker;
         // A squad can stop anything still on the road but a boss. One being shoved back or drawn to a lure slips away.
-        public bool CanBeBlocked => CanBeStopped && !this.definition.IsBoss;
+        public bool CanBeBlocked => CanBeStopped && !this.definition.IsBoss && !this.PassesSquads;
         // A squad's Giữ vững wall of light stops bosses too.
         public bool CanBeStopped => this.state == WaxState.Walking && this.knockbackLeft <= 0f && this.lureTimeLeft <= 0f;
 
@@ -73,6 +73,130 @@ namespace GuardianOfDawn
                 Vector2 leg = this.path.GetPoint(this.path.Count - 1) - this.path.GetPoint(this.path.Count - 2);
                 return leg.sqrMagnitude > 0.000001f ? leg.normalized : Vector2.zero;
             }
+        }
+
+        // How far it still has to walk to the end of its path.
+        public float DistanceLeft
+        {
+            get
+            {
+                if (this.path == null || this.nextWayPoint >= this.path.Count) return 0f;
+                Vector2 from = (Vector2)this.transform.position - this.laneOffset;
+                float left = 0f;
+                for (int i = this.nextWayPoint; i < this.path.Count; i++)
+                {
+                    left += Vector2.Distance(from, this.path.GetPoint(i));
+                    from = this.path.GetPoint(i);
+                }
+                return left;
+            }
+        }
+
+        // ---------- skills ----------
+
+        // The skill it is showing now, how long ago that began, and when in it the blow lands (0 = a loop).
+        public WaxSkill Skill => this.skillLeft > 0f ? this.skill : WaxSkill.None;
+        public float SkillAge => this.skillAge;
+        public float SkillWindUp => this.skillWindUp;
+        public bool IsUsingSkill => this.skillLeft > 0f && !this.skillIsPassive;
+        public event System.Action<Wax, WaxSkill> SkillShown;
+
+        // Demo mode: hits cannot take it below what its skills still need, so each of them is seen before it dies.
+        public bool ShowsEverySkill { get; set; }
+
+        // A seed that has not opened yet: it lies still and does nothing, but can be shot.
+        public bool IsDormant => this.dormantLeft > 0f;
+        public bool IsLeaping => this.leapLeft > 0f;
+        // 0 on the ground, 1 at the top of the leap.
+        public float LeapHeight => this.leapLeft > 0f ? Mathf.Sin(Mathf.PI * this.leapLeft / this.leapTotal) : 0f;
+
+        private readonly List<WaxTrait> extraTraits = new List<WaxTrait>();
+        private WaxSkill skill;
+        private bool skillIsPassive;
+        private float skillAge;
+        private float skillWindUp;
+        private float skillLeft;
+        private float dormantLeft;
+        private float leapLeft;
+        private float leapTotal;
+        private float leapSpeed;
+
+        // Abilities on top of the wax data's own. Call before the wax's first frame.
+        public void AddTraits(IEnumerable<WaxTrait> more) => this.extraTraits.AddRange(more);
+
+        // Plays the skill's animation: the blow lands after windUp seconds, then it recovers for `after`.
+        // With no wind-up the animation loops for `after` seconds.
+        public void ShowSkill(WaxSkill shown, float windUp, float after)
+        {
+            Show(shown, windUp, after, false);
+        }
+
+        // An ability that is always on, shown now and then: never cuts a skill short.
+        public void ShowPassive(WaxSkill shown, float seconds)
+        {
+            if (this.IsUsingSkill) SkillShown?.Invoke(this, shown);
+            else Show(shown, 0f, seconds, true);
+        }
+
+        private void Show(WaxSkill shown, float windUp, float after, bool passive)
+        {
+            this.skill = shown;
+            this.skillIsPassive = passive;
+            this.skillAge = 0f;
+            this.skillWindUp = windUp;
+            this.skillLeft = windUp + after;
+            SkillShown?.Invoke(this, shown);
+        }
+
+        public void StopSkill() => this.skillLeft = 0f;
+
+        public void Interrupt()
+        {
+            foreach (WaxTraitInstance trait in this.traits) trait.OnInterrupted();
+        }
+
+        public void LieDormant(float seconds) => this.dormantLeft = seconds;
+
+        // Jumps this far along the path, over whatever would slow it.
+        public void Leap(float distance, float seconds)
+        {
+            this.leapTotal = this.leapLeft = Mathf.Max(0.01f, seconds);
+            this.leapSpeed = distance / this.leapTotal;
+        }
+
+        // The point `offset` further along the path (negative: back the way it came), kept within the path, with the
+        // waypoint that comes after it and the distance walked by then: what InitPartway needs.
+        public Vector2 PointAlong(float offset, out int next, out float travelled)
+        {
+            Vector2 at = (Vector2)this.transform.position - this.laneOffset;
+            next = Mathf.Clamp(this.nextWayPoint, 1, Mathf.Max(1, this.path.Count - 1));
+            travelled = this.distanceTraveled;
+            float left = Mathf.Abs(offset);
+            int step = offset < 0f ? -1 : 1;
+            while (left > 0f && this.path.Count > 1)
+            {
+                Vector2 corner = this.path.GetPoint(step > 0 ? next : next - 1);
+                float gap = Vector2.Distance(at, corner);
+                float walked = Mathf.Min(left, gap);
+                at = Vector2.MoveTowards(at, corner, walked);
+                travelled += step * walked;
+                left -= walked;
+                if (left <= 0f || next + step < 1 || next + step >= this.path.Count) break;
+                next += step;
+            }
+            travelled = Mathf.Max(0f, travelled);
+            return at;
+        }
+
+        // A new wax made by this one's skill: a copy of its object turned into another kind.
+        public Wax SpawnChild(WaxDefinition kind, WaxPath road, Vector2 position, int next, float travelled)
+        {
+            Wax child = Instantiate(this);
+            WaxVisual visual = child.GetComponent<WaxVisual>();
+            if (visual != null) visual.ClearCopied();
+            child.InitPartway(kind, road, position, next, travelled);
+            Release(child);
+            return child;
         }
 
         public event System.Action<Wax> Died;
@@ -189,6 +313,10 @@ namespace GuardianOfDawn
             {
                 if (trait != null) this.traits.Add(trait.CreateInstance(this));
             }
+            foreach (WaxTrait trait in this.extraTraits)
+            {
+                if (trait != null) this.traits.Add(trait.CreateInstance(this));
+            }
             this.started = true;
         }
 
@@ -198,6 +326,17 @@ namespace GuardianOfDawn
 
             TickEffects(Time.deltaTime);
             if (this.state == WaxState.Dead) return;
+
+            if (this.skillLeft > 0f)
+            {
+                this.skillLeft -= Time.deltaTime;
+                this.skillAge += Time.deltaTime;
+            }
+            if (this.dormantLeft > 0f)
+            {
+                this.dormantLeft -= Time.deltaTime;
+                return;
+            }
 
             for (int i = 0; i < this.traits.Count; i++)
             {
@@ -229,21 +368,23 @@ namespace GuardianOfDawn
 
         private void Walk()
         {
+            bool leaping = this.leapLeft > 0f;
             Squad was = this.blocker;
-            this.blocker = Squad.BlockerOf(this);
+            // A leaping boss goes over whoever stands in its way.
+            this.blocker = leaping ? null : Squad.BlockerOf(this);
             // Half a beat before the first blow, so meeting a squad does not hurt it at once.
             if (this.blocker != was) this.strikeIn = StrikeSeconds * 0.5f;
             // A boss held up by a wall of light strikes that squad instead (StrikeSquad), not whoever is underfoot.
-            if (this.definition.IsBoss && this.blocker == null) Trample();
+            if (this.definition.IsBoss && this.blocker == null && !leaping) Trample();
 
-            if (this.holdTimeLeft > 0f)
+            if (!leaping && this.holdTimeLeft > 0f)
             {
                 this.holdTimeLeft -= Time.deltaTime;
                 this.moveDirection = Vector2.zero;
                 return;
             }
 
-            if (this.knockbackLeft > 0f)
+            if (!leaping && this.knockbackLeft > 0f)
             {
                 float back = Mathf.Min(this.knockbackLeft, KnockbackSpeed * Time.deltaTime);
                 this.knockbackLeft -= back;
@@ -259,9 +400,14 @@ namespace GuardianOfDawn
             }
 
             float step = this.definition.Speed * this.speedScale * this.SpeedMultiplier * Time.deltaTime;
+            if (leaping)
+            {
+                step = this.leapSpeed * Mathf.Min(Time.deltaTime, this.leapLeft);
+                this.leapLeft -= Time.deltaTime;
+            }
             Vector2 currentPosition = this.transform.position;
 
-            if (this.lureTimeLeft > 0f)
+            if (!leaping && this.lureTimeLeft > 0f)
             {
                 // Lured off the path: walk toward the lure. Not progress toward the wall, so distance is unchanged.
                 this.lureTimeLeft -= Time.deltaTime;
@@ -328,6 +474,7 @@ namespace GuardianOfDawn
         {
             this.blocker = null;
             this.nextWayPoint = this.path.Count;
+            this.leapLeft = 0f;
             this.state = WaxState.AttackingTheWall;
             Debug.Log(this.definition.DisplayName + " has reached the wall");
         }
@@ -402,7 +549,9 @@ namespace GuardianOfDawn
             if (hit.amount <= 0f) return;
 
             float oldHp = this.hp;
-            this.hp = Mathf.Max(0f, this.hp - hit.amount);
+            float floor = 0f;
+            for (int i = 0; this.ShowsEverySkill && i < this.traits.Count; i++) floor = Mathf.Max(floor, this.traits[i].HpFloor);
+            this.hp = Mathf.Max(Mathf.Min(oldHp, floor * this.MaxHp), this.hp - hit.amount);
             for (int i = 0; i < this.traits.Count; i++)
             {
                 this.traits[i].OnHpChanged(oldHp, this.hp);
@@ -431,6 +580,7 @@ namespace GuardianOfDawn
 
         public void AddEffect(StatusEffect effect)
         {
+            if (this.BreaksFree && effect is Netted) return;
             if (this.state == WaxState.Dead) return;
 
             foreach (StatusEffect existing in this.effects)
@@ -459,6 +609,10 @@ namespace GuardianOfDawn
             {
                 if (trait is T) return true;
             }
+            foreach (WaxTrait trait in this.extraTraits)
+            {
+                if (trait is T) return true;
+            }
             return false;
         }
 
@@ -468,11 +622,28 @@ namespace GuardianOfDawn
             this.holdTimeLeft = Mathf.Max(this.holdTimeLeft, seconds);
         }
 
+        // Nets and heat lures no longer hold this wax, nor does focusing light once it has struck.
+        public bool BreaksFree { get; set; }
+
+        // Demo mode: a leftover of the flood walks past the squads, or healers and a squad could fight for ever.
+        public bool PassesSquads { get; set; }
+
         // Leave the path and walk toward a point for a while (heat lure). Afterwards it heads back to the path.
         public void LureTowards(Vector2 point, float seconds)
         {
+            if (this.BreaksFree) return;
             this.lurePoint = point;
             this.lureTimeLeft = Mathf.Max(this.lureTimeLeft, seconds);
+        }
+
+        // Takes the wax off the map at once without killing it: no drops, and nothing bursts out of it.
+        public void Remove()
+        {
+            if (this.state == WaxState.Dead) return;
+            this.state = WaxState.Dead;
+            foreach (WaxTraitInstance trait in this.traits) trait.OnRemoved();
+            this.gameObject.SetActive(false);
+            Destroy(this.gameObject);
         }
 
         private void Die()
@@ -484,6 +655,7 @@ namespace GuardianOfDawn
             }
             this.channelSources.Clear();
             Died?.Invoke(this);
+            WaxRegistry.ReportDeath(this);
             Destroy(gameObject);
         }
 
