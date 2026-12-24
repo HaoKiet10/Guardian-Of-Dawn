@@ -86,6 +86,9 @@ namespace GuardianOfDawn.UI
         [SerializeField] private string gameplayScene = "Harbor";
 
         private bool busy;
+        // The campaign map's demo switch, made at load from the back button so the scene is unchanged.
+        private TMP_Text demoLabel;
+        private readonly Dictionary<LevelEntry, string> statusTexts = new Dictionary<LevelEntry, string>();
 
         public MenuScreen Screen { get; private set; } = MenuScreen.Main;
         public static bool HasSave => CampaignSave.HasSave;
@@ -113,7 +116,9 @@ namespace GuardianOfDawn.UI
             this.quitButton.onClick.AddListener(this.Quit);
             this.backButton.onClick.AddListener(this.CloseSettings);
             if (this.campaignBackButton != null) this.campaignBackButton.onClick.AddListener(this.CloseCampaignMap);
+            DemoMode.End();
             this.SetUpLevels();
+            this.AddDemoSwitch();
 
             this.fullscreenToggle.SetIsOnWithoutNotify(UnityEngine.Screen.fullScreen);
             this.fullscreenToggle.onValueChanged.AddListener(this.OnFullscreenChanged);
@@ -150,9 +155,7 @@ namespace GuardianOfDawn.UI
                 bool open = built && (this.openEveryMap || reached || cleared);
                 if (built && !cleared) reached = false;
 
-                entry.button.interactable = open;
-                var group = entry.button.GetComponent<CanvasGroup>();
-                if (group != null) group.alpha = open ? 1f : 0.45f;
+                SetCardOpen(entry, open);
                 if (entry.status != null)
                 {
                     if (!open) entry.status.text = built ? "CHƯA MỞ KHÓA" : "CHƯA DỰNG";
@@ -163,8 +166,76 @@ namespace GuardianOfDawn.UI
 
                 string scene = entry.scene;
                 entry.button.onClick.AddListener(() => this.PickLevel(scene));
+                this.openCards[entry] = open;
+                if (entry.status != null) this.statusTexts[entry] = entry.status.text;
             }
         }
+
+        private readonly Dictionary<LevelEntry, bool> openCards = new Dictionary<LevelEntry, bool>();
+
+        private static void SetCardOpen(LevelEntry entry, bool open)
+        {
+            entry.button.interactable = open;
+            var group = entry.button.GetComponent<CanvasGroup>();
+            if (group != null) group.alpha = open ? 1f : 0.45f;
+        }
+
+        // ---------- demo mode ----------
+
+        // "CHẾ ĐỘ DEMO" on the campaign map: while it is on, each card opens that map's demo (DemoMode).
+        private void AddDemoSwitch()
+        {
+            if (this.campaignBackButton == null || DemoLibrary.Instance == null) return;
+            this.savedLine = this.progressLabel.text;
+            this.demoLabel = CampaignButton("DemoSwitch", "", 60f, 380f, this.ToggleDemo).GetComponentInChildren<TMP_Text>(true);
+            // What comes before map 1 in a new campaign, each on its own button.
+            this.demoExtras.Add(CampaignButton("DemoTutorial", "HƯỚNG DẪN", 456f, 240f, this.PlayTutorial));
+            this.demoExtras.Add(CampaignButton("DemoFilm", "PHIM MỞ ĐẦU", 712f, 260f, () => this.PlayOpeningThen(() => { })));
+            this.ShowDemo();
+        }
+
+        private string savedLine;
+        private readonly List<UnityEngine.UI.Button> demoExtras = new List<UnityEngine.UI.Button>();
+
+        // A copy of the back button in the row under the campaign map's title, `right` from the screen's edge.
+        private UnityEngine.UI.Button CampaignButton(string name, string label, float right, float width, UnityEngine.Events.UnityAction action)
+        {
+            UnityEngine.UI.Button button = Instantiate(this.campaignBackButton, this.campaignBackButton.transform.parent);
+            button.name = name;
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => { if (!this.busy) action(); });
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+            rect.anchoredPosition = new Vector2(-right, -112f);
+            rect.sizeDelta = new Vector2(width, 64f);
+            button.GetComponentInChildren<TMP_Text>(true).text = label;
+            return button;
+        }
+
+        public void ToggleDemo()
+        {
+            if (this.busy) return;
+            DemoMode.Armed = !DemoMode.Armed;
+            this.ShowDemo();
+            TowerWorkshop.Refresh();
+        }
+
+        private void ShowDemo()
+        {
+            bool on = DemoMode.Armed;
+            if (this.demoLabel != null) this.demoLabel.text = on ? "CHẾ ĐỘ DEMO: BẬT" : "CHẾ ĐỘ DEMO: TẮT";
+            foreach (UnityEngine.UI.Button extra in this.demoExtras) extra.gameObject.SetActive(on);
+            this.progressLabel.text = on ? "CHẾ ĐỘ DEMO ĐANG BẬT · KHÔNG LƯU TIẾN TRÌNH" : this.savedLine;
+            foreach (KeyValuePair<LevelEntry, bool> card in this.openCards)
+            {
+                LevelEntry entry = card.Key;
+                bool demo = on && HasDemo(entry.scene);
+                SetCardOpen(entry, on ? demo : card.Value);
+                if (entry.status != null) entry.status.text = demo ? "XEM DEMO" : this.statusTexts[entry];
+            }
+        }
+
+        private static bool HasDemo(string scene) => DemoLibrary.Find(scene) != null && Application.CanStreamedLevelBeLoaded(scene);
 
         // A card on the campaign map was clicked. Map 1 starts a new campaign (progress and squads forgotten),
         // and always in the same order: the opening film (skippable), then the tutorial, then the real map.
@@ -172,6 +243,14 @@ namespace GuardianOfDawn.UI
         private void PickLevel(string scene)
         {
             if (this.busy || string.IsNullOrEmpty(scene)) return;
+            // A demo never touches the campaign: before the map 1 check, which would start a new one.
+            if (DemoMode.Armed)
+            {
+                if (!HasDemo(scene)) return;
+                DemoMode.Begin();
+                this.StartLevel(scene);
+                return;
+            }
             if (scene == this.FirstCampaignMap())
             {
                 this.StartFromTheOpening(scene);
@@ -187,7 +266,8 @@ namespace GuardianOfDawn.UI
             if (this.busy) return;
             string first = this.FirstCampaignMap();
             if (string.IsNullOrEmpty(first) || !Application.CanStreamedLevelBeLoaded(first)) return;
-            TutorialProgress.ResetTutorial();
+            if (DemoMode.Armed) DemoMode.BeginTutorial();
+            else TutorialProgress.ResetTutorial();
             this.StartLevel(first);
         }
 
@@ -195,6 +275,7 @@ namespace GuardianOfDawn.UI
         public void StartNewCampaign()
         {
             if (this.busy) return;
+            DemoMode.Armed = false;
             this.StartFromTheOpening(Loadable(this.FirstCampaignMap(), this.gameplayScene));
         }
 
@@ -288,6 +369,9 @@ namespace GuardianOfDawn.UI
         // "Tiếp tục": the map the saved campaign is at (CampaignSave.ContinueScene).
         public void StartGame()
         {
+            if (this.busy) return;
+            // The real campaign: what it earns is saved.
+            DemoMode.Armed = false;
             this.StartLevel(Loadable(CampaignSave.ContinueScene(this.CampaignOrder()), this.gameplayScene));
         }
 

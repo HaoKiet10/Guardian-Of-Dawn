@@ -41,6 +41,8 @@ namespace GuardianOfDawn
         private static bool Heals(Wax wax) => wax != null && (wax.HasTrait<HealAura>() || wax.HasTrait<SelfRegen>());
         private static bool CanBeShot(Wax wax) => wax != null && wax.isActiveAndEnabled && wax.State != WaxState.Dead;
 
+        protected override float PlaySeconds => Aiming + ShotsAt(Squad.Rank) * Gap;
+
         protected override bool FindTarget() => TargetSelector.ClosestToWall(Squad.transform.position, Squad.Definition.Range) != null;
 
         // Every wax in range, in the order they are shot.

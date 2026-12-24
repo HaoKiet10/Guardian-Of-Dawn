@@ -135,8 +135,16 @@ namespace GuardianOfDawn
             }
         }
 
+        // A demo's own workshop, kept while the game runs: enough linh kiện to try every button, never saved.
+        private const int DemoParts = 500;
+        private static State demo;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetDemo() => demo = null;
+
         public static State Load()
         {
+            if (DemoMode.NoSaves) return demo ?? (demo = new State { parts = DemoParts });
             string json = PlayerPrefs.GetString(SaveKey, "");
             if (string.IsNullOrEmpty(json)) return new State();
             try
@@ -161,10 +169,17 @@ namespace GuardianOfDawn
         public static void Save(State state)
         {
             state.version = Version;
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(state));
-            PlayerPrefs.Save();
+            if (DemoMode.NoSaves) demo = state;
+            else
+            {
+                PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(state));
+                PlayerPrefs.Save();
+            }
             Changed?.Invoke();
         }
+
+        // The demo switch changed which workshop is shown.
+        public static void Refresh() => Changed?.Invoke();
 
         // A campaign map was played to its end: pays its reward and returns how much it was.
         public static int Earn(bool won)

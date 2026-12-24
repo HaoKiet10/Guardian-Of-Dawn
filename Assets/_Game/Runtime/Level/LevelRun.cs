@@ -68,6 +68,25 @@ namespace GuardianOfDawn
         private bool researchedTonight;
         private readonly List<Squad> squads = new List<Squad>();
         private bool definitionResolved;
+        // The demo of this map while demo mode is on, otherwise null.
+        private DemoLibrary.Map demo;
+        // A demo's roads are packed: wax follow close and walk seven abreast.
+        private static readonly float[] DemoLanes = { 0f, 0.5f, -0.5f, 0.17f, -0.34f, 0.34f, -0.17f };
+        private const float DemoSpeedScale = 1f;
+        private const float DemoGroupSpacing = 0.05f;
+        // A tower lost in the day stands again after this long, leaving time to show Công binh's skill.
+        private const float DemoRebuildSeconds = 20f;
+        private const float DemoSquadSeconds = 10f;
+        private float demoSquadLost;
+        // Enough to research whatever the map still offers.
+        private const int DemoSamples = 20;
+        private readonly Dictionary<SquadDefinition, SquadPost> demoPosts = new Dictionary<SquadDefinition, SquadPost>();
+        private const float WallGunInterval = 0.5f, WallGunShare = 0.08f, WallGunBossShare = 0.02f;
+        private float wallGunClock;
+        private float[] demoRubble = new float[0];
+        private const float DemoHoldSeconds = 20f, DemoSquadHoldSeconds = 45f;
+        private const float DemoIntroHealth = 3f;
+        private float lastSpawnAt;
 
         // The level being played. On a map with a tutorial (LevelDefinition.TutorialLevel) that the player has not
         // finished yet, the guided version takes the map's place: same scene and art, its own days and numbers.
@@ -83,6 +102,8 @@ namespace GuardianOfDawn
         // The guided first play of a map: TutorialDirector walks it, and a win neither clears the campaign map
         // nor saves squads; the end screen leads on to the real map instead.
         public bool IsTutorial => this.Definition != null && this.Definition.IsGuided;
+        // Demo mode: the towers and squads stand from the start, the days are DemoLevel's, and nothing is saved.
+        public bool IsDemo => this.Definition != null && this.demo != null;
         public Wall Wall => this.wall;
         public IReadOnlyList<BuildPlot> Plots => this.plots;
         public LevelPhase Phase { get; private set; } = LevelPhase.Night;
@@ -147,6 +168,8 @@ namespace GuardianOfDawn
         // A wave of the day has started (1 = the first); only on days split into waves.
         public event Action<int> WaveStarted;
         public event Action<Squad> SquadJoined;
+        // A wax of the day walked in (not the ones another wax bursts into).
+        public event Action<Wax> WaxSpawned;
         public event Action<int> WallLevelChanged;
 
         private void Awake()
@@ -168,6 +191,12 @@ namespace GuardianOfDawn
             this.wall.Destroyed += OnWallDestroyed;
             // The first night: day 1's storm is decided now, like every later day's (GDD 4.11).
             this.stormSchedule.Decide(this.Day, this.random);
+            if (this.IsDemo)
+            {
+                this.wall.Invincible = true;
+                SetUpDemo();
+                return;
+            }
             if (this.useRoster) BringSquads();
             if (!this.IsTutorial) this.gameObject.AddComponent<TowerSiege>().Begin(this);
             // The campaign has begun (or this map is being retried): the menu now offers "Tiếp tục" back to it.
@@ -227,14 +256,22 @@ namespace GuardianOfDawn
         {
             if (this.definitionResolved || this.definition == null) return;
             this.definitionResolved = true;
+            this.demo = DemoMode.For(this.gameObject.scene.name);
+            if (this.demo != null)
+            {
+                this.definition = DemoLevel.Create(this.definition, this.demo, this.squadPrefabs, this.routes.Length);
+                return;
+            }
             LevelDefinition tutorial = this.definition.TutorialLevel;
-            if (tutorial != null && tutorial != this.definition && !UI.TutorialProgress.IsDone) this.definition = tutorial;
+            if (tutorial != null && tutorial != this.definition && (DemoMode.IsTutorial || !UI.TutorialProgress.IsDone)) this.definition = tutorial;
         }
 
         private void OnDestroy()
         {
             // Never leave the next scene paused or sped up.
             Time.timeScale = 1f;
+            // The demo level is a copy made for this run.
+            if (this.demo != null) Destroy(this.definition);
         }
 
         private void Update()
@@ -246,14 +283,35 @@ namespace GuardianOfDawn
             {
                 this.CurrentWave++;
                 WaveStarted?.Invoke(this.CurrentWave);
+                // A demo's storm comes with the flood, not while the wax are being introduced.
+                if (this.IsDemo && this.CurrentWave == this.WaveCount) BeginStorm();
             }
             while (this.pending.Count > 0 && this.pending[0].time <= this.dayClock)
             {
                 Spawn spawn = this.pending[0];
                 this.pending.RemoveAt(0);
-                Wax wax = Instantiate(this.waxPrefab);
-                wax.Init(spawn.wax, this.routes[spawn.route]);
+                // At the head of its route from the first frame, not at the map's corner where a tower could reach it.
+                WaxPath route = this.routes[spawn.route];
+                Vector3 at = route != null && route.Count > 0 ? (Vector3)route.GetPoint(0) : Vector3.zero;
+                Wax wax = Instantiate(this.waxPrefab, at, Quaternion.identity);
+                wax.Init(spawn.wax, route);
                 SetUpWax(wax, spawn.route);
+                // Alone against every tower, it has to live long enough to be looked at.
+                if (this.IsIntroducing && !spawn.wax.IsBoss) wax.ScaleHealth(this.Definition.Days[this.Day - 1].healthScale * DemoIntroHealth);
+                if (this.IsDemo && spawn.wax.IsBoss)
+                {
+                    wax.AddTraits(DemoLibrary.SkillsOf(spawn.wax));
+                    wax.ShowsEverySkill = true;
+                }
+                WaxSpawned?.Invoke(wax);
+            }
+
+            if (this.IsDemo)
+            {
+                FreeHeldWax();
+                RaiseLostTowers();
+                BringBackLostSquads();
+                FireWallGuns();
             }
 
             if (this.pending.Count == 0 && WaxRegistry.Waxes.Count == 0)
@@ -290,9 +348,10 @@ namespace GuardianOfDawn
         private void SetUpWax(Wax wax, int route)
         {
             wax.ScaleHealth(this.Definition.Days[this.Day - 1].healthScale);
-            wax.ScaleSpeed(this.waxSpeedScale);
+            wax.ScaleSpeed(this.IsDemo ? DemoSpeedScale : this.waxSpeedScale);
             // Per route, so wax that follow each other on one road take the lanes in turn.
-            wax.SetLane(Lanes[this.spawnedOnRoute[route]++ % Lanes.Length]);
+            float[] lanes = this.IsDemo ? DemoLanes : Lanes;
+            wax.SetLane(lanes[this.spawnedOnRoute[route]++ % lanes.Length]);
             WaxVisual visual = wax.GetComponent<WaxVisual>();
             if (visual != null) visual.SetGround(this.Definition.Ground);
             wax.Died += OnWaxDied;
@@ -315,7 +374,7 @@ namespace GuardianOfDawn
                     int group = i / groupSize;
                     this.pending.Add(new Spawn
                     {
-                        time = entry.startDelay + group * entry.interval + (i % groupSize) * this.groupSpacing,
+                        time = entry.startDelay + group * entry.interval + (i % groupSize) * (this.IsDemo ? DemoGroupSpacing : this.groupSpacing),
                         wax = entry.wax,
                         route = RouteOf(entry, group, this.routes.Length),
                     });
@@ -325,11 +384,29 @@ namespace GuardianOfDawn
             FindWaves(this.Definition.Days[this.Day - 1].entries);
             this.spawnedOnRoute = new int[this.routes.Length];
             this.dayClock = 0f;
+            this.lastSpawnAt = 0f;
             SetPhase(LevelPhase.Day);
+            if (!this.IsDemo) BeginStorm();
+        }
+
+        private void BeginStorm()
+        {
             if (this.storm != null && this.StormToday)
             {
                 this.storm.Begin(this.Definition.StormDelaySeconds, this.Definition.StormWarningSeconds, this.random);
             }
+        }
+
+        // Demo only: the day's first part, where the kinds of wax walk in one after the other, is still going.
+        public bool IsIntroducing => this.IsDemo && this.Phase == LevelPhase.Day && this.CurrentWave < this.WaveCount;
+
+        // Demo only: ends the introductions and lets the flood come now.
+        public void FloodNow()
+        {
+            if (!this.IsIntroducing) return;
+            float flood = this.waveStarts[this.WaveCount - 1];
+            this.pending.RemoveAll(spawn => spawn.time < flood);
+            this.dayClock = flood;
         }
 
         // The route a group of an entry walks: its own route, or every route in turn when the entry says -1.
@@ -369,7 +446,8 @@ namespace GuardianOfDawn
             if (this.Day >= this.DayCount)
             {
                 // The tutorial is practice: the real map still has to be won, and the tutorial saves no squads.
-                if (!this.IsTutorial)
+                // A demo saves nothing either.
+                if (!this.IsTutorial && !this.IsDemo)
                 {
                     // The squads that made it go on to the next map (GDD 4.9).
                     if (this.useRoster) SquadRoster.Save(this.squads);
@@ -377,7 +455,8 @@ namespace GuardianOfDawn
                     // map is simply played again with the squads saved when the previous one was won.
                     CampaignSave.RecordCleared(SceneManager.GetActiveScene().name);
                 }
-                if (this.UpgradesNeedWorkshop) this.PartsEarned = TowerWorkshop.Earn(true);
+                // A demo pays into its own workshop (TowerWorkshop.Load).
+                if (this.UpgradesNeedWorkshop || this.IsDemo) this.PartsEarned = TowerWorkshop.Earn(true);
                 SetPhase(LevelPhase.Won);
                 return;
             }
@@ -396,6 +475,191 @@ namespace GuardianOfDawn
             this.stormSchedule.Decide(this.Day, this.random);
             DismissWipedSquads();
             SetPhase(LevelPhase.Night);
+        }
+
+        // ---------- demo mode ----------
+
+        // Puts up the demo's towers and squads for free.
+        private void SetUpDemo()
+        {
+            for (int i = 0; i < this.demo.towers.Length && i < this.plots.Length; i++)
+            {
+                BuildPlot plot = this.plots[i];
+                DemoLibrary.Tower tower = this.demo.towers[i];
+                if (tower.structure == null) continue;
+                LevelDefinition.BuildOption option = Array.Find(this.Definition.BuildOptions, o => o.prefab != null && o.prefab.Definition == tower.structure);
+                if (option == null)
+                {
+                    Debug.LogWarning("LevelRun: this map does not offer the demo's tower for plot " + (i + 1), this);
+                    continue;
+                }
+                PlaceStructure(plot, option);
+                MakeWhole(plot.Occupant, tower.tier);
+            }
+            BringDemoSquads();
+            for (int tier = 1; tier < this.samples.Length; tier++) this.samples[tier] = DemoSamples;
+        }
+
+        // Every type that is not on the map, at its highest rank.
+        private void BringDemoSquads()
+        {
+            foreach (Squad prefab in this.squadPrefabs)
+            {
+                if (prefab == null || !this.HasSquadRoom || this.squads.Exists(s => s.Definition == prefab.Definition)) continue;
+                SquadPost post = DemoPostFor(prefab.Definition);
+                if (post == null) continue;
+                this.demoPosts[prefab.Definition] = post;
+                Join(prefab, post).Restore(prefab.Definition.XpFor(SquadDefinition.MaxRank));
+            }
+        }
+
+        // Spread over the map, so each squad is seen at work: the wall's own squad at the wall, every other one on
+        // the free post farthest from the squads already standing. One that comes back goes to its old post.
+        private SquadPost DemoPostFor(SquadDefinition type)
+        {
+            if (this.demoPosts.TryGetValue(type, out SquadPost old) && old != null && old.IsFree) return old;
+            SquadPost best = FreePostFor(type);
+            if (type.PostKind == SquadPostKind.Wall) return best;
+            float farthest = 0f;
+            foreach (SquadPost post in this.squadPosts)
+            {
+                if (post == null || !post.IsFree) continue;
+                float nearest = float.PositiveInfinity;
+                foreach (Squad squad in this.squads)
+                {
+                    if (squad != null && squad.Post != null) nearest = Mathf.Min(nearest, Vector2.Distance(squad.Post.Position, post.Position));
+                }
+                if (float.IsPositiveInfinity(nearest) || nearest <= farthest) continue;
+                farthest = nearest;
+                best = post;
+            }
+            return best;
+        }
+
+        // Công binh may have put it back up in the day at tier 0, or still be at it.
+        private static void MakeWhole(Structure tower, int tier)
+        {
+            tower.Rebuild();
+            if (tower.IsBuilding) tower.StartConstruction(0f);
+            while (tower.Tier < tier && tower.Upgrade()) { }
+            tower.MendCracks();
+            if (StructureHealth.ShareOf(tower) < 1f) StructureHealth.Of(tower).Heal(float.MaxValue);
+        }
+
+        // The guns on the wall (GDD 5.3). A demo's wall cannot fall, so wax at a stretch of it that no tower reaches
+        // would stand there for ever: these wear them down, the bosses slowly.
+        private void FireWallGuns()
+        {
+            this.wallGunClock += Time.deltaTime;
+            if (this.wallGunClock < WallGunInterval) return;
+            this.wallGunClock = 0f;
+            foreach (Wax wax in new List<Wax>(WaxRegistry.Waxes))
+            {
+                if (wax.State != WaxState.AttackingTheWall) continue;
+                Vector2 at = wax.transform.position, toWall = wax.WallDirection;
+                float share = wax.Definition.IsBoss ? WallGunBossShare : WallGunShare;
+                if (UnityEngine.Random.value < 0.3f || wax.Definition.IsBoss) ShotTracer.Draw(at + toWall * 1.2f + Vector2.up * 1.1f, at + Vector2.up * 0.3f, new Color(1f, 0.85f, 0.4f, 1f));
+                // Straight from above the shell: nothing the wax carries turns it.
+                wax.TakeHit(new Hit(wax.MaxHp * share, DamageType.Piercing, -toWall));
+            }
+        }
+
+        // The horde overruns a squad now and then; it comes back in the day, so its skill can still be shown.
+        private void BringBackLostSquads()
+        {
+            if (!this.squads.Exists(s => s == null || s.IsWiped))
+            {
+                this.demoSquadLost = 0f;
+                return;
+            }
+            this.demoSquadLost += Time.deltaTime;
+            if (this.demoSquadLost < DemoSquadSeconds) return;
+            this.demoSquadLost = 0f;
+            DismissWipedSquads();
+            BringDemoSquads();
+        }
+
+        // So many bosses break towers faster than Công binh rebuilds them, and with none left the day would not end.
+        private void RaiseLostTowers()
+        {
+            if (this.demoRubble.Length != this.plots.Length) this.demoRubble = new float[this.plots.Length];
+            for (int i = 0; i < this.plots.Length && i < this.demo.towers.Length; i++)
+            {
+                Structure tower = this.plots[i].Occupant;
+                if (tower == null || tower.State != StructureState.Rubble)
+                {
+                    this.demoRubble[i] = 0f;
+                    continue;
+                }
+                this.demoRubble[i] += Time.deltaTime;
+                if (this.demoRubble[i] >= DemoRebuildSeconds && tower.Definition == this.demo.towers[i].structure) MakeWhole(tower, this.demo.towers[i].tier);
+            }
+        }
+
+        // A net launcher nets its target again before the last net ends, so a lone wax out of every other tower's
+        // reach would stand there for good and the day never end (a heat decoy can hold one the same way). Some
+        // seconds after the last wax has come, nets and decoys let go of those still out.
+        private void FreeHeldWax()
+        {
+            if (this.pending.Count > 0)
+            {
+                this.lastSpawnAt = this.dayClock;
+                return;
+            }
+            if (this.dayClock < this.lastSpawnAt + DemoHoldSeconds) return;
+            bool late = this.dayClock >= this.lastSpawnAt + DemoSquadHoldSeconds;
+            foreach (Wax wax in WaxRegistry.Waxes)
+            {
+                wax.BreaksFree = true;
+                wax.PassesSquads = late;
+            }
+        }
+
+        // Demo only: wins at once, as if every wax were dead (or, at night, had come and died).
+        public void WinNow()
+        {
+            if (!this.IsDemo || this.IsOver) return;
+            ClearWax();
+            EndDay();
+        }
+
+        // Demo only, by day: a tower falls to rubble, so Công binh's skill can be shown on maps where no light
+        // destroys towers. The nearest one the squad would not start rebuilding by itself.
+        public void BreakTower()
+        {
+            if (!this.IsDemo || this.Phase != LevelPhase.Day) return;
+            Squad engineer = this.squads.Find(s => s != null && !s.IsWiped && s.Definition.RebuildSeconds > 0f);
+            Vector2 from = engineer != null ? (Vector2)engineer.transform.position : Vector2.zero;
+            float reach = engineer != null ? engineer.Definition.RepairRange : 0f;
+            Structure pick = null;
+            float best = float.MaxValue;
+            foreach (BuildPlot plot in this.plots)
+            {
+                if (plot.IsEmpty || !plot.Occupant.IsActive) continue;
+                float distance = Vector2.Distance(from, plot.Occupant.transform.position);
+                // With every tower within their reach, the farthest walk.
+                if (distance <= reach) distance = 1000f - distance;
+                if (distance >= best) continue;
+                best = distance;
+                pick = plot.Occupant;
+            }
+            if (pick != null) pick.Shatter();
+        }
+
+        // Demo only.
+        public void AddResources(int amount)
+        {
+            if (this.IsDemo && !this.IsOver) this.Resources += Mathf.Max(0, amount);
+        }
+
+        // Takes the wax off the map without killing them: no drops, and nothing bursts out of them.
+        private void ClearWax()
+        {
+            this.pending.Clear();
+            foreach (Wax wax in new List<Wax>(WaxRegistry.Waxes))
+            {
+                if (wax != null) wax.Remove();
+            }
         }
 
         private void OnWaxDied(Wax wax)
@@ -458,15 +722,20 @@ namespace GuardianOfDawn
             if (!this.CanBuild || !IsUnlocked(option) || !plot.IsEmpty || !CanAfford(cost)) return false;
 
             this.Resources -= cost;
+            PlaceStructure(plot, option).StartConstruction(this.buildSeconds);
+            return true;
+        }
+
+        private Structure PlaceStructure(BuildPlot plot, LevelDefinition.BuildOption option)
+        {
             Structure structure = Instantiate(option.prefab, plot.TowerPivot, Quaternion.identity);
             // Some maps paint bigger clearings; the structure grows to fill them (muzzles follow the transform).
             structure.transform.localScale *= plot.StructureScale;
             structure.SetMapRangeScale(this.Definition.TowerRangeScale);
             // The bar under it: how many storm bolts it can still take.
             if (structure.GetComponent<StructureHealthBar>() == null) structure.gameObject.AddComponent<StructureHealthBar>();
-            plot.Place(structure, option.label, cost);
-            structure.StartConstruction(this.buildSeconds);
-            return true;
+            plot.Place(structure, option.label, option.prefab.Definition.BuildCost);
+            return structure;
         }
 
         public bool Upgrade(BuildPlot plot)

@@ -17,7 +17,8 @@ namespace GuardianOfDawn.UI
 
         private void Update()
         {
-            Wax boss = WaxRegistry.Boss;
+            // A demo has many at once: HudDemo lists them.
+            Wax boss = this.Run.IsDemo ? null : WaxRegistry.Boss;
             SetActive(this.bar, boss != null);
             if (boss == null) return;
             this.fill.anchorMax = new Vector2(Mathf.Clamp01(boss.Hp / boss.MaxHp), 1f);

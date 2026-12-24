@@ -33,7 +33,7 @@ namespace GuardianOfDawn.UI
             string forecast = run.Definition.Days[run.Day - 1].forecast;
             // GDD 5.3: the night before the boss warns that it is coming.
             // The tutorial's last day has no boss.
-            if (run.Day == run.DayCount && !run.IsTutorial) forecast += "\n<color=#ff8a6a>TRÙM xuất hiện vào ngày mai</color>";
+            if (run.Day == run.DayCount && !run.IsTutorial && !run.IsDemo) forecast += "\n<color=#ff8a6a>TRÙM xuất hiện vào ngày mai</color>";
             SetText(this.forecastLabel, forecast);
         }
 

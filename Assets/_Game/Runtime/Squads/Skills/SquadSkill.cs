@@ -29,11 +29,15 @@ namespace GuardianOfDawn
         protected Squad Squad { get; private set; }
         public string DisplayName => this.displayName;
         public float Cooldown => this.cooldown;
+        // The wait that applies on this map: in a demo only until the last use has played out, to show it again soon.
+        public float Wait => Squad != null && Squad.Run != null && Squad.Run.IsDemo ? Mathf.Min(this.cooldown, PlaySeconds) : this.cooldown;
+        // How long one use plays.
+        protected virtual float PlaySeconds => this.poseTime;
         // Rank 3: the stronger version of the skill.
         public bool IsBoosted => Squad != null && Squad.Rank >= SquadDefinition.MaxRank;
         public float CooldownLeft => Mathf.Max(0f, this.readyAt - Time.time);
         // 0 = ready, 1 = just used.
-        public float CooldownShare => this.cooldown > 0f ? CooldownLeft / this.cooldown : 0f;
+        public float CooldownShare => Wait > 0f ? CooldownLeft / Wait : 0f;
         // Skills are for the day's fight (GDD 3.2). A squad outside a level can always use it.
         public bool IsDaytime => Squad == null || Squad.Run == null || Squad.Run.Phase == LevelPhase.Day;
         public bool HasTarget => FindTarget();
@@ -60,7 +64,7 @@ namespace GuardianOfDawn
         public bool TryUse()
         {
             if (!CanUse || !Activate()) return false;
-            this.readyAt = Time.time + this.cooldown;
+            this.readyAt = Time.time + Wait;
             foreach (Soldier soldier in Squad.Members)
             {
                 SoldierAnimator anim = soldier.GetComponent<SoldierAnimator>();

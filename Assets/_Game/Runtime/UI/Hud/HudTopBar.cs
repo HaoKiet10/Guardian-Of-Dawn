@@ -50,9 +50,10 @@ namespace GuardianOfDawn.UI
             if (run.Day != this.shownDay)
             {
                 this.shownDay = run.Day;
-                this.dayLabel.text = "NGÀY " + this.shownDay + " / " + run.DayCount;
+                this.dayLabel.text = run.IsDemo ? "DEMO" : "NGÀY " + this.shownDay + " / " + run.DayCount;
             }
-            string waves = this.Day && run.WaveCount > 1 ? "  ·  ĐỢT " + Mathf.Max(1, run.CurrentWave) + " / " + run.WaveCount : "";
+            string waves = run.IsDemo ? (this.Day ? run.IsIntroducing ? "  ·  GIỚI THIỆU" : "  ·  TỔNG LỰC" : "")
+                : this.Day && run.WaveCount > 1 ? "  ·  ĐỢT " + Mathf.Max(1, run.CurrentWave) + " / " + run.WaveCount : "";
             SetText(this.phaseLabel, this.Night ? "ĐÊM · CHUẨN BỊ" : (this.Day ? "NGÀY · PHÒNG THỦ" + waves : ""));
 
             Wall wall = run.Wall;
@@ -72,12 +73,14 @@ namespace GuardianOfDawn.UI
 
             // Speed is only for the day's fight; the night always runs at ×1.
             SetActive(this.speedButton.gameObject, this.Day);
-            SetText(this.speedLabel, run.Speed > 1f ? "×2" : "×1");
+            SetText(this.speedLabel, "×" + Mathf.RoundToInt(run.Speed));
         }
 
         private void ToggleSpeed()
         {
-            this.Run.SetSpeed(this.Run.Speed > 1f ? 1f : 2f);
+            // ×4 is for demo mode only.
+            float top = this.Run.IsDemo ? 4f : 2f;
+            this.Run.SetSpeed(this.Run.Speed >= top ? 1f : this.Run.Speed * 2f);
         }
     }
 }

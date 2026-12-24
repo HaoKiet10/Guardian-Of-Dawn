@@ -17,7 +17,7 @@ namespace GuardianOfDawn.UI
         {
             BuildPlot plot = this.Selector.Selected;
             bool dayOnEmpty = this.Day && plot != null && plot.IsEmpty;
-            SetActive(this.panel, !Suppressed && ((this.Night && plot == null) || dayOnEmpty));
+            SetActive(this.panel, !Suppressed && ((this.Night && plot == null && !this.Run.IsDemo) || dayOnEmpty));
             SetText(this.label, dayOnEmpty
                 ? "Chỉ xây được vào ban đêm · Hạ hết Dị Thể Sáp để qua ngày"
                 : "Bấm vào một nền móng có cắm cờ để xây công trình");

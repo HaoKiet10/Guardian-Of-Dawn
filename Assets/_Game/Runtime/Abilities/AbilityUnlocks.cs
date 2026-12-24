@@ -14,6 +14,8 @@ namespace GuardianOfDawn
         public static bool IsOpen(LevelRun run, int afterMap)
         {
             if (run != null && run.IsTutorial) return false;
+            // A demo shows everything.
+            if (run != null && run.IsDemo) return true;
             if (!CampaignSave.IsCampaignMap(SceneManager.GetActiveScene().name)) return true;
             return afterMap < 1 || afterMap > CampaignSave.Campaign.Length || CampaignSave.IsCleared(CampaignSave.Campaign[afterMap - 1]);
         }

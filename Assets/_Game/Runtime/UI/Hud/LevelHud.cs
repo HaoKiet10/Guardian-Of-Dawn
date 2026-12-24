@@ -60,6 +60,7 @@ namespace GuardianOfDawn.UI
             }
 
             // The new-wax card builds itself (copying the pause menu's frame and button), so the prefab is unchanged.
+            // A demo opens it from its own list only (HudDemo).
             if (GetComponentInChildren<HudWaxIntro>(true) == null)
             {
                 var intro = new GameObject("WaxIntro", typeof(RectTransform));
@@ -76,6 +77,12 @@ namespace GuardianOfDawn.UI
             }
             // So does the campaign's ending, played when the last map is won.
             if (CampaignSave.IsFinalMap(SceneManager.GetActiveScene().name)) this.ending = AddEnding();
+            if (this.Run.IsDemo)
+            {
+                var demo = new GameObject("Demo", typeof(RectTransform));
+                demo.transform.SetParent(this.transform, false);
+                demo.AddComponent<HudDemo>();
+            }
         }
 
         private void OnEnable()
@@ -98,6 +105,7 @@ namespace GuardianOfDawn.UI
             if (this.fade != null) yield return this.fade.FadeIn();
             ShowBanner(this.Run.Definition.DisplayName.ToUpperInvariant(), this.Run.IsTutorial
                 ? "Huấn luyện · Làm theo bảng hướng dẫn"
+                : this.Run.IsDemo ? "Demo · Phòng tuyến đã sẵn sàng, bấm đón bình minh"
                 : "Đêm đầu tiên · Xây phòng tuyến rồi đón bình minh");
         }
 
@@ -140,7 +148,8 @@ namespace GuardianOfDawn.UI
         public void PlayRealMap()
         {
             if (this.leaving) return;
-            TutorialProgress.MarkDone();
+            if (DemoMode.IsTutorial) DemoMode.Begin();
+            else TutorialProgress.MarkDone();
             Restart();
         }
 
@@ -199,13 +208,31 @@ namespace GuardianOfDawn.UI
                     ShowBanner("ĐÊM XUỐNG", "Đã giữ được ngày " + (level.Day - 1) + " · Thưởng " + level.Definition.ClearBonus(level.Day - 1) + " tài nguyên"
                         + (level.LastWallHeal > 0 ? " · Tường hồi " + level.LastWallHeal + " máu" : ""));
                     break;
+                case LevelPhase.Won when level.IsDemo:
+                    UiAudio.Play(UiCue.Victory);
+                    // Straight to the cure item (no story scene in a demo), then as in a real win: the reward card over
+                    // the end screen, or the ending. NextMap stays in demo mode, so it leads to the next map's demo.
+                    this.Selector.Select(null);
+                    int demoKills = level.Kills;
+                    string demoBody = level.Definition.DisplayName + ": hạ " + level.Kills + " Dị Thể Sáp.\nChế độ demo không lưu tiến trình.";
+                    ShowCureItem(() =>
+                    {
+                        if (this.ending != null)
+                        {
+                            this.ending.Play("DEMO KẾT THÚC  ·  TRẬN CUỐI: HẠ " + demoKills + " DỊ THỂ SÁP  ·  KHÔNG LƯU TIẾN TRÌNH");
+                            return;
+                        }
+                        ShowEnd("DEMO KẾT THÚC", demoBody, DemoLibrary.Find(this.NextMapScene) != null);
+                        if (this.rewards != null) this.rewards.Show();
+                    });
+                    break;
                 case LevelPhase.Won when level.IsTutorial:
                     // The tutorial counts as seen once won, even if the player leaves from here for the menu.
-                    TutorialProgress.MarkDone();
+                    if (!DemoMode.IsTutorial) TutorialProgress.MarkDone();
                     string preview = level.Definition.RealMapPreview;
                     ShowEnd("HUẤN LUYỆN HOÀN TẤT", "Bạn đã giữ vững " + level.DayCount + " ngày huấn luyện và hạ " + level.Kills + " Dị Thể Sáp.\n"
                         + (string.IsNullOrEmpty(preview) ? "Trận thật bắt đầu ngay sau đây." : "Trận thật: " + preview),
-                        "VÀO TRẬN THẬT", PlayRealMap);
+                        DemoMode.IsTutorial ? "XEM DEMO BẢN ĐỒ 1" : "VÀO TRẬN THẬT", PlayRealMap);
                     break;
                 case LevelPhase.Won when this.ending != null:
                     // The last map won: the campaign ends with "Bình Minh Trở Lại" (it plays its own sounds).
@@ -327,6 +354,12 @@ namespace GuardianOfDawn.UI
         private void OnWaveStarted(int wave)
         {
             if (wave < 2) return;
+            if (this.Run.IsDemo)
+            {
+                UiAudio.Play(UiCue.Dawn);
+                ShowBanner("TỔNG LỰC", "Tất cả Dị Thể Sáp cùng tràn tới");
+                return;
+            }
             ShowBanner("ĐỢT " + wave + " / " + this.Run.WaveCount, wave == this.Run.WaveCount ? "Đợt cuối của ngày · Dị Thể Sáp đang tới" : "Dị Thể Sáp đang tới");
         }
 

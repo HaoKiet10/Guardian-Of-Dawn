@@ -182,6 +182,28 @@ namespace GuardianOfDawn
         public AudioClip LowWallDrums => this.lowWallDrums;
         public AudioClip BossMusic => this.bossMusic;
 
+        // A copy of this level for demo mode (DemoLevel): same map, towers, wall and music, with its own days.
+        // `stormDay` is the one day with a solar storm, for certain; 0 = none. The caller destroys the copy.
+        public LevelDefinition CopyForDemo(Day[] demoDays, int resources, string[] research, int stormDay)
+        {
+            LevelDefinition copy = Instantiate(this);
+            copy.name = this.name;
+            copy.days = demoDays;
+            copy.startResources = resources;
+            copy.startingResearch = research;
+            copy.tutorialLevel = null;
+            copy.guided = false;
+            copy.stormChance = stormDay > 0 ? 1f : 0f;
+            copy.stormCooldownDays = 0;
+            var stormFree = new System.Collections.Generic.List<int>();
+            for (int day = 1; day <= demoDays.Length; day++)
+            {
+                if (day != stormDay) stormFree.Add(day);
+            }
+            copy.stormFreeDays = stormFree.ToArray();
+            return copy;
+        }
+
         public int ClearBonus(int day) => this.dayClearBonus + this.dayClearBonusPerDay * day;
     }
 }
