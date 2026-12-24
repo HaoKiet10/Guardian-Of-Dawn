@@ -8,9 +8,9 @@ using UnityEngine.UI;
 namespace GuardianOfDawn.UI
 {
     // The game's one loading screen, used for every scene change and every other wait that would otherwise show
-    // a blank screen (the game starting, a film getting ready): Dawnhold's two blast gates slam shut, the gear
-    // ring turns and two bolts lock, the seal glows while the work finishes behind them, then they unlock and roll
-    // apart. Art: Assets/Art/Transition/Resources/GateTransition (Tools/LoadingVideo/make_gate_transition.py).
+    // a blank screen (a film getting ready): Dawnhold's two blast gates slam shut, the gear ring turns and two
+    // bolts lock, the seal glows while the work finishes behind them, then they unlock and roll apart.
+    // Art: Assets/Art/Transition/Resources/GateTransition (Tools/LoadingVideo/make_gate_transition.py).
     // Sounds: Assets/_Game/Audio/Transition/Resources/GateTransition (Tools/Audio/assemble_gate_sounds.py),
     // timed to the motion below.
     //
@@ -62,7 +62,7 @@ namespace GuardianOfDawn.UI
         private float shakeStart = -1f;
         private float shakeAmount;
 
-        // True from the moment the gates start to close (or appear shut) until they are fully open again.
+        // True from the moment the gates start to close until they are fully open again.
         public static bool Busy { get; private set; }
 
         // Closes the gates, loads `scene` behind them and opens them on it. `onClosed` runs once the screen is
@@ -90,21 +90,6 @@ namespace GuardianOfDawn.UI
             GateTransition gates = Get();
             if (gates == null) return false;
             gates.StartCoroutine(gates.RunCover(ready, onClosed, onOpening));
-            return true;
-        }
-
-        // The game starting up: the gates are already shut and sealed on the first frame, glow a moment while the
-        // first screen settles (and until `ready`, if given), then open on it. False when busy or the art is missing.
-        public static bool OpenFromShut(Func<bool> ready = null)
-        {
-            if (Busy) return false;
-            GateTransition gates = Get();
-            if (gates == null) return false;
-            gates.Begin();
-            gates.SetGates(0f);
-            gates.ShowFullRing(true);
-            gates.SetLocked(1f);
-            gates.StartCoroutine(gates.RunOpenFromShut(ready));
             return true;
         }
 
@@ -175,12 +160,6 @@ namespace GuardianOfDawn.UI
             yield return this.Close(onClosed);
             yield return this.HoldUntil(ready);
             onOpening?.Invoke();
-            yield return this.Open();
-        }
-
-        private IEnumerator RunOpenFromShut(Func<bool> ready)
-        {
-            yield return this.HoldUntil(ready);
             yield return this.Open();
         }
 
