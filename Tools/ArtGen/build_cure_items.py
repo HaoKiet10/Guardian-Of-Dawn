@@ -5,8 +5,7 @@ Assets/Art/CureItems/Resources/CureItems:
   NLx.png       the picture with the item removed (the halo behind it filled in)
   NLx_item.png  the item alone, transparent, cropped to ITEM_BOX (the same box for all five)
   Serum.png     unchanged
-  Vial.png      the serum vial's body with its glass cut out, and VialLiquid.png, the glass's contents in
-                grey, to be tinted and filled from the bottom
+The serum vial drawn by itself (Vial.png, VialLiquid.png) is build_serum_vial.py's.
 
     python Tools/ArtGen/build_cure_items.py <folder with the flat pictures>
 """
@@ -14,13 +13,12 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "Assets", "Art", "CureItems", "Resources", "CureItems")
 CENTER = (836, 366)
 ITEM_BOX = (536, 30, 1136, 710)  # 600 x 680
-VIAL_BOX = (708, 406, 968, 806)  # 260 x 400
 
 
 # Where the outline is not closed: NL2's lamp, on the halo's edge, and NL4's left mount, crossed by the light
@@ -81,25 +79,6 @@ def polygon(size, points, scale=4):
     return m.resize(size, Image.LANCZOS)
 
 
-def vial(picture):
-    crop = picture.crop(VIAL_BOX)
-    # Offsets from an earlier 360 x 520 study crop at (660, 360).
-    at = lambda pts: [(x - 48, y - 46) for x, y in pts]
-    body = polygon(crop.size, at([(102, 60), (110, 52), (250, 52), (258, 60), (258, 86), (283, 94), (290, 112), (299, 124), (299, 166),
-        (288, 182), (288, 226), (278, 234), (278, 318), (294, 331), (305, 350), (305, 408), (258, 440), (102, 440), (52, 408), (52, 350),
-        (65, 331), (79, 318), (79, 234), (66, 226), (66, 182), (52, 166), (52, 124), (66, 112), (72, 92), (102, 86)]))
-    glass = polygon(crop.size, at([(113, 178), (247, 178), (247, 222), (254, 231), (268, 233), (268, 318), (250, 326), (230, 343), (220, 370),
-        (133, 370), (123, 341), (103, 326), (88, 318), (88, 233), (106, 231), (113, 222)]))
-    frame = crop.convert("RGBA")
-    frame.putalpha(Image.fromarray(np.minimum(np.asarray(body), 255 - np.asarray(glass)).astype(np.uint8)))
-    grey = np.asarray(crop.convert("L")).astype(float)
-    inside = np.asarray(glass) > 128
-    lo, hi = np.percentile(grey[inside], (3, 99))
-    grey = np.clip(0.62 + 0.38 * (grey - lo) / (hi - lo), 0, 1) * 255
-    liquid = Image.merge("RGBA", [Image.fromarray(grey.astype(np.uint8))] * 3 + [glass.filter(ImageFilter.MaxFilter(5))])
-    return frame, liquid
-
-
 def main():
     src = sys.argv[1]
     os.makedirs(OUT, exist_ok=True)
@@ -115,9 +94,6 @@ def main():
         print(f"NL{i}: item {xs.min()}..{xs.max()} x {ys.min()}..{ys.max()}")
     serum = Image.open(os.path.join(src, "Serum.png")).convert("RGB")
     serum.save(os.path.join(OUT, "Serum.png"))
-    frame, liquid = vial(serum)
-    frame.save(os.path.join(OUT, "Vial.png"))
-    liquid.save(os.path.join(OUT, "VialLiquid.png"))
 
 
 if __name__ == "__main__":
