@@ -51,7 +51,7 @@ namespace GuardianOfDawn
             foreach (Wax wax in WaxRegistry.Waxes)
             {
                 // Netted or frozen wax can't throw, as they can't strike.
-                if (wax == null || wax.State != WaxState.Walking || wax.IsFightingSquad || wax.SpeedMultiplier <= 0f) continue;
+                if (wax == null || !wax.IsTargetable || wax.State != WaxState.Walking || wax.IsFightingSquad || wax.SpeedMultiplier <= 0f) continue;
                 foreach (BuildPlot plot in this.run.Plots)
                 {
                     Structure structure = plot != null ? plot.Occupant : null;

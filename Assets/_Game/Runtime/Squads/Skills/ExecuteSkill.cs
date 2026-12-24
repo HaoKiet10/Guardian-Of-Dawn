@@ -39,7 +39,7 @@ namespace GuardianOfDawn
         public float DamageTo(Wax wax) => Scaled(Squad.Damage, Squad.Rank) * (Heals(wax) ? this.healerMultiplier : 1f);
 
         private static bool Heals(Wax wax) => wax != null && (wax.HasTrait<HealAura>() || wax.HasTrait<SelfRegen>());
-        private static bool CanBeShot(Wax wax) => wax != null && wax.isActiveAndEnabled && wax.State != WaxState.Dead;
+        private static bool CanBeShot(Wax wax) => wax != null && wax.isActiveAndEnabled && wax.IsTargetable;
 
         protected override bool FindTarget() => TargetSelector.ClosestToWall(Squad.transform.position, Squad.Definition.Range) != null;
 

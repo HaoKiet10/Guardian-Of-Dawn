@@ -251,8 +251,11 @@ namespace GuardianOfDawn
             {
                 Spawn spawn = this.pending[0];
                 this.pending.RemoveAt(0);
-                Wax wax = Instantiate(this.waxPrefab);
-                wax.Init(spawn.wax, this.routes[spawn.route]);
+                // Made where its route starts, not at the prefab's spot (the map's corner), so for the frame before
+                // its Start it is not standing somewhere else on the map.
+                WaxPath route = this.routes[spawn.route];
+                Wax wax = Instantiate(this.waxPrefab, route.GetPoint(0), Quaternion.identity);
+                wax.Init(spawn.wax, route);
                 SetUpWax(wax, spawn.route);
             }
 

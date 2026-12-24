@@ -62,7 +62,7 @@ namespace GuardianOfDawn
             if (this.timer > 0f) return;
 
             var (definition, _) = this.queue.Dequeue();
-            Wax wax = Instantiate(this.waxPrefab);
+            Wax wax = Instantiate(this.waxPrefab, this.path.GetPoint(0), Quaternion.identity);
             wax.Init(definition, this.path);
             wax.Died += OnWaxDied;
 

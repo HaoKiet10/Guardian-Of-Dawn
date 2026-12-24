@@ -69,7 +69,7 @@ namespace GuardianOfDawn
             this.wallReach = reach;
             foreach (Wax wax in WaxRegistry.Waxes)
             {
-                if (wax.State != WaxState.Walking || wax.Definition.IsBoss || !BeforeTheWall(wax, 0f, out float distance)) continue;
+                if (!wax.IsTargetable || wax.State != WaxState.Walking || wax.Definition.IsBoss || !BeforeTheWall(wax, 0f, out float distance)) continue;
                 wax.KnockBack((reach - distance) * (wax.Definition.IsLarge ? 2f : 1f));
             }
         }

@@ -11,7 +11,7 @@ namespace GuardianOfDawn
 
             foreach (Wax wax in WaxRegistry.Waxes)
             {
-                if (wax.State == WaxState.Dead) continue;
+                if (!wax.IsTargetable) continue;
                 if (Vector2.Distance(structurePosition, wax.transform.position) > range) continue;
                 if (target == null || wax.DistanceTraveled > target.DistanceTraveled) target = wax;
             }
@@ -25,7 +25,7 @@ namespace GuardianOfDawn
             results.Clear();
             foreach (Wax wax in WaxRegistry.Waxes)
             {
-                if (wax.State == WaxState.Dead) continue;
+                if (!wax.IsTargetable) continue;
                 if (Vector2.Distance(position, wax.transform.position) > range) continue;
                 results.Add(wax);
             }
