@@ -264,16 +264,34 @@ namespace GuardianOfDawn.UI
             return "";
         }
 
-        // Plays the story scene of this map (StoryLibrary) over the HUD, under the screen fade, then `then`;
-        // straight to `then` if the map has none.
+        // Plays the story scene of this map (StoryLibrary) over the HUD, under the screen fade, then shows the
+        // cure item the map gives, then `then`; a map without one of them goes straight on.
         private void AfterStory(System.Action then)
         {
             StoryScene story = StoryLibrary.AfterMap(SceneManager.GetActiveScene().name);
-            StoryPlayer player = StoryPlayer.Play(this.transform, story, this.transform, then);
+            StoryPlayer player = StoryPlayer.Play(this.transform, story, this.transform, () => ShowCureItem(then));
             if (player != null && this.fade != null && this.fade.transform.parent == this.transform)
             {
                 player.transform.SetSiblingIndex(this.fade.transform.GetSiblingIndex());
             }
+        }
+
+        // The cure item this map gives (CureMaterials), full screen over the HUD and under the screen fade, then `then`.
+        public void ShowCureItem(System.Action then)
+        {
+            CureItemScreen item = CureItemScreen.Play(this.transform, CureMaterials.ForScene(SceneManager.GetActiveScene().name),
+                this.transform, ButtonTemplate(), then);
+            if (item != null && this.fade != null && this.fade.transform.parent == this.transform)
+            {
+                item.transform.SetSiblingIndex(this.fade.transform.GetSiblingIndex());
+            }
+        }
+
+        // The pause menu's button, which the screens built at runtime copy.
+        private UnityEngine.UI.Button ButtonTemplate()
+        {
+            Transform resume = this.pauseMenu != null ? this.pauseMenu.transform.Find("Panel/Box/ResumeButton") : null;
+            return resume != null ? resume.GetComponent<UnityEngine.UI.Button>() : null;
         }
 
         // The ending, over every other panel and under the screen fade (so leaving still fades to black), its
@@ -284,8 +302,7 @@ namespace GuardianOfDawn.UI
             go.transform.SetParent(this.transform, false);
             if (this.fade != null && this.fade.transform.parent == this.transform) go.transform.SetSiblingIndex(this.fade.transform.GetSiblingIndex());
             var created = go.AddComponent<CampaignEnding>();
-            Transform resume = this.pauseMenu != null ? this.pauseMenu.transform.Find("Panel/Box/ResumeButton") : null;
-            created.Setup(this.transform, resume != null ? resume.GetComponent<UnityEngine.UI.Button>() : null,
+            created.Setup(this.transform, ButtonTemplate(),
                 new CampaignEnding.Choice("ReplayButton", "CHƠI LẠI BẢN ĐỒ", Restart),
                 new CampaignEnding.Choice("MenuButton", "VỀ MENU", ToMenu));
             return created;
