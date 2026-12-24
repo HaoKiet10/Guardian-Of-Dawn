@@ -7,11 +7,12 @@ using UnityEngine.UI;
 
 namespace GuardianOfDawn.UI
 {
-    // The shared scene change into and out of every map: Dawnhold's two blast gates slam shut, the gear ring
-    // turns and two bolts lock, the seal glows while the next scene loads behind them, then they unlock and roll
-    // apart on the new scene. Art: Assets/Art/Transition/Resources/GateTransition (Tools/LoadingVideo/
-    // make_gate_transition.py). Sounds: Assets/_Game/Audio/Transition/Resources/GateTransition
-    // (Tools/Audio/assemble_gate_sounds.py), timed to the motion below.
+    // The game's one loading screen, used for every scene change and every other wait that would otherwise show
+    // a blank screen (the game starting, a film getting ready): Dawnhold's two blast gates slam shut, the gear
+    // ring turns and two bolts lock, the seal glows while the work finishes behind them, then they unlock and roll
+    // apart. Art: Assets/Art/Transition/Resources/GateTransition (Tools/LoadingVideo/make_gate_transition.py).
+    // Sounds: Assets/_Game/Audio/Transition/Resources/GateTransition (Tools/Audio/assemble_gate_sounds.py),
+    // timed to the motion below.
     //
     // Lives on its own overlay canvas that survives the load, above every scene's UI, and takes every click
     // while it covers the screen. Runs on unscaled time, so a paused level can still leave.
@@ -61,7 +62,7 @@ namespace GuardianOfDawn.UI
         private float shakeStart = -1f;
         private float shakeAmount;
 
-        // True from the moment the gates start to close until they are fully open again.
+        // True from the moment the gates start to close (or appear shut) until they are fully open again.
         public static bool Busy { get; private set; }
 
         // Closes the gates, loads `scene` behind them and opens them on it. `onClosed` runs once the screen is
@@ -76,7 +77,35 @@ namespace GuardianOfDawn.UI
                 SceneManager.LoadScene(scene);
                 return;
             }
-            gates.StartCoroutine(gates.Run(scene, onClosed));
+            gates.StartCoroutine(gates.RunLoad(scene, onClosed));
+        }
+
+        // Any other wait that would show a blank screen (a film getting ready, ...): the gates close, `onClosed`
+        // runs once the screen is covered, the seal glows until `ready` says so, then `onOpening` runs as they
+        // start to unlock (so what is behind can begin while they roll apart) and they open. False (and nothing
+        // runs) when the gates are already busy or their art is missing; the caller then goes on without them.
+        public static bool Cover(Func<bool> ready, Action onClosed = null, Action onOpening = null)
+        {
+            if (Busy || ready == null) return false;
+            GateTransition gates = Get();
+            if (gates == null) return false;
+            gates.StartCoroutine(gates.RunCover(ready, onClosed, onOpening));
+            return true;
+        }
+
+        // The game starting up: the gates are already shut and sealed on the first frame, glow a moment while the
+        // first screen settles (and until `ready`, if given), then open on it. False when busy or the art is missing.
+        public static bool OpenFromShut(Func<bool> ready = null)
+        {
+            if (Busy) return false;
+            GateTransition gates = Get();
+            if (gates == null) return false;
+            gates.Begin();
+            gates.SetGates(0f);
+            gates.ShowFullRing(true);
+            gates.SetLocked(1f);
+            gates.StartCoroutine(gates.RunOpenFromShut(ready));
+            return true;
         }
 
         private static GateTransition Get()
@@ -101,9 +130,63 @@ namespace GuardianOfDawn.UI
             }
         }
 
-        // ---------- the sequence ----------
+        // ---------- the sequences ----------
 
-        private IEnumerator Run(string scene, Action onClosed)
+        private IEnumerator RunLoad(string scene, Action onClosed)
+        {
+            yield return this.Close(onClosed);
+
+            // Load only once the lock has played: starting a load can stall the main thread for a moment, and a
+            // stall during the slam or the bolts would freeze the shake. The glowing seal hides it.
+            AsyncOperation load = SceneManager.LoadSceneAsync(scene);
+            if (load == null)
+            {
+                // Not in the build: open again on the scene we are still in, rather than stay shut forever.
+                Debug.LogWarning("GateTransition: cannot load scene " + scene);
+                this.SetLocked(0f);
+                this.ShowFullRing(false);
+                this.blocker.raycastTarget = false;
+                yield return this.Animate(OpenSeconds, t => this.SetGates(t * t * (3f - 2f * t)));
+                this.End();
+                yield break;
+            }
+            load.allowSceneActivation = false;
+
+            float holdStart = this.StartHold();
+            while (Time.unscaledTime - holdStart < MinHoldSeconds || load.progress < 0.9f)
+            {
+                this.Hold(Time.unscaledTime - holdStart);
+                yield return null;
+            }
+            load.allowSceneActivation = true;
+            while (!load.isDone)
+            {
+                this.Hold(Time.unscaledTime - holdStart);
+                yield return null;
+            }
+            // One frame for the new scene's Start (its music and HUD) before it is shown.
+            yield return null;
+
+            yield return this.Open();
+        }
+
+        private IEnumerator RunCover(Func<bool> ready, Action onClosed, Action onOpening)
+        {
+            yield return this.Close(onClosed);
+            yield return this.HoldUntil(ready);
+            onOpening?.Invoke();
+            yield return this.Open();
+        }
+
+        private IEnumerator RunOpenFromShut(Func<bool> ready)
+        {
+            yield return this.HoldUntil(ready);
+            yield return this.Open();
+        }
+
+        // ---------- the steps ----------
+
+        private void Begin()
         {
             Busy = true;
             this.root.gameObject.SetActive(true);
@@ -111,8 +194,19 @@ namespace GuardianOfDawn.UI
             this.SetGates(1f);
             this.SetLocked(0f);
             this.SetGlow(0f);
+        }
 
-            // Slam shut: accelerate into the seam.
+        private void End()
+        {
+            this.SetGates(1f);
+            this.root.gameObject.SetActive(false);
+            Busy = false;
+        }
+
+        // Slam shut, then the ring turns and the bolts lock.
+        private IEnumerator Close(Action onClosed)
+        {
+            this.Begin();
             this.Play(this.closeClip);
             yield return this.Animate(CloseSeconds, t => this.SetGates(1f - t * t * t));
             this.SetGates(0f);
@@ -133,44 +227,41 @@ namespace GuardianOfDawn.UI
                 else if (since >= 0.32f && this.shakeStart < lockStart + 0.3f) this.Shake(4f);
             });
             this.SetLocked(1f);
+        }
 
-            // Load only once the lock has played: starting a load can stall the main thread for a moment, and a
-            // stall during the slam or the bolts would freeze the shake. The glowing seal hides it.
-            AsyncOperation load = SceneManager.LoadSceneAsync(scene);
-            if (load == null)
-            {
-                // Not in the build: open again on the scene we are still in, rather than stay shut forever.
-                Debug.LogWarning("GateTransition: cannot load scene " + scene);
-                this.SetLocked(0f);
-                this.ShowFullRing(false);
-                this.blocker.raycastTarget = false;
-                yield return this.Animate(OpenSeconds, t => this.SetGates(t * t * (3f - 2f * t)));
-                this.root.gameObject.SetActive(false);
-                Busy = false;
-                yield break;
-            }
-            load.allowSceneActivation = false;
-
-            // The seal glows and the hum swells with it until the scene is ready.
-            float holdStart = Time.unscaledTime;
+        // The seal glows and the hum swells with it; returns when the hold began.
+        private float StartHold()
+        {
             this.hum.clip = this.loopClip;
             this.hum.volume = 0f;
             if (this.loopClip != null) this.hum.Play();
-            while (Time.unscaledTime - holdStart < MinHoldSeconds || load.progress < 0.9f)
-            {
-                this.Hold(Time.unscaledTime - holdStart);
-                yield return null;
-            }
-            load.allowSceneActivation = true;
-            while (!load.isDone)
-            {
-                this.Hold(Time.unscaledTime - holdStart);
-                yield return null;
-            }
-            // One frame for the new scene's Start (its music and HUD) before it is shown.
-            yield return null;
+            return Time.unscaledTime;
+        }
 
-            // Unlock: the glow and hum die away, bolts pull back, the ring turns home.
+        private IEnumerator HoldUntil(Func<bool> ready)
+        {
+            float holdStart = this.StartHold();
+            while (Time.unscaledTime - holdStart < MinHoldSeconds || (ready != null && !SafeReady(ready)))
+            {
+                this.Hold(Time.unscaledTime - holdStart);
+                yield return null;
+            }
+        }
+
+        // A check that throws (its object destroyed, ...) counts as ready, so the gates never stay shut.
+        private static bool SafeReady(Func<bool> ready)
+        {
+            try { return ready(); }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                return true;
+            }
+        }
+
+        // Unlock: the glow and hum die away, bolts pull back, the ring turns home; then the gates roll apart.
+        private IEnumerator Open()
+        {
             this.Play(this.openClip);
             float glowFrom = this.glow.color.a;
             float humFrom = this.hum.volume;
@@ -188,9 +279,7 @@ namespace GuardianOfDawn.UI
             yield return Wait(OpenDelay);
             this.blocker.raycastTarget = false;
             yield return this.Animate(OpenSeconds, t => this.SetGates(t * t * (3f - 2f * t)));
-            this.SetGates(1f);
-            this.root.gameObject.SetActive(false);
-            Busy = false;
+            this.End();
         }
 
         private void Hold(float elapsed)

@@ -258,9 +258,25 @@ namespace GuardianOfDawn.UI
         private static string Loadable(string scene, string fallback) =>
             !string.IsNullOrEmpty(scene) && Application.CanStreamedLevelBeLoaded(scene) ? scene : fallback;
 
+        // The game's first screen opens through Dawnhold's gates (GateTransition), once per run. Coming back from
+        // a map, the gates that brought the player here are still opening: the menu waits for them, no fade.
+        private static bool shownOnce;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetShownOnce() => shownOnce = false;
+
         private IEnumerator Start()
         {
             this.busy = true;
+            bool first = !shownOnce;
+            shownOnce = true;
+            if (GateTransition.Busy || (first && GateTransition.OpenFromShut()))
+            {
+                SetGroup(this.fade, 0f, false);
+                while (GateTransition.Busy) yield return null;
+                this.busy = false;
+                yield break;
+            }
             this.fade.gameObject.SetActive(true);
             SetGroup(this.fade, 1f, true);
             yield return this.Tween(this.fade, 1f, 0f, this.fadeSeconds);
