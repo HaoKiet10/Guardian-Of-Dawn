@@ -93,8 +93,8 @@ namespace GuardianOfDawn.UI
         private readonly List<Image> slotOrbs = new List<Image>();
         private Image vialFill, vialGlow;
         private RectTransform vial;
-        private UiSparks labSparks, serumSparks;
-        private Image vialRing, serumRays, serumGlow;
+        private UiSparks labSparks, serumSparks, dawnSparks;
+        private Image vialRing, serumRays, serumGlow, dawnRays;
         private RectTransform serumPicture, serumName;
         private float clock, ribbonClock, serumClock, vialPunch, vialShake;
         private TMP_Text vialLabel;
@@ -157,6 +157,12 @@ namespace GuardianOfDawn.UI
             }
 
             if (this.serum != null && this.serum.alpha > 0f) AnimateSerum(dt);
+
+            if (this.finale.alpha > 0f)
+            {
+                this.dawnRays.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -4f * this.clock);
+                this.dawnSparks.Rate = 14f;
+            }
         }
 
         // The serum's picture draws back to show it whole while light runs down the ribbons into the vial, which
@@ -303,7 +309,7 @@ namespace GuardianOfDawn.UI
             yield return Animate(1.1f, t =>
             {
                 this.title.alpha = t;
-                float s = Mathf.Lerp(1.12f, 1f, Ease(t));
+                float s = Mathf.Lerp(1.3f, 1f, UiSparks.OutBack(t));
                 this.title.rectTransform.localScale = new Vector3(s, s, 1f);
             });
             foreach (TMP_Text line in this.lines)
@@ -365,6 +371,8 @@ namespace GuardianOfDawn.UI
             this.vialFill.fillAmount = 0f;
             this.vialPunch = this.vialShake = this.serumClock = this.ribbonClock = 0f;
             this.labSparks.Clear();
+            this.dawnSparks.Clear();
+            this.dawnSparks.Rate = 0f;
             if (this.serum != null) this.serumSparks.Clear();
             this.vialFill.color = TextLight;
             this.vialGlow.color = WithAlpha(Amber, 0.15f);
@@ -382,6 +390,7 @@ namespace GuardianOfDawn.UI
             this.sun.rectTransform.localScale = new Vector3(s, s, 1f);
             this.sun.color = WithAlpha(Amber, Mathf.Lerp(0.5f, 0.85f, t));
             this.sunCore.color = WithAlpha(SunWhite, Mathf.Lerp(0.6f, 1f, t));
+            this.dawnRays.color = WithAlpha(SunWhite, 0.24f * t);
             // The dawn sky comes in over the night as the sun climbs.
             this.dawnSky.color = new Color(1f, 1f, 1f, Mathf.Clamp01(t * 1.4f));
         }
@@ -454,9 +463,19 @@ namespace GuardianOfDawn.UI
             this.sun = NewImage("Sun", this.overlay.transform, Amber);
             this.sun.sprite = Glow;
             Place(this.sun.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -900f), new Vector2(1100f, 1100f));
+            this.dawnRays = NewImage("Rays", this.sun.transform, WithAlpha(SunWhite, 0f));
+            this.dawnRays.sprite = UiSparks.Rays;
+            Place(this.dawnRays.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2700f, 2700f));
             this.sunCore = NewImage("Core", this.sun.transform, SunWhite);
             this.sunCore.sprite = Disc;
             Place(this.sunCore.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(300f, 300f));
+
+            this.dawnSparks = UiSparks.Create("DawnSparks", this.overlay.transform);
+            Place(this.dawnSparks.rectTransform, new Vector2(0.5f, 0f), Vector2.zero, Vector2.zero);
+            this.dawnSparks.Area = new Rect(-1000f, -20f, 2000f, 420f);
+            this.dawnSparks.Life = new Vector2(3f, 6f);
+            this.dawnSparks.Rise = 110f;
+            this.dawnSparks.Colors = new[] { SunWhite, Amber };
 
             BuildLab();
             BuildSerum();
