@@ -9,8 +9,9 @@ namespace GuardianOfDawn.UI
 {
     // The campaign's one ending, "Bình Minh Trở Lại" (GDD 3.4, 5.1: C5), played instead of the end screen
     // when the last campaign map is won. In the night the five cure materials (CureMaterials) appear one by
-    // one, each sends its light into the vial of Huyết thanh Bình Minh, the vial fills and flashes, then the
-    // night sky turns to dawn, the sun rises and the epilogue is told. It ends on the menu and replay buttons.
+    // one, each sends its light into the vial of Huyết thanh Bình Minh, the vial fills and flashes, the picture
+    // of the finished serum comes alive (Resources/CureItems/Serum, skipped if missing), then the night sky
+    // turns to dawn, the sun rises and the epilogue is told. It ends on the menu and replay buttons.
     //
     // A click anywhere skips to the last frame. It builds its own widgets at runtime, so no prefab or scene
     // holds it: whoever adds it calls Setup first with where to take the fonts from, a button to copy and the
@@ -51,9 +52,22 @@ namespace GuardianOfDawn.UI
         private const float SlotSpacing = 300f;
         private const float SlotsY = 150f;
         private const float VialY = -215f;
+        // How long the finished serum's picture stays up.
+        private const float SerumSeconds = 5.5f;
         private const float VialWidth = 221f, VialHeight = 340f;
         // Where the glass starts and ends, up the vial's height (VIAL_BOX in build_cure_items.py).
         private const float GlassBottom = 0.19f, GlassTop = 0.67f;
+
+        // The ribbons of the serum picture, from each item into the vial, in shares of the picture (y up).
+        private static readonly Vector2[,] Ribbons =
+        {
+            { new Vector2(0.235f, 0.52f), new Vector2(0.35f, 0.43f), new Vector2(0.44f, 0.56f) },
+            { new Vector2(0.315f, 0.63f), new Vector2(0.39f, 0.57f), new Vector2(0.465f, 0.57f) },
+            { new Vector2(0.498f, 0.69f), new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.56f) },
+            { new Vector2(0.675f, 0.63f), new Vector2(0.61f, 0.57f), new Vector2(0.535f, 0.57f) },
+            { new Vector2(0.775f, 0.52f), new Vector2(0.66f, 0.43f), new Vector2(0.56f, 0.56f) },
+        };
+        private static readonly Vector2 SerumVial = new Vector2(0.5f, 0.38f);
 
         public static readonly string[] Epilogue =
         {
@@ -72,16 +86,17 @@ namespace GuardianOfDawn.UI
         private GameObject overlay;
         private CanvasGroup group;
         private Image nightSky, dawnSky, sun, sunCore, flash;
-        private CanvasGroup lab, finale, footer;
+        private CanvasGroup lab, serum, finale, footer;
         private TMP_Text title, skipHint;
         private readonly List<TMP_Text> lines = new List<TMP_Text>();
         private readonly List<CanvasGroup> slots = new List<CanvasGroup>();
         private readonly List<Image> slotOrbs = new List<Image>();
         private Image vialFill, vialGlow;
         private RectTransform vial;
-        private UiSparks labSparks;
-        private Image vialRing;
-        private float clock, vialPunch, vialShake;
+        private UiSparks labSparks, serumSparks;
+        private Image vialRing, serumRays, serumGlow;
+        private RectTransform serumPicture, serumName;
+        private float clock, ribbonClock, serumClock, vialPunch, vialShake;
         private TMP_Text vialLabel;
         private Transform fontSource;
         private Button buttonTemplate;
@@ -140,7 +155,37 @@ namespace GuardianOfDawn.UI
                         new Vector2(0f, speed), depth / speed, Random.Range(12f, 24f), new Color(1f, 1f, 1f, 0.75f), Random.Range(-14f, 14f));
                 }
             }
+
+            if (this.serum != null && this.serum.alpha > 0f) AnimateSerum(dt);
         }
+
+        // The serum's picture draws back to show it whole while light runs down the ribbons into the vial, which
+        // glows and throws turning rays.
+        private void AnimateSerum(float dt)
+        {
+            this.serumClock += dt;
+            float zoom = Mathf.Lerp(1.09f, 1f, Ease(Mathf.Clamp01(this.serumClock / (SerumSeconds + 1.5f))));
+            this.serumPicture.localScale = new Vector3(zoom, zoom, 1f);
+            this.serumRays.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 10f * this.serumClock);
+            this.serumRays.color = WithAlpha(SunWhite, 0.17f + 0.05f * Mathf.Sin(this.serumClock * 2.4f));
+            this.serumGlow.color = WithAlpha(SunWhite, 0.3f + 0.18f * Mathf.Sin(this.serumClock * 3.4f));
+            float name = Mathf.Clamp01((this.serumClock - 0.5f) / 0.55f);
+            float s = UiSparks.OutBack(name);
+            this.serumName.localScale = new Vector3(s, s, 1f);
+
+            this.ribbonClock += dt;
+            while (this.ribbonClock >= 0.045f)
+            {
+                this.ribbonClock -= 0.045f;
+                int i = Random.Range(0, Ribbons.GetLength(0));
+                Vector2 spread = Random.insideUnitCircle * 7f;
+                this.serumSparks.Flow(OnPicture(Ribbons[i, 0]) + spread, OnPicture(Ribbons[i, 1]) + spread, OnPicture(Ribbons[i, 2]),
+                    Random.Range(0.9f, 1.4f), Random.Range(26f, 44f), Color.Lerp(CureMaterials.All[i].Color, Color.white, 0.5f));
+            }
+        }
+
+        // A point given in shares of the serum's picture, from its middle.
+        private Vector2 OnPicture(Vector2 share) => Vector2.Scale(share - new Vector2(0.5f, 0.5f), this.serumPicture.rect.size);
 
         // How far up the vial the serum stands, 0 to 1 of the vial's height, at a fill from 0 to 1.
         private static float Level(float fill) => Mathf.Lerp(GlassBottom, GlassTop, fill);
@@ -239,6 +284,15 @@ namespace GuardianOfDawn.UI
             this.lab.alpha = 0f;
             this.vialShake = 0f;
             this.labSparks.Clear();
+            if (this.serum != null)
+            {
+                this.serum.alpha = 1f;
+                this.serumSparks.Burst(OnPicture(SerumVial), 60, 700f, 1.6f, 40f, SunWhite);
+                yield return Animate(0.9f, t => this.flash.color = WithAlpha(SunWhite, 0.95f * (1f - t)));
+                yield return Wait(SerumSeconds);
+                yield return Animate(0.5f, t => this.flash.color = WithAlpha(SunWhite, t * 0.95f));
+                this.serum.alpha = 0f;
+            }
             this.sun.gameObject.SetActive(true);
             yield return Animate(0.9f, t => this.flash.color = WithAlpha(SunWhite, 0.95f * (1f - t)));
 
@@ -266,6 +320,7 @@ namespace GuardianOfDawn.UI
         {
             this.group.alpha = 1f;
             this.lab.alpha = 0f;
+            if (this.serum != null) this.serum.alpha = 0f;
             this.flash.color = WithAlpha(SunWhite, 0f);
             this.sun.gameObject.SetActive(true);
             SunAt(1f);
@@ -291,6 +346,7 @@ namespace GuardianOfDawn.UI
             this.IsFinished = false;
             this.group.alpha = 0f;
             this.lab.alpha = 0f;
+            if (this.serum != null) this.serum.alpha = 0f;
             this.finale.alpha = 0f;
             this.footer.alpha = 0f;
             this.finale.interactable = this.footer.interactable = false;
@@ -307,8 +363,9 @@ namespace GuardianOfDawn.UI
                 this.slotOrbs[i].color = Color.white;
             }
             this.vialFill.fillAmount = 0f;
-            this.vialPunch = this.vialShake = 0f;
+            this.vialPunch = this.vialShake = this.serumClock = this.ribbonClock = 0f;
             this.labSparks.Clear();
+            if (this.serum != null) this.serumSparks.Clear();
             this.vialFill.color = TextLight;
             this.vialGlow.color = WithAlpha(Amber, 0.15f);
             this.vialGlow.rectTransform.localScale = Vector3.one;
@@ -402,6 +459,7 @@ namespace GuardianOfDawn.UI
             Place(this.sunCore.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(300f, 300f));
 
             BuildLab();
+            BuildSerum();
             BuildFinale();
 
             this.flash = NewImage("Flash", this.overlay.transform, WithAlpha(SunWhite, 0f));
@@ -511,6 +569,49 @@ namespace GuardianOfDawn.UI
 
         // Where an item stands in the lab.
         private Vector2 SlotPoint(int i) => ((RectTransform)this.slots[i].transform).anchoredPosition + new Vector2(0f, 40f);
+
+        // The five items poured into the finished serum, full screen, its name on the picture's dark band.
+        private void BuildSerum()
+        {
+            Sprite sprite = CureItemScreen.Picture("Serum");
+            if (sprite == null) return;
+            this.serum = Group("Serum", this.overlay.transform);
+            Stretch((RectTransform)this.serum.transform);
+            Image back = NewImage("Back", this.serum.transform, NightDeep);
+            Stretch(back.rectTransform);
+            Image art = NewImage("Picture", this.serum.transform, Color.white);
+            art.sprite = sprite;
+            CureItemScreen.FitWhole(art, sprite);
+            art.gameObject.AddComponent<RectMask2D>();
+            // The part that zooms; the name stays still over it.
+            Image inner = NewImage("Inner", art.transform, Color.white);
+            inner.sprite = sprite;
+            Stretch(inner.rectTransform);
+            inner.rectTransform.pivot = new Vector2(0.5f, 0f);
+            this.serumPicture = inner.rectTransform;
+            this.serumRays = NewImage("Rays", inner.transform, Color.clear);
+            this.serumRays.sprite = UiSparks.Rays;
+            Place(this.serumRays.rectTransform, SerumVial, Vector2.zero, new Vector2(1900f, 1900f));
+            this.serumGlow = NewImage("Glow", inner.transform, Color.clear);
+            this.serumGlow.sprite = Glow;
+            Place(this.serumGlow.rectTransform, SerumVial, Vector2.zero, new Vector2(520f, 520f));
+            this.serumSparks = UiSparks.Create("Sparks", inner.transform);
+            Place(this.serumSparks.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            // Keeps the picture's dark band plain for the words, over the rays.
+            Image shade = NewImage("Band", art.transform, new Color32(0x19, 0x0f, 0x2d, 0xff));
+            shade.rectTransform.anchorMin = Vector2.zero;
+            shade.rectTransform.anchorMax = new Vector2(1f, 0.145f);
+            shade.rectTransform.offsetMin = shade.rectTransform.offsetMax = Vector2.zero;
+
+            var band = new Vector2(0.5f, CureItemScreen.BandHeight / 2f);
+            TMP_Text name = NewText("Name", art.transform, "HUYẾT THANH BÌNH MINH", this.titleFont, 84f, Amber);
+            name.alignment = TextAlignmentOptions.Center;
+            this.serumName = name.rectTransform;
+            Place(name.rectTransform, band, new Vector2(0f, -18f), new Vector2(1600f, 96f), new Vector2(0.5f, 0.5f));
+            TMP_Text about = NewText("About", art.transform, "Năm nguyên liệu, một liều thuốc: mang bình minh trở lại cho loài người.", this.bodyFont, 30f, TextLight);
+            about.alignment = TextAlignmentOptions.Center;
+            Place(about.rectTransform, band, new Vector2(0f, -82f), new Vector2(1600f, 40f), new Vector2(0.5f, 0.5f));
+        }
 
         private void BuildFinale()
         {
