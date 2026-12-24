@@ -22,7 +22,7 @@ namespace GuardianOfDawn
             return (d.x * d.x) / (rx * rx) + (d.y * d.y) / (ry * ry) <= 1f;
         }
 
-        public static bool IsAlive(Wax wax) => wax != null && wax.State != WaxState.Dead;
+        public static bool IsAlive(Wax wax) => wax != null && wax.IsTargetable;
 
         // Height of a wax's head above its feet.
         public static float HeadHeight(Wax wax)

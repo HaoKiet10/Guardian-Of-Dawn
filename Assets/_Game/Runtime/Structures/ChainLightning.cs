@@ -62,7 +62,7 @@ namespace GuardianOfDawn
 
             foreach (Wax wax in WaxRegistry.Waxes)
             {
-                if (wax.State == WaxState.Dead || this.alreadyHit.Contains(wax)) continue;
+                if (!wax.IsTargetable || this.alreadyHit.Contains(wax)) continue;
 
                 float distance = Vector2.Distance(position, wax.transform.position);
                 if (distance <= nearestDistance)

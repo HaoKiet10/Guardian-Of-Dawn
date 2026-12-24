@@ -139,8 +139,9 @@ namespace GuardianOfDawn.UI
             }
 
             // GDD 9.3: holding Space skips the scene; the skip label fills in while it is held.
+            // Not while the loading gates cover the film: a skip then would end the scene under them.
             Keyboard keyboard = Keyboard.current;
-            this.hold = keyboard != null && keyboard.spaceKey.isPressed ? this.hold + Time.unscaledDeltaTime : 0f;
+            this.hold = keyboard != null && keyboard.spaceKey.isPressed && !GateTransition.Busy ? this.hold + Time.unscaledDeltaTime : 0f;
             this.skipLabel.alpha = Mathf.Lerp(0.75f, 1f, this.hold / HoldToSkipSeconds);
             if (this.hold >= HoldToSkipSeconds) Skip();
         }
@@ -258,7 +259,18 @@ namespace GuardianOfDawn.UI
 
             this.video.Prepare();
             float giveUp = Time.unscaledTime + VideoPrepareSeconds;
-            while (!this.video.isPrepared && !this.videoFailed && Time.unscaledTime < giveUp) yield return null;
+            Func<bool> ready = () => this.video == null || this.video.isPrepared || this.videoFailed || Time.unscaledTime >= giveUp;
+            // The film gets ready behind Dawnhold's gates (the game's loading screen, GateTransition), which open
+            // as it starts; without them, over black as before.
+            bool opening = false;
+            if (GateTransition.Cover(ready, onOpening: () => opening = true))
+            {
+                while (!opening) yield return null;
+            }
+            else
+            {
+                while (!ready()) yield return null;
+            }
             if (!this.video.isPrepared || this.videoFailed)
             {
                 Debug.LogWarning("StoryPlayer: could not play " + clip.name + "; showing the pages instead.", this);

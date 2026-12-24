@@ -37,7 +37,7 @@ namespace GuardianOfDawn
             {
                 foreach (Wax wax in WaxRegistry.Waxes)
                 {
-                    if (wax.State == WaxState.Dead) continue;
+                    if (!wax.IsTargetable) continue;
                     if (DistanceToSegment(wax.transform.position, start, end) <= this.beamWidth) this.hits.Add(wax);
                 }
             }

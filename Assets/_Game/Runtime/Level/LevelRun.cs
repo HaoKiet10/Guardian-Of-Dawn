@@ -290,10 +290,10 @@ namespace GuardianOfDawn
             {
                 Spawn spawn = this.pending[0];
                 this.pending.RemoveAt(0);
-                // At the head of its route from the first frame, not at the map's corner where a tower could reach it.
+                // Made where its route starts, not at the prefab's spot (the map's corner), so for the frame before
+                // its Start it is not standing somewhere else on the map.
                 WaxPath route = this.routes[spawn.route];
-                Vector3 at = route != null && route.Count > 0 ? (Vector3)route.GetPoint(0) : Vector3.zero;
-                Wax wax = Instantiate(this.waxPrefab, at, Quaternion.identity);
+                Wax wax = Instantiate(this.waxPrefab, route.GetPoint(0), Quaternion.identity);
                 wax.Init(spawn.wax, route);
                 SetUpWax(wax, spawn.route);
                 // Alone against every tower, it has to live long enough to be looked at.

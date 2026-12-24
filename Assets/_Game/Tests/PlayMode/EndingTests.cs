@@ -169,6 +169,8 @@ namespace GuardianOfDawn.Tests
             MainMenu menu = Object.FindAnyObjectByType<MainMenu>();
             CollectionScreen collection = Object.FindAnyObjectByType<CollectionScreen>(FindObjectsInactive.Include);
             yield return Seconds(1.5f);
+            // The menu takes no clicks while the loading gates (GateTransition) open on it.
+            while (GateTransition.Busy) yield return null;
             menu.OpenCollection();
             yield return Seconds(1f);
             Button replay = FindButton(collection, "EndingButton");

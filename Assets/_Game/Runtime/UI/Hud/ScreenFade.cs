@@ -15,6 +15,14 @@ namespace GuardianOfDawn.UI
         public IEnumerator FadeIn()
         {
             CanvasGroup group = this.Group;
+            if (GateTransition.Busy)
+            {
+                // The level was opened through the gates: show it at once behind them, and finish when they are open.
+                group.alpha = 0f;
+                group.blocksRaycasts = false;
+                while (GateTransition.Busy) yield return null;
+                yield break;
+            }
             group.blocksRaycasts = true;
             yield return Tween(group, 1f, 0f, this.seconds);
             group.blocksRaycasts = false;

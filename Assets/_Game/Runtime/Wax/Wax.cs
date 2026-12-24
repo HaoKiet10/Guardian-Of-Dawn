@@ -19,7 +19,8 @@ namespace GuardianOfDawn
         private Vector2 lurePoint;
         private float lureTimeLeft;
         private bool startPartway;
-        // Set by Start, which fills the health: a hit before it would find none and kill the wax as it appears.
+        // Set at the end of Start: from then on the wax stands on its path with its full hp. Before that (the
+        // frame it is made in) it is registered but not set up, at 0 hp, so nothing may target or hit it.
         private bool started;
         private float healthScale = 1f;
         private float speedScale = 1f;
@@ -227,6 +228,9 @@ namespace GuardianOfDawn
             }
         }
 
+        // Alive and set up on its path: something towers, squads and strikes may aim at.
+        public bool IsTargetable => this.started && this.state != WaxState.Dead;
+
         public void Init(WaxDefinition definition, WaxPath path)
         {
             this.definition = definition;
@@ -297,7 +301,6 @@ namespace GuardianOfDawn
             }
 
             this.hp = this.MaxHp;
-            this.started = true;
             if (!this.startPartway)
             {
                 this.nextWayPoint = 1;
@@ -314,6 +317,7 @@ namespace GuardianOfDawn
             {
                 if (trait != null) this.traits.Add(trait.CreateInstance(this));
             }
+            this.started = true;
         }
 
         private void Update()

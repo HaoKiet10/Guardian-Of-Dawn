@@ -90,6 +90,9 @@ namespace GuardianOfDawn.UI
         private TMP_Text demoLabel;
         private readonly Dictionary<LevelEntry, string> statusTexts = new Dictionary<LevelEntry, string>();
 
+        // The photo of a map not reached yet: darkened and cooled toward the night, but not see-through.
+        private static readonly Color LockedPhoto = new Color(0.36f, 0.37f, 0.44f, 1f);
+
         public MenuScreen Screen { get; private set; } = MenuScreen.Main;
         public static bool HasSave => CampaignSave.HasSave;
 
@@ -176,8 +179,10 @@ namespace GuardianOfDawn.UI
         private static void SetCardOpen(LevelEntry entry, bool open)
         {
             entry.button.interactable = open;
+            // Locked cards stay solid but go dark grey: a see-through card melts into the painted map behind.
             var group = entry.button.GetComponent<CanvasGroup>();
-            if (group != null) group.alpha = open ? 1f : 0.45f;
+            if (group != null) group.alpha = 1f;
+            if (entry.button.targetGraphic != null) entry.button.targetGraphic.color = open ? Color.white : LockedPhoto;
         }
 
         // ---------- demo mode ----------
@@ -342,6 +347,15 @@ namespace GuardianOfDawn.UI
         private IEnumerator Start()
         {
             this.busy = true;
+            // Coming back from a map, the gates that brought the player here are still opening: the menu waits
+            // for them, no fade. The game starting up just fades in (no loading gates).
+            if (GateTransition.Busy)
+            {
+                SetGroup(this.fade, 0f, false);
+                while (GateTransition.Busy) yield return null;
+                this.busy = false;
+                yield break;
+            }
             this.fade.gameObject.SetActive(true);
             SetGroup(this.fade, 1f, true);
             yield return this.Tween(this.fade, 1f, 0f, this.fadeSeconds);
@@ -381,7 +395,10 @@ namespace GuardianOfDawn.UI
             {
                 return;
             }
-            this.StartCoroutine(this.FadeOutThen(() => SceneManager.LoadScene(scene)));
+            // Into a map through Dawnhold's gates (GateTransition); the menu theme fades out under the slam.
+            this.busy = true;
+            if (this.music != null && this.music.IsPlaying) this.music.FadeOut(this.musicFadeOutSeconds);
+            GateTransition.LoadScene(scene);
         }
 
         public void OpenCampaignMap()
@@ -391,7 +408,44 @@ namespace GuardianOfDawn.UI
                 return;
             }
             this.Screen = MenuScreen.CampaignMap;
-            this.StartCoroutine(this.Swap(this.mainGroup, this.campaignGroup));
+            // Through the war room's iris (IrisTransition): the map is swapped in behind the shut blades and
+            // settles in from a slight zoom as they open. A plain fade when the iris cannot run.
+            this.busy = true;
+            bool covered = IrisTransition.Cover(
+                onClosed: () =>
+                {
+                    SetGroup(this.mainGroup, 0f, false);
+                    this.mainGroup.gameObject.SetActive(false);
+                    this.campaignGroup.gameObject.SetActive(true);
+                    SetGroup(this.campaignGroup, 1f, false);
+                },
+                onOpening: () => this.StartCoroutine(this.SettleIn(this.campaignGroup.transform)),
+                onOpened: () =>
+                {
+                    SetGroup(this.campaignGroup, 1f, true);
+                    this.busy = false;
+                });
+            if (!covered)
+            {
+                this.busy = false;
+                this.StartCoroutine(this.Swap(this.mainGroup, this.campaignGroup));
+            }
+        }
+
+        // A screen settling into place from a slight zoom (the campaign map as the iris opens on it).
+        private IEnumerator SettleIn(Transform screen)
+        {
+            const float from = 1.05f;
+            const float seconds = 1.3f;
+            float elapsed = 0f;
+            while (elapsed < seconds && screen != null)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / seconds);
+                screen.localScale = Vector3.one * Mathf.Lerp(from, 1f, 1f - (1f - t) * (1f - t) * (1f - t));
+                yield return null;
+            }
+            if (screen != null) screen.localScale = Vector3.one;
         }
 
         public void CloseCampaignMap()

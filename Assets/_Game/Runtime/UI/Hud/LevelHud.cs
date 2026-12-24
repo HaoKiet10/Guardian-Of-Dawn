@@ -112,7 +112,7 @@ namespace GuardianOfDawn.UI
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && !this.Run.IsOver && !this.leaving)
+            if (keyboard != null && !this.Run.IsOver && !this.leaving && !GateTransition.Busy)
             {
                 if (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame)
                 {
@@ -175,15 +175,12 @@ namespace GuardianOfDawn.UI
         {
             if (this.leaving) return;
             this.leaving = true;
-            this.music.Stop();
-            if (this.ending != null) this.ending.StopMusic();
-            StartCoroutine(LeaveRoutine(scene));
-        }
-
-        private IEnumerator LeaveRoutine(string scene)
-        {
-            if (this.fade != null) yield return this.fade.FadeOut();
-            SceneManager.LoadScene(scene);
+            // Out through Dawnhold's gates (GateTransition); the music stops once they have slammed shut.
+            GateTransition.LoadScene(scene, () =>
+            {
+                this.music.Stop();
+                if (this.ending != null) this.ending.StopMusic();
+            });
         }
 
         // ---------- what the player is told when the level moves on ----------
