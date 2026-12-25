@@ -51,6 +51,9 @@ namespace GuardianOfDawn
 
         public bool IsMending(Structure structure) => this.jobs.Exists(j => j.structure == structure && j.stage == Stage.Working);
 
+        // Once each turn of a wrench on a tower, with the tower's position (the repair sound).
+        public static event System.Action<Vector2> WrenchTurned;
+
         private void Awake() => this.squad = GetComponent<Squad>();
 
         // Everyone drops his job where he is (the squad was sent away, or the day is over).
@@ -273,6 +276,7 @@ namespace GuardianOfDawn
             {
                 job.turns = 0f;
                 if (effects != null) effects.Mending(tower);
+                WrenchTurned?.Invoke(tower);
             }
 
             if (job.rebuilding)

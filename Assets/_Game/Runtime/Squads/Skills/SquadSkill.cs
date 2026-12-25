@@ -48,6 +48,8 @@ namespace GuardianOfDawn
         protected virtual string NoTargetHint => this.noTargetHint;
 
         public event System.Action<SquadSkill> Used;
+        // Any squad's skill being used (sound hooks one handler here rather than one per squad).
+        public static event System.Action<SquadSkill> AnyUsed;
 
         // The guide in the Collection: when to use it, and what it does at a rank. The numbers come from the
         // skill's own settings and the squad's definition, so the guide is never out of date.
@@ -71,6 +73,7 @@ namespace GuardianOfDawn
                 if (anim != null) anim.PlaySkill(this.poseTime);
             }
             Used?.Invoke(this);
+            AnyUsed?.Invoke(this);
             return true;
         }
 

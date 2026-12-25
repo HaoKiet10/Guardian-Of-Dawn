@@ -42,6 +42,10 @@ namespace GuardianOfDawn
         public event System.Action<Soldier> Died;
         // Raised by every soldier's shot (sound hooks one handler here rather than one per soldier).
         public static event System.Action<Soldier> Shot;
+        // Raised when a blow at close quarters lands, with where it hit.
+        public static event System.Action<Soldier, Vector2> Struck;
+        // The shot just raised through Shot was a skill's (Kết liễu), not his own.
+        public bool LastShotWasSkill { get; private set; }
 
         public void Init(Squad squad, SquadDefinition definition)
         {
@@ -154,12 +158,14 @@ namespace GuardianOfDawn
             Vector2 at = (Vector2)this.transform.position + way * 0.72f + Vector2.up * 0.27f;
             Land(wax, way.normalized, this.squad.Damage);
             if (this.animator != null) this.animator.ShowHit(at, way.normalized, wax.State == WaxState.Dead);
+            Struck?.Invoke(this, at);
         }
 
         private void Shoot(Wax target, Vector2 direction)
         {
             float damage = this.squad != null ? this.squad.Damage : this.definition.Damage;
             if (this.animator != null) this.animator.PlayFire(direction);
+            LastShotWasSkill = false;
             Shot?.Invoke(this);
             if (this.definition.BulletSpeed > 0f && this.animator != null && this.animator.Look != null)
             {
@@ -179,6 +185,7 @@ namespace GuardianOfDawn
         {
             Vector2 direction = ((Vector2)(target.transform.position - this.transform.position)).normalized;
             if (this.animator != null) this.animator.PlayFire(direction);
+            LastShotWasSkill = true;
             Shot?.Invoke(this);
             target.Interrupt();
             Land(target, direction, damage);
